@@ -38,14 +38,14 @@ The exact structure and contents of this file are outlined [here]().
 ## Card Type
 The default card type/style to use for title card creation. The default value of `standard` uses the `StandardTitleCard` class, which is based off Reddit user [/u/UniversalPolymath](https://www.reddit.com/user/UniversalPolymath)'s style of title card - an example of which is:
 
-<img src="https://preview.redd.it/7ieu5h0fwvs71.jpg?width=3200&format=pjpg&auto=webp&s=8d82de7562cc258f649a3ff726f21971df902fb9" width="600">!
+<img src="https://preview.redd.it/7ieu5h0fwvs71.jpg?width=3200&format=pjpg&auto=webp&s=8d82de7562cc258f649a3ff726f21971df902fb9" width="600">
 
 While the general formatting remains the same, this card style supports customizing many aspects of each card, including the font, color, and size of the episode title, as well as the season name and episode text. For example, this same 'type' of card can also produce:
 
-<img src="https://preview.redd.it/a6e04h0fwvs71.jpg?width=3200&format=pjpg&auto=webp&s=9015ced06ac3a97b45b8fe1f807ce7b2721c9e44" width="600">!
+<img src="https://preview.redd.it/a6e04h0fwvs71.jpg?width=3200&format=pjpg&auto=webp&s=9015ced06ac3a97b45b8fe1f807ce7b2721c9e44" width="600">
 
 However, the Maker is designed to permit the creation of __any style of card__. To showcase this, I have also implemented Reddit user [/u/Olivier_286](https://www.reddit.com/user/Olivier_286)'s Star Wars style cards, seen below.
 
-<img src="https://i.ibb.co/cTwGGyn/The-Mandalorian-2019-S01-E03.jpg" width="600">!
+<img src="https://i.ibb.co/cTwGGyn/The-Mandalorian-2019-S01-E03.jpg" width="600">
 
 The specifics of creating new types of cards and adding them to the Maker are detailed [here]().
