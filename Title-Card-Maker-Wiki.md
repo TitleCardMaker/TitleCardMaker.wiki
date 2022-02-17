@@ -3,7 +3,7 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 
 | Name | YAML Attribute | Required | 
 | --- | --- | --- |
-| [Options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes) | `options` | ✔️ | 
+| [Options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes) | `options` | :heavy_check_mark: | 
 | Archive | `archive` | ❌ | 
 | Plex | `plex` | ❌ | 
 | Sonarr | `sonarr` | ❌ | 
