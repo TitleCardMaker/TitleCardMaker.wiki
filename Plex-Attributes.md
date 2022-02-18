@@ -7,21 +7,18 @@ This is an optional YAML section for outlining how the Maker should interact wit
 | [Plex URL](#plex-url) | `url` | A valid Plex URL | - | :heavy_check_mark: |
 | [Plex Token](#plex-token) | `token` | An X-Plex-Token | `N/A` | ❌ |
 
+# Complete Example
+```yaml
+plex:
+  url: http://192.168.0.1:32400/
+  token: abz_frd-lgjanzlajkjg
+```
+
 ## Plex URL
 URL of Plex to send API requests to, should include the port number (`32400`).
 
-```yaml
-plex:
-  url: http://192.168.x.xx:32400
-```
-
 ## Plex Token
 Plex uses a "api key" of sorts for all API requests coming from _untrusted_ devices. If the device running the Maker is trusted, this option is not required, as Plex will ignore the value in all requests.
-
-```yaml
-plex:
-  token: pz_PwygxkjXkz-_zjshdb
-```
 
 ### Finding the X-Plex-Token
 If the IP of the device running the Maker is untrusted and you do not already know your token, then follow the procedure listed [here](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/).
