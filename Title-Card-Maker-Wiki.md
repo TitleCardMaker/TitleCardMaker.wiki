@@ -5,7 +5,7 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 | :---: | :---: | :---: |
 | [Options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes) | `options` | :heavy_check_mark: | 
 | [Archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) | `archive` | ❌ | 
-| Plex | `plex` | ❌ | 
+| [Plex](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes) | `plex` | ❌ | 
 | Sonarr | `sonarr` | ❌ | 
 | TMDb | `tmdb` | ❌ | 
 | ImageMagick | `imagemagick` | ❌ | 
