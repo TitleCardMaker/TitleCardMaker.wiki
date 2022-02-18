@@ -3,10 +3,21 @@ The only required YAML section for setting up the TitleCardMaker is `options`, w
 
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
-| --- | --- | --- | :--- | --- |
+| :---: | :---: | :---: | :--- | :---: |
 | [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | :heavy_check_mark: |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see []() | `standard` | ❌ |
+
+# Complete Example YAML
+```yaml
+options:
+  source: /source/
+  series:
+  - /series/tv_4k.yml
+  - /series/tv.yml
+  - /series/anime.yml
+  card_type: standard
+```
 
 ## Source Directory
 The source directory specified is the default location for which all source data and images will be searched for and stored by the Maker. For example, if specified as:
