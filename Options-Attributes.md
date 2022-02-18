@@ -1,4 +1,4 @@
-# Purpose
+# Background
 The only required YAML section for setting up the TitleCardMaker is `options`, which lists the primary source directory to use, any number of series YAML files to create cards for, and the default card type.
 
 # Attributes
