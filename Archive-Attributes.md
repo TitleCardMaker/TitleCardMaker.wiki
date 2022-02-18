@@ -11,7 +11,7 @@ archive
     │   ├── Season 1
     │   └── ...
     └── Generic Season Titles, Generic Font
-    │   ├── Summary.jpg
+        ├── Summary.jpg
         ├── Season 1
         └── ...
 ```
@@ -37,7 +37,7 @@ Given a show's attributes (such as custom/generic font, or custom/generic season
 | :---: | :---: | :---: | :---: | :---: |
 | [Archive Path](#archive-path) | `path` | Any valid directory | - | :heavy_check_mark: |
 | [Summary Enable](#summary-enable) | `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
-| [Summary Background Color](#summary-background-color) | `summary`, `background_color` | A valid ImageMagick [color]() | `#1A1A1A` | ❌ |
+| [Summary Background Color](#summary-background-color) | `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
 | [Summary Logo Filename](#summary-logo-filename) | `summary`, `logo_filename` | Any valid filename | `logo.png` | ❌ |
 | [Summary Minimum Episodes](#summary-minimum-episodes) | `summary`, `minimum_episodes` | Any number | `1` | ❌ |
 
