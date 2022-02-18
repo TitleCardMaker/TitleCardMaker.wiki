@@ -8,7 +8,7 @@ The only required YAML section for setting up the TitleCardMaker is `options`, w
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | :heavy_check_mark: |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see []() | `standard` | ❌ |
 
-# Complete Example YAML
+# Complete Example
 ```yaml
 options:
   source: /source/
