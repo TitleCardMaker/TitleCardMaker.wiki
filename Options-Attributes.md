@@ -3,7 +3,7 @@ The only required YAML section for setting up the TitleCardMaker is `options`, w
 
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
-| :---: | :---: | :---: | :--- | :---: |
+| :---: | :---: | :---: | :---: | :---: |
 | [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | :heavy_check_mark: |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see []() | `standard` | ❌ |
@@ -59,4 +59,4 @@ However, the Maker is designed to permit the creation of __any style of card__. 
 
 <img src="https://i.ibb.co/cTwGGyn/The-Mandalorian-2019-S01-E03.jpg" width="600">
 
-The specifics of creating new types of cards and adding them to the Maker are detailed [here]().
+The specifics of creating new types of cards and adding them to the Maker are detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types).
