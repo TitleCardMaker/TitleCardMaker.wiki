@@ -5,8 +5,9 @@ The only required YAML section for setting up the TitleCardMaker is `options`, w
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
 | [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
-| [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | :heavy_check_mark: |
-| [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see []() | `standard` | ❌ |
+| [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ❌ |
+| [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
+| [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python formatting string | `{full_name} - S{season:02}E{episode:02}` | ❌ |
 
 # Complete Example
 ```yaml
@@ -60,3 +61,7 @@ However, the Maker is designed to permit the creation of __any style of card__. 
 <img src="https://i.ibb.co/cTwGGyn/The-Mandalorian-2019-S01-E03.jpg" width="600">
 
 The specifics of creating new types of cards and adding them to the Maker are detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types).
+
+## Card Filename Format
+The format for naming title cards. The default value of `{full_name} - S{season:02}E{episode:02}` results in cards titled as `ShowName (Year) - SxxEyy`, which is the recommended Plex naming convention for media. If you'd like to modify the names of these cards to match your specific media naming conventions, then the following format options are available:
+
