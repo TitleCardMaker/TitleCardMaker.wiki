@@ -65,3 +65,13 @@ The specifics of creating new types of cards and adding them to the Maker are de
 ## Card Filename Format
 The format for naming title cards. The default value of `{full_name} - S{season:02}E{episode:02}` results in cards titled as `ShowName (Year) - SxxEyy`, which is the recommended Plex naming convention for media. If you'd like to modify the names of these cards to match your specific media naming conventions, then the following format options are available:
 
+> The example values will be using Mr. Robot Season 4 Episode 1, titled "401 Unauthorized"
+
+| Option | Description | Example Value | Notes |
+| :---: | :---: | :---: | :--- |
+| `{name}` | The series name | `Mr. Robot` | - | 
+| `{full_name}` | The series name and year (in parenthesis) | `Mr. Robot (2015)` | - |
+| `{year}` | The series year | `2015` | Can be zero-padded (but why?) |
+| `{season}` | The episode's season number | `4` | Can be zero-padded like so `{season:02}` |
+| `{episode}` | The episode's episode number | `1` | Can be zero-padded like so `{episode:02}` |
+| `{title}` | The episode's title | `401 Unauthorized` | - |
