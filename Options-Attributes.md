@@ -7,7 +7,7 @@ The only required YAML section for setting up the TitleCardMaker is `options`, w
 | [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ❌ |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
-| [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python formatting string | `{full_name} - S{season:02}E{episode:02}` | ❌ |
+| [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
 
 # Complete Example
 ```yaml
@@ -18,6 +18,7 @@ options:
   - /series/tv.yml
   - /series/anime.yml
   card_type: standard
+  filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
 ```
 
 ## Source Directory
