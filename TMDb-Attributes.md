@@ -1,0 +1,50 @@
+# Background <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" width="30">
+This is an optional YAML section for outlining how the Maker should interact with the public database service [TMDb](https://www.themoviedb.org/). TMDb is used for many things by the Maker, but notably the following: 
+
+- Automatically downloading source image files for use in the title cards 
+- Automatically downloading series logos for creating Show Summaries
+- Automatically adding episode title translations to data files 
+
+# Attributes
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| [TMDb API Key](#tmdb-api-key) | `api_key` | A valid TMDb API Key | - | :heavy_check_mark: |
+| [TMDb Retry Count](#tmdb-retry-count) | `retry_count` | A number | `3` | ❌ |
+| [TMDb Minimum Resolution](#tmdb-minimum-resolution) | `minimum_resolution` | A resolution, specified as `WIDTHxHEIGHT` | `0x0` | ❌ |
+
+# Complete Example
+```yaml
+tmdb:
+  api_key: abcdef0123456789
+  retry_count: 5
+  mimimum_resolution: 800x400
+```
+
+## TMDb API Key
+TMDb requires an API key to validate all API queries. Follow the procedure below to obtain your own unique key.
+
+### Obtaining an API Key
+...
+
+## TMDB Retry Count
+How many times a request can fail before permanently being 'blacklisted' and immediately skipped. For a variety of reasons, the Maker can fail to successfully find a given resource. This is most commonly one of the following:
+
+- The requested episode not existing in TMDb
+- The requested episode might exist in TMDb, but cannot be matched/found
+- All source images for a given episode aren't of the [minimum resolution](#tmdb-minimum-resolution)
+- There are no source images for a given episode
+
+In order to limit unnecessary API queries to TMDb caused by repeatedly asking for a resource that does not exist, a specific episode is "blacklisted" after this specified number of operations. All failed operations are temporarily blacklisted for 24 hours before being tried again; however, if the same operation has failed `retry_count` many times, it is permanently skipped.
+
+> NOTE: Despite offering a reliable and useful service, TMDb is free to all users (even through the API). As such, please be mindful in not abusing this service, and of course [contribute to TMDb](https://www.themoviedb.org/bible) if possible.
+
+## TMDb Minimum Resolution
+Although TMDb has resolution and aspect-ratio restrictions on images users can contribute, the Maker permits enforcing specific resolution restrictions on images that are downloaded from TMDb if you choose to ignore 'low quality' images outright. This value should be specified as `WIDTHxHEIGHT` (lowercase `x`).
+
+### Image Selection Methodology
+Beyond filtering out images below the specified minimum resolution, the Maker does implement some logic when choosing *which* image to download for a given entry (if there is more than one option). Source images are selected in the following manner:
+
+1. Filter out all images with widths less than the minimum width, or heights less than the minimum height
+2. Select the image(s) with the largest pixel count
+3. If multiple images have the same pixel count, select the image(s) with the highest user rating score
+4. If multiple images have the same pixel count *and* user rating, select the first image in this list
