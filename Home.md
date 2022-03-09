@@ -7,7 +7,7 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 | [Archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) | `archive` | ❌ | 
 | [Plex](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes) | `plex` | ❌ | 
 | [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#sonarr-api-key) | `sonarr` | ❌ | 
-| TMDb | `tmdb` | ❌ | 
+| [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) | `tmdb` | ❌ | 
 | ImageMagick | `imagemagick` | ❌ | 
 
 # Complete Example
