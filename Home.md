@@ -8,7 +8,9 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 | [Plex](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes) | `plex` | ❌ | 
 | [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#sonarr-api-key) | `sonarr` | ❌ | 
 | [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) | `tmdb` | ❌ | 
-| ImageMagick | `imagemagick` | ❌ | 
+| [ImageMagick](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes) | `imagemagick` | ❌<sup>1</sup> | 
+
+> <sup>1</sup> Not required *only if* your host OS supports ImageMagick; some OS's do not (i.e. Unraid)
 
 # Complete Example
 Below is a complete example of a valid (except for the URL/API keys) preference file. Feel free to copy this and modify if to match your own configuration.
@@ -20,6 +22,7 @@ options:
     - /mnt/user/Media/TitleCardMaker/tv.yml       
     - /mnt/user/Media/TitleCardMaker/anime.yml
   card_type: standard
+  filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
 
 archive:
   path: /mnt/user/Media/TitleCardMaker/archives/
