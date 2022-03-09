@@ -1,0 +1,30 @@
+# Background
+This is an optional YAML section for outlining how the Maker should interact with [ImageMagick](https://imagemagick.org/). ImageMagick is the image creation/manipulation tool used by the Maker to create the title cards, and is **required** by the Maker.
+
+If ImageMagick is running in a Docker container, then this section should be utilized to specify the Docker ID of the container. If ImageMagick is installed on the host machine (not in a container), then this section is not necessary.
+
+> NOTE: If using a Docker container, it is recommended to map your system volumes 1:1 (i.e. `-v /mnt/user/:/mnt/user/`), as the Maker does not perform any filepath mapping for you.
+
+# Attributes
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| [Docker ID](#docker-id) | `docker_id` | The Docker ID of a container running ImageMagick | - | ❌ |
+
+# Complete Example
+```yaml
+imagemagick:
+  docker_id: abcdef0123456678
+```
+
+## Docker ID
+Docker container ID of ImageMagick. If ImageMagick is running in a container, then this attribute **must** be specified, or else all ImageMagick system calls will fail. 
+
+### Running ImageMagick in a Container
+If you want to (or need to, if required by your OS), any container with ImageMagick installed will work, I personally use the [dpokidov/imagemagick](https://hub.docker.com/r/dpokidov/imagemagick/) container started with the following command:
+
+```bash
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v "/mnt/user/":"/mnt/user/" 'dpokidov/imagemagick'
+```
+
+### Getting a Container ID
+Once you have a container running, you can get the container ID by following the process [here](https://stackoverflow.com/questions/34496882/get-docker-container-id-from-container-name).
