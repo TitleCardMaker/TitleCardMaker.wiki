@@ -1,14 +1,6 @@
 # Background
 The only required YAML section for setting up the TitleCardMaker is `options`, which lists the primary source directory to use, any number of series YAML files to create cards for, and the default card type.
 
-# Attributes
-| Name | YAML Attribute | Allowed Values | Default Value | Required | 
-| :---: | :---: | :---: | :---: | :---: |
-| [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
-| [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ❌ |
-| [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
-| [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
-
 # Complete Example
 ```yaml
 options:
@@ -20,6 +12,14 @@ options:
   card_type: standard
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
 ```
+
+# Attributes
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
+| [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ❌ |
+| [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
+| [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
 
 ## Source Directory
 The source directory specified is the default location for which all source data and images will be searched for and stored by the Maker. For example, if specified as:
