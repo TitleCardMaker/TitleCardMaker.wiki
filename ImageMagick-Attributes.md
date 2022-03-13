@@ -5,16 +5,16 @@ If ImageMagick is running in a Docker container, then this section should be uti
 
 > NOTE: If using a Docker container, it is recommended to map your system volumes 1:1 (i.e. `-v /mnt/user/:/mnt/user/`), as the Maker does not perform any filepath mapping for you.
 
-# Attributes
-| Name | YAML Attribute | Allowed Values | Default Value | Required | 
-| :---: | :---: | :---: | :---: | :---: |
-| [Docker ID](#docker-id) | `docker_id` | The Docker ID of a container running ImageMagick | - | ❌ |
-
 # Complete Example
 ```yaml
 imagemagick:
   docker_id: abcdef0123456678
 ```
+
+# Attributes
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| [Docker ID](#docker-id) | `docker_id` | The Docker ID of a container running ImageMagick | - | ❌ |
 
 ## Docker ID
 Docker container ID of ImageMagick. If ImageMagick is running in a container, then this attribute **must** be specified, or else all ImageMagick system calls will fail. 
