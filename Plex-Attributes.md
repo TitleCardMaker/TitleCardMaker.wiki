@@ -1,18 +1,18 @@
 # Background
 This is an optional YAML section for outlining how the Maker should interact with an instance of Plex. Cards are created and placed alongside video files inside a Plex library, but setting up these options allows the Maker to tell Plex to refresh a show's metadata, which pulls in those title cards (if Plex is configured correctly and the card filenames match the video filenames).
 
-# Attributes
-| Name | YAML Attribute | Allowed Values | Default Value | Required | 
-| :---: | :---: | :---: | :---: | :---: |
-| [Plex URL](#plex-url) | `url` | A valid Plex URL | - | :heavy_check_mark: |
-| [Plex Token](#plex-token) | `token` | An X-Plex-Token | `N/A` | ❌ |
-
 # Complete Example
 ```yaml
 plex:
   url: http://192.168.0.1:32400/
   token: abz_frd-lgjanzlajkjg
 ```
+
+# Attributes
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| [Plex URL](#plex-url) | `url` | A valid Plex URL | - | :heavy_check_mark: |
+| [Plex Token](#plex-token) | `token` | An X-Plex-Token | `N/A` | ❌ |
 
 ## Plex URL
 URL of Plex to send API requests to, should include the port number (`32400`).
