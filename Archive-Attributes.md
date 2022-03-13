@@ -32,15 +32,6 @@ Given a show's attributes (such as custom/generic font, or custom/generic season
 |:heavy_check_mark:|:heavy_check_mark:|❌|`Generic Season Titles, Custom Font`, `Custom Season Titles, Custom Font`, `Custom Season Titles, Generic Font`|
 |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|`Generic Season Titles, Custom Font`, `Custom Season Titles, Custom Font`, `Custom Season Titles, Generic Font`, `No Season Titles, Custom Font`, `No Season Titles, Generic Font`|
 
-# Attributes
-| Name | YAML Attribute | Allowed Values | Default Value | Required | 
-| :---: | :---: | :---: | :---: | :---: |
-| [Archive Path](#archive-path) | `path` | Any valid directory | - | :heavy_check_mark: |
-| [Summary Enable](#summary-enable) | `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
-| [Summary Background Color](#summary-background-color) | `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
-| [Summary Logo Filename](#summary-logo-filename) | `summary`, `logo_filename` | Any valid filename | `logo.png` | ❌ |
-| [Summary Minimum Episodes](#summary-minimum-episodes) | `summary`, `minimum_episodes` | Any number | `1` | ❌ |
-
 # Complete Example
 ```yaml
 archive:
@@ -52,6 +43,15 @@ archive:
     minimum_episodes: 4
 ```
 
+# Attributes
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| [Archive Path](#archive-path) | `path` | Any valid directory | - | :heavy_check_mark: |
+| [Summary Enable](#summary-enable) | `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
+| [Summary Background Color](#summary-background-color) | `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
+| [Summary Logo Filename](#summary-logo-filename) | `summary`, `logo_filename` | Any valid filename | `logo.png` | ❌ |
+| [Summary Minimum Episodes](#summary-minimum-episodes) | `summary`, `minimum_episodes` | Any number | `1` | ❌ |
+
 ## Archive Path
 The location all archives of all series will be created and maintained under. If this option is omitted, no archive will be created.
 
@@ -61,7 +61,7 @@ Whether to create show summary images for each archived series. This is disabled
 
 A show summary is a montage of title cards for a given profile, and its purpose is to give a quick visual indication of the look of cards. For example, below are two different summary images created for the same series:
 
-<img src="https://i.ibb.co/r6ygHMn/Summary.jpg" width="600"> <img src="https://i.ibb.co/cw32VdH/Summary.jpg" width="600">
+<img src="https://i.ibb.co/r6ygHMn/Summary.jpg" width="500"> <img src="https://i.ibb.co/cw32VdH/Summary.jpg" width="500">
 
 ### Summary Background Color
 The background color to use for summary image creation. Default value is seen and listed above.
