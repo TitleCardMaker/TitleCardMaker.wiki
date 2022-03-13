@@ -2,6 +2,15 @@
 The TitleCardMaker has been designed to permit the creation of any style/type of Title Card, and the card type can then be specified globally or per-show. How to specify the global card type is described [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes/#card-type).
 
 # Existing Card Types
+Below is the table of card types mapping `card_type` descriptors to `CardType` objects/styles:
+
+| Attribute Name | `CardType` Class |
+| :---: | :---: | 
+| [standard](#standardtitlecard) | `StandardTitleCard` |
+| [generic](#standardtitlecard) | `StandardTitleCard` |
+| [anime](#animecard) | `AnimeCard` |
+| [star wars](#starwarscard) | `StarWarsTitleCard` |
+
 ## `StandardTitleCard`
 The default title card style based off Reddit user [/u/UniversalPolymath](https://www.reddit.com/user/UniversalPolymath)'s style of title card.
 
