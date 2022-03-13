@@ -5,13 +5,6 @@ This is an optional YAML section for outlining how the Maker should interact wit
 - Automatically downloading series logos for creating Show Summaries
 - Automatically adding episode title translations to data files 
 
-# Attributes
-| Name | YAML Attribute | Allowed Values | Default Value | Required | 
-| :---: | :---: | :---: | :---: | :---: |
-| [TMDb API Key](#tmdb-api-key) | `api_key` | A valid TMDb API Key | - | :heavy_check_mark: |
-| [TMDb Retry Count](#tmdb-retry-count) | `retry_count` | A number | `3` | ❌ |
-| [TMDb Minimum Resolution](#tmdb-minimum-resolution) | `minimum_resolution` | A resolution, specified as `WIDTHxHEIGHT` | `0x0` | ❌ |
-
 # Complete Example
 ```yaml
 tmdb:
@@ -20,11 +13,18 @@ tmdb:
   mimimum_resolution: 800x400
 ```
 
+# Attributes
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| [TMDb API Key](#tmdb-api-key) | `api_key` | A valid TMDb API Key | - | :heavy_check_mark: |
+| [TMDb Retry Count](#tmdb-retry-count) | `retry_count` | A number | `3` | ❌ |
+| [TMDb Minimum Resolution](#tmdb-minimum-resolution) | `minimum_resolution` | A resolution, specified as `WIDTHxHEIGHT` | `0x0` | ❌ |
+
 ## TMDb API Key
 TMDb requires an API key to validate all API queries. Follow the procedure below to obtain your own unique key.
 
 ### Obtaining an API Key
-...
+See the TMDb documentation [here](https://developers.themoviedb.org/3/getting-started/introduction).
 
 ## TMDB Retry Count
 How many times a request can fail before permanently being 'blacklisted' and immediately skipped. For a variety of reasons, the Maker can fail to successfully find a given resource. This is most commonly one of the following:
