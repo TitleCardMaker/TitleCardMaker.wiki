@@ -31,7 +31,7 @@ options:
 
 And I have listed specified the creation of cards for "Mr. Robot" (2015), the Maker will use the directory `/user/source/Mr. Robot (2015)/` for datafiles and images regarding this series.
 
-This option *can* be overwritten for a specific series, see [here]().
+This option *can* be overwritten for a specific series, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#source).
 
 ## Series YAML Files
 Separate YAML files are used to specify for which series to create title cards for, as well as outline specifically how those cards are to be created. This can be file, or a list of files which will be parsed in the listed order - i.e. either of the below examples are valid:
