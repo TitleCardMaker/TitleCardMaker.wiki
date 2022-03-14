@@ -46,7 +46,7 @@ options:
   - ...
 ```
 
-The exact structure and contents of this file are outlined [here]().
+The exact structure and contents of this file are outlined [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
 ## Card Type
 The default card type/style to use for title card creation. The default value of `standard` uses the `StandardTitleCard` class, which is based off Reddit user [/u/UniversalPolymath](https://www.reddit.com/user/UniversalPolymath)'s style of title card - an example of which is:
