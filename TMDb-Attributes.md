@@ -41,10 +41,20 @@ In order to limit unnecessary API queries to TMDb caused by repeatedly asking fo
 ## TMDb Minimum Resolution
 Although TMDb has resolution and aspect-ratio restrictions on images users can contribute, the Maker permits enforcing specific resolution restrictions on images that are downloaded from TMDb if you choose to ignore 'low quality' images outright. This value should be specified as `WIDTHxHEIGHT` (lowercase `x`).
 
-### Image Selection Methodology
+### Source Image Selection
 Beyond filtering out images below the specified minimum resolution, the Maker does implement some logic when choosing *which* image to download for a given entry (if there is more than one option). Source images are selected in the following manner:
 
 1. Filter out all images with widths less than the minimum width, or heights less than the minimum height
 2. Select the image(s) with the largest pixel count
 3. If multiple images have the same pixel count, select the image(s) with the highest user rating score
-4. If multiple images have the same pixel count *and* user rating, select the first image in this list
+4. If multiple images have the same pixel count *and* user rating, select the first image in this list (as returned by TMDb)
+
+### Logo Selection
+When summary creation is [enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-enable), the Maker will attempt to download logos from TMDb if they don't already exist. Logos are selected in the following manner:
+
+1. Filter out all images whose TMDb-identified languages are not English, or a transparent filetype (`.png` or `.svg`)
+2. Select the first `.svg` image if one exists
+3. If no `.svg` image exist, select the image with the largest pixel count
+4. If multiple images have the same pixel count, select the first image in this list (as returned by TMDb)
+
+> NOTE: `.svg` images require ImageMagick conversion to `.png`
