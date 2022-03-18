@@ -39,7 +39,9 @@ In order to limit unnecessary API queries to TMDb caused by repeatedly asking fo
 > NOTE: Despite offering a reliable and useful service, TMDb is free to all users (even through the API). As such, please be mindful in not abusing this service, and of course [contribute to TMDb](https://www.themoviedb.org/bible) if possible.
 
 ## TMDb Minimum Resolution
-Although TMDb has resolution and aspect-ratio restrictions on images users can contribute, the Maker permits enforcing specific resolution restrictions on images that are downloaded from TMDb if you choose to ignore 'low quality' images outright. This value should be specified as `WIDTHxHEIGHT` (lowercase `x`).
+Although TMDb has resolution and aspect-ratio restrictions on images users can contribute, the Maker permits enforcing specific resolution restrictions on images that are downloaded from TMDb if you choose to ignore 'low quality' images outright. This value should be specified as `WIDTHxHEIGHT`.
+
+> Depending on your screen size, there is marginal benefit to using images with a resolution larger than `1920x1080`.
 
 ### Source Image Selection
 Beyond filtering out images below the specified minimum resolution, the Maker does implement some logic when choosing *which* image to download for a given entry (if there is more than one option). Source images are selected in the following manner:
