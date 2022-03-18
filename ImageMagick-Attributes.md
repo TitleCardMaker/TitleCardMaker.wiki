@@ -14,7 +14,7 @@ imagemagick:
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
-| [Docker ID](#docker-id) | `docker_id` | The Docker ID of a container running ImageMagick | - | ❌ |
+| [Docker ID](#docker-id) | `docker_id` | The Docker ID of a container running ImageMagick | - | :heavy_check_mark: |
 
 ## Docker ID
 Docker container ID of ImageMagick. If ImageMagick is running in a container, then this attribute **must** be specified, or else all ImageMagick system calls will fail. 
