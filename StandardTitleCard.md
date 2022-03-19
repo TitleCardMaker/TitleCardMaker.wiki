@@ -29,6 +29,9 @@ The default font used for titles is `Sequel-Neue`, seen below:
 
 > NOTE: This font's upper and lowercase characters are identical.
 
+## Case
+The default font case is `upper`.
+
 ## Color
 The default font color is `#EBEBEB`.
 
