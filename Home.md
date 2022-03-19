@@ -7,6 +7,7 @@
 4. [Run](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker) the TitleCardMaker.
    * Depending on how many series you've specified, the first run can take a while. Each standard card takes about 5 seconds to create (on my system).
 5. Explore customization options on [the wiki](https://github.com/CollinHeist/TitleCardMaker/wiki). 
+6. *(Optional) If you're inspired to create your own _types of cards_ (not just your own cards), see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#creating-a-custom-card-type) for details.*
 
 # Installation
 ## TitleCardMaker
