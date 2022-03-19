@@ -1,10 +1,10 @@
 # Getting Started
 
 1. Install the TitleCardMaker, ImageMagick, Python, and Sonarr (if needed). These processes are described [below](#installation).
-2. Create a [global preferences](https://github.com/CollinHeist/TitleCardMaker/wiki#configuring-the-titlecardmaker) YAML file.
+2. Create a [global preferences](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) YAML file.
 3. Create one or more [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) which lists which series you want to create title cards for.
    * Make sure these are listed within your preference file under the [options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files) section.
-4. [Run](https://github.com/CollinHeist/TitleCardMaker/wiki#running-the-titlecardmaker) the TitleCardMaker.
+4. [Run](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker) the TitleCardMaker.
    * Depending on how many series you've specified, the first run can take a while. Each standard card takes about 5 seconds to create (on my system).
 5. Explore customization options on [the wiki](https://github.com/CollinHeist/TitleCardMaker/wiki). 
 
