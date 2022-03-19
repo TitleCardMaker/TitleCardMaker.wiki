@@ -1,0 +1,50 @@
+# Configuring the TitleCardMaker
+Controlling *how* the TitleCardMaker interfaces with your system is done via a single preferences YAML file, whose options are detailed below.
+
+| Name | YAML Attribute | Required | 
+| :---: | :---: | :---: |
+| [Options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes) | `options` | :heavy_check_mark: | 
+| [Archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) | `archive` | ❌ | 
+| [Plex](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes) | `plex` | ❌ | 
+| [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#sonarr-api-key) | `sonarr` | ❌ | 
+| [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) | `tmdb` | ❌ | 
+| [ImageMagick](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes) | `imagemagick` | ❌<sup>1</sup> | 
+
+> <sup>1</sup> Not required *only if* your host OS supports ImageMagick; some OS's do not (i.e. Unraid)
+
+# Complete Example
+Below is a complete example of a valid (except for the URL/API keys) preference file. Feel free to copy this and modify if to match your own configuration.
+
+```yaml
+options:
+  source: /mnt/user/Media/TitleCardMaker/source/
+  series:
+    - /mnt/user/Media/TitleCardMaker/tv.yml       
+    - /mnt/user/Media/TitleCardMaker/anime.yml
+  card_type: standard
+  filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
+
+archive:
+  path: /mnt/user/Media/TitleCardMaker/archives/
+  summary:
+    create: true 
+    background_color: '#1A1A1A'
+    logo_filename: logo.png
+    minimum_episodes: 5
+  
+plex:
+  url: http://192.168.0.1:32400/
+  token: pzdygxzJJdszc-t_Pw_zfZ
+
+sonarr:
+  url: http://192.168.0.1:8989/api
+  api_key: d91238d71938581edfaccd
+
+tmdb:
+  api_key: d91238d71938581edfaccd
+  retry_count: 5
+  minimum_resolution: 800x400
+
+imagemagick:
+  docker_id: 9ab39821bdae
+```
