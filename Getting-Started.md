@@ -1,0 +1,40 @@
+# Getting Started
+
+1. Install the TitleCardMaker, ImageMagick, Python, and Sonarr (if needed). These processes are described [below](#installation).
+2. Create a [global preferences](https://github.com/CollinHeist/TitleCardMaker/wiki#configuring-the-titlecardmaker) YAML file.
+3. Create one or more [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) which lists which series you want to create title cards for.
+   * Make sure these are listed within your preference file under the [options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files) section.
+4. [Run](https://github.com/CollinHeist/TitleCardMaker/wiki#running-the-titlecardmaker) the TitleCardMaker.
+   * Depending on how many series you've specified, the first run can take a while. Each standard card takes about 5 seconds to create (on my system).
+5. Explore customization options on [the wiki](https://github.com/CollinHeist/TitleCardMaker/wiki). 
+
+# Installation
+## TitleCardMaker
+### Using Git
+Using Git is preferred. Navigate to your desired directory, and execute the following:
+
+```console
+$ git clone https://github.com/CollinHeist/TitleCardMaker/
+```
+
+### Without Git
+Download this repo, unzip it, and extract those contents to whatever location you want the program to live. 
+
+> This method isn't recommended, as there is no easy way to get new versions of the Maker.
+
+## Python
+The Maker requires [Python](https://www.python.org/) version of at least 3.8+. All package management is done via [pipenv](https://pypi.org/project/pipenv/), or pip with the `requirements.txt` file. Installing the required packages is accomplished with one of the following:
+
+```console
+$ pipenv install
+```
+
+```console
+$ pip3 install -r requirements.txt
+```
+
+## ImageMagick
+ImageMagick is required to create all cards. Check their [website](https://imagemagick.org/) for installation details. If your OS does not support a standalone installation, the maker supports the use of a docker container - I personally use [imagemagick-docker](https://hub.docker.com/r/dpokidov/imagemagick/). Just make sure you specify this container within the [preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes).
+
+## Sonarr
+Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this (see [here](https://sonarr.tv/)), even if you're not using it to gather your media itself.
