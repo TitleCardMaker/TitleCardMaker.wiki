@@ -4,32 +4,12 @@ The TitleCardMaker has been designed to permit the creation of any style/type of
 # Existing Card Types
 Below is the table of card types mapping `card_type` descriptors to `CardType` objects/styles:
 
-| Attribute Name | `CardType` Class |
+| `card_type` Descriptor | `CardType` Class |
 | :---: | :---: | 
-| [standard](#standardtitlecard) | `StandardTitleCard` |
-| [generic](#standardtitlecard) | `StandardTitleCard` |
-| [anime](#animecard) | `AnimeCard` |
-| [star wars](#starwarscard) | `StarWarsTitleCard` |
-
-## `StandardTitleCard`
-The default title card style based off Reddit user [/u/UniversalPolymath](https://www.reddit.com/user/UniversalPolymath)'s style of title card.
-
-This card can is used whenever `card_type` is specified as `standard`, or `generic`.
-
-### Example
-<img src="https://preview.redd.it/7ieu5h0fwvs71.jpg?width=3200&format=pjpg&auto=webp&s=8d82de7562cc258f649a3ff726f21971df902fb9" width="600">
-
-### Customizable Options
-
-| Option | Datafile Option | Example |
-| :---: | :---: | :--- |
-| Episode Title | `title` | Pilot |
-| Season Text | `seasons`, or `episode_range` | Season 1 |
-| Episode Text | `episode_text_format` | Episode {episode_number} |
-| Font File | `font`, `file` | /fonts/Helvetica.ttf |
-| Font Size | `font`, `size` | 110% |
-| Title Color | `font`, `color` | #FF0CDA |
-| Hidden Season Title(s) | `seasons`, `hide` | false |
+| [standard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `StandardTitleCard` |
+| [generic](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `StandardTitleCard` |
+| [anime](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) | `AnimeCard` |
+| [star wars](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) | `StarWarsTitleCard` |
 
 # Creating a Custom Card Type
 > NOTE: The creation of custom cards types does require some technical/programming know-how - not a lot, but some
