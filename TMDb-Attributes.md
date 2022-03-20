@@ -16,17 +16,17 @@ tmdb:
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
-| [TMDb API Key](#tmdb-api-key) | `api_key` | A valid TMDb API Key | - | :heavy_check_mark: |
-| [TMDb Retry Count](#tmdb-retry-count) | `retry_count` | A number | `3` | ❌ |
-| [TMDb Minimum Resolution](#tmdb-minimum-resolution) | `minimum_resolution` | A resolution, specified as `WIDTHxHEIGHT` | `0x0` | ❌ |
+| [API Key](#api-key) | `api_key` | A valid TMDb API Key | - | :heavy_check_mark: |
+| [Retry Count](#retry-count) | `retry_count` | A number | `3` | ❌ |
+| [Minimum Resolution](#minimum-resolution) | `minimum_resolution` | A resolution, specified as `WIDTHxHEIGHT` | `0x0` | ❌ |
 
-## TMDb API Key
+## API Key
 TMDb requires an API key to validate all API queries. Follow the procedure below to obtain your own unique key.
 
 ### Obtaining an API Key
 See the TMDb documentation [here](https://developers.themoviedb.org/3/getting-started/introduction).
 
-## TMDB Retry Count
+## Retry Count
 How many times a request can fail before permanently being 'blacklisted' and immediately skipped. For a variety of reasons, the Maker can fail to successfully find a given resource. This is most commonly one of the following:
 
 - The requested episode not existing in TMDb
@@ -38,7 +38,7 @@ In order to limit unnecessary API queries to TMDb caused by repeatedly asking fo
 
 > NOTE: Despite offering a reliable and useful service, TMDb is free to all users (even through the API). As such, please be mindful in not abusing this service, and of course [contribute to TMDb](https://www.themoviedb.org/bible) if possible.
 
-## TMDb Minimum Resolution
+## Minimum Resolution
 Although TMDb has resolution and aspect-ratio restrictions on images users can contribute, the Maker permits enforcing specific resolution restrictions on images that are downloaded from TMDb if you choose to ignore 'low quality' images outright. This value should be specified as `WIDTHxHEIGHT`.
 
 > Depending on your screen size, there is marginal benefit to using images with a resolution larger than `1920x1080`.
