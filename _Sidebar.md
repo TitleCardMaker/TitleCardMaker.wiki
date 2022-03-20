@@ -2,6 +2,7 @@
   * [Getting Started](https://github.com/CollinHeist/TitleCardMaker/wiki#getting-started)
   * [Installation](https://github.com/CollinHeist/TitleCardMaker/wiki#installation)
 * [Running the TitleCardMaker](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker)
+  * [Running the Fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer)
 * [Configuring the TitleCardMaker](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker)
   * [Options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes)
   * [Archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes)
@@ -15,4 +16,4 @@
   * [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard)
   * [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard)
   * [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard)
-* [Using the Fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer)
+* [Multi Episode Cards](https://github.com/CollinHeist/TitleCardMaker/wiki/Multi-Episode-Cards)
