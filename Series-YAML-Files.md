@@ -27,6 +27,8 @@ series:
       case: upper
       replacements:
         é: e
+      vertical_shift: 10
+      interline_spacing: 5
     translation:
       language: fr
       key: french_title
@@ -84,6 +86,8 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Font File](#font-file) | `font`, `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
 | [Font Case](#font-case) | `font`, `case` | Either `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
 | [Font Replacements](#font-replacements) | `font`, `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
+| [Font Vertical Shift](#font-vertical-shift) | `font`, `vertical_shift` | Vertical offset of title text | 0 | ❌ |
+| [Font Interline Spacing](#font-interline-spacing) | `font`, `interline_spacing` | Interline spacing offset of title text | 0 | ❌ |
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Season Titles](#season-titles) | `season`, `{integer}` | A mapping of season numbers to text | Default season titles<sup>2</sup> | ❌ |
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html) | - | ❌ |
@@ -169,6 +173,20 @@ font:
 ```
 
 All characters _being replaced_ need to be singular, but they can be replaced with anything (see `…` in the above example).
+
+#### Font Vertical Shift
+How many pixels to vertically offset the title text by. A positive value moves the text up, negative down.
+
+> See use and motivation for this below.
+
+#### Font Interline Spacing
+How many pixels to offset the interline spacing between lines of title text. A positive value adds spacing between lines, negative decreases spacing.
+
+This shouldn't be necessary if using a card's default font. However, some fonts are poorly formatted and have text that extends below their bounding box. For example, the South Park font is poorly formatted - see:
+
+![out](https://user-images.githubusercontent.com/17693271/159151608-45934f12-fb17-4984-8ce3-7864f360299f.jpg)
+
+Because this font has text that extends beyond it's bounding box, multi-line title text can overlap both itself and the card itself.
 
 ### Season Hiding
 Whether to hide season titles in cards created for this series. Not all card types utilize season titles (see `StarWarsTitleCard`), so this attribute is not always utilized.
