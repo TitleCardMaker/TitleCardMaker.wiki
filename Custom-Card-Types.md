@@ -6,10 +6,10 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 
 | `card_type` Descriptor | `CardType` Class |
 | :---: | :---: | 
-| [standard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `StandardTitleCard` |
-| [generic](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `StandardTitleCard` |
-| [anime](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) | `AnimeCard` |
-| [star wars](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) | `StarWarsTitleCard` |
+| `standard` | [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) |
+| `generic` | [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) |
+| `anime` | [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) |
+| `star wars` | [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) |
 
 # Creating a Custom Card Type
 > NOTE: The creation of custom cards types does require some technical/programming know-how - not a lot, but some
