@@ -24,12 +24,15 @@ The Maker matches a few 'styles' of partless titles, they are:
 
 | Style | Regex | Example |
 | :---: | :---: | :--- |
-| `Title (digit)` | `^(.*?)\s*\(\d+\)` | Finale (1) |
+| `Title (digit)` | `^(.*?)\s*\((?:Part\s+)?\d+\)` | Finale (1) |
+| `Title (Part digit)` | `^(.*?)\s*\((?:Part\s+)?\d+\)` | Finale (Part 1) |
 | `Title - Part digit` | `^(.*?)(?::\|\s*-\|,)\s*Part \d*` | Finale - Part 1 |
 | `Title: Part digit` | `^(.*?)(?::\|\s*-\|,)\s*Part \d*` | Finale: Part 1 |
 | `Title, Part digit` | `^(.*?)(?::\|\s*-\|,)\s*Part \d*` | Finale, Part 1 |
 
 > NOTE: Each regex uses case-insensitive matching
+
+I've implemented the most typical multipart episode naming schemes, but if there is a *style* that's missing, submit an issue on GitHub.
 
 # File Naming
 Because the Maker allows for [customizable file naming](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) for all title cards, it will attempt to *interpret* how to name MultiEpisode card files. 
