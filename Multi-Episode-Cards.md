@@ -32,7 +32,7 @@ The Maker matches a few 'styles' of partless titles, they are:
 
 > NOTE: Each regex uses case-insensitive matching
 
-I've implemented the most typical multipart episode naming schemes, but if there is a *style* that's missing, submit an issue on GitHub.
+I've implemented the most common multipart episode naming schemes, but if there is a style that's missing, [submit an issue](https://github.com/CollinHeist/TitleCardMaker/issues/new).
 
 # File Naming
 Because the Maker allows for [customizable file naming](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) for all title cards, it will attempt to *interpret* how to name MultiEpisode card files. 
@@ -49,12 +49,13 @@ This is done by finding the `{episode}` format key and given formatting options 
 # Episode Text Format String Modification
 Like above, because the Maker permits per-show customizable [episode text formatting](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format), it will also attempt to *interpret* how to modify a given format string to suit a MutliEpisode card. This logic is fairly simple, and assumes the general structure of the format string being modified.
 
-The Maker looks for an episode index (either `{abs_number}` or `{episode_number}` **with a leading space**) within the format string; makes the preceding text plural, and then ranges the episode index. For example:
+The Maker looks for an episode index (either `{abs_number}` or `{episode_number}`) within the format string; makes the preceding text plural (if there is a leading space), and then ranges the episode index. For example:
 
 | `episode_text_format` Option | Modified Format | Example |
 | :---: | :---: | :--- |
 | `EPISODE {episode_number}` | `EPISODES {episode_start}-{episode_end}` | `EPISODES 1-3` |
 | `CHAPTER {abs_number}` | `CHAPTERS {abs_start}-{abs_end}` | `CHAPTERS 7-8` |
+| `E{episode_number}` | `E{episode_start}-{episode_end}` | `E14-15` |
 
 > NOTE: Because the Maker assumes the format string is standard-ish. a bad format string can lead to bad results. For example, if `E {abs_number}` is given, the result will be `ES {abs_start}-{abs_end}` which might be undesirable.
 
