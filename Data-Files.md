@@ -53,7 +53,7 @@ Will produce a Title Card with title text as "Longish" / "Episode Title:" / "Wit
 ## Arbitrary Data
 > NOTE: This section mostly ties into the creation of [custom card types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types), and is not applicable to most users
 
-Because the Maker is designed to support any style of title card, datafiles are generalized to permit arbitrary data within each episode that is then passed to the series' respective card type class during initialization.
+Because the Maker is designed to support any style of title card, datafiles are generalized to permit arbitrary data within each episode that is then passed to the series' respective card type class during initialization, as well as the given [episode text format string](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format).
 
 For example, the `AnimeCard` style uses an argument called `kanji`. If this data is listed for a given entry, then the Maker will pass it (and any other unrecognized/non-standard attributes) to the `AnimeCard` during initialization. See the [title translation section](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#title-translation-language) for more details on customizing this.
 
