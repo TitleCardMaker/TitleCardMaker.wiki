@@ -36,6 +36,12 @@ How many times a request can fail before permanently being 'blacklisted' and imm
 
 In order to limit unnecessary API queries to TMDb caused by repeatedly asking for a resource that does not exist, a specific episode is "blacklisted" after this specified number of operations. All failed operations are temporarily blacklisted for 24 hours before being tried again; however, if the same operation has failed `retry_count` many times, it is permanently skipped.
 
+If some query is blacklisted that shouldn't be, you have a few options:
+
+1. Increase the global retry count value
+2. Delete the blacklist file manually (under `modules/.objects/db_blacklist.pkl`)
+3. Use the [fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer) to delete the blacklist
+
 > NOTE: Despite offering a reliable and useful service, TMDb is free to all users (even through the API). As such, please be mindful in not abusing this service, and of course [contribute to TMDb](https://www.themoviedb.org/bible) if possible.
 
 ## Minimum Resolution
