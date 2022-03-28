@@ -8,22 +8,22 @@ If ImageMagick is running in a Docker container, then this section should be uti
 # Complete Example
 ```yaml
 imagemagick:
-  docker_id: abcdef0123456678
+  container: ImageMagick # container name, could be container ID abcdef0123456678
 ```
 
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
-| [Docker ID](#docker-id) | `docker_id` | The Docker ID of a container running ImageMagick | - | :heavy_check_mark: |
+| [Docker Container](#docker-container) | `container` | Either the container name or ID running ImageMagick | - | :heavy_check_mark: |
 
-## Docker ID
-Docker container ID of ImageMagick. If ImageMagick is running in a container, then this attribute **must** be specified, or else all ImageMagick system calls will fail. 
+## Docker Container
+Container running ImageMagick; can be the container's name or ID. If ImageMagick is running in a container, then this attribute **must** be specified, or else all ImageMagick system calls will fail. 
 
 ### Running ImageMagick in a Container
 If you want to (or need to, if required by your OS), any container with ImageMagick installed will work, I personally use the [dpokidov/imagemagick](https://hub.docker.com/r/dpokidov/imagemagick/) container started with the following command:
 
 ```bash
-docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v "/mnt/user/":"/mnt/user/" 'dpokidov/imagemagick'
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v "/":"/" 'dpokidov/imagemagick'
 ```
 
 ### Getting a Container ID
