@@ -46,5 +46,5 @@ tmdb:
   minimum_resolution: 800x400
 
 imagemagick:
-  docker_id: 9ab39821bdae
+  container: ImageMagick # Could also use container ID, i.e. 9ab39821bdae
 ```
