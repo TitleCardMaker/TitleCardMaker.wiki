@@ -1,5 +1,5 @@
 # Background
-The only required YAML section for setting up the TitleCardMaker is `options`, which lists the primary source directory to use, any number of series YAML files to create cards for, and the default card type.
+This is the only required YAML section for setting up the TitleCardMaker, and lists the primary source directory to use, any number of series YAML files to create cards for, as well as some optional global values that apply to all created cards.
 
 # Complete Example
 ```yaml
@@ -11,6 +11,7 @@ options:
   - /series/anime.yml
   card_type: standard
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
+  validate_fonts: true
 ```
 
 # Attributes
@@ -20,6 +21,7 @@ options:
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ❌ |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
+| [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
 
 ## Source Directory
 The source directory specified is the default location for which all source data and images will be searched for and stored by the Maker. For example, if specified as:
@@ -76,3 +78,12 @@ The format for naming title cards. The default value of `{full_name} - S{season:
 | `{season}` | The episode's season number | `4` | Can be zero-padded like so `{season:02}` |
 | `{episode}` | The episode's episode number | `1` | Can be zero-padded like so `{episode:02}` |
 | `{title}` | The episode's title | `401 Unauthorized` | - |
+
+## Font Validation
+Whether to globally validate all characters for a font (both custom and generic) before creating a title card. This is enabled by default, but can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#validation) for each series.
+
+Font validation uses the [fonttools](https://github.com/fonttools/fonttools/) library to check whether all characters of each _episode title_ are contained before attempting to create the Title Card. If enabled, then any title card whose episode title has any missing characters is skipped. If disabled, invalid characters are replaced my ImageMagick with a ` ` (space).
+
+All invalid characters for a given title card are [logged](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-l---log) under the `log` level, with the idea that any invalid characters are given a suitable [font replacement](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#font-replacements). For example, if a given font does not have the `ü` character, then a replacement of `ü` -> `u` might be applied.
+
+> NOTE: Only episode titles are validated, so if you use some really wacky characters in you custom season titles or episode format text, then it's possible the Maker will create cards despite these characters being missing
