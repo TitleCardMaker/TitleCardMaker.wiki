@@ -87,9 +87,9 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Font Size](#size) | `font`, `size` | A font scalar, formatted as `value%` | `100%` | ❌ |
 | [Font File](#file) | `font`, `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
 | [Font Case](#case) | `font`, `case` | Either `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
-| [Font Replacements](#replacements) | `font`, `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
-| [Font Vertical Shift](#font-vertical-shift) | `font`, `vertical_shift` | Vertical offset of title text | 0 | ❌ |
-| [Font Interline Spacing](#font-interline-spacing) | `font`, `interline_spacing` | Interline spacing offset of title text | 0 | ❌ |
+| [Font Replacements](#character-replacements) | `font`, `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
+| [Font Vertical Shift](#vertical-shift) | `font`, `vertical_shift` | Vertical offset of title text | 0 | ❌ |
+| [Font Interline Spacing](#interline-spacing) | `font`, `interline_spacing` | Interline spacing offset of title text | 0 | ❌ |
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Season Titles](#season-titles) | `season`, `{integer}` | A mapping of season numbers to text | Default season titles<sup>2</sup> | ❌ |
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html) | - | ❌ |
@@ -164,7 +164,7 @@ What case function to apply to the _episode title text_. Below are examples of e
 | `lower` | Lowercase | `example of an episode title` |
 | `title` | Titlecase | `Example of an Episode Title` |
 
-#### Font Replacements
+#### Character Replacements
 Not all fonts are created equal, and in the wide-range of episode titles that exist, there are some characters that are not supported by a given font. If left un-replaced, passing an unsupported character to the Maker will result in a blank space (` `), which is not always desirable.
 
 This attribute can be used to specify any number of characters to replace in the series' episode titles. For example, if a given font does not have the characters of `é`, `ü`, or `…`, a reasonable replacement could be:
@@ -179,12 +179,12 @@ font:
 
 All characters _being replaced_ need to be singular, but they can be replaced with anything (see `…` in the above example).
 
-#### Font Vertical Shift
+#### Vertical Shift
 How many pixels to vertically offset the title text by. A positive value moves the text up, negative down.
 
 > See use and motivation for this below.
 
-#### Font Interline Spacing
+#### Interline Spacing
 How many pixels to offset the interline spacing between lines of title text. A positive value adds spacing between lines, negative decreases spacing.
 
 This shouldn't be necessary if using a card's default font. However, some fonts are poorly formatted and have text that extends below their bounding box. For example, the South Park font is poorly formatted - see:
