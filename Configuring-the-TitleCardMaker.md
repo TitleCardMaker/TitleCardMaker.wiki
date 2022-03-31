@@ -23,6 +23,7 @@ options:
     - /mnt/user/Media/TitleCardMaker/anime.yml
   card_type: standard
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
+  validate_fonts: true
 
 archive:
   path: /mnt/user/Media/TitleCardMaker/archives/
