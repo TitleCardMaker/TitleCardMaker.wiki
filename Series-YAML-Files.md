@@ -21,6 +21,7 @@ series:
     tmdb_sync: true
     source_directory: /TitleCardMaker/source/MrRobot/
     font:
+      validate: false
       color: "#CE3F39"
       size: 95%
       file: /TitleCardMaker/fonts/MR ROBOT.ttf
@@ -81,11 +82,12 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
 | [Source Directory](#source) | `source` | Any valid path | Top-level [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory) | ❌ |
-| [Font Color](#font-color) | `font`, `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
-| [Font Size](#font-size) | `font`, `size` | A font scalar, formatted as `value%` | `100%` | ❌ |
-| [Font File](#font-file) | `font`, `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
-| [Font Case](#font-case) | `font`, `case` | Either `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
-| [Font Replacements](#font-replacements) | `font`, `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
+| [Font Validation](#validation) | `font`, `validate` | Boolean (`true` or `false`) | Top-level [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation) | ❌ |
+| [Font Color](#color) | `font`, `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
+| [Font Size](#size) | `font`, `size` | A font scalar, formatted as `value%` | `100%` | ❌ |
+| [Font File](#file) | `font`, `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
+| [Font Case](#case) | `font`, `case` | Either `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
+| [Font Replacements](#replacements) | `font`, `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
 | [Font Vertical Shift](#font-vertical-shift) | `font`, `vertical_shift` | Vertical offset of title text | 0 | ❌ |
 | [Font Interline Spacing](#font-interline-spacing) | `font`, `interline_spacing` | Interline spacing offset of title text | 0 | ❌ |
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
@@ -139,16 +141,19 @@ Optional attribute to override the [source directory](https://github.com/CollinH
 
 ### Font Customization
 Any combination of font customizations _may_ be given for each series, but depending on the specified card type, not all customizations will necessarily by utilized. For example, if the series card type is `star wars` no custom font characteristics will be utilized.
-#### Font Color
+#### Validation
+Whether to validate that this font has all the necessary characters to create a title card for this series.
+
+#### Color
 Custom font color.
 
-#### Font Size
+#### Size
 How to scale the font size. Must be given as a percentage, with no change (the default value) being `100%`.
 
-#### Font File
+#### File
 Font file to use. 
 
-#### Font Case
+#### Case
 What case function to apply to the _episode title text_. Below are examples of each supported case:
 
 > In the following examples, an episode title of "example of an episode title" is used
