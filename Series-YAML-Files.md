@@ -21,7 +21,6 @@ series:
     sonarr_sync: false
     tmdb_sync: true
     media_directory: /Media_2/TV Shows/Mr. Robot/
-    source_directory: /TitleCardMaker/source/MrRobot/
     font:
       validate: false
       color: "#CE3F39"
@@ -84,7 +83,6 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
 | [Media Directory](#media) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
-| [Source Directory](#source) | `source` | Any valid path | Top-level [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory) | ❌ |
 | [Font Validation](#validation) | `font`, `validate` | Boolean (`true` or `false`) | Top-level [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation) | ❌ |
 | [Font Color](#color) | `font`, `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
 | [Font Size](#size) | `font`, `size` | A font scalar, formatted as `value%` | `100%` | ❌ |
@@ -141,9 +139,6 @@ Disabling this prevents the Maker from automatically downloading source images.
 
 ### Media
 Optional attribute to override the [media directory](#library-path) for a given series. Can be specified if your library series aren't formatted as `title (year)`.
-
-### Source
-Optional attribute to override the [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory) for a given series. This is specified to this series (as opposed to the global source directory, which is applied to all series).
 
 ### Font Customization
 Any combination of font customizations _may_ be given for each series, but depending on the specified card type, not all customizations will necessarily by utilized. For example, if the series card type is `star wars` no custom font characteristics will be utilized.
