@@ -14,11 +14,13 @@ series:
   Mr Robot:
     year: 2015
     name: Mr. Robot
+    library: TV
     card_type: standard
     episode_text_format: "EPISODE {episode_number}"
     archive: false
     sonarr_sync: false
     tmdb_sync: true
+    media_directory: /Media_2/TV Shows/Mr. Robot/
     source_directory: /TitleCardMaker/source/MrRobot/
     font:
       validate: false
@@ -63,7 +65,7 @@ This section of the series YAML file is used to define media libraries where tit
 This library name is used to map the `library` key within a given series to the media directory for the created cards. This name is also used to find series within the given library within Plex to refresh the metadata of. In the above example, the cards will be created within the `/Media/TV Shows/Mr. Robot (2015)/` directory, and the metadata of "Mr. Robot" within the Plex "TV" library will be refreshed if any new cards are created.
 
 ### Library Path
-Required for each listed library, this path indicates the top-level media directory for cards created under this library.
+Required for each listed library, this path indicates the top-level media directory for cards created under this library. All series will be created below this card as the format `/{library}/{series name} ({year})/`.
 
 ### Library Card Type
 The default [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) to use for all series under this library.
@@ -81,6 +83,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Archive Enable](#archive) | `archive` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
+| [Media Directory](#media) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
 | [Source Directory](#source) | `source` | Any valid path | Top-level [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory) | ❌ |
 | [Font Validation](#validation) | `font`, `validate` | Boolean (`true` or `false`) | Top-level [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation) | ❌ |
 | [Font Color](#color) | `font`, `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
@@ -135,6 +138,9 @@ Disabling this prevents new episodes being added automatically.
 Whether to sync this series with TMDb. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) instance of TMDb. 
 
 Disabling this prevents the Maker from automatically downloading source images.
+
+### Media
+Optional attribute to override the [media directory](#library-path) for a given series. Can be specified if your library series aren't formatted as `title (year)`.
 
 ### Source
 Optional attribute to override the [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory) for a given series. This is specified to this series (as opposed to the global source directory, which is applied to all series).
