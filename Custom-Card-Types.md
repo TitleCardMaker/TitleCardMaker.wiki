@@ -25,16 +25,16 @@ For those with at least a basic understanding  of - or willingness to learn - Py
 3. Develop the set of ImageMagick commands necessary for creating your title card. This can involve a lot of searching "how to...", but looking through existing card classes might help.
    - Try and create the cards in steps (that will eventually become methods in the `CardType` class) such as "resize the source image" then "add _ overlay" and finally "add some title text"
    - I usually have a "reference" card created in a GUI-editor that I am pull up alongside my "working" card created by ImageMagick, viewing them side-by-side can help make the minor text size and positioning modifications a lot easier.
-4. Create the python class that implements these identified features. This class **must** be a subclass of `CardType`, and as such must implement the properties and methods described in that class:
+4. Create the Python class that implements these identified features. This class **must** be a subclass of `CardType`, and as such must implement the properties and methods described in that class:
    - `TITLE_CHARACTERISTICS`: Dictionary with keys `max_line_width`, `max_line_count`, and `top_heavy`
    - `ARCHIVE_NAME`: String to append to all archives associated with this type
    - `TITLE_FONT`: String that is the default font to use for episode title text
-   - `TITLE_COLOR`: Default color to use for episode title text
+   - `TITLE_COLOR`: String that is the [ImageMagick color](https://imagemagick.org/script/color.php) to use for episode title text
    - `FONT_REPLACEMENTS`: Dictionary of characters to substitute if the default font is used
-   - `USES_SEASON_TITLES`: Whether season titles are used in this title card
+   - `USES_SEASON_TITLE`: Whether season titles are used in this title card
    - `is_custom_font()`: Method to determine whether a custom font has been used
    - `is_custom_season_titles()`: Method to determine whether custom season titles/text has been used
-   - `create()`: Method for creating the title card object defined by this class
+   - `create()`: Method for creating the title card object defined by the class
 5. Add the newly created class as an imported module, and then as a mapped class to the `CARD_TYPES` dictionary with in `TitleCard.py` - for example if I created a class called `NewCards`, and I wanted this to be used if the `card_type` YAML is `new_card_type` I would add:
 ```python3
 from modules.NewCards import NewCards   # Add import for this new class
