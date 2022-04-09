@@ -17,16 +17,16 @@ Below is a complete example of a valid (except for the URL/API keys) preference 
 
 ```yaml
 options:
-  source: /mnt/user/Media/TitleCardMaker/source/
+  source: ./source/
   series:
-    - /mnt/user/Media/TitleCardMaker/tv.yml       
-    - /mnt/user/Media/TitleCardMaker/anime.yml
+    - ./tv.yml
+    - ./anime.yml
   card_type: standard
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
   validate_fonts: true
 
 archive:
-  path: /mnt/user/Media/TitleCardMaker/archives/
+  path: ./archives/
   summary:
     create: true 
     background_color: '#1A1A1A'
