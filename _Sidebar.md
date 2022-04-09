@@ -17,3 +17,5 @@
   * [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard)
   * [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard)
 * [Multi Episode Cards](https://github.com/CollinHeist/TitleCardMaker/wiki/Multi-Episode-Cards)
+---
+* [FAQ and Terminology](https://github.com/CollinHeist/TitleCardMaker/wiki/FAQ-and-Terminology)
