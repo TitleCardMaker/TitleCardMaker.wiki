@@ -38,7 +38,7 @@ plex:
   token: pzdygxzJJdszc-t_Pw_zfZ
 
 sonarr:
-  url: http://192.168.0.1:8989/api
+  url: http://192.168.0.1:8989/api/v3/
   api_key: d91238d71938581edfaccd
 
 tmdb:
