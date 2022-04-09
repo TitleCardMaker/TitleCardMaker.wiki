@@ -45,5 +45,6 @@ data:
 # Terminology
 | Term | Definition |
 | ---: | :--- | 
-| Title Card | An image previews of an episode of some show/series |
+| Source Image | The image used by the Maker to add text on top of |
+| Title Card | An image preview of an episode of some show/series |
 | YAML | A human-readable language, stands for `yet another markup language` or `YAML ain’t markup language` |
