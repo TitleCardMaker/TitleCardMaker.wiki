@@ -16,13 +16,27 @@
   * Do you have ImageMagick running in a docker container?
     * If not, delete the entire `imagemagick` section
     * If yes, change the `container` value to either the name or ID of your docker container - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes#docker-container) for details
-4. Create one or more [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to list which series you want to create title cards for.
-   * Make sure these are listed within your preference file under the [options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files) section.
-5. [Run](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker) the TitleCardMaker.
+4. Alongside `preferences.yml`, create a file `tv.yml`, and enter the following:
+```yaml
+libraries:
+  YOUR_LIBRARY_NAME_HERE:
+    path: /your/media/path/
+
+series:
+  TV_SHOW_NAME:
+    year: SERIES_YEAR
+    library: YOUR_LIBRARY_NAME_HERE
+```
+5. Make the following modifications to `tv.yml`:
+  * Modify `YOUR_LIBRARY_NAME_HERE` to the whatever library name the given series is within (like `TV` or `Anime`)
+  * Modify `TV_SHOW_NAME` to the name of the series that you want to create cards for (like `Breaking Bad`) 
+  * Modify `xxxx` to the year of the series you are creating cards for (such as `2008`)
+  * Add/edit any of the sections detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to customize fonts, season titles, etc.
+6. [Run](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker) the TitleCardMaker.
    * Depending on how many series you've specified, the first run can take a while. Each standard card takes about 5 seconds to create (on my system).
-6. Explore [customization options](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker). 
-7. [Join the Discord](https://discord.gg/bJ3bHtw8wH) to get support, make suggestions, or anything else.
-8. *(Optional and technical) If you're inspired to create your own _types of cards_ (not just your own cards), see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#creating-a-custom-card-type) for details.*
+7. Explore [customization options](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker). 
+8. [Join the Discord](https://discord.gg/bJ3bHtw8wH) to get support, make suggestions, or anything else.
+9. *(Optional and technical) If you're inspired to create your own _types of cards_ (not just your own cards), see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#creating-a-custom-card-type) for details.*
 
 # Installation
 ## TitleCardMaker
