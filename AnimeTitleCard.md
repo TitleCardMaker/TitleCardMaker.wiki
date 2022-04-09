@@ -1,0 +1,61 @@
+# Background
+This style of title card is based off Redit user [/u/Recker_Man](https://www.reddit.com/user/Recker_Man)'s style. Although it is referred to as the "anime" card style, there is nothing preventing you from using it for any series. The only thing about this card that indicates it's anime design is the ability to add kanji text above the episode title.
+
+This card can is used whenever `card_type` is specified as `anime`.
+
+# Example
+<img src="https://i.ibb.co/HDQMFyT/Demon-Slayer-Kimetsu-no-Yaiba-2019-S03-E10.jpg" width="600">
+
+# Title Characteristics
+## Maximum Line Width
+This card begins splitting titles at `25` characters. This was selected using the default font, and leaves a small side margin.
+
+## Maximum Line Count
+This card will split titles into *at most* `3` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)). With the standard font, this takes up over half the image and looks quite messy, but is enough space for pretty long titles.
+
+## Title Style
+This card will split titles `bottom heavy`, meaning titles will be split such that they're longer at the bottom than the top. For example:
+
+```
+The One Where
+Rachel's Sister Babysits
+```
+
+# Default Title Font
+## Font
+The default font used for titles is `Flanker Griffo`, seen below:
+
+<img src="https://user-images.githubusercontent.com/17693271/162586329-8ad7a7fc-fca7-4f93-9ada-3272210cabd8.jpg" width="400"/>
+
+## Case
+The default font case is `title`.
+
+## Color
+The default font color is `white`.
+
+## Replacements
+The default font does not use any font replacements.
+
+# Adding Kanji
+This card type looks for data under the `kanji` key within a series' datafile. If present, the text is added above the episode title (see example). This text can be automatically added by the Maker, with some configuration.
+
+If TMDb is not [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) and [per-series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#tmdb-sync) enabled, then this data must be entered manually. Within a given datafile, add the kanji text like so (for the given example):
+
+```yaml
+data:
+  Season 3:
+    10:
+      kanji: 絶対諦めない
+      title: Never Give Up
+```
+
+However, if TMDb syncing is enabled, then these can be queried from TMDb automatically by utilizing the [title translation](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation) feature of the Maker. The ISO code for Japanese is `ja`, and these titles should be stored under the `kanji` key, so a series data file would look something like this:
+
+```yaml
+series:
+  Demon Slayer - Kimetsu no Yaiba:
+    year: 2019
+    translation:
+      language: ja
+      key: kanji
+```
