@@ -5,6 +5,28 @@ This is an optional YAML section for outlining how the Maker should interact wit
 - Automatically downloading series logos for creating Show Summaries
 - Automatically adding episode title translations to data files 
 
+# Title Translation
+When a given series uses the Maker's [title translation](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#title-translation) functionality, such as the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard#adding-kanji), the Maker queries TMDb for a translated title of a given episode to add to the series' datafile.
+
+These translations are user submitted, so there is no guarantee a given episode will have a given translation. [Blacklisting](#retry-count) is used to limit translation queries.
+
+## Generic Translations
+For some reason, many episode titles are "translated" as `Episode x` independent of the actual episode title. The Maker will attempt to recognize "translations" of this form and reject them. So for example, if TMDb has a French title as `Épisode {number}` or the Japanese title as `第{number}話`; that data will _not_ be added to the datafile.
+
+When these are noticed, I encourage you to contribute to TMDb and translate the title yourself, if possible. 
+
+> NOTE: I entered a majority of these translations without speaking these languages (duh), so if you see that the Maker is rejecting non-generic titles, or is missing a translation for a given language code, [submit an issue](https://github.com/CollinHeist/TitleCardMaker/issues/new).
+
+# Logo Selection
+When summary creation is [enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-enable), the Maker will attempt to download logos from TMDb if they don't already exist. Logos are selected in the following manner:
+
+1. Filter out all images whose TMDb-identified languages are not English, or a transparent filetype (`.png` or `.svg`)
+2. Select the first `.svg` image if one exists
+3. If no `.svg` image exist, select the image with the largest pixel count
+4. If multiple images have the same pixel count, select the first image in this list (as returned by TMDb)
+
+> NOTE: `.svg` images require ImageMagick conversion to `.png`
+
 # Complete Example
 ```yaml
 tmdb:
@@ -56,13 +78,3 @@ Beyond filtering out images below the specified minimum resolution, the Maker do
 2. Select the image(s) with the largest pixel count
 3. If multiple images have the same pixel count, select the image(s) with the highest user rating score
 4. If multiple images have the same pixel count *and* user rating, select the first image in this list (as returned by TMDb)
-
-### Logo Selection
-When summary creation is [enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-enable), the Maker will attempt to download logos from TMDb if they don't already exist. Logos are selected in the following manner:
-
-1. Filter out all images whose TMDb-identified languages are not English, or a transparent filetype (`.png` or `.svg`)
-2. Select the first `.svg` image if one exists
-3. If no `.svg` image exist, select the image with the largest pixel count
-4. If multiple images have the same pixel count, select the first image in this list (as returned by TMDb)
-
-> NOTE: `.svg` images require ImageMagick conversion to `.png`
