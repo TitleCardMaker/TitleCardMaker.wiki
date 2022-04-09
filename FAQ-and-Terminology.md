@@ -45,6 +45,9 @@ data:
 # Terminology
 | Term | Definition |
 | ---: | :--- | 
+| Episode Text | Part of a title card that indicates the episode number, such as `EPISODE x` |
+| Season Text | Part of a title card that specifies the season number/name, such as `SEASON x` |
+| Season Title | A custom name for a season of a given series, rather than `Season 1` it could be `Book One` (for example). These take the place of season text on a title card |
 | Source Image | The image used by the Maker to add text on top of |
 | Title Card | An image preview of an episode of some show/series |
 | YAML | A human-readable language, stands for `yet another markup language` or `YAML ain’t markup language` |
