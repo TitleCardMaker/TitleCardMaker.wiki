@@ -204,16 +204,13 @@ This attributes allows the specification of arbitrary season titles, specificati
 > Both season titles _and_ episode ranges cannot be specified for a given series.
 
 ### Title Translation
-The Maker supports adding translated episode titles under an arbitrary key within the series' datafile. These are queried by TMDb, and so TMDb must be enabled [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) and for this series.
+The Maker supports adding translated episode titles under an arbitrary key within the series' datafile. This is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation), and is utilized by the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) class to add kanji to a card.
 
-Not all entries within TMDb have translations of all episodes into all languages, and the Maker will reject titles that are "translated" as just their English equivalents, but these results should be double-checked.
-
-The only built-in use of this functionality is by the `anime` card type, which utilizes the Japanese episode titles (if identified as `kanji`).
 #### Title Translation Language
 Which language titles should be requested in, must be an [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html).
 
 #### Title Translation Key
-Under what key within the series datafile should these translations be stored. 
+Under which key within the series datafile should these translations be stored. This cannot be `title`, or `abs_number` (because why would you do that?).
 
 ### Episode Ranges
 This attribute allows the specification of season titles by the episodes' absolute numbering (mostly applicable to arcs). Each range must be specified as `{start}-{end}`, and will not work with episodes without absolute numbering.
