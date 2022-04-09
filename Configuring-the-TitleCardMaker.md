@@ -33,18 +33,18 @@ archive:
     minimum_episodes: 5
   
 plex:
-  url: http://192.168.0.1:32400/
-  token: pzdygxzJJdszc-t_Pw_zfZ
+  url: http://192.168.0.1:32400/         # Your local plex IP address here
+  token: pzdygxzJJdszc-t_Pw_zfZ          # Your Plex token here
 
 sonarr:
-  url: http://192.168.0.1:8989/api/v3/
-  api_key: d91238d71938581edfaccd
+  url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address here
+  api_key: d91238d71938581edfaccd        # Your Sonarr API key here
 
 tmdb:
-  api_key: d91238d71938581edfaccd
+  api_key: d91238d71938581edfaccd        # Your TMDb API key here
   retry_count: 5
   minimum_resolution: 600x300
 
 imagemagick:
-  container: ImageMagick # Could also use container ID, i.e. 9ab39821bdae
+  container: ImageMagick                 # Could also use container ID, i.e. 9ab39821bdae
 ```
