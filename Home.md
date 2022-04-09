@@ -1,14 +1,28 @@
 # Getting Started
-
 1. Install the TitleCardMaker, ImageMagick, Python, and Sonarr (if needed). These processes are described [below](#installation).
-2. Create a [global preferences YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker).
-3. Create one or more [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to list which series you want to create title cards for.
+2.  In the same directory you installed the Maker (alongside `main.py`, `fixer.py`, `requirements.txt`, etc.), create a file called `preferences.yml`
+3. Paste the given [complete example](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker#complete-example) inside `preferences.yml` and make the following modifications:
+  * Do you want to keep an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards?
+    * If not, delete the entire `archive:` section
+  * Do you want the Maker to automatically refresh Plex after new cards are made?
+    * If not, delete the entire `plex:` section
+    * If yes, change the `url` and `token` values to match your setup - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#plex-token) for details on how to get the token
+  * Do you want the Maker to use Sonarr for episode titles?
+    * If not, delete the entire `sonarr:` section
+    * If yes, change the `url` and `api_key` values to match your setup - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) for details
+  * Do you want the Maker to use TMDb to get episode art automatically?
+    * If not, delete the entire `tmdb:` section
+    * If yes, change the `api_key` value to your own API key - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#obtaining-an-api-key) for details
+  * Do you have ImageMagick running in a docker container?
+    * If not, delete the entire `imagemagick` section
+    * If yes, change the `container` value to either the name or ID of your docker container - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes#docker-container) for details
+4. Create one or more [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to list which series you want to create title cards for.
    * Make sure these are listed within your preference file under the [options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files) section.
-4. [Run](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker) the TitleCardMaker.
+5. [Run](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker) the TitleCardMaker.
    * Depending on how many series you've specified, the first run can take a while. Each standard card takes about 5 seconds to create (on my system).
-5. Explore [customization options](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker). 
-6. [Join the Discord](https://discord.gg/bJ3bHtw8wH) to get support, make suggestions, or anything else.
-7. *(Optional) If you're inspired to create your own _types of cards_ (not just your own cards), see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#creating-a-custom-card-type) for details.*
+6. Explore [customization options](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker). 
+7. [Join the Discord](https://discord.gg/bJ3bHtw8wH) to get support, make suggestions, or anything else.
+8. *(Optional and technical) If you're inspired to create your own _types of cards_ (not just your own cards), see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#creating-a-custom-card-type) for details.*
 
 # Installation
 ## TitleCardMaker
