@@ -44,7 +44,7 @@ sonarr:
 tmdb:
   api_key: d91238d71938581edfaccd
   retry_count: 5
-  minimum_resolution: 800x400
+  minimum_resolution: 600x300
 
 imagemagick:
   container: ImageMagick # Could also use container ID, i.e. 9ab39821bdae
