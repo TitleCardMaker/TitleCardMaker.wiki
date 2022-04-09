@@ -87,7 +87,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Font Color](#color) | `font`, `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
 | [Font Size](#size) | `font`, `size` | A font scalar, formatted as `value%` | `100%` | ❌ |
 | [Font File](#file) | `font`, `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
-| [Font Case](#case) | `font`, `case` | Either `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
+| [Font Case](#case) | `font`, `case` | Either `source`, `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
 | [Font Replacements](#character-replacements) | `font`, `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
 | [Font Vertical Shift](#vertical-shift) | `font`, `vertical_shift` | Vertical offset of title text | 0 | ❌ |
 | [Font Interline Spacing](#interline-spacing) | `font`, `interline_spacing` | Interline spacing offset of title text | 0 | ❌ |
@@ -157,10 +157,11 @@ Font file to use.
 #### Case
 What case function to apply to the _episode title text_. Below are examples of each supported case:
 
-> In the following examples, an episode title of "example of an episode title" is used
+> In the following examples, an episode title of "example OF AN Episode title" is used
 
 | Value | Description | Example |
 | :---: | :---: | :--- |
+| `source` | As-is | `example OF AN Episode title` |
 | `upper` | Uppercase | `EXAMPLE OF AN EPISODE TITLE` |
 | `lower` | Lowercase | `example of an episode title` |
 | `title` | Titlecase | `Example of an Episode Title` |
