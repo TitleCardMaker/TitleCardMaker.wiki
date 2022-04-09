@@ -1,5 +1,5 @@
 # Configuring the TitleCardMaker
-Controlling *how* the TitleCardMaker interfaces with your system is done via a single preferences YAML file, whose options are detailed below.
+Controlling *how* the TitleCardMaker interfaces with your system is done via a single preferences YAML file, whose options are detailed below. By default, the Maker looks for a file called `preferences.yml` alongside `main.py`.
 
 | Name | YAML Attribute | Required | 
 | :---: | :---: | :---: |
@@ -19,9 +19,9 @@ Below is a complete example of a valid (except for the URL/API keys) preference 
 options:
   source: ./source/
   series:
-    - ./tv.yml
+    - ./tv.yml                                               # Create/edit this file
   card_type: standard
-  filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
+  filename_format: "{full_name} - S{season:02}E{episode:02}" # This format should match how your media is named
   validate_fonts: true
 
 archive:
