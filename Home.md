@@ -48,7 +48,7 @@ series:
 Using Git is preferred. Navigate to your desired directory, and execute the following command:
 
 ```console
-$ git clone https://github.com/CollinHeist/TitleCardMaker/
+# git clone https://github.com/CollinHeist/TitleCardMaker/
 ```
 
 ### Without Git
@@ -60,11 +60,18 @@ Download this repo, unzip it, and extract those contents to whatever location yo
 The Maker requires [Python](https://www.python.org/) version of at least 3.8+. All package management is done via [pipenv](https://pypi.org/project/pipenv/), or pip with the `requirements.txt` file. Installing the required packages is accomplished with one of the following commands:
 
 ```console
-$ pipenv install
+# pipenv install
 ```
 
 ```console
-$ pip3 install -r requirements.txt
+# pip3 install -r requirements.txt
+```
+
+## Pipenv
+To use `pipenv`, which is the recommended execution method, it must first be installed from `pip`. Execute the following command:
+
+```console
+# pip3 install pipenv
 ```
 
 ## ImageMagick
