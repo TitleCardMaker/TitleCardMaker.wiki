@@ -45,9 +45,19 @@ data:
 # Terminology
 | Term | Definition |
 | ---: | :--- | 
+| Archive | A collection of title cards stored separately from any media directories (generally to make sharing your cards with others easier) |
+| Attribute | Generic term for some label/value of YAML. For example, for the YAML `episode: 1`, the episode _attribute_ is equal to `1` |
+| Card Type | A _type_ or _style_ of title card, typically either the Standard, Anime, or Star Wars variation | 
+| Episode Range | A YAML attribute indicating a range of episode numbers that should use a given season title - i.e. `1-5: TEST` would mean episodes 1 through 5 should use season text that is `TEST` |
 | Episode Text | Part of a title card that indicates the episode number, such as `EPISODE x` |
+| ImageMagick | An open-source _tool_ used by the Maker to do all image manipulation through commands |
 | Season Text | Part of a title card that specifies the season number/name, such as `SEASON x` |
 | Season Title | A custom name for a season of a given series, rather than `Season 1` it could be `Book One` (for example). These take the place of season text on a title card |
+| Series File |  See `Series YAML File` |
+| Series YAML File | A file (written in YAML) that contains a listing of what series' to create cards for - more details [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) |
+| Sonarr | Sonarr is a PVR for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new episodes of your favorite shows and will grab, sort and rename them. _([Stolen](https://github.com/Sonarr/Sonarr))_ |
 | Source Image | The image used by the Maker to add text on top of |
+| Title | The title of a given episode, such as `Pilot` |
 | Title Card | An image preview of an episode of some show/series |
-| YAML | A human-readable language, stands for `yet another markup language` or `YAML ain’t markup language` |
+| YAML | A human-readable language, stands for `yet another markup language` or `YAML ain’t markup language`. Looks like `label: value`. |
+| YAML Attribute | See `Attribute` |
