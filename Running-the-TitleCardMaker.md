@@ -1,10 +1,14 @@
 # Running the TitleCardMaker
-The Maker is invoked from `main.py` using Python. The most basic command for this is:
+The Maker is invoked from `main.py` using Python. The most basic commands for this are:
 
 ```console
-# pipenv run python3 main.py -r
+# pipenv install
+# pipenv run python main.py -r
 ```
 
+The first command (`pipenv install`) installs all the required Python packages. The second command (`pipenv run python main.py -r`) runs the Maker.
+
+# Runtime Options
 This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
