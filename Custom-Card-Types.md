@@ -12,7 +12,7 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 | `star wars` | [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) |
 
 # Creating a Custom Card Type
-> NOTE: The creation of custom cards types does require some technical/programming know-how - not a lot, but some
+> NOTE: The creation of custom cards types does require a moderate level of technical/programming know-how
 
 For those with at least a basic understanding  of - or willingness to learn - Python and ImageMagick, creating new types of cards is quite simple. The process can be simplified to the following:
 
