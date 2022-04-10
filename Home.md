@@ -1,21 +1,23 @@
 # Getting Started
+> NOTE: Using the TitleCardMaker requires no knowledge of Python, ImageMagick, or programming in general. _However_ it does require at least a basic understanding of using the command line to execute commands. If you get stuck, reach out for help on [the discord](https://discord.gg/bJ3bHtw8wH) to get started.
+
 1. Install the TitleCardMaker, ImageMagick, Python, and Sonarr (if needed). These processes are described [below](#installation).
 2.  In the same directory you installed the Maker (alongside `main.py`, `fixer.py`, `requirements.txt`, etc.), create a file called `preferences.yml`
 3. Paste the given [complete example](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker#complete-example) inside `preferences.yml` and make the following modifications:
-  * Do you want to keep an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards?
-    * If not, delete the entire `archive:` section
-  * Do you want the Maker to automatically refresh Plex after new cards are made?
-    * If not, delete the entire `plex:` section
-    * If yes, change the `url` and `token` values to match your setup - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#plex-token) for details on how to get the token
-  * Do you want the Maker to use Sonarr for episode titles?
-    * If not, delete the entire `sonarr:` section
-    * If yes, change the `url` and `api_key` values to match your setup - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) for details
-  * Do you want the Maker to use TMDb to get episode art automatically?
-    * If not, delete the entire `tmdb:` section
-    * If yes, change the `api_key` value to your own API key - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#obtaining-an-api-key) for details
-  * Do you have ImageMagick running in a docker container?
-    * If not, delete the entire `imagemagick` section
-    * If yes, change the `container` value to either the name or ID of your docker container - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes#docker-container) for details
+   * Do you want to keep an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards?
+     * If not, delete the entire `archive:` section
+   * Do you want the Maker to automatically refresh Plex after new cards are made?
+     * If not, delete the entire `plex:` section
+     * If yes, change the `url` and `token` values to match your setup - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#plex-token) for details on how to get the token
+   * Do you want the Maker to use Sonarr for episode titles?
+     * If not, delete the entire `sonarr:` section
+     * If yes, change the `url` and `api_key` values to match your setup - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) for details
+   * Do you want the Maker to use TMDb to get episode images automatically?
+     * If not, delete the entire `tmdb:` section
+     * If yes, change the `api_key` value to your own API key - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#obtaining-an-api-key) for details
+   * Do you have ImageMagick running in a docker container?
+     * If not, delete the entire `imagemagick` section
+     * If yes, change the `container` value to either the name or ID of your docker container - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes#docker-container) for details
 4. Alongside `preferences.yml`, create a file `tv.yml`, and enter the following:
 ```yaml
 libraries:
@@ -28,7 +30,7 @@ series:
     library: YOUR_LIBRARY_NAME_HERE
 ```
 5. Make the following modifications to `tv.yml`:
-  * Modify `YOUR_LIBRARY_NAME_HERE` to the whatever library name the given series is within (like `TV` or `Anime`)
+  * Modify `YOUR_LIBRARY_NAME_HERE` to the library name within Plex the given series is under (i.e. `TV` or `Anime`)
   * Modify `TV_SHOW_NAME` to the name of the series that you want to create cards for (like `Breaking Bad`) 
   * Modify `xxxx` to the year of the series you are creating cards for (such as `2008`)
   * Add/edit any of the sections detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to customize fonts, season titles, etc.
