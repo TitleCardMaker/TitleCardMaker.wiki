@@ -12,6 +12,7 @@ options:
   card_type: standard
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
   validate_fonts: true
+  zero_pad_seasons: false
 ```
 
 # Attributes
@@ -22,6 +23,7 @@ options:
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Zero Pad Season Folders](#zero-pad-season-folders) | `zero_pad_seasons` | Boolean (`true` or `false`) | `false` | ❌ |
 
 ## Source Directory
 The source directory specified is the default location for which all source data and images will be searched for and stored by the Maker. For example, if specified as:
@@ -85,3 +87,16 @@ Font validation uses the [fonttools](https://github.com/fonttools/fonttools/) li
 All invalid characters for a given title card are [logged](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-l---log) under the `log` level, with the idea that any invalid characters are given a suitable [font replacement](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#font-replacements). For example, if a given font does not have the `ü` character, then a replacement of `ü` -> `u` might be applied.
 
 > NOTE: Only episode titles are validated, so if you use some really wacky characters in you custom season titles or episode format text, then it's possible the Maker will create cards despite these characters being missing
+
+## Zero Pad Season Folders
+Whether to zero-pad the season folders when creating title cards. This is disabled by default. 
+
+The below table shows how season folders will be created depending on if this option is enabled or not.
+
+| Season Number | Not Zero-Padded | Zero-Padded |
+| :---: | :---: | :---: |
+| 0 | `Specials` | `Specials` |
+| 1 | `Season 1` | `Season 01` |
+| 2 | `Season 2` | `Season 02` |
+| ... | ... | ... |
+| 10 | `Season 10` | `Season 10` | :
