@@ -1,8 +1,14 @@
 # Running the TitleCardMaker
-The Maker is invoked from `main.py`. This file's `-h` or `--help` menu is shown below:
+The Maker is invoked from `main.py` using Python. The most basic command for this is:
 
 ```console
-$ pipenv run python3 main.py --help
+# pipenv run python3 main.py -r
+```
+
+This file's `-h` or `--help` (help) menu is shown below:
+
+```console
+# pipenv run python3 main.py --help
 usage: main.py [-h] [-p FILE] [-r] [-m FILE] [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL}]
 
 Start the TitleCardMaker
@@ -32,7 +38,7 @@ Minimum log level to use when executing the Maker. If unspecified, the Maker use
 
 ## Complete Example
 ```console
-$ pipenv run python3 main.py --run --preference-file prefs.yml --missing miss.yml --log INFO
+$ pipenv run python3 main.py --run --preference-file preferences.yml --missing missing.yml --log INFO
 ```
 
 # Running the Fixer
