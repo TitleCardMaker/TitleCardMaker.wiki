@@ -8,6 +8,11 @@ Not at all. The only Python you'll need is typing `python ...` to run the Maker.
 ## Do I need to know how to use ImageMagick to use this?
 Not at all. ImageMagick is the behind-the-scenes tool used by the Maker to create images, but after you've installed it you can never touch it again as far as the Maker is concerned.
 
+## Does this have to run on the same computer as Plex/Sonarr/my media?
+No, it does not.
+
+Although I have not tested the Media being on another drive or network location, so it's possible there are untested issues.
+
 ## What is YAML?
 YAML (sometimes referred to as YML) stands for `yet another markup language` or `YAML ain’t markup language` and is a human-readable data-serialization language. In simpler terms, its a file format for writing and storing information. Files written in this format are used by the Maker for internal processes, as well as external configurations such as the [preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) or [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
