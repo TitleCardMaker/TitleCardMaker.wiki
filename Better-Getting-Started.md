@@ -5,11 +5,12 @@ The following steps will walk you through a fresh installation, and creation of 
 <img src="https://user-images.githubusercontent.com/17693271/162633951-c6e7b6fd-1115-45ce-b16c-7282f7eb2198.jpg" width="400">
 <img src="https://user-images.githubusercontent.com/17693271/162633910-dec80bdb-37e3-488f-8012-6e6dc885c9cd.jpg" width="400"> 
 
-# Table of Contents
-* [Prerequisites](#prerequisites)
-* [Installing Python](#installing-python)
+# Steps
+0. [Prerequisites](#step-0-prerequisites)
+1. [Installing Python](#step-1-installing-python)
+2. [Installing Git](#step-2-installing-git)
 
-# Prerequisites
+# Step 0. Prerequisites
 ## Running Commands
 Text that is formatted as (Notice the preceding `#`):
 
@@ -35,7 +36,7 @@ stuff:
 
 This is YAML, and can be written as normal text in whatever plain text editor you have (such as `Notepad` or `TextEdit`).
 
-# Installing Python
+# Step 1. Installing Python
 Python version 3.9 is __required__ to use the Maker. 
 ## Linux
 First check if Python is already installed:
@@ -56,3 +57,14 @@ First check if Python is already installed:
 If this doesn't print `Python 3.9.x`, you'll need to install Python. Follow [this guide](https://docs.python-guide.org/starting/install3/osx/)  on installing using homebrew.
 
 ## Windows
+First check if Python is already installed:
+
+```console
+# python3 --version
+```
+
+If this doesn't print `Python 3.9.x`, you'll need to install Python. Go to the [python homepage](https://www.python.org/downloads/windows/) and download the latest __installer version__ of `3.9.x`, likely the 64-bit version. Run the installer, and be sure to select the `Add to Path` checkbox during installation.
+
+Then you will need to enable Powershell scripts, follow the instructions [here](https://windowsloop.com/enable-powershell-scripts-execution-windows-10) to do this.
+
+# Step 2. Installing Git
