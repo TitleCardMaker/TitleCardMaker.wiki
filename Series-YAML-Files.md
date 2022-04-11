@@ -121,8 +121,9 @@ Format string for how to format all episode text for this series. The following 
 | `{season_number}` | Season number of the formatted episode |
 | `{episode_number}` | Episode number of the formatted episode |
 | `{abs_number}` | Absolute episode number of the formatted episode |
+| Extra Characteristics | Any [extra characteristics](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#arbitrary-data) in the datafile for this episode | 
 
-For example, the format string of `EPISODE {episode_number} ({episode_number})` would produce `EPISODE 1 (10)` for an episode
+For example, the format string of `EPISODE {episode_number} ({abs_number})` would produce `EPISODE 1 (10)` for an episode that is episode number 1 of its season, but episode 10 of the series.
 
 ### Archive
 Whether to archive this series. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) archive.
