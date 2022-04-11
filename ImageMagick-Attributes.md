@@ -3,7 +3,7 @@ This is an optional YAML section for outlining how the Maker should interact wit
 
 If ImageMagick is running in a Docker container, then this section should be utilized to specify the Docker ID of the container. If ImageMagick is installed on the host machine (not in a container), then this section is not necessary.
 
-> NOTE: If using a Docker container, it is recommended to map your system volumes 1:1 (i.e. `-v /mnt/user/:/mnt/user/`), as the Maker does not perform any filepath mapping for you.
+> NOTE: If using a Docker container, it is all-but-required to map your system volumes 1:1 (i.e. `-v /mnt/user/:/mnt/user/`), as the Maker does not perform any filepath mapping for you.
 
 # Complete Example
 ```yaml
@@ -20,10 +20,17 @@ imagemagick:
 Container running ImageMagick; can be the container's name or ID. If ImageMagick is running in a container, then this attribute **must** be specified, or else all ImageMagick system calls will fail. 
 
 ### Running ImageMagick in a Container
-If you want to (or need to, if required by your OS), any container with ImageMagick installed will work, I personally use the [dpokidov/imagemagick](https://hub.docker.com/r/dpokidov/imagemagick/) container started with the following command:
+If you want to (or need to, if required by your OS), any container with ImageMagick installed will work, I personally use the [dpokidov/imagemagick](https://hub.docker.com/r/dpokidov/imagemagick/) container created with this command:
 
 ```bash
-docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v "/":"/" 'dpokidov/imagemagick'
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v "/mnt/user/":"/mnt/user/" 'dpokidov/imagemagick'
+```
+
+You will need to mount the necessary volumes 1:1 for both the Maker _and_ your Media directories, in order for the Maker to work. For example, if you have installed the Maker at `/Documents/TitleCardMaker/`, and my Media is at `/Documents/Media/`, then I can mount using either of these commands:
+
+```bash
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/:/Documents/
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/TitleCardMaker/:/Documents/TitleCardMaker/ -v /Documents/Media/:/Documents/Media/
 ```
 
 ### Getting a Container ID
