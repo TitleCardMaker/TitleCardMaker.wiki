@@ -10,6 +10,11 @@ libraries:
     path: /Media/TV Shows/
     card_type: standard
 
+fonts:
+  font_1:
+    color: black
+    size: 110%
+
 series:
   Mr Robot:
     year: 2015
@@ -50,7 +55,7 @@ series:
 
 # Attributes
 ## Libraries
-This section of the series YAML file is used to define media libraries where title cards should be created and stored. This section can be entirely omitted if cards are only going to be archived, and can contain any number of libraries.
+This optional section of the series YAML file is used to define media libraries where title cards should be created and stored. This section can be entirely omitted if cards are only going to be archived, and can contain any number of libraries.
 
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
@@ -69,6 +74,92 @@ Required for each listed library, this path indicates the top-level media direct
 ### Library Card Type
 The default [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) to use for all series under this library.
 
+## Fonts
+This optional section of the file can be used to define any number of custom fonts that can be referenced by multiple series [here](). These should be specified under a label, that can be referred to by a series. For example, the below YAML creates a custom font labelled `font_label_1` and then two example shows (`Example Show` and `Example 2`) uses all the font characteristics it defines.
+
+```yaml
+fonts:
+  font_label_1:
+    size: 110%
+    color: red
+    # ...
+
+series:
+  Example Show:
+    year: 2000
+    font: font_label_1
+
+  Example 2:
+    year: 1999
+    font: font_label_1
+```
+
+Any combination of font customizations _may_ be given, but depending on the series' card type, not all customization will necessarily by utilized. For example, if the series card type is `star wars` no custom font characteristics will be utilized.
+
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| [Font Validation](#validation) | `validate` | Boolean (`true` or `false`) | Top-level [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation) | ❌ |
+| [Font Color](#color) | `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
+| [Font Size](#size) | `size` | A font scalar, formatted as `value%` | `100%` | ❌ |
+| [Font File](#file) | `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
+| [Font Case](#case) | `case` | Either `source`, `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
+| [Font Replacements](#character-replacements) | `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
+| [Font Vertical Shift](#vertical-shift) | `vertical_shift` | Title text vertical offset | 0 | ❌ |
+| [Font Interline Spacing](#interline-spacing) | `interline_spacing` | Title text interline spacing offset | 0 | ❌ |
+
+### Validation
+Whether to validate that this font has all the necessary characters to create a title card for this series. This is described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation).
+
+### Color
+Custom font color. Must be a valid [ImageMagick color](https://imagemagick.org/script/color.php).
+
+### Size
+How to scale the font size. Must be given as a percentage, with no change (the default value) being `100%`.
+
+### File
+Font file to use. 
+
+### Case
+What 'case' to apply to the _episode title text_ - i.e. uppercase, lowercase, etc.. Below are examples of each supported case:
+
+> In the following examples, an episode title of "example OF AN Episode title" is used
+
+| Value | Description | Example |
+| :---: | :---: | :--- |
+| `source` | As-is | `example OF AN Episode title` |
+| `upper` | Uppercase | `EXAMPLE OF AN EPISODE TITLE` |
+| `lower` | Lowercase | `example of an episode title` |
+| `title` | Titlecase | `Example of an Episode Title` |
+
+### Character Replacements
+Not all fonts are created equal, and in the wide-range of episode titles that exist, there are some characters that are not supported by a given font. If left un-replaced, passing an unsupported character to the Maker will result in a blank space (` `), which is not always desirable.
+
+This attribute can be used to specify any number of characters to replace in the series' episode titles. For example, if a given font does not have the characters of `é`, `ü`, or `…`, a reasonable replacement could be:
+
+```yaml
+font:
+  replacements:
+    é: e
+    ü: u
+    …: ...
+```
+
+All characters _being replaced_ need to be singular, but they can be replaced with anything (see `…` in the above example).
+
+### Vertical Shift
+How many pixels to vertically offset the title text by. A positive value moves the text up, negative down.
+
+> See use and motivation for this below.
+
+### Interline Spacing
+How many pixels to offset the interline spacing between lines of title text. A positive value adds spacing between lines, negative decreases spacing.
+
+This shouldn't be necessary if using a card's default font. However, some fonts are poorly formatted and have text that extends below their bounding box. For example, the South Park font is poorly formatted - see:
+
+![out](https://user-images.githubusercontent.com/17693271/159151608-45934f12-fb17-4984-8ce3-7864f360299f.jpg)
+
+Because this font has text that extends beyond it's bounding box, multi-line title text can overlap both itself and the card itself.
+
 ## Series
 Each series listed under the `series` key defines a new set of title cards to create, and has the below sub-attributes:
 
@@ -83,14 +174,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
 | [Media Directory](#media) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
-| [Font Validation](#validation) | `font`, `validate` | Boolean (`true` or `false`) | Top-level [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation) | ❌ |
-| [Font Color](#color) | `font`, `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
-| [Font Size](#size) | `font`, `size` | A font scalar, formatted as `value%` | `100%` | ❌ |
-| [Font File](#file) | `font`, `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
-| [Font Case](#case) | `font`, `case` | Either `source`, `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
-| [Font Replacements](#character-replacements) | `font`, `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
-| [Font Vertical Shift](#vertical-shift) | `font`, `vertical_shift` | Vertical offset of title text | 0 | ❌ |
-| [Font Interline Spacing](#interline-spacing) | `font`, `interline_spacing` | Interline spacing offset of title text | 0 | ❌ |
+| [Font](#font) | `font` | A font identifier, or font customization options | - | ❌ |
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Season Titles](#season-titles) | `season`, `{integer}` | A mapping of season numbers to text | Default season titles<sup>2</sup> | ❌ |
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html) | - | ❌ |
@@ -141,60 +225,32 @@ Disabling this prevents the Maker from automatically downloading source images.
 ### Media
 Optional attribute to override the [media directory](#library-path) for a given series. Can be specified if your library series aren't formatted as `title (year)`.
 
-### Font Customization
-Any combination of font customizations _may_ be given for each series, but depending on the specified card type, not all customizations will necessarily by utilized. For example, if the series card type is `star wars` no custom font characteristics will be utilized.
-#### Validation
-Whether to validate that this font has all the necessary characters to create a title card for this series.
+### Font
+Custom font to use for this series. This can be a font identifier present under [fonts](#fonts), or it can be any font options (all detailed under [here](#fonts)).
 
-#### Color
-Custom font color.
-
-#### Size
-How to scale the font size. Must be given as a percentage, with no change (the default value) being `100%`.
-
-#### File
-Font file to use. 
-
-#### Case
-What case function to apply to the _episode title text_. Below are examples of each supported case:
-
-> In the following examples, an episode title of "example OF AN Episode title" is used
-
-| Value | Description | Example |
-| :---: | :---: | :--- |
-| `source` | As-is | `example OF AN Episode title` |
-| `upper` | Uppercase | `EXAMPLE OF AN EPISODE TITLE` |
-| `lower` | Lowercase | `example of an episode title` |
-| `title` | Titlecase | `Example of an Episode Title` |
-
-#### Character Replacements
-Not all fonts are created equal, and in the wide-range of episode titles that exist, there are some characters that are not supported by a given font. If left un-replaced, passing an unsupported character to the Maker will result in a blank space (` `), which is not always desirable.
-
-This attribute can be used to specify any number of characters to replace in the series' episode titles. For example, if a given font does not have the characters of `é`, `ü`, or `…`, a reasonable replacement could be:
+For example, the two following YAML sections are both valid and specify the exact same font characteristics:
 
 ```yaml
-font:
-  replacements:
-    é: e
-    ü: u
-    …: ...
-```
-
-All characters _being replaced_ need to be singular, but they can be replaced with anything (see `…` in the above example).
-
-#### Vertical Shift
-How many pixels to vertically offset the title text by. A positive value moves the text up, negative down.
-
-> See use and motivation for this below.
-
-#### Interline Spacing
-How many pixels to offset the interline spacing between lines of title text. A positive value adds spacing between lines, negative decreases spacing.
-
-This shouldn't be necessary if using a card's default font. However, some fonts are poorly formatted and have text that extends below their bounding box. For example, the South Park font is poorly formatted - see:
-
-![out](https://user-images.githubusercontent.com/17693271/159151608-45934f12-fb17-4984-8ce3-7864f360299f.jpg)
-
-Because this font has text that extends beyond it's bounding box, multi-line title text can overlap both itself and the card itself.
+fonts:
+  Star Wars Font:
+    case: lower
+    color: "#AB8630"
+    file: ./fonts/StarWars.ttf
+    size: 110%
+# ---------------------------------------------- Option 1
+series:
+  The Mandalorian:
+    year: 2019
+    font: Star Wars Font # Matches fonts label
+# ---------------------------------------------- Option 2
+  The Mandalorian:
+    year: 2019
+    font:
+      case: lower
+      color: "#AB8630"
+      file: ./fonts/StarWars.ttf
+      size: 110%
+```  
 
 ### Season Hiding
 Whether to hide season titles in cards created for this series. Not all card types utilize season titles (see `StarWarsTitleCard`), so this attribute is not always utilized.
@@ -216,4 +272,13 @@ Under which key within the series datafile should these translations be stored. 
 ### Episode Ranges
 This attribute allows the specification of season titles by the episodes' absolute numbering (mostly applicable to arcs). Each range must be specified as `{start}-{end}`, and will not work with episodes without absolute numbering.
 
-> Both season titles _and_ episode ranges cannot be specified for a given series.
+For example, the below ranges specifies the season title `Arc 1` for episodes 1-10, `Arc 2` for 11-20, and `Bonus Episode` for 21.
+
+```yaml
+episode_ranges:
+  1-10: Arc 1
+  11-20: Arc 2
+  21-21: Bonus Episode
+```
+
+> NOTE: Both [season titles](#season-titles) _and_ episode ranges cannot be specified for a given series.
