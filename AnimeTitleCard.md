@@ -1,7 +1,7 @@
 # Background
 This style of title card is based off Redit user [/u/Recker_Man](https://www.reddit.com/user/Recker_Man)'s style. Although it is referred to as the "anime" card style, there is nothing preventing you from using it for any series. The only thing about this card that indicates it's anime design is the ability to add kanji text above the episode title.
 
-This card can is used whenever `card_type` is specified as `anime`.
+This card is used whenever `card_type` is specified as `anime`.
 
 # Example
 <img src="https://i.ibb.co/HDQMFyT/Demon-Slayer-Kimetsu-no-Yaiba-2019-S03-E10.jpg" width="600">
