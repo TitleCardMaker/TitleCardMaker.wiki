@@ -281,4 +281,6 @@ episode_ranges:
   21-21: Bonus Episode
 ```
 
+If an episode does not fall into the specified range then the generic season title for that episode's season is used (i.e. `Season 1`).
+
 > NOTE: Both [season titles](#season-titles) _and_ episode ranges cannot be specified for a given series.
