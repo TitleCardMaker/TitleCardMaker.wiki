@@ -1,6 +1,8 @@
 # Background
 Data files are created automatically by the Maker to store the episode information used for title card creation. These data files are formatted in YAML, and stored in the series' [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory).
 
+Even though the Maker will create and modify these during its normal operation, you can freely add/change the data as you wish. Whether it's to update a title for an episode, add some [arbitrary data](#arbitrary data), or add a new episode not in Sonarr.
+
 # Complete Example
 ```yaml
 data:
