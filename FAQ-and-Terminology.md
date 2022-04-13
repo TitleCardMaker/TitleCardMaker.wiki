@@ -13,6 +13,9 @@ No, it does not.
 
 Although I have not tested the Media being on another drive or network location, so it's possible there are untested issues.
 
+## How do I change the filenames of the title cards?
+In your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (likely called `preferences.yml`), under `options`, there is an option called `filename_format` which can be set to change the format of all cards created by the Maker. You can read about this [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format)
+
 ## What is YAML?
 YAML (sometimes referred to as YML) stands for `yet another markup language` or `YAML ain’t markup language` and is a human-readable data-serialization language. In simpler terms, its a file format for writing and storing information. Files written in this format are used by the Maker for internal processes, as well as external configurations such as the [preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) or [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
