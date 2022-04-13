@@ -13,10 +13,10 @@ The following steps will walk you through a fresh installation, and creation of 
 4. [Installing Pipenv](#step-4-installing-pipenv)
 5. [Installing ImageMagick](#step-5-imagemagick)
 6. [Installing the TitleCardMaker](#step-6-install-the-titlecardmaker)
-7. [Installing Python Packages](#step-7-installing-python-packages)
+7. [Installing Required Python Packages](#step-7-installing-required-python-packages)
 8. [Creating the Global Preferences File](#step-8-creating-the-global-preferences-file)
 
-> NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this (see [here](https://sonarr.tv/)), even if you're not using it to gather your media itself.
+> NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
 # Step 0. Prerequisites
 ## Running Commands
@@ -138,7 +138,7 @@ $ cd TitleCardMaker
 
 This will create a folder `TitleCardMaker` folder within the current directory. The following steps assume you remain in the directory in which TitleCardMaker was installed.
 
-# Step 7. Installing Python Packages
+# Step 7. Install Required Python Packages
 To create a virtual environment and install all of the Maker's required packages, execute the following command:
 
 ```console
@@ -154,3 +154,28 @@ $ pipenv run python main.py --run
 This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
 
 # Step 8. Creating the Global Preferences File
+Copy the below text and save it as `preferences.yml` in the TitleCardMaker folder.
+
+```yaml
+options:
+  source: ./source/
+  series: ./tv.yml
+  card_type: standard
+
+archive:
+  path: ./archives/
+  
+plex:
+  url: YOUR_PLEX_URL
+  token: YOUR_PLEX_TOKEN
+
+sonarr:
+  url: YOUR_SONARR_URL
+  api_key: YOUR_API_KEY
+
+tmdb:
+  api_key: YOUR_API_KEY
+
+imagemagick:
+  container: ImageMagick                 # Could also use container ID, i.e. 9ab39821bdae
+```
