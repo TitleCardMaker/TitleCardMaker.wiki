@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 ## Does this work on Windows?
-Yes, it should work on Windows, Linux, and MacOS. [Submit and issue](https://github.com/CollinHeist/TitleCardMaker/issues/new?assignees=&labels=&template=bug_report.md&title=) if you have any problems!
+Yes, it should work on Windows, Linux, and MacOS. [Submit an issue](https://github.com/CollinHeist/TitleCardMaker/issues/new?assignees=&labels=&template=bug_report.md&title=) if you have any problems!
 
 ## Do I need to know Python to use this?
 Not at all. The only Python you'll need is typing `python ...` to run the Maker.
