@@ -9,10 +9,14 @@ The following steps will walk you through a fresh installation, and creation of 
 0. [Prerequisites](#step-0-prerequisites)
 1. [Installing Python](#step-1-installing-python)
 2. [Installing Git](#step-2-installing-git)
-3. [Upgrading Pip](#step-3-upgrading-pip)
+3. [Installing Pip](#step-3-upgrading-pip)
 4. [Installing Pipenv](#step-4-installing-pipenv)
 5. [Installing ImageMagick](#step-5-imagemagick)
-6. [Installing TitleCardMaker](#step-6-install-titlecardmaker)
+6. [Installing the TitleCardMaker](#step-6-install-the-titlecardmaker)
+7. [Installing Python Packages](#step-7-installing-python-packages)
+8. [Creating the Global Preferences File](#step-8-creating-the-global-preferences-file)
+
+> NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this (see [here](https://sonarr.tv/)), even if you're not using it to gather your media itself.
 
 # Step 0. Prerequisites
 ## Running Commands
@@ -87,32 +91,44 @@ $ python3 -m pip install --upgrade pip
 ```
 
 # Step 4. Install Pipenv
-Pipenv is used to create virtual environments which are used to keep Maker packages separate from the rest of your filesystem. To install this, execute the following:
+Pipenv is used to create virtual environments which are used to keep Maker packages separate from the rest of your filesystem. To install this, execute the following command:
 
 ```console
 $ pip3 install pipenv
 ```
 # Step 5. Install ImageMagick
-ImageMagick is required to make all title cards. 
+The below sections describe installing ImageMagick _globally_ on the host machine. An alternative to each of these is [using docker](#docker-container).
+
 ## Linux
-### Package Manager
 Depending on your Linux distro, you might be able to use whatever package manager comes installed. Some of the common installations are detailed [here](https://www.xmodulo.com/install-imagemagick-linux.html). For example, on Debian, and Ubuntu, the following command works:
 
 ```console
 $ sudo apt-get install imagemagick
 ```
 
-### Docker Container
-If this is not available (or not desired), then ImageMagick can also be installed in a Docker container. The installation of Docker is not covered here. The container I use is [dpokidov/imagemagick](https://hub.docker.com/r/dpokidov/imagemagick/). 
-
 ## MacOS
-
+Follow the ImageMagick installation and setup instructions listed [here](https://imagemagick.org/script/download.php).
 
 ## Windows
+Download the Windows Binary Release from the [ImageMagick website](https://imagemagick.org/script/download.php#windows).
 
+## Docker Container
+ImageMagick can also be installed in a Docker container. The installation of Docker is not covered here. The container I use is [dpokidov/imagemagick](https://hub.docker.com/r/dpokidov/imagemagick/). 
 
-# Step 6. Install TitleCardMaker
-In your command interface (Terminal or Powershell), change directory into wherever you want to install the TitleCardMaker with `cd` (I show installing at `~/Documents` in this example), and then execute the following commands:
+You will __need__ to mount/pass the necessary volumes 1:1 for both the Maker _and_ your Media directories, in order for the Maker to work. For example, if you have installed the Maker at `/Documents/TitleCardMaker/`, and your Media is at `/Documents/Media/`, then you can mount using either of these commands:
+
+```bash
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/:/Documents/
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/TitleCardMaker/:/Documents/TitleCardMaker/ -v /Documents/Media/:/Documents/Media/
+```
+
+The specific directories shown above might not be (and probably aren't) applicable to your installation, you just need to make sure the following directories are mounted:
+
+- Your installation directory for the TitleCardMaker
+- All locations where you want the Maker to create cards (i.e. your media libraries)
+
+# Step 6. Install the TitleCardMaker
+In your command interface (Terminal or Powershell), change directory into wherever you want to install the TitleCardMaker with `cd` (I show installing at `~/Documents/` in this example), and then execute the following commands:
 
 ```bash
 $ cd ~/Documents
@@ -120,4 +136,21 @@ $ git clone https://github.com/CollinHeist/TitleCardMaker/
 $ cd TitleCardMaker
 ```
 
-This will create a folder `TitleCardMaker` folder within the current directory.
+This will create a folder `TitleCardMaker` folder within the current directory. The following steps assume you remain in the directory in which TitleCardMaker was installed.
+
+# Step 7. Installing Python Packages
+To create a virtual environment and install all of the Maker's required packages, execute the following command:
+
+```console
+$ pipenv install
+```
+
+At this point, we can verify the required packages have been installed by executing the following command:
+
+```console
+$ pipenv run python main.py --run
+```
+
+This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
+
+# Step 8. Creating the Global Preferences File
