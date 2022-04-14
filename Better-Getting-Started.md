@@ -11,7 +11,7 @@ The following steps will walk you through a fresh installation, and creation of 
 2. [Installing Git](#step-2-installing-git)
 3. [Installing Pip](#step-3-upgrading-pip)
 4. [Installing Pipenv](#step-4-installing-pipenv)
-5. [Installing ImageMagick](#step-5-imagemagick)
+5. [Installing ImageMagick](#step-5-installing-imagemagick)
 6. [Installing the TitleCardMaker](#step-6-install-the-titlecardmaker)
 7. [Installing Required Python Packages](#step-7-installing-required-python-packages)
 8. [Creating the Global Preferences File](#step-8-creating-the-global-preferences-file)
@@ -95,13 +95,13 @@ Pip is the Python _package_ manager, and is used to install the Python dependenc
 $ python3 -m pip install --upgrade pip
 ```
 
-# Step 4. Install Pipenv
+# Step 4. Installing Pipenv
 Pipenv is used to create virtual environments which are used to keep Maker packages separate from the rest of your filesystem. To install this, execute the following command:
 
 ```console
 $ pip3 install pipenv
 ```
-# Step 5. Install ImageMagick
+# Step 5. Installing ImageMagick
 The below sections describe installing ImageMagick _globally_ on the host machine. An alternative to each of these is [using docker](#docker-container).
 
 ## Linux
