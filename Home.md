@@ -1,83 +1,330 @@
-# Getting Started
-> NOTE: Using the TitleCardMaker requires no knowledge of Python, ImageMagick, or programming in general. _However_ it does require at least a basic understanding of using the command line to execute commands. If you get stuck, reach out for help on [the discord](https://discord.gg/bJ3bHtw8wH) to get started.
+# Introduction
+The following steps will walk you through a fresh installation, and creation of the following Title Cards (for demonstrative purposes):
 
-1. Install the TitleCardMaker, ImageMagick, Python, and Sonarr (if needed). These processes are described [below](#installation).
-2.  In the same directory you installed the Maker (alongside `main.py`, `fixer.py`, `requirements.txt`, etc.), create a file called `preferences.yml`
-3. Paste the given [complete example](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker#complete-example) inside `preferences.yml` and make the following modifications:
-   * Do you want to keep an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards?
-     * If not, delete the entire `archive:` section
-   * Do you want the Maker to automatically refresh Plex after new cards are made?
-     * If not, delete the entire `plex:` section
-     * If yes, change the `url` and `token` values to match your setup - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#plex-token) for details on how to get the token
-   * Do you want the Maker to use Sonarr for episode titles?
-     * If not, delete the entire `sonarr:` section
-     * If yes, change the `url` and `api_key` values to match your setup - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) for details
-   * Do you want the Maker to use TMDb to get episode images automatically?
-     * If not, delete the entire `tmdb:` section
-     * If yes, change the `api_key` value to your own API key - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#obtaining-an-api-key) for details
-   * Do you have ImageMagick running in a docker container?
-     * If not, delete the entire `imagemagick` section
-     * If yes, change the `container` value to either the name or ID of your docker container - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes#docker-container) for details
-4. Alongside `preferences.yml`, create a file `tv.yml`, and enter the following:
+<img src="https://user-images.githubusercontent.com/17693271/162633928-9c943ede-b309-4cf0-9798-9a196ed8791e.jpg" width="400">
+<img src="https://user-images.githubusercontent.com/17693271/162633951-c6e7b6fd-1115-45ce-b16c-7282f7eb2198.jpg" width="400">
+<img src="https://user-images.githubusercontent.com/17693271/162633910-dec80bdb-37e3-488f-8012-6e6dc885c9cd.jpg" width="400"> 
+
+# Steps
+0. [Prerequisites](#step-0-prerequisites)
+1. [Installing Python](#step-1-installing-python)
+2. [Installing Git](#step-2-installing-git)
+3. [Installing Pip](#step-3-upgrading-pip)
+4. [Installing Pipenv](#step-4-installing-pipenv)
+5. [Installing ImageMagick](#step-5-installing-imagemagick)
+6. [Installing the TitleCardMaker](#step-6-installing-the-titlecardmaker)
+7. [Installing the Required Python Packages](#step-7-installing-the-required-python-packages)
+8. [Creating the Global Preferences File](#step-8-creating-the-global-preferences-file)
+9. [Creating the Series YAML File](#step-9-creating-the-series-yaml-file)
+10. [Creating Data Files](#step-10-creating-data-files)
+11. [Adding Source Images](#step-11-adding-source-images)
+12. [Running the Maker](#step-12-running-the-maker)
+13. [Patting Yourself on the Back](#step-13-patting-yourself-on-the-back)
+
+> NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
+
+# Step 0. Prerequisites
+## Referring to Files
+Throughout this process, I will often write file or directories as `/some/document` (using the forward slash `/`). Although this is the correct way to specify filepaths on Linux and MacOS, Windows users should _interpret_ these as their Windows counterparts - i.e. `\some\document`.
+
+I also do not know your specific file layout, so a lot of the file references here are relative to the TitleCardMaker directory created in [step 6](#step-6-installing-the-titlecardmaker). This means when I write `source/some file` (for example) that is _within_ the `TitleCardMaker` directory, wherever you choose to install that.
+
+## Running Commands
+Text that is formatted as (Notice the preceding `#`):
+
+```console
+# some_command
+```
+
+Is a command, and is intended to be run in the _terminal_ (sometimes called _console_). For MacOS and Linux, this is the `Terminal` application:
+
+<img src="https://user-images.githubusercontent.com/17693271/162634123-99d69c60-750d-485b-88bf-865f7b6552ca.jpg" width="300">
+
+And on Windows this is `Powershell`:
+
+<img src="https://user-images.githubusercontent.com/17693271/162634215-9aee9a90-b5ce-4aa5-9b83-ab7bbaf3192b.jpg" width="300">
+
+## Other Text
+There will also be text, often referred to as [YAML](https://github.com/CollinHeist/TitleCardMaker/wiki/FAQ-and-Terminology#what-is-yaml) that will be written like (notice the highlighting and use of colons `:`):
+
 ```yaml
-libraries:
-  YOUR_LIBRARY_NAME_HERE:
-    path: /your/media/path/
-
-series:
-  TV_SHOW_NAME:
-    year: SERIES_YEAR
-    library: YOUR_LIBRARY_NAME_HERE
+stuff:
+  other_stuff: 123
 ```
-5. Make the following modifications to `tv.yml`:
-  * Modify `YOUR_LIBRARY_NAME_HERE` to the library name within Plex the given series is under (i.e. `TV` or `Anime`)
-  * Modify `TV_SHOW_NAME` to the name of the series that you want to create cards for (like `Breaking Bad`) 
-  * Modify `xxxx` to the year of the series you are creating cards for (such as `2008`)
-  * Add/edit any of the sections detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to customize fonts, season titles, etc.
-6. If you left Sonarr enabled (__Step 3__), then the Maker will create a file called `data.yml` for you within the `source` directory for the show(s) you entered in __Step 5__. This file will be populated with episode numbers and titles.
-   * If you're not using Sonarr, for each show specified in __Step 5__, create a [datafile](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files) with episode number and titles, so the Maker knows what cards to make.
-7. If you left TMDb enabled (__Step 3__), then the Maker will then attempt to download title card images during __Step 8__.
-   * If you disabled TMDb, then within the `source` directory for each show specified in __Step 5__, place images you'd like to use. These need to be named as `s{season}e{episode}` - i.e. the source image for a title card of season 1 episode 3 for Breaking Bad would be located at `source/Breaking Bad (2008)/s1e3.jpg`
-8. [Run](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker) the TitleCardMaker.
-   * Depending on how many series you've specified, the first run can take a while. Each standard card takes about 5 seconds to create (on my system).
-9. Explore [customization options](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker). 
-10. [Join the Discord](https://discord.gg/bJ3bHtw8wH) to get support, make suggestions, or anything else.
-11. *(Optional and technical) If you're inspired to create your own _types of cards_ (not just your own cards), see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#creating-a-custom-card-type) for details.*
 
-# Installation
-## TitleCardMaker
-### Using Git
-Using Git is preferred. Navigate to your desired directory, and execute the following command:
+This is YAML, and can be written as normal text in whatever plain text editor you have (such as `Notepad` or `TextEdit`).
+
+# Step 1. Installing Python
+Python version 3.9 is __required__ to use the Maker. First check if Python is already installed:
 
 ```console
-# git clone https://github.com/CollinHeist/TitleCardMaker/
+# python3 --version
 ```
 
-### Without Git
-Download this repo, unzip it, and extract those contents to whatever location you want the program to live. 
+If this doesn't print `Python 3.9.x`, you'll need to install Python. 
+## Linux
+Doing this for any arbitrary Linux distribution is not feasible for me to describe here, but there are likely many articles that can help with this.
 
-> This method isn't recommended, as there is no easy way to get new versions of the Maker.
+## MacOS
+Follow [this guide](https://docs.python-guide.org/starting/install3/osx/) on installing using homebrew.
 
-## Python
-The Maker requires [Python](https://www.python.org/) version of at least 3.8+. All package management is done via [pipenv](https://pypi.org/project/pipenv/), or pip with the `requirements.txt` file. Installing the required packages is accomplished with one of the following commands:
+## Windows
+Go to the [python homepage](https://www.python.org/downloads/windows/) and download the latest __installer version__ of `3.9.x`, the 64-bit version. Run the installer, and be sure to select the `Add to Path` checkbox during installation.
+
+Then you will need to enable Powershell scripts, follow the instructions [here](https://windowsloop.com/enable-powershell-scripts-execution-windows-10) to do this.
+
+# Step 2. Installing Git
+First check if git is already installed:
 
 ```console
-# pipenv install
+# git --version
 ```
+
+If this doesn't print some variation of `git version x.xx.xx`, you'll need to install git. 
+## Linux
+Follow [these instructions](https://git-scm.com/download/linux).
+
+## MacOS
+Follow [these instructions](https://git-scm.com/download/mac), I personally recommend using homebrew.
+
+## Windows
+1. Download the 64-bit Standalone Installer from [here](https://git-scm.com/download/win).
+2. Run the installer, and click through until you get to the "Choosing the default editor used by Git" step. I _strongly_ recommend changing the default editor to something other than Vim (such as Sublime Text, Notepad++).
+3. Continue clicking through until you get to the "Adjusting your PATH environment" step and make sure that the (Recommended) option of "Git from the command line and also from 3rd-party software" option is selected.
+4. Finish the installation.
+
+# Step 3. Upgrading Pip
+Pip is the Python _package_ manager, and is used to install the Python dependencies for the Maker. Execute the following command to upgrade pip:
 
 ```console
-# pip3 install -r requirements.txt
+$ python3 -m pip install --upgrade pip
 ```
 
-## Pipenv
-To use `pipenv`, which is the recommended execution method, it must first be installed from `pip`. Execute the following command:
+# Step 4. Installing Pipenv
+Pipenv is used to create virtual environments which are used to keep Maker packages separate from the rest of your filesystem. To install this, execute the following command:
 
 ```console
-# pip3 install pipenv
+$ pip3 install pipenv
+```
+# Step 5. Installing ImageMagick
+The below sections describe installing ImageMagick _globally_ on the host machine. An alternative to each of these is [using docker](#docker-container).
+
+## Linux
+Depending on your Linux distro, you might be able to use whatever package manager comes installed. Some of the common installations are detailed [here](https://www.xmodulo.com/install-imagemagick-linux.html). For example, on Debian, and Ubuntu, the following command works:
+
+```console
+$ sudo apt-get install imagemagick
 ```
 
-## ImageMagick
-ImageMagick is required to create all cards. Check their [website](https://imagemagick.org/) for installation details. If your OS does not support a standalone installation, the maker supports the use of a docker container - I personally use [imagemagick-docker](https://hub.docker.com/r/dpokidov/imagemagick/). Just make sure you specify this container within the [preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes).
+## MacOS
+Follow the ImageMagick installation and setup instructions listed [here](https://imagemagick.org/script/download.php).
+
+## Windows
+Download the Windows Binary Release from the [ImageMagick website](https://imagemagick.org/script/download.php#windows).
+
+## Docker Container
+ImageMagick can also be installed in a Docker container. The installation of Docker is not covered here. The container I use is [dpokidov/imagemagick](https://hub.docker.com/r/dpokidov/imagemagick/). 
+
+You will __need__ to mount/pass the necessary volumes 1:1 for both the Maker _and_ your Media directories, in order for the Maker to work. For example, if you have installed the Maker at `/Documents/TitleCardMaker/`, and your Media is at `/Documents/Media/`, then you can mount using either of these commands:
+
+```bash
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/:/Documents/
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/TitleCardMaker/:/Documents/TitleCardMaker/ -v /Documents/Media/:/Documents/Media/
+```
+
+The specific directories shown above might not be (and probably aren't) applicable to your installation, you just need to make sure the following directories are mounted:
+
+- Your installation directory for the TitleCardMaker
+- All locations where you want the Maker to create cards (i.e. your media libraries)
+
+# Step 6. Installing the TitleCardMaker
+In your command interface (Terminal or Powershell), change directories into wherever you want to install the TitleCardMaker with `cd` (I show installing at `~/Documents/` in this example), and then execute the following commands:
+
+```bash
+$ cd ~/Documents
+$ git clone https://github.com/CollinHeist/TitleCardMaker/
+$ cd TitleCardMaker
+```
+
+This will create a folder `TitleCardMaker` folder within the current directory. The following steps assume you remain in the directory in which TitleCardMaker was installed.
+
+# Step 7. Installing the Required Python Packages
+To create a virtual environment and install all of the Maker's required packages, execute the following command:
+
+```console
+$ pipenv install
+```
+
+At this point, we can verify the required packages have been installed by executing the following command:
+
+```console
+$ pipenv run python main.py --run
+```
+
+This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
+
+# Step 8. Creating the Global Preferences File
+## Starting Point
+Copy the below text and save it as `preferences.yml` in the TitleCardMaker folder.
+
+```yaml
+options:
+  source: ./source/
+  series: ./tv.yml
+  card_type: standard
+
+archive:
+  path: ./archives/
+  
+plex:
+  url: YOUR_PLEX_URL
+  token: YOUR_PLEX_TOKEN
+
+sonarr:
+  url: YOUR_SONARR_URL
+  api_key: YOUR_SONARR_API_KEY
+
+tmdb:
+  api_key: YOUR_TMDB_API_KEY
+
+imagemagick:
+  container: ImageMagick
+```
+
+## Plex Settings
+Adding your Plex configuration details allows the Maker to automatically refresh the metadata of a show after it's created title cards.
+
+If you are _not_ using Plex, delete the entire `plex` section.
+
+If you _are_ using Plex, you'll need to configure it to [use local assets](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#configuring-plex-to-use-local-assets). Afterwards, replace `YOUR_PLEX_URL` with the URL of your Plex server; and `YOUR_PLEX_TOKEN` with your Plex X-Token - the process to get this is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#finding-the-x-plex-token).
 
 ## Sonarr
-Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this (see [here](https://sonarr.tv/)), even if you're not using it to gather your media itself.
+Adding your Sonarr configuration details allows the Maker to automatically get episode titles, and improves the accuracy and speed of the automated image gathering process.
+
+If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll need to manually create your own [datafiles](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files), which is covered in [step x]().
+
+If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr URL; and `YOUR_SONARR_API_KEY` with your Sonarr's API key. This API key can be accessed via Settings > General > Security > API Key (see below). For each series you want to get episodes from, you need to make sure to add it within Sonarr.
+
+<img src="https://i.ibb.co/fH5wtSK/Screen-Shot-2022-03-06-at-10-33-08-PM.jpg" width="800">
+
+## TMDb
+Adding an API key for TMDb allows the Maker to automatically download source images for title cards, logos for [summaries](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options), and [translated episode titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation).
+
+If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images, which is covered in [step x]().
+
+If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key from TMDb. To get the API key, follow [TMDb's isntructions](https://developers.themoviedb.org/3/getting-started/introduction).
+
+## ImageMagick
+If you _are_ using ImageMagick within a docker container, then this section is required. You can leave it as-is if you named your container `ImageMagick` (as shown [here](#docker-container)).
+
+If are are _not_ using ImageMagick within a docker container, then you can delete the entire `imagemagick` section.
+
+# Step 9. Creating the Series YAML File
+## Starting Point
+Copy the below text and save it as `tv.yml` in the TitleCardMaker folder.
+
+```yaml
+libraries:
+  TV:
+    path: ./media/TV/
+
+  Anime:
+    path: ./media/Anime/
+    card_type: anime
+
+series:
+  Mr. Robot:
+    year: 2015
+    library: TV
+    font:
+      color: "#CE3F39"
+      file: ./fonts/MR ROBOT.ttf
+    seasons:
+      0: "specials_0.0"
+      1: "season_1.0"
+      2: "season_2.0"
+      3: "season_3.0"
+      4: "season_4.0"
+  
+  Demon Slayer - Kimetsu no Yaiba:
+    year: 2019
+    library: Anime
+    translation:
+      language: ja
+      key: kanji
+    seasons:
+      1: Finding my Life's Purpose
+      2: Mugen Train
+      3: Entertainment District
+
+ The Mandalorian:
+    year: 2019
+    library: TV
+    card_type: star wars
+    episode_text_format: Chapter {abs_number}
+```
+
+Download the Mr. Robot font from [here](https://fontmeme.com/fonts/mr-robot-font/), and save it at `fonts/MR ROBOT.ttf`.
+
+## Explanation
+For the example, we'll assume you have two Plex libraries called "TV" and "Anime", and that they live under the `Media` directory.
+
+There is a lot of detail here. All aspects are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
+
+# Step 10. Creating Data Files
+Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). If you enable Sonarr, the Maker will automatically create and update these for you. 
+
+For this example, we'll be creating them manually to create the three cards shown at the beginning. 
+
+## Mr. Robot
+Copy the below text and save it at `source/Mr. Robot (2015)/data.yml`:
+
+```yaml
+data:
+  Season 1:
+    2:
+      title: eps1.1_ones-and-zeroes.mpeg
+```
+
+## Demon Slayer - Kimetsu no Yaiba
+Copy the below text and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/data.yml`:
+
+```yaml
+data:
+  Season 3:
+    10:
+      title: Never Give Up
+      kanji: 絶対諦めない
+```
+
+## The Mandalorian
+Copy the below text and save it at `source/The Mandalorian (2019)/data.yml`:
+
+```yaml
+data:
+  Season 1:
+    2:
+      title: "Chapter 2: The Child"
+      abs_number: 2
+```
+
+# Step 11. Adding Source Images
+If you've enabled TMDb, then the Maker will (attempt to) download the images for each episode automatically. For this example, download the following images manually:
+
+- Download [Mr. Robot S01E02](https://www.themoviedb.org/t/p/original/rjM4hZGeTSG1ckxWa91DBUIWD5S.jpg) and save it at `source/Mr. Robot (2015)/s1e2.jpg`
+- Download [Demon Slayer - Kimetsu no Yaiba S03E10](https://www.themoviedb.org/t/p/original/9vq4YJdsQ53D4CqQQumRHg6gLgg.jpg) and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/s3e10.jpg`
+- Download [The Mandalorian S01E02](https://i.ibb.co/dKNrk1d/s1e2.jpg) and save it at `source/The Mandalorian (2019)/s1e2.jpg`
+
+# Step 12. Running the Maker
+With all the required files created, the only thing left is to run the Maker! Execute the following command:
+
+```console
+$ pipenv run python main.py --run
+```
+
+If you've enabled Sonarr, this will modify the datafiles we just created and add all the episode info from Sonarr. However, existing episode data is not overwritten in this process.
+
+The Maker will then systematically create title cards for each show we defined in [step 9](#step-9-creating-the-series-yaml-file). These will be located under `media/TV/Mr. Robot (2015)/Season 1/Mr. Robot (2015) - S01E02.jpg`, `media/Anime/Demon Slayer - Kimetsu no Yaiba (2019)/Season 3/Demon Slayer - Kimetsu no Yaiba (2019) - S03E10.jpg`, and `media/TV/The Mandalorian (2019)/Season 1/The Mandalorian (2019) - S01E02.jpg`.
+
+# Step 13. Patting Yourself on the Back
+Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
