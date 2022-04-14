@@ -12,7 +12,7 @@ The following steps will walk you through a fresh installation, and creation of 
 3. [Installing Pip](#step-3-upgrading-pip)
 4. [Installing Pipenv](#step-4-installing-pipenv)
 5. [Installing ImageMagick](#step-5-installing-imagemagick)
-6. [Installing the TitleCardMaker](#step-6-install-the-titlecardmaker)
+6. [Installing the TitleCardMaker](#step-6-installing-the-titlecardmaker)
 7. [Installing Required Python Packages](#step-7-installing-required-python-packages)
 8. [Creating the Global Preferences File](#step-8-creating-the-global-preferences-file)
 9. [Creating the Series YAML File](#step-9-creating-the-series-yaml-file)
@@ -132,7 +132,7 @@ The specific directories shown above might not be (and probably aren't) applicab
 - Your installation directory for the TitleCardMaker
 - All locations where you want the Maker to create cards (i.e. your media libraries)
 
-# Step 6. Install the TitleCardMaker
+# Step 6. Installing the TitleCardMaker
 In your command interface (Terminal or Powershell), change directories into wherever you want to install the TitleCardMaker with `cd` (I show installing at `~/Documents/` in this example), and then execute the following commands:
 
 ```bash
