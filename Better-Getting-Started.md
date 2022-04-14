@@ -154,6 +154,7 @@ $ pipenv run python main.py --run
 This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
 
 # Step 8. Creating the Global Preferences File
+## Starting Point
 Copy the below text and save it as `preferences.yml` in the TitleCardMaker folder.
 
 ```yaml
@@ -171,11 +172,41 @@ plex:
 
 sonarr:
   url: YOUR_SONARR_URL
-  api_key: YOUR_API_KEY
+  api_key: YOUR_SONARR_API_KEY
 
 tmdb:
-  api_key: YOUR_API_KEY
+  api_key: YOUR_TMDB_API_KEY
 
 imagemagick:
-  container: ImageMagick                 # Could also use container ID, i.e. 9ab39821bdae
+  container: ImageMagick
 ```
+
+## Plex Settings
+Adding your Plex configuration details allows the Maker to automatically refresh the metadata of a show after it's created title cards.
+
+If you are _not_ using Plex, delete the entire `plex` section.
+
+If you _are_ using Plex, you'll need to configure it to [use local assets](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#configuring-plex-to-use-local-assets). Afterwards, replace `YOUR_PLEX_URL` with the URL of your Plex server; and `YOUR_PLEX_TOKEN` with your Plex X-Token - the process to get this is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#finding-the-x-plex-token).
+
+## Sonarr
+Adding your Sonarr configuration details allows the Maker to automatically get episode titles, and improves the accuracy and speed of the automated image gathering process.
+
+If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll need to manually create your own [datafiles](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files), which is covered in [step x]().
+
+If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr URL; and `YOUR_SONARR_API_KEY` with your Sonarr's API key. This API key can be accessed via Settings > General > Security > API Key (see below).
+
+<img src="https://i.ibb.co/fH5wtSK/Screen-Shot-2022-03-06-at-10-33-08-PM.jpg" width="800">
+
+## TMDb
+Adding an API key for TMDb allows the Maker to automatically download source images for title cards, logos for [summaries](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options), and [translated episode titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation).
+
+If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images, which is covered in [step x]().
+
+If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key from TMDb. To get the API key, follow [follow TMDb's isntructions](https://developers.themoviedb.org/3/getting-started/introduction).
+
+## ImageMagick
+If you _are_ using ImageMagick within a docker container, then this section is required. You can leave it as-is if you named your container `ImageMagick` (as shown [here](#docker-container)).
+
+If are are _not_ using ImageMagick within a docker container, then you can delete the entire `imagemagick` section.
+
+# Step 9. 
