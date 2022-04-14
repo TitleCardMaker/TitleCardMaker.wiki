@@ -54,6 +54,8 @@ stuff:
 
 This is YAML, and can be written as normal text in whatever plain text editor you have (such as `Notepad` or `TextEdit`).
 
+> NOTE: It is important, when writing your own YAML and copying the YAML from this tutorial, that you use the spacing as shown. YAML files use indents to detect what information is _underneath_ or "an attribute of" other info.
+
 # Step 1. Installing Python
 Python version 3.9 is __required__ to use the Maker. First check if Python is already installed:
 
