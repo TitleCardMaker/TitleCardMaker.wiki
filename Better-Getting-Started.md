@@ -13,7 +13,7 @@ The following steps will walk you through a fresh installation, and creation of 
 4. [Installing Pipenv](#step-4-installing-pipenv)
 5. [Installing ImageMagick](#step-5-installing-imagemagick)
 6. [Installing the TitleCardMaker](#step-6-installing-the-titlecardmaker)
-7. [Installing Required Python Packages](#step-7-installing-required-python-packages)
+7. [Installing Required Python Packages](#step-7-installing-the-required-python-packages)
 8. [Creating the Global Preferences File](#step-8-creating-the-global-preferences-file)
 9. [Creating the Series YAML File](#step-9-creating-the-series-yaml-file)
 10. [Creating Data Files](#step-10-creating-data-files)
@@ -143,7 +143,7 @@ $ cd TitleCardMaker
 
 This will create a folder `TitleCardMaker` folder within the current directory. The following steps assume you remain in the directory in which TitleCardMaker was installed.
 
-# Step 7. Install Required Python Packages
+# Step 7. Installing the Required Python Packages
 To create a virtual environment and install all of the Maker's required packages, execute the following command:
 
 ```console
