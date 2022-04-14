@@ -292,7 +292,7 @@ data:
       kanji: 絶対諦めない
 ```
 
-## The Mandalorian (2019)
+## The Mandalorian
 Copy the below text and save it at `source/The Mandalorian (2019)/data.yml`:
 
 ```yaml
