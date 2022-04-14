@@ -15,6 +15,7 @@ The following steps will walk you through a fresh installation, and creation of 
 6. [Installing the TitleCardMaker](#step-6-install-the-titlecardmaker)
 7. [Installing Required Python Packages](#step-7-installing-required-python-packages)
 8. [Creating the Global Preferences File](#step-8-creating-the-global-preferences-file)
+9. [Creating the Series YAML File](#step-9-creating-the-series-yaml-file)
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
@@ -128,7 +129,7 @@ The specific directories shown above might not be (and probably aren't) applicab
 - All locations where you want the Maker to create cards (i.e. your media libraries)
 
 # Step 6. Install the TitleCardMaker
-In your command interface (Terminal or Powershell), change directory into wherever you want to install the TitleCardMaker with `cd` (I show installing at `~/Documents/` in this example), and then execute the following commands:
+In your command interface (Terminal or Powershell), change directories into wherever you want to install the TitleCardMaker with `cd` (I show installing at `~/Documents/` in this example), and then execute the following commands:
 
 ```bash
 $ cd ~/Documents
@@ -202,11 +203,63 @@ Adding an API key for TMDb allows the Maker to automatically download source ima
 
 If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images, which is covered in [step x]().
 
-If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key from TMDb. To get the API key, follow [follow TMDb's isntructions](https://developers.themoviedb.org/3/getting-started/introduction).
+If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key from TMDb. To get the API key, follow [TMDb's isntructions](https://developers.themoviedb.org/3/getting-started/introduction).
 
 ## ImageMagick
 If you _are_ using ImageMagick within a docker container, then this section is required. You can leave it as-is if you named your container `ImageMagick` (as shown [here](#docker-container)).
 
 If are are _not_ using ImageMagick within a docker container, then you can delete the entire `imagemagick` section.
 
-# Step 9. 
+# Step 9. Creating the Series YAML File
+## Starting Point
+Copy the below text and save it as `tv.yml` in the TitleCardMaker folder.
+
+```yaml
+libraries:
+  TV:
+    path: ./media/TV/
+
+  Anime:
+    path: ./media/Anime/
+    card_type: anime
+
+series:
+  Mr. Robot:
+    year: 2015
+    library: TV
+    font:
+      color: "#CE3F39"
+      file: ./fonts/MR ROBOT.ttf
+    seasons:
+      0: "specials_0.0"
+      1: "season_1.0"
+      2: "season_2.0"
+      3: "season_3.0"
+      4: "season_4.0"
+  
+  Demon Slayer - Kimetsu no Yaiba:
+    year: 2019
+    library: Anime
+    translation:
+      language: ja
+      key: kanji
+    seasons:
+      1: Finding my Life's Purpose
+      2: Mugen Train
+      3: Entertainment District
+
+ The Mandalorian:
+    year: 2019
+    library: TV
+    card_type: star wars
+    episode_text_format: Chapter {abs_number}
+```
+
+Download the Mr. Robot font from [here](https://fontmeme.com/fonts/mr-robot-font/), and save it at `fonts/MR ROBOT.ttf`.
+
+## Explanation
+For the example, we'll assume you have two Plex libraries called "TV" and "Anime", and that they live under the `Media` directory.
+
+There is a lot of detail here. All aspects are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
+
+# Step 10. Creating Data Files
