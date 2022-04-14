@@ -1,6 +1,4 @@
-* [Home](https://github.com/CollinHeist/TitleCardMaker/wiki)
-  * [Getting Started](https://github.com/CollinHeist/TitleCardMaker/wiki#getting-started)
-  * [Installation](https://github.com/CollinHeist/TitleCardMaker/wiki#installation)
+* [Getting Started](https://github.com/CollinHeist/TitleCardMaker/wiki)
 * [Running the TitleCardMaker](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker)
   * [Running the Fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer)
 * [Configuring the TitleCardMaker](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker)
