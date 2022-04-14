@@ -16,6 +16,10 @@ The following steps will walk you through a fresh installation, and creation of 
 7. [Installing Required Python Packages](#step-7-installing-required-python-packages)
 8. [Creating the Global Preferences File](#step-8-creating-the-global-preferences-file)
 9. [Creating the Series YAML File](#step-9-creating-the-series-yaml-file)
+10. [Creating Data Files](#step-10-creating-data-files)
+11. [Adding Source Images](#step-11-adding-source-images)
+12. [Running the Maker](#step-12-running-the-maker)
+13. [Patting Yourself on the Back](#step-13-patting-yourself-on-the-back)
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
@@ -194,7 +198,7 @@ Adding your Sonarr configuration details allows the Maker to automatically get e
 
 If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll need to manually create your own [datafiles](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files), which is covered in [step x]().
 
-If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr URL; and `YOUR_SONARR_API_KEY` with your Sonarr's API key. This API key can be accessed via Settings > General > Security > API Key (see below).
+If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr URL; and `YOUR_SONARR_API_KEY` with your Sonarr's API key. This API key can be accessed via Settings > General > Security > API Key (see below). For each series you want to get episodes from, you need to make sure to add it within Sonarr.
 
 <img src="https://i.ibb.co/fH5wtSK/Screen-Shot-2022-03-06-at-10-33-08-PM.jpg" width="800">
 
@@ -263,3 +267,59 @@ For the example, we'll assume you have two Plex libraries called "TV" and "Anime
 There is a lot of detail here. All aspects are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
 # Step 10. Creating Data Files
+Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). If you enable Sonarr, the Maker will automatically create and update these for you. 
+
+For this example, we'll be creating them manually to create the three cards shown at the beginning. 
+
+## Mr. Robot
+Copy the below text and save it at `source/Mr. Robot (2015)/data.yml`:
+
+```yaml
+data:
+  Season 1:
+    2:
+      title: eps1.1_ones-and-zeroes.mpeg
+```
+
+## Demon Slayer - Kimetsu no Yaiba
+Copy the below text and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/data.yml`:
+
+```yaml
+data:
+  Season 3:
+    10:
+      title: Never Give Up
+      kanji: 絶対諦めない
+```
+
+## The Mandalorian (2019)
+Copy the below text and save it at `source/The Mandalorian (2019)/data.yml`:
+
+```yaml
+data:
+  Season 1:
+    2:
+      title: "Chapter 2: The Child"
+      abs_number: 2
+```
+
+# Step 11. Adding Source Images
+If you've enabled TMDb, then the Maker will (attempt to) download the images for each episode automatically. For this example, download the following images:
+
+- Download [Mr. Robot S01E02](https://www.themoviedb.org/t/p/original/rjM4hZGeTSG1ckxWa91DBUIWD5S.jpg) and save it at `source/Mr. Robot (2015)/s1e1.jpg`
+- Download [Demon Slayer - Kimetsu no Yaiba S03E10](https://www.themoviedb.org/t/p/original/9vq4YJdsQ53D4CqQQumRHg6gLgg.jpg) and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/s3e10.jpg`
+- Download [The Mandalorian S01E02](https://i.ibb.co/dKNrk1d/s1e2.jpg) and save it at `source/The Mandalorian (2019)/s1e2.jpg`
+
+# Step 12. Running the Maker
+With all the required files created, the only thing left is to run the Maker! Execute the following command:
+
+```console
+$ pipenv run python main.py --run
+```
+
+If you've enabled Sonarr, this will modify the datafiles we just created and add all the episode info from Sonarr. However, existing episode data is not overwritten in this process.
+
+The Maker will then systematically create title cards for each show we defined in [step 9](#step-9-creating-the-series-yaml-file). These will be located under `media/TV/Mr. Robot (2015)/Season 1/Mr. Robot (2015) - S01E02.jpg`, `media/Anime/Demon Slayer - Kimetsu no Yaiba (2019)/Season 3/Demon Slayer - Kimetsu no Yaiba (2019) - S03E10.jpg`, and `media/TV/The Mandalorian (2019)/Season 1/The Mandalorian (2019) - S01E02.jpg`.
+
+# Step 13. Patting Yourself on the Back
+Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
