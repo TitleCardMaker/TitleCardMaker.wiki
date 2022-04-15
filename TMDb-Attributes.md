@@ -39,7 +39,7 @@ tmdb:
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
 | [API Key](#api-key) | `api_key` | A valid TMDb API Key | - | :heavy_check_mark: |
-| [Retry Count](#retry-count) | `retry_count` | A number | `3` | ❌ |
+| [Retry Count](#retry-count) | `retry_count` | A number | `5` | ❌ |
 | [Minimum Resolution](#minimum-resolution) | `minimum_resolution` | A resolution, specified as `WIDTHxHEIGHT` | `0x0` | ❌ |
 
 ## API Key
