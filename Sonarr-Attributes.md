@@ -27,4 +27,4 @@ Sonarr requires an API key to validate external requests. This can be accessed v
 ## Special Syncing
 Whether to sync specials (episodes from season 0) when getting new episodes from Sonarr. This is enabled by default.
 
-It is often difficult to find high quality images for special episodes, so these can be skipped altogether by enabling this setting. This can be [overwritten]() for each series.
+It is often difficult to find high quality images for special episodes, so these can be skipped altogether by enabling this setting. This can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#special-syncing) for each series.
