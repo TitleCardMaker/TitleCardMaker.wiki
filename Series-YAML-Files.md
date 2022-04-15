@@ -24,6 +24,7 @@ series:
     episode_text_format: "EPISODE {episode_number}"
     archive: false
     sonarr_sync: false
+    sync_specials: false
     tmdb_sync: true
     media_directory: /Media_2/TV Shows/Mr. Robot/
     font:
@@ -172,6 +173,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Episode Text Format](#episode-text-format) | `episode_text_format` | Python format string | This series' card type's `EPISODE_TEXT_FORMAT`<sup>1</sup> | ❌ |
 | [Archive Enable](#archive) | `archive` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
 | [Media Directory](#media) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
 | [Font](#font) | `font` | A font identifier, or font customization options | - | ❌ |
@@ -216,6 +218,11 @@ Whether to archive this series. Requires a [globally enabled](https://github.com
 Whether to sync this series with Sonarr. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) instance of Sonarr.
 
 Disabling this prevents new episodes being added automatically.
+
+### Special Syncing
+Whether to sync all specials from Sonarr to this series' datafile. This requires a [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and [locally](#sonarr-sync) instance of Sonarr, and overwrites the [global prefernce](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing).
+
+If disabled, you can still manually add specials to the datafile of this series, the Maker will just not add them for you.
 
 ### TMDb Sync
 Whether to sync this series with TMDb. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) instance of TMDb. 
