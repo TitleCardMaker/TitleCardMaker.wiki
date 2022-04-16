@@ -165,6 +165,8 @@ $ pipenv run python main.py --run
 
 This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
 
+> NOTE: If you get an error when executing `pipenv` commands, try prefacing the command with `python3 -m pipenv ...`
+
 # Step 8. Creating the Global Preferences File
 ## Starting Point
 Copy the below text and save it as `preferences.yml` in the TitleCardMaker folder.
@@ -327,6 +329,8 @@ $ pipenv run python main.py --run
 If you've enabled Sonarr, this will modify the datafiles we just created and add all the episode info from Sonarr. However, existing episode data is not overwritten in this process.
 
 The Maker will then systematically create title cards for each show we defined in [step 9](#step-9-creating-the-series-yaml-file). These will be located under `media/TV/Mr. Robot (2015)/Season 1/Mr. Robot (2015) - S01E02.jpg`, `media/Anime/Demon Slayer - Kimetsu no Yaiba (2019)/Season 3/Demon Slayer - Kimetsu no Yaiba (2019) - S03E10.jpg`, and `media/TV/The Mandalorian (2019)/Season 1/The Mandalorian (2019) - S01E02.jpg`.
+
+> NOTE: If you get an error when executing `pipenv` commands, try prefacing the command with `python3 -m pipenv ...`
 
 # Step 13. Patting Yourself on the Back
 Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
