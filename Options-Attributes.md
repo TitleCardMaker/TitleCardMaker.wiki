@@ -78,8 +78,11 @@ The format for naming title cards. The default value of `{full_name} - S{season:
 | `{season}` | The episode's season number | `4` | Can be zero-padded like so `{season:02}` |
 | `{episode}` | The episode's episode number | `1` | Can be zero-padded like so `{episode:02}` |
 | `{title}` | The episode's title<sup>1</sup> | `401 Unauthorized` | - |
+| `{abs_number}` | The episode's absolute episode number<sup>2</sup> | `33` | Can be zero-padded like so `{abs_number:02}` |
 
 > <sup>1</sup>The episode title is modified so that any _bad_ characters (like `:`, `/`, `\`, etc.) are removed/replaced.
+
+> <sup>2</sup>If an episode does _not_ have an absolute ordering, then `0` is used instead.
 
 ## Font Validation
 Whether to globally validate all characters for a font (both custom and generic) before creating a title card. This is enabled by default, but can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#validation) for each series.
