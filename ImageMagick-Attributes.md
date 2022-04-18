@@ -23,14 +23,14 @@ Container running ImageMagick; can be the container's name or ID. If ImageMagick
 If you want to (or need to, if required by your OS), any container with ImageMagick installed will work, I personally use the [dpokidov/imagemagick](https://hub.docker.com/r/dpokidov/imagemagick/) container created with this command:
 
 ```bash
-docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v "/mnt/user/":"/mnt/user/" 'dpokidov/imagemagick'
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v "/mnt/user/":"/mnt/user/" "dpokidov/imagemagick"
 ```
 
 You will need to mount the necessary volumes 1:1 for both the Maker _and_ your Media directories, in order for the Maker to work. For example, if you have installed the Maker at `/Documents/TitleCardMaker/`, and my Media is at `/Documents/Media/`, then I can mount using either of these commands:
 
 ```bash
-docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/:/Documents/
-docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/TitleCardMaker/:/Documents/TitleCardMaker/ -v /Documents/Media/:/Documents/Media/
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/:/Documents/ "dpokidov/imagemagick"
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/TitleCardMaker/:/Documents/TitleCardMaker/ -v /Documents/Media/:/Documents/Media/ "dpokidov/imagemagick"
 ```
 
 ### Getting a Container ID
