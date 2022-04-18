@@ -26,6 +26,7 @@ optional arguments:
                         File to write a list of missing assets to
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL}, --log {DEBUG,INFO,WARNING,ERROR,CRITICAL}
                         Level of logging verbosity to use
+  -nc, --no-color       Whether to omit color from all print messages
 ```
 
 ## `-p`, `--preference-file`
@@ -40,9 +41,12 @@ File to write all missing assets to after the Maker has finished executing. If u
 ## `-l`, `--log`
 Minimum log level to use when executing the Maker. If unspecified, the Maker uses log level `INFO`. This must be one of `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`.
 
+## `-nc`, `--no-color`
+Whether to disable color printing for messages output by the Maker. This should be enabled if your terminal / command prompt does not support color output, and the print outs have text like `[33;20m` before print statements. 
+
 ## Complete Example
 ```console
-$ pipenv run python3 main.py --run --preference-file preferences.yml --missing missing.yml --log INFO
+$ pipenv run python3 main.py --run --preference-file preferences.yml --missing missing.yml --log INFO --no-color
 ```
 
 # Running the Fixer
