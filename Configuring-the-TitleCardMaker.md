@@ -22,6 +22,7 @@ options:
     - ./tv.yml                                               # Create/edit this file
   card_type: standard
   filename_format: "{full_name} - S{season:02}E{episode:02}" # This format should match how your media is named
+  card_extension: jpg
   validate_fonts: true
   zero_pad_seasons: false
 
