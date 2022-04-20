@@ -11,6 +11,7 @@ options:
   - /series/anime.yml
   card_type: standard
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
+  card_extension: jpg
   validate_fonts: true
   zero_pad_seasons: false
 ```
@@ -22,6 +23,7 @@ options:
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ❌ |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
+| [Card Extension](#card-extension) | `card_extension` | One of `jpg`, `jpeg`, `png`, `tiff`, or `gif` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Zero Pad Season Folders](#zero-pad-season-folders) | `zero_pad_seasons` | Boolean (`true` or `false`) | `false` | ❌ |
 
@@ -83,6 +85,11 @@ The format for naming title cards. The default value of `{full_name} - S{season:
 > <sup>1</sup>The episode title is modified so that any _bad_ characters (like `:`, `/`, `\`, etc.) are removed/replaced.
 
 > <sup>2</sup>If an episode does _not_ have an absolute ordering, then `0` is used instead.
+
+## Card Extension
+The image extension to use for all cards created by the TitleCardMaker. I have never tested anything except `jpg`, `jpeg`, and `png`, but theoretically Plex can take any image format when loading these.
+
+There is no real reason, beyond minor performance differences and filesize, to select one extension over another.
 
 ## Font Validation
 Whether to globally validate all characters for a font (both custom and generic) before creating a title card. This is enabled by default, but can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#validation) for each series.
