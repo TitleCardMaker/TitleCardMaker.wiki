@@ -198,9 +198,9 @@ imagemagick:
 ## Plex Settings
 Adding your Plex configuration details allows the Maker to automatically refresh the metadata of a show after it's created title cards.
 
-If you are _not_ using Plex, delete the entire `plex` section.
+If you are _not_ using Plex, or do not want the Maker to automatically set the title cards within Plex, delete the entire `plex` section. If you still want Plex to pull in the cards the "manual way" (i.e. matching filenames), you will need to configure Plex to [use local assets](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#configuring-plex-to-use-local-assets)
 
-If you _are_ using Plex, you'll need to configure it to [use local assets](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#configuring-plex-to-use-local-assets). Afterwards, replace `YOUR_PLEX_URL` with the URL of your Plex server; and `YOUR_PLEX_TOKEN` with your Plex X-Token - the process to get this is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#finding-the-x-plex-token).
+If you _are_ using Plex, replace `YOUR_PLEX_URL` with the URL of your Plex server; and `YOUR_PLEX_TOKEN` with your Plex X-Token - the process to get this is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#finding-the-x-plex-token).
 
 ## Sonarr
 Adding your Sonarr configuration details allows the Maker to automatically get episode titles, and improves the accuracy and speed of the automated image gathering process.
