@@ -211,6 +211,8 @@ If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr
 
 <img src="https://i.ibb.co/fH5wtSK/Screen-Shot-2022-03-06-at-10-33-08-PM.jpg" width="800">
 
+> NOTE: The provided Sonarr URL should be the API v3 type of URL, so if you access Sonarr at `http://192.168.0.1:8989`, then you should provide `http://192.168.0.1:8989/api/v3/` as the URL
+
 ## TMDb
 Adding an API key for TMDb allows the Maker to automatically download source images for title cards, logos for [summaries](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options), and [translated episode titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation).
 
