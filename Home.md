@@ -267,7 +267,7 @@ series:
     year: 2019
     library: TV
     card_type: star wars
-    episode_text_format: Chapter {abs_number}
+    episode_text_format: "Chapter {abs_number}"
 ```
 
 Download the Mr. Robot font from [here](https://fontmeme.com/fonts/mr-robot-font/), and save it at `fonts/MR ROBOT.ttf`.
