@@ -124,6 +124,10 @@ Follow the ImageMagick installation and setup instructions listed [here](https:/
 ## Windows
 Download the Windows Binary Release from the [ImageMagick website](https://imagemagick.org/script/download.php#windows).
 
+During the installation, be sure to check the `Add application directory to your system path` and `Install legacy utilities (e.g. convert)` boxes (see below). The other options are, well, optional.
+
+<img src="https://user-images.githubusercontent.com/17693271/164367692-ebe28965-50bd-4db5-8e7b-259605119f37.png" width="400">
+
 ## Docker Container
 ImageMagick can also be installed in a Docker container. The installation of Docker is not covered here. The container I use is [dpokidov/imagemagick](https://hub.docker.com/r/dpokidov/imagemagick/). 
 
