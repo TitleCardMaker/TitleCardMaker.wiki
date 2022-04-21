@@ -8,6 +8,7 @@ In this example, there is an instance of Plex with (at least) one library called
 libraries:
   TV:
     path: /Media/TV Shows/
+    plex_name: TV Shows
     card_type: standard
 
 fonts:
@@ -62,15 +63,21 @@ This optional section of the series YAML file is used to define media libraries 
 | :---: | :---: | :---: | :---: | :---: |
 | [Library Name](#library-name) | `{library}` | Any string | - | ❌ |
 | [Library Path](#library-path) | `{library}`, `path` | Any valid directory | - | :heavy_check_mark: <sup>1</sup> |
+| [Plex Name](#plex-name) | `{library}`, `plex_name` | Any string | - | ❌ |
 | [Library Card Type](#library-card-type) | `{library}`, `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | - | ❌ |
 
 > <sup>1</sup> This attribute is required for all listed libraries
 
 ### Library Name
-This library name is used to map the `library` key within a given series to the media directory for the created cards. This name is also used to find series within the given library within Plex to refresh the metadata of. In the above example, the cards will be created within the `/Media/TV Shows/Mr. Robot (2015)/` directory, and the metadata of "Mr. Robot" within the Plex "TV" library will be refreshed if any new cards are created.
+This library name is used to map the `library` key within a given series to the media directory for the created cards. This name is also used to find series within the given library within Plex to add the title cards (unless [plex_name](#plex-name) is specified). In the above example, the cards will be created within the `/Media/TV Shows/Mr. Robot (2015)/` directory, and the metadata of "Mr. Robot" within the Plex "TV Shows" library will be refreshed if any new cards are created.
+
+> NOTE: Because YAML does not allow duplicate values - i.e. two libraries of the same name - if you are mapping multiple directories to the same Plex library, give them unique names, and then the same [plex_name](#plex-name).
 
 ### Library Path
 Required for each listed library, this path indicates the top-level media directory for cards created under this library. All series will be created below this card as the format `/{library}/{series name} ({year})/`.
+
+### Plex Name
+Optional name of the library within Plex a given series will be found in.
 
 ### Library Card Type
 The default [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) to use for all series under this library.
