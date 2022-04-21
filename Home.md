@@ -263,7 +263,7 @@ series:
       2: Mugen Train
       3: Entertainment District
 
- The Mandalorian:
+  The Mandalorian:
     year: 2019
     library: TV
     card_type: star wars
