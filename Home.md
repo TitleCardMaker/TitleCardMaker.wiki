@@ -274,7 +274,7 @@ series:
     episode_text_format: "Chapter {abs_number}"
 ```
 
-Download the Mr. Robot font from [here](https://fontmeme.com/fonts/mr-robot-font/), and save it at `fonts/MR ROBOT.ttf`.
+Create a folder called `fonts` in your TitleCardMaker installation directory, and then download the Mr. Robot font from [here](https://fontmeme.com/fonts/mr-robot-font/), and save it at `fonts/MR ROBOT.ttf`.
 
 ## Explanation
 For the example, we'll assume you have two Plex libraries called "TV" and "Anime", and that they live under the `Media` directory.
@@ -284,10 +284,10 @@ There is a lot of detail here. All aspects are explained in greater detail [here
 # Step 10. Creating Data Files
 Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). If you enable Sonarr, the Maker will automatically create and update these for you. 
 
-For this example, we'll be creating them manually to create the three cards shown at the beginning. 
+For this example, we'll be creating them manually to create the three cards shown at the beginning. Start by creating a folder called `source` underneath your TitleCardMaker installation directory.
 
 ## Mr. Robot
-Copy the below text and save it at `source/Mr. Robot (2015)/data.yml`:
+Create a folder underneath `source` called `Mr. Robot (2015)`. Within *that* folder, copy the below text and save it in a text file called `data.yml`:
 
 ```yaml
 data:
@@ -297,7 +297,7 @@ data:
 ```
 
 ## Demon Slayer - Kimetsu no Yaiba
-Copy the below text and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/data.yml`:
+Create a folder underneath `source` called `Demon Slayer - Kimetsu no Yaiba (2019)`. Within *that* folder, copy the below text and save it in a text file called `data.yml`:
 
 ```yaml
 data:
@@ -308,7 +308,7 @@ data:
 ```
 
 ## The Mandalorian
-Copy the below text and save it at `source/The Mandalorian (2019)/data.yml`:
+Create a folder underneath `source` called `The Mandalorian (2019)`. Within *that* folder, copy the below text and save it in a text file called `data.yml`:
 
 ```yaml
 data:
