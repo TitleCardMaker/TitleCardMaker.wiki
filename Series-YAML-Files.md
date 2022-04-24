@@ -8,7 +8,7 @@ In this example, there is an instance of Plex with (at least) one library called
 libraries:
   TV:
     path: /Media/TV Shows/
-    plex_name: TV Shows
+    plex_name: TV
     card_type: standard
 
 fonts:
