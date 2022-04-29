@@ -1,4 +1,4 @@
-# Running the TitleCardMaker
+# Background
 The Maker is invoked from `main.py` using Python. The most basic commands for this are:
 
 ```console
