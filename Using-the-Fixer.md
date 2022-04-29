@@ -71,28 +71,28 @@ The fixer can be used to "manually" create title cards. This section of the fixe
 Specify the card type of the title card to create. This must be a [valid card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types).
 
 ### `--title-card`
-Specify the input (source) image, and destination card filename. If either filename has spaces, it needs to be surrounded in quotes (`" "`). An example of this option:
+Specify the input (source) image, and destination card filename. Paths with spaces need to be surrounded in quotes (`" "`). An example of this option:
 
 ```console
 --title-card "in image.jpg" "out card.jpg"
 ```
 
 ### `--episode`
-The episode text to use for manual title card creation. If the episode text has spaces, it needs to be surrounded in quotes (`" "`). If unspecified, `EPISODE` is used. An example of this option:
+The episode text to use for manual title card creation. Episode text with spaces need to be surrounded in quotes (`" "`). If unspecified, `EPISODE` is used. An example of this option:
 
 ```console
 --episode "CHAPTER 1"
 ```
 
 ### `--season`
-The season text to use for manual title card creation. If the season text has spaces, it needs to be surrounded in quotes (`" "`). If unspecified, _no_ season text is used. An example of this option:
+The season text to use for manual title card creation. Season text with spaces need to be surrounded in quotes (`" "`). If unspecified, _no_ season text is used. An example of this option:
 
 ```console
 --season "SEASON 1"
 ```
 
 ### `--title`
-The title text to use for manual title card creation. If the title has spaces, it needs to be surrounded in quotes (`" "`); and if the title is multiple lines, these need to be specified with spaces. An example of this option:
+The title text to use for manual title card creation. Titles with spaces need to be surrounded in quotes (`" "`); and if the title is multiple lines, these need to be specified with spaces. An example of this option:
 
 ```console
 --title "Top Line:" "Bottom Line"
