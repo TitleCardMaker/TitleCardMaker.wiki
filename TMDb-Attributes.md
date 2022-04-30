@@ -61,8 +61,8 @@ In order to limit unnecessary API queries to TMDb caused by repeatedly asking fo
 If some query is blacklisted that shouldn't be, you have a few options:
 
 1. Increase the global retry count value
-2. Delete the blacklist file manually (under `modules/.objects/db_blacklist.pkl`)
-3. Use the [fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer) to delete the blacklist
+2. Delete the blacklist file manually (under `modules/.objects/db_blacklist.yml`)
+3. Use the [fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer#--delete-blacklist) to delete the blacklist
 
 > NOTE: Despite offering a reliable and useful service, TMDb is free to all users (even through the API). As such, please be mindful in not abusing this service, and of course [contribute to TMDb](https://www.themoviedb.org/bible) if possible.
 
