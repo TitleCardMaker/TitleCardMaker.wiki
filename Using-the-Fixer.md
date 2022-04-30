@@ -57,12 +57,15 @@ Sonarr:
 TheMovieDatabase:
   Fixes for how the Maker interacts with TheMovieDatabase
 
-  --tmdb-download-images API_KEY TITLE YEAR SEASON EPISODES DIRECTORY
+  --tmdb-download-images TITLE YEAR SEASON EPISODES DIRECTORY
                         Download the best title card source image for the given episode
   --delete-blacklist    Whether to delete the existing TMDb blacklist
   --add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL
                         Add title translations from TMDb to the given datafile
 ```
+
+## `--preference-file`, `-p`
+Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) to read for any related fix commands (notably ImageMagick).
 
 ## Manual Title Card Creation
 The fixer can be used to "manually" create title cards. This section of the fixer allows for the customization of these cards.
@@ -100,3 +103,103 @@ The title text to use for manual title card creation. Titles with spaces need to
 
 ### `--font`, `--font-file`
 The custom font file to use for manual title card creation. Paths with spaces need to be surrounded in quotes (`" "`). If unspecified, the generic font for the specified [card type](#--card-type) is used.
+
+### `--font-size`, `--size`
+The font size scalar to use for manual title card creation. This must be specified as `SCALE%` (i.e. `105%`). If unspecified, no scaling (`100%`) is used.
+
+### `--font-color`, `--color`
+The custom font color to use for manual title card creation. This must be a valid [imagemagick color](https://imagemagick.org/script/color.php). If unspecified, the default font color for the specified [card type](#--card-type) is used.
+
+### `--vertical-shift`, `--shift`
+How many pixels to vertically offset the title text for manual title card creation. A positive value moves the text up, negative down. If unspecified, a value of 0 is used.
+
+### `--interline-spacing`, `--spacing`
+How many pixels to offset the interline spacing between lines of title text for manual title card creation. A positive value adds spacing between lines, negative decreases spacing. If unspecified, a value of 0 is used.
+
+## Genre Cards
+Genre cards are images that can (currently) only be created by the fixer, and are intended as collection posters for either manual use or with Plex Meta Manager. An example of a genre card, as created by the fixer, and how they can be showcased in Plex are shown below:
+
+<img src="https://user-images.githubusercontent.com/17693271/166091004-c8cf6afe-7cdf-4ba2-b16d-8a1c13236df8.jpg" height="400"/> <img src="https://user-images.githubusercontent.com/17693271/166091075-ddc34b0d-e267-4359-99ad-b73f210f2bc8.jpg" height="400"/>
+
+### `--genre-card`
+Specify the input (source) image, and destination genre card filenames, as well as the genre text to use. This is specified as:
+
+```console
+$ --genre-card in_image.jpg GENRE_TEXT out_card.jpg
+```
+
+### `--genre-card-batch`
+Specify the directory of images to 'batch' create multiple genre cards at once. All image files (ending in `jpg`, `jpeg`, `png`, `tiff`, or `gif`) under the given directory are used. For each image, the filename is interpreted as the genre text.
+
+For example, with the given directory:
+
+```
+genre_cards
+├── Action.jpg
+├── Adventure.gif
+└── News.png
+```
+
+Using the following command:
+
+```console
+$ --genre-card-batch ./genre_cards/
+```
+
+Will create three genre cards with text `ACTION`, `ADVENTURE`, and `NEWS` as text. These cards have `-GenreCard` added to their filenames (i.e. `Action-GenreCard.jpg`).
+
+### `--font-size`, `--size`
+The font size scalar to use for genre text. This must be specified as `SCALE%` (i.e. `105%`). If unspecified, no scaling (`100%`) is used.
+
+## Sonarr Functionality
+### `--sonarr-list-ids`
+Prints an output of all ID's and associated series used by Sonarr. If this looks like nonsense, then you can safely ignore this.
+
+An example printout of this is:
+
+```console
+$ pipenv run python fixer.py --sonarr-list-ids
+2 : Attack on Titan                                                                                                     
+    Shingeki no Kyojin                                                                                                  
+    Shingeki no Kyojin S2                                                                                               
+    Shingeki no Kyojin Season 2                                                                                         
+    Shingeki no Kyojin S3                                                                                               
+    Shingeki no Kyojin Season 3                                                                                         
+    Attack on Titan S3                                                                                                  
+    Shingeki no Kyojin S4                                                                                               
+    Shingeki no Kyojin: The Final Season                                                                                
+    Attack on Titan - S4                                                                                                
+    Attack on Titan S2                                                                                                  
+    Attack on Titan: The Final Season                                                                                   
+    Shingeki no Kyojin (The Final Season Part 2)                                                                        
+    Ataque a los Titanes                                                                                                
+    L'attacco dei giganti                                   
+3 : Beastars                                                                                                            
+    Beastars 2                                                                                                          
+    Beastars S2
+...
+702 : Don't Trust the B---- in Apartment 23
+      Dont Trust the Bitch in Apartment 23
+703 : Ghosts (US)
+      Ghosts 2021
+      Ghosts (2021)
+...
+```
+
+## TMDb Functionality
+### `--tmdb-download-images`
+Download the source images for the given season of the given series into the specified directory. For example
+
+```console
+# pipenv run python fixer.py --tmdb-download-images "Breaking Bad" 2008 1 11 ./breaking_bad/
+```
+
+Would download images source images for Season 1 of Breaking Bad into `./breaking_bad/`; named like `s1e1.jpg`, `s1e2.jpg`, etc.
+
+### `--delete-blacklist`
+Delete the current blacklist used by the Maker. This can be useful if a set of requests was blacklisted a while ago, but you'd like to check if those requests would still fail - i.e. if there was no source image for some title cards, but perhaps they've since been uploaded.
+
+This is _rarely_ necessary for 99% of users. The specifics of blacklisting are detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count).
+
+### `--add-translation`
+Manually add the TMDb translations to the given datafile. This is identical to adding the given translation code/key to the series' YAML entry, as detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#title-translation-language).
