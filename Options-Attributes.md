@@ -94,7 +94,7 @@ There is no real reason, beyond minor performance differences and filesize, to s
 ## Font Validation
 Whether to globally validate all characters for a font (both custom and generic) before creating a title card. This is enabled by default, but can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#validation) for each series.
 
-This is described in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#font-validation)
+This is described in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#font-validation).
 
 ## Zero Pad Season Folders
 Whether to zero-pad the season folders when creating title cards. This is disabled by default. 
