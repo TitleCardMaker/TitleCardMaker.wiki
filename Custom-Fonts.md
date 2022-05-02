@@ -1,6 +1,26 @@
 # Background
 A custom font can be specified for any series in the [series YAML file](#https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files/). These customization options are not necessarily applied by all [card types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) - i.e. Star Wars cards don't permit customizing the font at all.
 
+# Example
+It is _very unlikely_ that a given font will require all customization options, but an example specification of all options is below:
+
+```yaml
+series:
+  Breaking Bad:
+    year: 2008
+    font:
+      validate: true
+      color: "#ABCD00"
+      size: 110%
+      file: ./fonts/BreakingBad.ttf
+      case: lower
+      replacements:
+        á: a
+        é: e
+      vertical_shift: -10
+      interline_spacing: 25
+```
+
 # Attributes
 Below is a table of all the current options/attributes that can be set for a specific font.
 
