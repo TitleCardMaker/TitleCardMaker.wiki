@@ -94,11 +94,7 @@ There is no real reason, beyond minor performance differences and filesize, to s
 ## Font Validation
 Whether to globally validate all characters for a font (both custom and generic) before creating a title card. This is enabled by default, but can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#validation) for each series.
 
-Font validation uses the [fonttools](https://github.com/fonttools/fonttools/) library to check whether all characters of each _episode title_ are contained before attempting to create the Title Card. If enabled, then any title card whose episode title has any missing characters is skipped. If disabled, invalid characters are replaced my ImageMagick with a ` ` (space).
-
-All invalid characters for a given title card are [logged](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-l---log) under the `log` level, with the idea that any invalid characters are given a suitable [font replacement](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#font-replacements). For example, if a given font does not have the `ü` character, then a replacement of `ü` -> `u` might be applied.
-
-> NOTE: Only episode titles are validated, so if you use some really wacky characters in you custom season titles or episode format text, then it's possible the Maker will create cards despite these characters being missing
+This is described in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#font-validation)
 
 ## Zero Pad Season Folders
 Whether to zero-pad the season folders when creating title cards. This is disabled by default. 
