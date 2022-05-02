@@ -104,7 +104,7 @@ series:
 
 Any combination of font customization _may_ be given, but depending on the series' card type, not all customization will necessarily by utilized. For example, if the series card type is `star wars` no custom font characteristics will be utilized.
 
-For specific customization options, see [here]()
+For specific customization options, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#font-validation).
 
 ## Series
 Each series listed under the `series` key defines a new set of title cards to create, and has the below sub-attributes:
@@ -178,7 +178,7 @@ Disabling this prevents the Maker from automatically downloading source images.
 Optional attribute to override the [media directory](#library-path) for a given series. Can be specified if your library series aren't formatted as `title (year)`.
 
 ### Font
-Custom font to use for this series. This can be a font identifier present under [fonts](#fonts), or it can be any font options (all detailed under [here](#fonts)).
+Custom font to use for this series. This can be a font identifier present under [fonts](#fonts), or it can be any font options (all detailed [here](#https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)).
 
 For example, the two following YAML sections are both valid and specify the exact same font characteristics:
 
