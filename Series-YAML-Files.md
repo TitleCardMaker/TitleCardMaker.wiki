@@ -210,6 +210,8 @@ Whether to hide season titles in cards created for this series. Not all card typ
 ### Season Titles
 This attributes allows the specification of arbitrary season titles, specification is `{number}: {title}`, with `0` being utilized for all specials. These titles will be ignored if season hiding is enabled, and not all card types _necessarily_ utilize custom season titles.
 
+It is __not__ necessary to specify "default titles" for a series, i.e. `1: Season 1`, `2: Season 2`, etc.. If unspecified, the Maker utilizes these automatically.
+
 > Both season titles _and_ episode ranges cannot be specified for a given series.
 
 ### Title Translation
