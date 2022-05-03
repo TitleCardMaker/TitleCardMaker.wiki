@@ -48,6 +48,7 @@ Genre Cards:
 
   --genre-card SOURCE GENRE DESTINATION
                         Create a genre card with the given text
+  --borderless          Make the specified Genre Card transparent
   --genre-card-batch SOURCE_DIRECTORY
                         Create all genre cards for images in the given directory based on their file names
 
@@ -127,6 +128,13 @@ Specify the input (source) image, and destination genre card filenames, as well 
 ```console
 $ --genre-card in_image.jpg GENRE_TEXT out_card.jpg
 ```
+
+### `--borderless`
+Make the created Genre Card borderless. This removes the white border, and allows for transparent genre cards such as:
+
+<img src="https://user-images.githubusercontent.com/17693271/166403655-224271cf-af65-41b5-9190-fd50fd347e3d.png" height="400"/>
+
+> NOTE: If omitted, and a transparent image is provided, a transparent image will NOT be created. A white background is used instead.
 
 ### `--genre-card-batch`
 Specify the directory of images to 'batch' create multiple genre cards at once. All image files (ending in `jpg`, `jpeg`, `png`, `tiff`, or `gif`) under the given directory are used. For each image, the filename is interpreted as the genre text.
