@@ -2,7 +2,7 @@
 These YAML files are used to indicate to the Maker which series (interchangeably referred to as shows) to create title cards for. They describe card characteristics (type, fonts, season titles, etc.), as well as details of whether that show should sync to individual interfaces.
 
 # Complete Example
-In this example, there is an instance of Plex with (at least) one library called `TV` located under the `/mnt/user/Media/TV Shows/` directory. The Maker will automatically create cards for the "Mr. Robot" series.
+In this example, there is an instance of Plex with (at least) one library called `TV` located under the `/Media/TV Shows/` directory. The Maker will automatically create cards for the "Mr. Robot" series.
 
 ```yaml
 libraries:
