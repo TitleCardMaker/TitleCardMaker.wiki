@@ -74,7 +74,7 @@ This library name is used to map the `library` key within a given series to the 
 > NOTE: Because YAML does not allow duplicate values - i.e. two libraries of the same name - if you are mapping multiple directories to the same Plex library, give them unique names, and then the same [plex_name](#plex-name).
 
 ### Library Path
-Required for each listed library, this path indicates the top-level media directory for cards created under this library. All series will be created below this card as the format `/{library}/{series name} ({year})/`.
+Required for each listed library, this path indicates the top-level media directory for cards created under this library. All series will be created below this card as the format `/{library}/{series name} ({year})/`, unless overwritten with the [media directory option](#media) for a specific series.
 
 ### Plex Name
 Optional name of the library within Plex a given series will be found in.
