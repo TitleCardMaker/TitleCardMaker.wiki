@@ -10,6 +10,7 @@
   * [ImageMagick](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes)
 * [Series YAML Files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files)
   * [Templates](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates)
+  * [Custom Fonts](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)
 * [Data Files](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files)
 * [Custom Card Types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types)
   * [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard)
