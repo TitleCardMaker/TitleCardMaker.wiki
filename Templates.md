@@ -40,7 +40,7 @@ This uses the template under the name `typical-card`, and passes into the templa
 If a template has _any_ variables, then those _must_ be provided by the series applying that template. If any variables are omitted, then the series will be skipped by the Maker.
 
 ## Advanced Variable Specification
-Technically the Maker can replace a variable _anywhere_ in the text of a template definition. This means you can get very fancy (such as combining variables in a template), but is not widely useful. For example, take the following example:
+Technically the Maker can replace a variable _anywhere_ in the text of a template definition. This means you can get very fancy (such as combining variables in a template), but is not widely useful. For example, take the following:
 
 ```yaml
 templates:
