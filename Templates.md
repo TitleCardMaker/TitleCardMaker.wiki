@@ -1,6 +1,80 @@
 # Background
 The idea of templates is borrowed from Plex Meta Manager, and is designed to define a common structure of YAML that can be easily repeated across multiple series. Any number of templates can be specified within a series YAML file, templates are *not* shared across files, and currently optional data is *not* supported.
 
+# Specification
+There are two ways to specify what template to use for a series, the "name only" method, and the "normal" method. 
+
+## Name-Only
+If the template being used does not have any [variables](#variables), then you can just specify the name of the template, like so:
+
+```yaml
+template: TEMPLATE_NAME
+```
+
+This is _identical_ to specifying `template: {name: TEMPLATE_NAME}
+
+## Normal
+If the template being used has variables, then you must specify the template as a "dictionary", like so:
+
+```yaml
+template: {name: TEMPLATE_NAME, ... }
+```
+
+# Variables
+Templates support variable data, so that series-specific data can be passed _into_ a template without creating a new template for each use-case. These variables must be entered into the template as `<<key>>`, and then the value is provided under that key. For example, take the following template specification and use:
+
+```yaml
+templates:
+  typical-card:
+    year: <<year>>
+    library: <<library_name>>
+    card_type: standard
+
+series:
+  Breaking Bad:
+    template: {name: typical-card, year: 2008, library_name: TV}
+```
+
+This uses the template under the name `typical-card`, and passes into the template variables `<<year>>` and `<<library_name>>` the values `2008` and `TV` respectively. Note that not all parts of a template need variables (in fact none of them do), such as the value of `card_type` being fixed at `standard`.
+
+If a template has _any_ variables, then those _must_ be provided by the series applying that template. If any variables are omitted, then the series will be skipped by the Maker.
+
+## Advanced Variable Specification
+Technically the Maker can replace a variable _anywhere_ in the text of a template definition. This means you can get very fancy (such as combining variables in a template), but is not widely useful. For example, take the following example:
+
+```yaml
+templates:
+  tvdb-folder-naming:
+    year: <<year>>
+    library: TV
+    media_directory: ./media/<<series_name>> (<<year>>) [<<tvdb_id>>]/
+
+series:
+  Breaking Bad:
+    year: 2008
+    template: {name: tvdb-folder-naming, year: 2008, series_name: Breaking Bad, tvdb_id: 81189}
+```
+
+This would effectively create assign the media directory of Breaking Bad to `./media/Breaking Bad (2008) [81189]/`.
+
+# Overwriting a Template
+All template values are viewed as "lower priority" than those within the series specification itself. This means that anything within a template _can_ be overwritten by re-specifying that value. Take the following example:
+
+```yaml
+templates:
+  standard-tv:
+    year: <<year>>
+    library: TV
+    tmdb_sync: false
+
+series:
+  Breaking Bad:
+    template: {name: standard-tv, year: 2008}
+    tmdb_sync: true
+```
+
+Although the template that has a fixed value of `tmdb_sync` that is `false`, by repeating that value within the series itself, a value of `true` can be used instead.
+
 # Example
 The following two examples are identical, and are designed to showcase the benefits of using templates when "repeating" a lot of structure.
 
