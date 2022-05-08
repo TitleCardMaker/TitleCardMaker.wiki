@@ -37,6 +37,7 @@ archive:
 plex:
   url: http://192.168.0.1:32400/         # Your local plex IP address here
   token: pzdygxzJJdszc-t_Pw_zfZ          # Your Plex token here
+  unwatched: blur
 
 sonarr:
   url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address here
