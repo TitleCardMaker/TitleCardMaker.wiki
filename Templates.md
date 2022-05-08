@@ -55,7 +55,7 @@ series:
     template: {name: tvdb-folder-naming, year: 2008, series_name: Breaking Bad, tvdb_id: 81189}
 ```
 
-This would effectively create assign the media directory of Breaking Bad to `./media/Breaking Bad (2008) [81189]/`.
+This would effectively assign the media directory of Breaking Bad to `./media/Breaking Bad (2008) [81189]/`.
 
 # Overwriting a Template
 All template values are viewed as "lower priority" than those within the series specification itself. This means that anything within a template _can_ be overwritten by re-specifying that value. Take the following example:
