@@ -1,5 +1,5 @@
 # Background
-The idea of templates is borrowed from Plex Meta Manager, and is designed to define a common structure of YAML that can be easily repeated across multiple series. Any number of templates can be specified within a series YAML file, templates are *not* shared across files, and currently optional data is *not* supported.
+The idea of templates is borrowed (stolen?) from Plex Meta Manager, and is designed to define a common structure of YAML that can be easily repeated across multiple series. Any number of templates can be specified within a series YAML file, templates are *not* shared across files, and currently optional data is *not* supported.
 
 # Specification
 There are two ways to specify what template to use for a series, the "name only" method, and the "normal" method. 
