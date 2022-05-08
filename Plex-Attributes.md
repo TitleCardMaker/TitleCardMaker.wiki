@@ -14,7 +14,7 @@ plex:
 | :---: | :---: | :---: | :---: | :---: |
 | [Plex URL](#plex-url) | `url` | A valid Plex URL | - | :heavy_check_mark: |
 | [Plex Token](#plex-token) | `token` | An X-Plex-Token | `N/A` | ❌<sup>1</sup> |
-| [Unwatched Action](#unwatched-action) | `unwatched` | One of `ignore`, `art`, `art_all`, `blur`, `blur_all` | `ignore` | ❌ |
+| [Unwatched Action](#unwatched-action) | `unwatched` | Either `ignore`, `art`, `art_all`, `blur`, or `blur_all` | `ignore` | ❌ |
 
 > <sup>1</sup> A Plex token is only not required if the device running the Maker is a _trusted device_.
 
