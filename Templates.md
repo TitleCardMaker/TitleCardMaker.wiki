@@ -11,7 +11,7 @@ If the template being used does not have any [variables](#variables), then you c
 template: TEMPLATE_NAME
 ```
 
-This is _identical_ to specifying `template: {name: TEMPLATE_NAME}
+This is _identical_ to specifying `template: {name: TEMPLATE_NAME}` (see below).
 
 ## Normal
 If the template being used has variables, then you must specify the template as a "dictionary", like so:
