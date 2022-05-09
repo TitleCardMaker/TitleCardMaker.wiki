@@ -163,7 +163,7 @@ The font size scalar to use for genre text. This must be specified as `SCALE%` (
 
 ## Sonarr Functionality
 ### `--sonarr-list-ids`
-Prints an output of all ID's and associated series used by Sonarr. If this looks like nonsense, then you can safely ignore this.
+Prints an output of all ID's and associated series used by [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes). If this looks like nonsense, then you can safely ignore this.
 
 An example printout of this is:
 
@@ -196,9 +196,38 @@ $ pipenv run python fixer.py --sonarr-list-ids
 ...
 ```
 
+### `--read-all-series`
+Read all series from [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and generate a _very_ basic [series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) that contains each entry. For example:
+
+```console
+# pipenv run python fixer.py --read-all-series output_file.yml
+```
+
+Will write to `output_file.yml` in the local directory a file that looks like: 
+
+```yaml
+libraries:
+  Anime:
+    path: /volume1/Media/Anime
+  TV Shows:
+    path: /volume1/Media/TV Shows
+series:
+  30 Rock:
+    library: TV Shows
+    media_directory: /volume1/Media/TV Shows/30 Rock (2006)
+    year: 2006
+  '86: Eighty Six':
+    library: Anime
+    media_directory: /volume1/Media/Anime/86 - Eighty Six (2021)
+    year: 2021
+  # etc..
+```
+
+It is _highly_ recommended that you edit this file before using it in the Maker, as the specified filepaths and library names are likely incorrect.
+
 ## TMDb Functionality
 ### `--tmdb-download-images`
-Download the source images for the given season of the given series into the specified directory. For example
+Download the source images for the given season of the given series into the specified directory. For example:
 
 ```console
 # pipenv run python fixer.py --tmdb-download-images "Breaking Bad" 2008 1 11 ./breaking_bad/
