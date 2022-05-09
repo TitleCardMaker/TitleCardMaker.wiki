@@ -185,7 +185,7 @@ A complete summary of the available options is located [here](https://github.com
 Optional attribute to override the [media directory](#library-path) for a given series. Can be specified if your library series aren't formatted as `title (year)`.
 
 ### Font
-Custom font to use for this series. This can be a font identifier present under [fonts](#fonts), or it can be any font options (all detailed [here](#https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)).
+Custom font to use for this series. This can be a font identifier present under [fonts](#fonts), or it can be any font options (all detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)).
 
 For example, the two following YAML sections are both valid and specify the exact same font characteristics:
 
