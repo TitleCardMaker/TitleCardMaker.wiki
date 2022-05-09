@@ -4,6 +4,8 @@ These YAML files are used to indicate to the Maker which series (interchangeably
 # Complete Example
 In this example, there is an instance of Plex with (at least) one library called `TV` located under the `/Media/TV Shows/` directory. The Maker will automatically create cards for the "Mr. Robot" series.
 
+> NOTE: This example lists _every_ possible customization of a series, and because of that is very messy and not indicative of a realistic use-case of the Maker. It is more intended to showcase the possibilities/format of each option.
+
 ```yaml
 libraries:
   TV:
