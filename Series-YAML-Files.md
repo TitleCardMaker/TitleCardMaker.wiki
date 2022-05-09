@@ -27,6 +27,7 @@ series:
     sonarr_sync: false
     sync_specials: false
     tmdb_sync: true
+    unwatched: blur
     media_directory: /Media_2/TV Shows/Mr. Robot/
     font:
       validate: false
@@ -120,6 +121,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
+| [Unwatched Action](#unwatched-action) | `unwatched` | Either `ignore`, `art`, `art_all`, `blur`, or `blur_all` | Global [unwatched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action) | ❌ |
 | [Media Directory](#media) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
 | [Font](#font) | `font` | A font identifier, or font customization options | - | ❌ |
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
@@ -173,6 +175,11 @@ If disabled, you can still manually add specials to the datafile of this series,
 Whether to sync this series with TMDb. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) instance of TMDb. 
 
 Disabling this prevents the Maker from automatically downloading source images.
+
+### Unwatched Action
+How to modify the cards created for unwatched episodes of this series. Whether to create all cards as-is, blur the source image, or use generic series backdrop art. The default behavior is to use the global [unwatched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action) set in the preferences file.
+
+A complete summary of the available options is located [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action).
 
 ### Media
 Optional attribute to override the [media directory](#library-path) for a given series. Can be specified if your library series aren't formatted as `title (year)`.
