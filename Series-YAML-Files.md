@@ -91,6 +91,8 @@ This library name is used to map the `library` key within a given series to the 
 ### Library Path
 Required for each listed library, this path indicates the top-level media directory for cards created under this library. All series will be created below this card as the format `/{library}/{series name} ({year})/`, unless overwritten with the [media directory option](#media) for a specific series.
 
+> NOTE: It is __not__ required that this path corresponds to the actual location of the media for this series, or for this library.
+
 ### Plex Name
 Optional name of the library within Plex a given series will be found in.
 
@@ -136,7 +138,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
 | [Unwatched Action](#unwatched-action) | `unwatched` | Either `ignore`, `art`, `art_all`, `blur`, or `blur_all` | Global [unwatched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action) | ❌ |
-| [Media Directory](#media) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
+| [Media Directory](#media-directory) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
 | [Font](#font) | `font` | A font identifier, or font customization options | - | ❌ |
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Season Titles](#season-titles) | `season`, `{integer}` | A mapping of season numbers to text | Default season titles<sup>2</sup> | ❌ |
@@ -195,8 +197,10 @@ How to modify the cards created for unwatched episodes of this series. Whether t
 
 A complete summary of the available options is located [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action).
 
-### Media
+### Media Directory
 Optional attribute to override the [media directory](#library-path) for a given series. Can be specified if your library series aren't formatted as `title (year)`.
+
+> NOTE: It is __not__ required that this path corresponds to the actual location of the media for this series, or for this library.
 
 ### Font
 Custom font to use for this series. This can be a font identifier present under [fonts](#fonts), or it can be any font options (all detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)).
