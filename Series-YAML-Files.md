@@ -105,7 +105,7 @@ series:
 
 Any combination of font customization _may_ be given, but depending on the series' card type, not all customization will necessarily by utilized. For example, if the series card type is `star wars` no custom font characteristics will be utilized.
 
-For specific customization options, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#font-validation).
+For specific customization options, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts).
 
 ## Series
 Each series listed under the `series` key defines a new set of title cards to create, and has the below sub-attributes:
@@ -219,7 +219,7 @@ This attributes allows the specification of arbitrary season titles, specificati
 
 It is __not__ necessary to specify "default titles" for a series, i.e. `1: Season 1`, `2: Season 2`, etc.. If unspecified, the Maker utilizes these automatically.
 
-> Both season titles _and_ episode ranges cannot be specified for a given series.
+> NOTE: Both season titles _and_ [episode ranges](#episode-ranges) cannot be specified for a given series.
 
 ### Title Translation
 The Maker supports adding translated episode titles under an arbitrary key within the series' datafile. This is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation), and is utilized by the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) class to add kanji to a card.
