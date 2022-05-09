@@ -101,14 +101,14 @@ Follow [these instructions](https://git-scm.com/download/mac), I personally reco
 Pip is the Python _package_ manager, and is used to install the Python dependencies for the Maker. Execute the following command to upgrade pip:
 
 ```console
-$ python3 -m pip install --upgrade pip
+# python3 -m pip install --upgrade pip
 ```
 
 # Step 4. Installing Pipenv
 Pipenv is used to create virtual environments which are used to keep Maker packages separate from the rest of your filesystem. To install this, execute the following command:
 
 ```console
-$ pip3 install pipenv
+# pip3 install pipenv
 ```
 # Step 5. Installing ImageMagick
 The below sections describe installing ImageMagick _globally_ on the host machine. An alternative to each of these is [using docker](#docker-container).
@@ -117,7 +117,7 @@ The below sections describe installing ImageMagick _globally_ on the host machin
 Depending on your Linux distro, you might be able to use whatever package manager comes installed. Some of the common installations are detailed [here](https://www.xmodulo.com/install-imagemagick-linux.html). For example, on Debian, and Ubuntu, the following command works:
 
 ```console
-$ sudo apt-get install imagemagick
+# sudo apt-get install imagemagick
 ```
 
 ## MacOS
@@ -149,9 +149,9 @@ The specific directories shown above might not be (and probably aren't) applicab
 In your command interface (Terminal or Powershell), change directories into wherever you want to install the TitleCardMaker with `cd` (I show installing at `~/Documents/` in this example), and then execute the following commands:
 
 ```bash
-$ cd ~/Documents
-$ git clone https://github.com/CollinHeist/TitleCardMaker/
-$ cd TitleCardMaker
+# cd ~/Documents
+# git clone https://github.com/CollinHeist/TitleCardMaker/
+# cd TitleCardMaker
 ```
 
 This will create a folder `TitleCardMaker` folder within the current directory. The following steps assume you remain in the directory in which TitleCardMaker was installed.
@@ -160,13 +160,13 @@ This will create a folder `TitleCardMaker` folder within the current directory. 
 To create a virtual environment and install all of the Maker's required packages, execute the following command:
 
 ```console
-$ pipenv install
+# pipenv install
 ```
 
 At this point, we can verify the required packages have been installed by executing the following command:
 
 ```console
-$ pipenv run python main.py --run
+# pipenv run python main.py --run
 ```
 
 This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
@@ -331,7 +331,7 @@ If you've enabled TMDb, then the Maker will (attempt to) download the images for
 With all the required files created, the only thing left is to run the Maker! Execute the following command:
 
 ```console
-$ pipenv run python main.py --run
+# pipenv run python main.py --run
 ```
 
 If you've enabled Sonarr, this will modify the datafiles we just created and add all the episode info from Sonarr. However, existing episode data is not overwritten in this process.
