@@ -53,14 +53,16 @@ Genre Cards:
                         Create all genre cards for images in the given directory based on their file names
 
 Sonarr:
-  --sonarr-list-ids     Whether to list all the ID's for all shows within Sonarr
+  --read-all-series FILE
+                        Create a generic series YAML file for all the series in Sonarr
+  --sonarr-list-ids     List all the ID's for all shows within Sonarr
 
 TheMovieDatabase:
   Fixes for how the Maker interacts with TheMovieDatabase
 
   --tmdb-download-images TITLE YEAR SEASON EPISODES DIRECTORY
                         Download the best title card source image for the given episode
-  --delete-blacklist    Whether to delete the existing TMDb blacklist
+  --delete-blacklist    Delete the existing TMDb blacklist
   --add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL
                         Add title translations from TMDb to the given datafile
 ```
