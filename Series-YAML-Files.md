@@ -16,17 +16,21 @@ fonts:
     color: black
     size: 110%
 
+templates:
+  no-sync:
+    archive: <<archive>>
+    sonarr_sync: false
+    tmdb_sync: false
+    sync_specials: false
+
 series:
   Mr Robot:
     year: 2015
     name: Mr. Robot
     library: TV
     card_type: standard
+    template: {name: no-sync, archive: false}
     episode_text_format: "EPISODE {episode_number}"
-    archive: false
-    sonarr_sync: false
-    sync_specials: false
-    tmdb_sync: true
     unwatched: blur
     media_directory: /Media_2/TV Shows/Mr. Robot/
     font:
@@ -57,6 +61,14 @@ series:
 ```
 
 # Attributes
+There are four major sections within a series YAML file. They are:
+- [Libraries](#libraries) - which defines _where_ to physically put title cards, and under which libraries within Plex those series can be found to load title cards into
+- [Fonts](#fonts) - which defines any custom fonts to be repeatedly used by series
+- [Templates](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) - which defines common "structures" of options to simplify the process of specifying series
+- [Series](#series) - which defines the actual series/TV Shows to make title cards for
+
+All of these sections are _technically_ optional for a series YAML file; however, defining a file with no [series](#series) would effectively render that file meaningless as no cards will be created (this is the TitleCard _Maker_ after-all).
+
 ## Libraries
 This optional section of the series YAML file is used to define media libraries where title cards should be created and stored. This section can be entirely omitted if cards are only going to be archived, and can contain any number of libraries.
 
