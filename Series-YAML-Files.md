@@ -122,7 +122,7 @@ Any combination of font customization _may_ be given, but depending on the serie
 For specific customization options, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts).
 
 ## Series
-Each series listed under the `series` key defines a new set of title cards to create, and has the below sub-attributes:
+Each series listed under the `series` key defines a new set of title cards to create. For series titles with colons (`:`), be sure to surround the name in quotes. Every series has the possible configurable attributes:
 
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
