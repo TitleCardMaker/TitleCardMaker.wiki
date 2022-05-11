@@ -41,6 +41,56 @@ File to write all missing assets to after the Maker has finished executing. If u
 ## `-l`, `--log`
 Minimum log level to use when executing the Maker. If unspecified, the Maker uses log level `INFO`. This must be one of `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`.
 
+### DEBUG
+The most verbose level of logging, this level is primarily intended to keep track of the major actions taken by the Maker. Examples of messages at this level are:
+
+- [Generic translation](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#generic-translations) detected for an episode title
+- Episode cannot be found on TMDb
+- TMDb has no images for a given episode
+- No images on TMDb meet the specified [minimum resolution](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#minimum-resolution)
+- Success or failure to create a title card or ShowSummary
+  - Failure logs all the ImageMagick commands for the card, to aid in debugging
+- Episode title that is too long and might be poorly formatted for a given card type
+- Card has been deleted to update it's [unwatched status](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action)
+
+### INFO
+This level gives feedback on what the Maker is doing. Examples of messages at this level are:
+
+- New episodes being added to datafiles from Sonarr
+- Recommendation to add a TVDb episode ID to a given TMDb episode (this improves matching of the Maker)
+- Skipping ShowSummary creation because there are [not enough episodes](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-minimum-episodes)
+- [Title translation](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation) added to a datafile
+
+### WARNING
+This level logs potentially problematic behavior, and can be useful in identifying potential user errors. Examples of messages at this level are:
+
+- Characters missing from a font (if [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#font-validation) is enabled)
+- Source file missing for [genre cards](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer#genre-cards)
+- Missing data for [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates#variables)
+- Series cannot be found within Sonarr
+- Season titles specified via [episode range](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-ranges), but episode has no absolute numbering or doesn't fall into a specified range
+- [Episode text formatting](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format) specifies an absolute number, but episode does not have an absolute number
+- No [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files) specified - i.e. no cards to make!
+- Series cannot be found within the given library within Plex
+
+### ERROR
+This level logs all non-critical errors - i.e. errors that something went wrong, but the Maker is able to continue. Examples of messages at this level are:
+
+- Poorly formatted datafiles
+- Invalid series specification within a series YAML file
+- Series not found on TMDb
+- Invalid series within series YAML file
+- Specified library cannot be found within Plex
+- Cannot load card for Episode within Plex
+
+### CRITICAL
+This level logs all critical errors - i.e. those that prevent the Maker from operating at all, and will lead to immediately exit. Examples of messages at this level are:
+
+- Some error in the [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker)
+- Cannot identify ImageMagick installation
+- Poorly formatted YAML files that are "unreadable"
+- Sonarr cannot be queried (likely an invalid URL or API key)
+
 ## `-nc`, `--no-color`
 Whether to disable color printing for messages output by the Maker. This should be enabled if your terminal / command prompt does not support color output, and the print outs have text like `[33;20m` before print statements. 
 
