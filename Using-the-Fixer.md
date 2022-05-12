@@ -213,6 +213,8 @@ $ pipenv run python fixer.py --sonarr-list-ids
 ...
 ```
 
+> NOTE: Notice how some series ID's (all in this example) have more than one listed name. This is because Sonarr stores a main _title_, as well as a series of _alternate titles_ for identifying a given series. These all share the same ID.
+
 ### `--read-all-series`
 Read all series from [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and generate a _very_ basic [series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) that contains each entry. For example:
 
