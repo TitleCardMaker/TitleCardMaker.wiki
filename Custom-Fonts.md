@@ -19,6 +19,8 @@ series:
         é: e
       vertical_shift: -10
       interline_spacing: 25
+      kerning: 90%
+      stroke_width: 70%
 ```
 
 # Attributes
@@ -28,12 +30,14 @@ Below is a table of all the current options/attributes that can be set for a spe
 | :---: | :---: | :---: | :---: | :---: |
 | [Font Validation](#validation) | `validate` | Boolean (`true` or `false`) | Top-level [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation) | ❌ |
 | [Font Color](#color) | `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
-| [Font Size](#size) | `size` | A font scalar, formatted as `value%` | `100%` | ❌ |
+| [Font Size](#size) | `size` | Any positive number, formatted as `value%` | `100%` | ❌ |
 | [Font File](#file) | `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
 | [Font Case](#case) | `case` | Either `source`, `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
 | [Font Replacements](#character-replacements) | `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
 | [Font Vertical Shift](#vertical-shift) | `vertical_shift` | Title text vertical offset | 0 | ❌ |
 | [Font Interline Spacing](#interline-spacing) | `interline_spacing` | Title text interline spacing offset | 0 | ❌ |
+| [Font Kerning](#kerning) | `kerning` | Any number, formatted as `value%` | `100%` | ❌ |
+| [Font Stroke Width](#stroke-width) | `stroke_width` | Any number, formatted as `value%` | `100%` | ❌ |
 
 ## Validation
 Whether to validate that this font has all the necessary characters to create a title card for this series. This is described in detail [below](#font-validation).
@@ -87,6 +91,20 @@ This shouldn't be necessary if using a card's default font. However, some fonts 
 ![out](https://user-images.githubusercontent.com/17693271/159151608-45934f12-fb17-4984-8ce3-7864f360299f.jpg)
 
 Because this font has text that extends beyond it's bounding box, multi-line title text can overlap both itself and the card itself.
+
+## Kerning
+How much to scale the kerning (see example of kerning below) for letters of title text. A value greater than `100%` will _decrease_ the spacing between letters, while a value less than `100%` will increase it. If the font you're specifying has very wonky spacing (or you just want to have some fun), a negative value can be specified to further adjust the kerning.
+
+Below is a visual example of kerning:
+
+<img src="https://blog.typekit.com/wp-content/uploads/2014/02/kerning.png" width="350"/>
+
+## Stroke Width
+How much to scale the stroke width (see example of what stroke refers to) for title text. In order to allow for title text to appear legible even on nearly white source images, all currently implemented card types implement a black stroke effect. However, some thin custom fonts can appear distorted if the default stroke width is used. A value greater than `100%` will _increase_ the stroke width, while a value less than `100%` will decrease it.
+
+Below is an example of the range/effect of adjusting the stroke width:
+
+<img src="https://i.stack.imgur.com/tPCgt.png" width="350"/>
 
 # Font Validation
 The Maker utilizes the [fonttools](https://github.com/fonttools/fonttools/) library to check whether all characters of each _episode title_ are contained before attempting to create the Title Card. If enabled, then any title card whose episode title has any missing characters is skipped. If disabled, invalid characters are replaced my ImageMagick with a ` ` (space). This can be enabled [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation), or for each [series](#font-validation).
