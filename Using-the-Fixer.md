@@ -5,7 +5,7 @@ The "fixer" (shorthand for the `fixer.py` file) is a command-line tool for doing
 This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
-# pipenv run # python3 fixer.py --help
+# pipenv run python3 fixer.py --help
 usage: fixer.py [-h] [-p PREFERENCE_FILE] [--card-type TYPE] [--title-card SOURCE DESTINATION]
                 [--episode EPISODE_TEXT] [--season SEASON_TEXT] [--title TITLE_LINE [TITLE_LINE ...]]
                 [--font FONT_FILE] [--font-size SCALE%] [--font-color #HEX] [--vertical-shift PIXELS]
