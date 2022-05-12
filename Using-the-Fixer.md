@@ -21,27 +21,31 @@ optional arguments:
   -p PREFERENCE_FILE, --preference-file PREFERENCE_FILE
                         Preference YAML file for parsing ImageMagick/Sonarr/TMDb options
 
-Title Cards:
-  Manual TitleCardMaker interaction
+Title Cards:     
+  Manual TitleCardMaker interaction                      
 
   --card-type TYPE      Create a title card of a specific type
-  --title-card SOURCE DESTINATION
+  --title-card SOURCE DESTINATION                                                                                       
                         Create a title card with the given source image, written to the given destination
-  --episode EPISODE_TEXT
-                        Specify this card's episode text
-  --season SEASON_TEXT  Specify this card's season text
+  --blur                Blur the source image for this card
+  --episode EPISODE_TEXT                                                                                                
+                        The episode text for this card
+  --season SEASON_TEXT  The season text for this card
   --title TITLE_LINE [TITLE_LINE ...]
-                        Specify this card's title text
+                        The title text for this card
   --font FONT_FILE, --font-file FONT_FILE
-                        Specify this card's custom font
+                        A custom font file for this card
   --font-size SCALE%, --size SCALE%
-                        Specify a custom font scale (as percentage)
+                        A font scale (as percentage) for this card
   --font-color #HEX, --color #HEX
-                        Specify a custom font color to use for this card
+                        A custom font color for this card
   --vertical-shift PIXELS, --shift PIXELS
                         How many pixels to vertically shift the title text
   --interline-spacing PIXELS, --spacing PIXELS
-                        How many pixels to increase the interline spacing of for title text
+                        How many pixels to increase the interline spacing of the title text
+  --kerning SCALE%      Specify the font kerning scale (as percentage)
+  --stroke-width SCALE%, --stroke SCALE%
+                        Specify the font black stroke scale (as percentage)
 
 Genre Cards:
   Manual genre card creation
@@ -73,6 +77,8 @@ Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki
 ## Manual Title Card Creation
 The fixer can be used to "manually" create title cards. This section of the fixer allows for the customization of these cards.
 
+> NOTE: A majority of the font customization arguments are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts).
+
 ### `--card-type`
 Specify the card type of the title card to create. This must be a [valid card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types).
 
@@ -82,6 +88,9 @@ Specify the input (source) image, and destination card filename. Paths with spac
 ```console
 --title-card "in image.jpg" "out card.jpg"
 ```
+
+### `--blur`
+Whether to blur the provided source image. See [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action) for an example/motivaton for this effect.
 
 ### `--episode`
 The episode text to use for manual title card creation. Episode text with spaces need to be surrounded in quotes (`" "`). If unspecified, `EPISODE` is used. An example of this option:
@@ -118,6 +127,12 @@ How many pixels to vertically offset the title text for manual title card creati
 
 ### `--interline-spacing`, `--spacing`
 How many pixels to offset the interline spacing between lines of title text for manual title card creation. A positive value adds spacing between lines, negative decreases spacing. If unspecified, a value of 0 is used.
+
+### `--kerning`
+How much to scale the kerning for letters of title text. If unspecified, no scaling (`100%`) is used.
+
+### `--stroke-width`
+How much to scale the stroke width for title text. If unspecified, no scaling (`100%`) is used.
 
 ## Genre Cards
 Genre cards are images that can (currently) only be created by the fixer, and are intended as collection posters for either manual use or with Plex Meta Manager. An example of a genre card, as created by the fixer, and how they can be showcased in Plex are shown below:
