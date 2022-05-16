@@ -35,7 +35,7 @@ Given a show's attributes (such as custom/generic font, or custom/generic season
 # Complete Example
 ```yaml
 archive:
-  path: /archive/
+  path: ./archive/
   summary:
     create: true
     background_color: "#51A5DB" # A nice blue background
@@ -71,10 +71,10 @@ The logo filename to search for (and write to) for all logos used in summary cre
 
 ```yaml
 options:
-  source: /source/
+  source: ./source/
 
 archive:
-  path: /archives/
+  path: ./archives/
   summary:
     logo_filename: summary-logo.png
 ```
