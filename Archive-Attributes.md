@@ -56,17 +56,17 @@ archive:
 The location all archives of all series will be created and maintained under. If this option is omitted, no archive will be created.
 
 ## Summary Options
-### Summary Enable
+### Enable
 Whether to create show summary images for each archived series. This is disabled by default.
 
 A show summary is a montage of title cards for a given profile, and its purpose is to give a quick visual indication of the look of cards. For example, below are two different summary images created for the same series:
 
 <img src="https://i.ibb.co/r6ygHMn/Summary.jpg" width="500"> <img src="https://i.ibb.co/cw32VdH/Summary.jpg" width="500">
 
-### Summary Background Color
+### Background Color
 The background color to use for summary image creation. Default value is seen and listed above.
 
-### Summary Logo Filename
+### Logo Filename
 The logo filename to search for (and write to) for all logos used in summary creation. This is the name of the file within the show's source directory, so for the simplified `preferences.yml` show below..
 
 ```yaml
@@ -81,5 +81,5 @@ archive:
 
 A summary for series the `Show (Year)` would be looked for at `/source/Show (Year)/summary-logo.png`,
 
-### Summary Minimum Episodes
+### Minimum Episodes
 The minimum number of episodes that must exist before creating a show summary. This is intended to prevent *odd* looking summaries containing one/two title cards, as the summary was created when the show was first airing. This value is inclusive, so if set to 5, and the associated archive directory has 5 title cards, a summary will be created.
