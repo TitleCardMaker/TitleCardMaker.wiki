@@ -51,6 +51,8 @@ How to scale the font size. Must be given as a percentage, with no change (the d
 ## File
 Font file to use. If unspecified, the default font file for the card type is used.
 
+> NOTE: This file can be specified without an extension, and the Maker will "look" for any matching files. For example, for the font file of `some_font.ttf`, specifying `file: some_font` is completely valid __if there is only one file that also starts with `some_font`__.
+
 ## Case
 What 'case' to apply to the _episode title text_ - i.e. uppercase, lowercase, etc.. Below are examples of each supported case:
 
