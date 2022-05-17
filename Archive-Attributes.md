@@ -19,7 +19,7 @@ archive
 If a non-standard card type/class is being used, then the associated archive directories will have modified names (such as `Generic Season Titles, Custom Font - Star Wars Style`).
 
 ## Table of Sub-Directories
-Given a show's attributes (such as custom/generic font, or custom/generic season titles, etc.) the following directories will be produced in that show's archive **in addition to the `Generic Season Titles, Generic Font` archive**:
+Given a show's attributes (such as custom/generic font, or custom/generic season titles, etc.) the following directories will be produced in that show's archive **in addition to the `Generic Season Titles, Generic Font` archive**<sup>1</sup>:
 
 | Custom Font | Custom Season Titles | Hidden Season Titles | Archive Directories |
 | :---: | :---: | :---: | :--- |
@@ -32,10 +32,13 @@ Given a show's attributes (such as custom/generic font, or custom/generic season
 |:heavy_check_mark:|:heavy_check_mark:|❌|`Generic Season Titles, Custom Font`, `Custom Season Titles, Custom Font`, `Custom Season Titles, Generic Font`|
 |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|`Generic Season Titles, Custom Font`, `Custom Season Titles, Custom Font`, `Custom Season Titles, Generic Font`, `No Season Titles, Custom Font`, `No Season Titles, Generic Font`|
 
+> <sup>1</sup> Unless `all_variations` is disabled; in which case only the specified archive will be created.
+
 # Complete Example
 ```yaml
 archive:
   path: ./archive/
+  all_variations: true
   summary:
     create: true
     background_color: "#51A5DB" # A nice blue background
@@ -47,6 +50,7 @@ archive:
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
 | [Archive Path](#archive-path) | `path` | Any valid directory | - | :heavy_check_mark: |
+| [Archive All Variations](#archive-all-variations) | `all_variations` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Summary Enable](#enable) | `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Summary Background Color](#background-color) | `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
 | [Summary Logo Filename](#logo-filename) | `summary`, `logo_filename` | Any valid filename | `logo.png` | ❌ |
@@ -54,6 +58,9 @@ archive:
 
 ## Archive Path
 The location all archives of all series will be created and maintained under. If this option is omitted, no archive will be created.
+
+## Archive All Variations
+Whether to archive all variations/profiles. If disabled (`false`), then only the profile of each series will be created - i.e. custom font/season titles will _only_ make the custom variation. If enabled (`true`), then all sub-profiles of each series are created - so custom values also have their generic variations made. This is enabled by default.
 
 ## Summary Options
 ### Enable
