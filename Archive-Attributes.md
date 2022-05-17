@@ -47,10 +47,10 @@ archive:
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
 | [Archive Path](#archive-path) | `path` | Any valid directory | - | :heavy_check_mark: |
-| [Summary Enable](#summary-enable) | `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
-| [Summary Background Color](#summary-background-color) | `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
-| [Summary Logo Filename](#summary-logo-filename) | `summary`, `logo_filename` | Any valid filename | `logo.png` | ❌ |
-| [Summary Minimum Episodes](#summary-minimum-episodes) | `summary`, `minimum_episodes` | Any number | `1` | ❌ |
+| [Summary Enable](#enable) | `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
+| [Summary Background Color](#background-color) | `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
+| [Summary Logo Filename](#logo-filename) | `summary`, `logo_filename` | Any valid filename | `logo.png` | ❌ |
+| [Summary Minimum Episodes](#minimum-episodes) | `summary`, `minimum_episodes` | Any number | `1` | ❌ |
 
 ## Archive Path
 The location all archives of all series will be created and maintained under. If this option is omitted, no archive will be created.
