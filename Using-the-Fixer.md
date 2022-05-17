@@ -56,6 +56,14 @@ Genre Cards:
   --genre-card-batch SOURCE_DIRECTORY
                         Create all genre cards for images in the given directory based on their file names
 
+Miscellaneous:
+  --show-summary IMAGE_DIRECTORY LOGO
+                        Create a ShowSummary for the given directory
+  --delete-cards DIRECTORY [DIRECTORY ...]
+                        Delete all images with the specified directory(ies)
+  --delete-extension EXTENSION
+                        Extension of images to delete with --delete-cards
+
 Sonarr:
   --read-all-series FILE
                         Create a generic series YAML file for all the series in Sonarr
@@ -177,6 +185,30 @@ Will create three genre cards with text `ACTION`, `ADVENTURE`, and `NEWS` as tex
 
 ### `--font-size`, `--size`
 The font size scalar to use for genre text. This must be specified as `SCALE%` (i.e. `105%`). If unspecified, no scaling (`100%`) is used.
+
+## Miscellaneous Arguments
+### `--show-summary`
+Create a [ShowSummary](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options) for an arbitrary directory. The first argument is the directory to make a summary of. The Maker will search recursively for images, so they can be in any sub-directories. The second argument is the logo file to use at the top of the summary.
+
+An example of using this argument is below:
+
+```console
+# pipenv run python fixer.py --show-summary ./some_directory/ logo_file.png
+```
+
+### `--delete-cards`
+Delete all cards (images) within any specified directories. This argument takes any number of directories, and will ask for confirmation before any cards are deleted. Files are looked for recursively, so any images in any sub-folders of the specified directories will be identified.
+
+An example of using this argument to delete all images in multiple folders is shown below:
+
+```console
+# pipenv run python fixer.py --delete-cards ./images/folder_1/ ./images/folder_2/ "./images/folder with spaces/"
+```
+
+> NOTE: This argument is used in conjunction with `--delete-extension` argument.
+
+### `--delete-extension`
+Extension of image files to delete with `--delete-cards`. If unspecified, `.jpg` is used.
 
 ## Sonarr Functionality
 ### `--sonarr-list-ids`
