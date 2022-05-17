@@ -14,9 +14,11 @@ plex:
 | :---: | :---: | :---: | :---: | :---: |
 | [Plex URL](#plex-url) | `url` | A valid Plex URL | - | :heavy_check_mark: |
 | [Plex Token](#plex-token) | `token` | An X-Plex-Token | `N/A` | ❌<sup>1</sup> |
-| [Unwatched Action](#unwatched-action) | `unwatched` | Either `ignore`, `art`, `art_all`, `blur`, or `blur_all` | `ignore` | ❌ |
+| [Unwatched Action](#unwatched-action) | `unwatched` | Either `ignore`, `art`, `art_all`, `blur`, or `blur_all`<sup>2</sup> | `ignore` | ❌ |
 
 > <sup>1</sup> A Plex token is only not required if the device running the Maker is a _trusted device_.
+
+> <sup>2</sup> Spaces _can_ be used in place of underscores, so `art all`, and `blur all` are valid.
 
 ## Plex URL
 URL of Plex to send API requests to, should include the port number (`32400`).
