@@ -13,17 +13,21 @@ This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
 # pipenv run python3 main.py --help
-usage: main.py [-h] [-p FILE] [-r] [-m FILE] [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL}]
+usage: main.py [-h] [-p FILE] [-r] [--time HH:MM] [-f FREQUENCY[unit]] [-m FILE] [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL}] [-nc]
 
 Start the TitleCardMaker
 
 optional arguments:
   -h, --help            show this help message and exit
   -p FILE, --preference-file FILE
-                        Specify the preference file for the TitleCardMaker
+                        Specify the global preferences file
   -r, --run             Run the TitleCardMaker
+  -t HH:MM, --time HH:MM, --runtime HH:MM
+                        When to first run the TitleCardMaker (in 24-hour time)
+  -f FREQUENCY[unit], --frequency FREQUENCY[unit]
+                        How often to run the TitleCardMaker (default "12h"). Units can be m/h/d for minutes/hours/days
   -m FILE, --missing FILE
-                        File to write a list of missing assets to
+                        File to write the list of missing assets to
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL}, --log {DEBUG,INFO,WARNING,ERROR,CRITICAL}
                         Level of logging verbosity to use
   -nc, --no-color       Whether to omit color from all print messages
@@ -34,6 +38,14 @@ Specify the global [preference file](#configuring-the-titlecardmaker) for config
 
 ## `-r`, `--run`
 Whether (and how many times) to execute the TitleCardMaker. This is required to actually have the Maker do anything.
+
+## `-t`, `--time`, `--runtime`
+Schedule the Maker to run on a set interval, starting on this time. Should be specified in military/24-hour time - i.e. `17:30` would be `5:30 PM`, `9:00` is `9:00 AM`. If specified, the Maker will _never_ exit on it's own (unless an error occurs). 
+
+## `-f`, `--frequency`
+On what interval to run the Maker. This should be specified as `INTERVAL[unit]`, with the acceptable units being `m`, `h`, and `d` for minutes, hours, and days respectively. For example, providing `--frequency 12h` would run the Maker every 12 hours, `--frequency 1d` is once a day.
+
+Must be used in conjunction with the above `-t`/`--time`/`--runtime` argument. If provided on its own, nothing will happen!
 
 ## `-m`,  `--missing`
 File to write all missing assets to after the Maker has finished executing. If unspecified, the Maker writes to __missing.yml__ within the local execution directory.
@@ -93,11 +105,6 @@ This level logs all critical errors - i.e. those that prevent the Maker from ope
 
 ## `-nc`, `--no-color`
 Whether to disable color printing for messages output by the Maker. This should be enabled if your terminal / command prompt does not support color output, and the print outs have text like `[33;20m` before print statements. 
-
-## Complete Example
-```console
-$ pipenv run python3 main.py --run --preference-file preferences.yml --missing missing.yml --log INFO --no-color
-```
 
 # Running the Fixer
 The Maker also has a few "fix"-related options, such as manually creating title cards, downloading source images, etc.. These are detailed [separately](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer).
