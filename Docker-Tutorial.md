@@ -9,14 +9,18 @@ The following steps will walk you through a fresh installation using the [docker
 
 # Steps
 0. [Prerequisites](#step-0-prerequisites)
-1. [Creating the Docker Container](#step-6-installing-the-titlecardmaker)
-2. [Creating the Global Preferences File](#step-8-creating-the-global-preferences-file)
-3. [Creating the Series YAML File](#step-9-creating-the-series-yaml-file)
-4. [Creating Data Files](#step-10-creating-data-files)
-5. [Adding Source Images](#step-11-adding-source-images)
-6. [Running the Maker](#step-12-running-the-maker)
-7. [Running the Maker on a Schedule](#step-12-running-the-maker)
-8. [Patting Yourself on the Back](#step-13-patting-yourself-on-the-back)
+1. [Installing Docker](#step-1-installing-docker)
+2. [Choosing an Installation Directory](#step-2-choosing-an-installation-directory)
+3. [Identifying Your Media Directories)(#step-3-identifying-your-media-directories)
+4. [Choosing the Right Container](#step-4-choosing-the-right-container)
+5. [Creating the Docker Container](#step-5-creating-the-docker-container)
+6. [Creating the Global Preferences File](#step-6-creating-the-global-preferences-file)
+7. [Creating the Series YAML File](#step-7-creating-the-series-yaml-file)
+8. [Creating Data Files](#step-8-creating-data-files)
+9. [Adding Source Images](#step-9-adding-source-images)
+10. [Running the Maker](#step-10-running-the-maker)
+11. [Running the Maker on a Schedule](#step-11-running-the-maker)
+12. [Patting Yourself on the Back](#step-12-patting-yourself-on-the-back)
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
@@ -147,7 +151,7 @@ $ docker run -dit \
 collinheist/titlecardmaker:master
 ```
 
-# Step 8. Creating the Global Preferences File
+# Step 6. Creating the Global Preferences File
 ## Starting Point
 Copy the below text and save it as `preferences.yml` in your chosen installation folder.
 
@@ -200,7 +204,7 @@ If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you
 
 If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key from TMDb. To get the API key, follow [TMDb's instructions](https://developers.themoviedb.org/3/getting-started/introduction).
 
-# Step 9. Creating the Series YAML File
+# Step 7. Creating the Series YAML File
 ## Starting Point
 Copy the below text and save it as `tv.yml` in the TitleCardMaker folder.
 
@@ -254,7 +258,7 @@ For the example, we'll assume you have two Plex libraries called "TV" and "Anime
 
 There is a lot of detail here. All aspects are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
-# Step 10. Creating Data Files
+# Step 8. Creating Data Files
 Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). If you enable Sonarr, the Maker will automatically create and update these for you. 
 
 For this example, we'll be creating them manually to create the three cards shown at the beginning. Start by creating a folder called `source` underneath your TitleCardMaker installation directory.
@@ -291,14 +295,14 @@ data:
       abs_number: 2
 ```
 
-# Step 11. Adding Source Images
+# Step 9. Adding Source Images
 If you've enabled TMDb, then the Maker will (attempt to) download the images for each episode automatically. For this example, download the following images manually:
 
 - Download [Mr. Robot S01E02](https://www.themoviedb.org/t/p/original/rjM4hZGeTSG1ckxWa91DBUIWD5S.jpg) and save it at `source/Mr. Robot (2015)/s1e2.jpg`
 - Download [Demon Slayer - Kimetsu no Yaiba S03E10](https://www.themoviedb.org/t/p/original/9vq4YJdsQ53D4CqQQumRHg6gLgg.jpg) and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/s3e10.jpg`
 - Download [The Mandalorian S01E02](https://i.ibb.co/dKNrk1d/s1e2.jpg) and save it at `source/The Mandalorian (2019)/s1e2.jpg`
 
-# Step 12. Running the Maker
+# Step 10. Running the Maker
 With all the required files created, the only thing left is to run the Maker! Execute the following command to run the Maker within your Docker container:
 
 ```console
@@ -311,7 +315,7 @@ The Maker will then systematically create title cards for each show we defined i
 
 > NOTE: If you get an error when executing `pipenv` commands, try prefacing the command with `python3 -m pipenv ...`
 
-# Step 99. Running the Maker on a Schedule
+# Step 11. Running the Maker on a Schedule
 The above command will run the Maker once and then stop. If you'd like to configure the Maker to automatically run on a set interval (starting at a set time), you can use the following command:
 
 ```console
@@ -320,5 +324,5 @@ $ docker exec -it TitleCardMaker pipenv run python main.py --runtime 22:00 --fre
 
 This runs the Maker every 12 hours, starting at 22:00 (10:00 PM local time). These can be adjusted, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-t---time---runtime) for details.
 
-# Step 13. Patting Yourself on the Back
+# Step 12. Patting Yourself on the Back
 Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
