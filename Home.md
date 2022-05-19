@@ -19,7 +19,8 @@ The following steps will walk you through a fresh installation, and creation of 
 10. [Creating Data Files](#step-10-creating-data-files)
 11. [Adding Source Images](#step-11-adding-source-images)
 12. [Running the Maker](#step-12-running-the-maker)
-13. [Patting Yourself on the Back](#step-13-patting-yourself-on-the-back)
+13. [Running the Maker on a Schedule](#step-13-running-the-maker-on-a-schedule)
+14. [Patting Yourself on the Back](#step-14-patting-yourself-on-the-back)
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
@@ -30,10 +31,10 @@ Throughout this process, I will often write file or directories as `/some/docume
 I also do not know your specific file layout, so a lot of the file references here are relative to the TitleCardMaker directory created in [step 6](#step-6-installing-the-titlecardmaker). This means when I write `source/some file` (for example) that is _within_ the `TitleCardMaker` directory, wherever you choose to install that.
 
 ## Running Commands
-Text that is formatted as (Notice the preceding `#`):
+Text that is formatted as (Notice the preceding `$`):
 
 ```console
-# some_command
+$ some_command
 ```
 
 Is a command, and is intended to be run in the _terminal_ (sometimes called _console_). For MacOS and Linux, this is the `Terminal` application:
@@ -62,7 +63,7 @@ This is YAML, and can be written as normal text in whatever plain text editor yo
 Python version 3.9 is __required__ to use the Maker. First check if Python is already installed:
 
 ```console
-# python3 --version
+$ python3 --version
 ```
 
 If this doesn't print `Python 3.9.x`, you'll need to install Python. 
@@ -81,7 +82,7 @@ Then you will need to enable Powershell scripts, follow the instructions [here](
 First check if git is already installed:
 
 ```console
-# git --version
+$ git --version
 ```
 
 If this doesn't print some variation of `git version x.xx.xx`, you'll need to install git. 
@@ -101,14 +102,14 @@ Follow [these instructions](https://git-scm.com/download/mac), I personally reco
 Pip is the Python _package_ manager, and is used to install the Python dependencies for the Maker. Execute the following command to upgrade pip:
 
 ```console
-# python3 -m pip install --upgrade pip
+$ python3 -m pip install --upgrade pip
 ```
 
 # Step 4. Installing Pipenv
 Pipenv is used to create virtual environments which are used to keep Maker packages separate from the rest of your filesystem. To install this, execute the following command:
 
 ```console
-# pip3 install pipenv
+$ pip3 install pipenv
 ```
 # Step 5. Installing ImageMagick
 The below sections describe installing ImageMagick _globally_ on the host machine. An alternative to each of these is [using docker](#docker-container).
@@ -117,7 +118,7 @@ The below sections describe installing ImageMagick _globally_ on the host machin
 Depending on your Linux distro, you might be able to use whatever package manager comes installed. Some of the common installations are detailed [here](https://www.xmodulo.com/install-imagemagick-linux.html). For example, on Debian, and Ubuntu, the following command works:
 
 ```console
-# sudo apt-get install imagemagick
+$ sudo apt-get install imagemagick
 ```
 
 ## MacOS
@@ -149,9 +150,9 @@ The specific directories shown above might not be (and probably aren't) applicab
 In your command interface (Terminal or Powershell), change directories into wherever you want to install the TitleCardMaker with `cd` (I show installing at `~/Documents/` in this example), and then execute the following commands:
 
 ```bash
-# cd ~/Documents
-# git clone https://github.com/CollinHeist/TitleCardMaker/
-# cd TitleCardMaker
+$ cd ~/Documents
+$ git clone https://github.com/CollinHeist/TitleCardMaker/
+$ cd TitleCardMaker
 ```
 
 This will create a folder `TitleCardMaker` folder within the current directory. The following steps assume you remain in the directory in which TitleCardMaker was installed.
@@ -160,13 +161,13 @@ This will create a folder `TitleCardMaker` folder within the current directory. 
 To create a virtual environment and install all of the Maker's required packages, execute the following command:
 
 ```console
-# pipenv install
+$ pipenv install
 ```
 
 At this point, we can verify the required packages have been installed by executing the following command:
 
 ```console
-# pipenv run python main.py --run
+$ pipenv run python main.py --run
 ```
 
 This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
@@ -331,7 +332,7 @@ If you've enabled TMDb, then the Maker will (attempt to) download the images for
 With all the required files created, the only thing left is to run the Maker! Execute the following command:
 
 ```console
-# pipenv run python main.py --run
+$ pipenv run python main.py --run
 ```
 
 If you've enabled Sonarr, this will modify the datafiles we just created and add all the episode info from Sonarr. However, existing episode data is not overwritten in this process.
@@ -340,5 +341,15 @@ The Maker will then systematically create title cards for each show we defined i
 
 > NOTE: If you get an error when executing `pipenv` commands, try prefacing the command with `python3 -m pipenv ...`
 
-# Step 13. Patting Yourself on the Back
+# Step 13. Running the Maker on a Schedule
+
+The above command will run the Maker once and then stop. If you'd like to configure the Maker to automatically run on a set interval (starting at a set time), you can use the following command:
+
+```console
+$ pipenv run python main.py --runtime 22:00 --frequency 12h
+```
+
+This runs the Maker every 12 hours, starting at 22:00 (10:00 PM local time). These can be adjusted, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-t---time---runtime) for details.
+
+# Step 14. Patting Yourself on the Back
 Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
