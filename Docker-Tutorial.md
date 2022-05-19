@@ -11,7 +11,7 @@ The following steps will walk you through a fresh installation using the [docker
 0. [Prerequisites](#step-0-prerequisites)
 1. [Installing Docker](#step-1-installing-docker)
 2. [Choosing an Installation Directory](#step-2-choosing-an-installation-directory)
-3. [Identifying Your Media Directories)(#step-3-identifying-your-media-directories)
+3. [Identifying Your Media Directories](#step-3-identifying-your-media-directories)
 4. [Choosing the Right Container](#step-4-choosing-the-right-container)
 5. [Creating the Docker Container](#step-5-creating-the-docker-container)
 6. [Creating the Global Preferences File](#step-6-creating-the-global-preferences-file)
