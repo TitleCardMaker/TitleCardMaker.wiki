@@ -1,4 +1,5 @@
 * [Getting Started](https://github.com/CollinHeist/TitleCardMaker/wiki)
+  * [Getting Started on Docker](https://github.com/CollinHeist/TitleCardMaker/wiki/Docker-Tutorial)
 * [Running the TitleCardMaker](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker)
   * [Running the Fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer)
 * [Configuring the TitleCardMaker](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker)
