@@ -15,7 +15,7 @@ libraries:
 
 fonts:
   font_1:
-    color: black
+    color: "#abcdef"
     size: 110%
 
 templates:
