@@ -43,3 +43,47 @@ episode_ranges:
 It might not be obvious how a series' [card style](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles) interacts with manually specified sources.
 
 If an image is specified manually (via either `seasons` or `episode_ranges`), then that image is assumed to match the style of the episodes. In other words, if the style for a series is `art`, and a specified source applies to all episodes, then the image is assumed to be art. If it's `blur`, then the image is assumed to be some image that needs to be blurred. And if it's `unique`, then it's assumed to be a spoiler image.
+
+## Really Ugly Table
+If you _really_ care about the exact situations under which a series backdrop, blurred source, normal source, or manual source is used; first off, why? However, below is a very gross table outlining the exact behavior of each combination of the un/watched style, episode watched status, and manual source application - the first four columns are the inputs/settings, and the last three are the "actions" taken by the Maker:
+
+> WARNING: No, really, don't read this..
+
+`source_applies_to` | `unwatched_style` | `watched_style` | Episode Watched? | Blur? | Source (If Manually Specified) | Source (No Manual Specification)
+:---: | :---: | :---: | :---: | :---: | :---: | :---:
+`all` | `unique` | `unique` | :heavy_check_mark: | ❌ | Specification | Normal Source
+`all` | `unique` | `unique` | ❌ | ❌ | Specification | Normal Source
+`all` | `unique` | `art` | :heavy_check_mark: | ❌ | Specification | Series Backdrop
+`all` | `unique` | `art` | ❌ | ❌ | Specification | Normal Source
+`all` | `unique` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Specification | Normal Source
+`all` | `unique` | `blur` | ❌ | :heavy_check_mark: | Specification | Normal Source
+`all` | `art` | `unique` | :heavy_check_mark: | ❌ | Specification | Normal Source
+`all` | `art` | `unique` | ❌ | ❌ | Specification | Series Backdrop
+`all` | `art` | `art` | :heavy_check_mark: | ❌ | Specification | Series Backdrop
+`all` | `art` | `art` | ❌ | ❌ | Specification | Series Backdrop
+`all` | `art` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Specification | Normal Source
+`all` | `art` | `blur` | ❌ | ❌ | Specification | Series Backdrop
+`all` | `blur` | `unique` | :heavy_check_mark: | ❌ | Specification | Normal Source
+`all` | `blur` | `unique` | ❌ | :heavy_check_mark: | Specification | Normal Source
+`all` | `blur` | `art` | :heavy_check_mark: | ❌ | Specification | Series Backdrop
+`all` | `blur` | `art` | ❌ | :heavy_check_mark: | Specification | Normal Source
+`all` | `blur` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Specification | Normal Source
+`all` | `blur` | `blur` | ❌ | :heavy_check_mark: | Specification | Normal Source
+`unwatched` | `unique` | `unique` | :heavy_check_mark: | ❌ | Normal Source | Normal Source
+`unwatched` | `unique` | `unique` | ❌ | ❌ | Specification | Normal Source
+`unwatched` | `unique` | `art` | :heavy_check_mark: | ❌ | Series Backdrop | Series Backdrop
+`unwatched` | `unique` | `art` | ❌ | ❌ | Specification | Normal Source
+`unwatched` | `unique` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Normal Source | Normal Source
+`unwatched` | `unique` | `blur` | ❌ | ❌ | Specification | Normal Source
+`unwatched` | `art` | `unique` | :heavy_check_mark: | ❌ | Normal Source | Normal Source
+`unwatched` | `art` | `unique` | ❌ | ❌ | Specification | Series Backdrop
+`unwatched` | `art` | `art` | :heavy_check_mark: | ❌ | Series Backdrop | Series Backdrop
+`unwatched` | `art` | `art` | ❌ | ❌ | Specification | Series Backdrop
+`unwatched` | `art` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Normal Source | Normal Source
+`unwatched` | `art` | `blur` | ❌ | ❌ | Specification | Series Backdrop
+`unwatched` | `blur` | `unique` | :heavy_check_mark: | ❌ | Normal Source | Normal Source
+`unwatched` | `blur` | `unique` | ❌ | :heavy_check_mark: | Specification | Normal Source
+`unwatched` | `blur` | `art` | :heavy_check_mark: | ❌ | Series Backdrop | Series Backdrop
+`unwatched` | `blur` | `art` | ❌ | :heavy_check_mark: | Specification | Normal Source
+`unwatched` | `blur` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Normal Source | Normal Source
+`unwatched` | `blur` | `blur` | ❌ | :heavy_check_mark: | Specification | Normal Source
