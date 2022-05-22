@@ -4,9 +4,9 @@ The Maker allows for arbitrary season titles (instead of `Season 1`, `Season 2`,
 In addition to customizing the season titles, non-standard source images can also be specified, such as forcing a specific backdrop for all images of Season 2, or just unwatched episodes of episodes 10-20. This functionality is described below.
 
 # Seasons
-This attributes allows the specification of arbitrary season titles by season number, with 0 being utilized for all specials. These titles will be ignored if season hiding is enabled, and not all card types necessarily utilize custom season titles.
+This attribute allows the specification of arbitrary season titles by season number, with 0 being utilized for all specials. These titles will be ignored if season hiding is enabled, and not all card types necessarily utilize custom season titles.
 
-It is not necessary to specify "default titles" for a series, i.e. 1: Season 1, 2: Season 2, etc.. If unspecified, the Maker utilizes these automatically.
+It is not necessary to specify "default titles" for a series, i.e. 1: Season 1, 2: Season 2, etc. If unspecified, the Maker utilizes these automatically.
 
 ## Example
 The following example sets the season title for season 1 to `Part 1`, and season 2 to `Part 2`; it also uses a file `backdrop-season2.jpg` within the series' source directory for all unwatched episodes of Season 2. Watched episodes use the series' [watched_style](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles) setting.
