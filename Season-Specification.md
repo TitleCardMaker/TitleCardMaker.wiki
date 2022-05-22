@@ -20,6 +20,8 @@ seasons:
     source_applies_to: unwatched
 ```
 
+> NOTE: Just like titles can be changed without specifying a custom source; sources _can_ be specified without specifying a custom season title, and the `source_applies_to` field is optional. If omitted, the given source applies to all images in the season.
+
 # Episode Ranges
 This attributes allows the specification of arbitrary season titles by _absolute episode number_. If an episode has no absolute number, then the generic season title is used instead. These titles will be ignored if season hiding is enabled, and not all card types necessarily utilize custom season titles. 
 
@@ -34,6 +36,8 @@ episode_ranges:
     source: backdrop-part2.jpg
     source_applies_to: unwatched
 ```
+
+> NOTE: Just like titles can be changed without specifying a custom source; sources _can_ be specified without specifying a custom season title, and the `source_applies_to` field is optional. If omitted, the given source applies to all images in the episode range.
 
 # How Manual Sources Interact with Series Card Styles
 It might not be obvious how a series' [card style](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles) interacts with manually specified sources.
