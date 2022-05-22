@@ -143,10 +143,10 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Media Directory](#media-directory) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
 | [Font](#font) | `font` | A font identifier, or font customization options | - | ❌ |
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
-| [Season Titles](#season-titles) | `season`, `{integer}` | A mapping of season numbers to text | Default season titles<sup>2</sup> | ❌ |
+| [Season Titles](#season-titles) | `season`, `{integer}` | Season number to text (and/or source) | Default season titles<sup>2</sup> | ❌ |
+| [Episode Ranges](#season-titles) | `episode_ranges`, `{start}-{end}` | Absolute episode number to text (and/or source) | - | ❌ |
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html) | - | ❌ |
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ❌ |
-| [Episode Ranges](#episode-ranges) | `episode_ranges`, `{start}-{end}` | A mapping or episode number ranges to season titles | - | ❌ |
 
 > <sup>1</sup> For all currently implemented card types, this is `'EPISODE {episode_number}'`
 
@@ -235,11 +235,9 @@ series:
 Whether to hide season titles in cards created for this series. Not all card types utilize season titles (see `StarWarsTitleCard`), so this attribute is not always utilized.
 
 ### Season Titles
-This attributes allows the specification of arbitrary season titles, specification is `{number}: {title}`, with `0` being utilized for all specials. These titles will be ignored if season hiding is enabled, and not all card types _necessarily_ utilize custom season titles.
+The `seasons` and `episode_ranges` options are described in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification).
 
-It is __not__ necessary to specify "default titles" for a series, i.e. `1: Season 1`, `2: Season 2`, etc.. If unspecified, the Maker utilizes these automatically.
-
-> NOTE: Both season titles _and_ [episode ranges](#episode-ranges) cannot be specified for a given series.
+> NOTE: Both season titles _and_ episode ranges cannot both be specified for a given series.
 
 ### Title Translation
 The Maker supports adding translated episode titles under an arbitrary key within the series' datafile. This is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation), and is utilized by the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) class to add kanji to a card.
@@ -249,19 +247,3 @@ Which language titles should be requested in, must be an [ISO-639-1 language cod
 
 #### Title Translation Key
 Under which key within the series datafile should these translations be stored. This cannot be `title`, or `abs_number` (because why would you do that?).
-
-### Episode Ranges
-This attribute allows the specification of season titles by the episodes' absolute numbering (mostly applicable to arcs). Each range must be specified as `{start}-{end}`, and will not work with episodes without absolute numbering.
-
-For example, the below ranges specifies the season title `Arc 1` for episodes 1-10, `Arc 2` for 11-20, and `Bonus Episode` for 21.
-
-```yaml
-episode_ranges:
-  1-10: Arc 1
-  11-20: Arc 2
-  21-21: Bonus Episode
-```
-
-If an episode does not fall into the specified range then the generic season title for that episode's season is used (i.e. `Season 1`).
-
-> NOTE: Both [season titles](#season-titles) _and_ episode ranges cannot be specified for a given series.
