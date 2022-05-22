@@ -51,7 +51,10 @@ series:
       key: french_title
     seasons:
       hide: false
-      0: "specials_0.0"
+      0: 
+        title: "specials_0.0"
+        source: backdrop-specials.jpg
+        source_applies_to: unwatched
       1: "season_1.0"
       2: "season_2.0"
       3: "season_3.0"
