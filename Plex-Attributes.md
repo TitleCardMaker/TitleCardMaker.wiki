@@ -47,7 +47,7 @@ Below is a summary of the available options:
 ### Watched Style
 Style of cards to create for all _watched_ episodes. Defaults to `unique`.
 
-## Unwatched Style
+### Unwatched Style
 Style of cards to create for all _unwatched_ episodes. If an episode's watch status cannot be determined, then the episode is assumed to be unwatched, and this style is used. Defaults to `unique`.
 
 ### Changing the Watched Status
