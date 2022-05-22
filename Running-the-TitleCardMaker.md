@@ -2,8 +2,8 @@
 The Maker is invoked from `main.py` using Python. The most basic commands for this are:
 
 ```console
-# pipenv install
-# pipenv run python main.py -r
+$ pipenv install
+$ pipenv run python main.py -r
 ```
 
 The first command (`pipenv install`) installs all the required Python packages. The second command (`pipenv run python main.py -r`) runs the Maker.
@@ -12,7 +12,7 @@ The first command (`pipenv install`) installs all the required Python packages. 
 This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
-# pipenv run python3 main.py --help
+$ pipenv run python3 main.py --help
 usage: main.py [-h] [-p FILE] [-r] [--time HH:MM] [-f FREQUENCY[unit]] [-m FILE] [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL}] [-nc]
 
 Start the TitleCardMaker
@@ -106,5 +106,7 @@ This level logs all critical errors - i.e. those that prevent the Maker from ope
 ## `-nc`, `--no-color`
 Whether to disable color printing for messages output by the Maker. This should be enabled if your terminal / command prompt does not support color output, and the print outs have text like `[33;20m` before print statements. 
 
-# Running the Fixer
-The Maker also has a few "fix"-related options, such as manually creating title cards, downloading source images, etc.. These are detailed [separately](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer).
+# Miscellaneous Operations
+In order to make "manually" creating images like title cards, show summaries, or genre cards, the mini maker should be used. It's functionality is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Mini-Maker)
+
+The Maker also has a few "fix"-related options, such as importing archives, downloading source images, etc. This functionality is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer).
