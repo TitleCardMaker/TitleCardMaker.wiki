@@ -54,6 +54,14 @@ Genre Cards:
   --borderless          Make the specified Genre Card transparent
   --genre-card-batch SOURCE_DIRECTORY
                         Create all genre cards for images in the given directory based on their file names
+
+Show Summaries:
+  Manual ShowSummary creation
+
+  --show-summary IMAGE_DIRECTORY LOGO
+                        Create a ShowSummary for the given directory
+  --background-color COLOR
+                        Specify background color for the created ShowSummary
 ```
 
 ## `--preference-file`, `-p`
@@ -163,12 +171,15 @@ Will create three genre cards with text `ACTION`, `ADVENTURE`, and `NEWS` as tex
 ### `--font-size`, `--size`
 The font size scalar to use for genre text. This must be specified as `SCALE%` (i.e. `105%`). If unspecified, no scaling (`100%`) is used.
 
-## Miscellaneous Arguments
+## Show Summaries
 ### `--show-summary`
-Create a [ShowSummary](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options) for an arbitrary directory. The first argument is the directory to make a summary of. The Maker will search recursively for images, so they can be in any sub-directories. The second argument is the logo file to use at the top of the summary.
+Create a [ShowSummary](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options) for an arbitrary directory. The first argument is the directory to make a summary of (the Maker will search recursively for images, so images can be in any sub-directories). The second argument is the logo file to use at the top of the summary.
 
 An example of using this argument is below:
 
 ```console
 $ pipenv run python fixer.py --show-summary ./some_directory/ logo_file.png
 ```
+
+### `--background-color`
+Color to use for the background of the ShowSummary being created with [--show-summary](#--show-summary).
