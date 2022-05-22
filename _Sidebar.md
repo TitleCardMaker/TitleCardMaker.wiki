@@ -13,6 +13,7 @@
 * [Series YAML Files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files)
   * [Templates](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates)
   * [Custom Fonts](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)
+  * [Season Specification](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification)
 * [Data Files](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files)
 * [Custom Card Types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types)
   * [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard)
