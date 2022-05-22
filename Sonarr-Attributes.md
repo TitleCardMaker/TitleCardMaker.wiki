@@ -14,7 +14,7 @@ sonarr:
 | :---: | :---: | :---: | :---: | :---: |
 | [Sonarr URL](#sonarr-url) | `url` | A valid Sonarr API URL | - | :heavy_check_mark: |
 | [Sonarr API Key](#sonarr-api-key) | `api_key` | A valid [Sonarr API key](https://wiki.servarr.com/en/sonarr/settings#security) | - | :heavy_check_mark: |
-| [Sync Specials](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | :heavy_check_mark: |
+| [Sync Specials](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | `true` | :heavy_check_mark: |
 
 ## Sonarr URL
 URL to send API requests to Sonarr. Sonarr supports two different API endpoints, and using the /v3/ API endpoint is *strongly recommended* as I don't believe the older API is updated and might lead to some broken features.
