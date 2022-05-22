@@ -33,7 +33,8 @@ series:
     card_type: standard
     template: {name: no-sync, archive: false}
     episode_text_format: "EPISODE {episode_number}"
-    unwatched: blur
+    watched_style: unique
+    unwatched_style: blur
     media_directory: /Media_2/TV Shows/Mr. Robot/
     font:
       validate: false
@@ -137,7 +138,8 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
-| [Unwatched Action](#unwatched-action) | `unwatched` | Either `ignore`, `art`, `art_all`, `blur`, or `blur_all` | Global [unwatched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action) | ❌ |
+| [Watched Style](#styles) | `watched_style` | Either `ignore`, `art`, or `blur` | Global [watched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#watched-style) | ❌ |
+| [Unwatched Style](#styles) | `unwatched_style` | Either `ignore`, `art`, or `blur` | Global [unwatched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-style) | ❌ |
 | [Media Directory](#media-directory) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
 | [Font](#font) | `font` | A font identifier, or font customization options | - | ❌ |
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
@@ -192,10 +194,10 @@ Whether to sync this series with TMDb. Requires a [globally enabled](https://git
 
 Disabling this prevents the Maker from automatically downloading source images.
 
-### Unwatched Action
-How to modify the cards created for unwatched episodes of this series. Whether to create all cards as-is, blur the source image, or use generic series backdrop art. The default behavior is to use the global [unwatched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action) set in the preferences file.
+### Styles
+How to modify the cards created for either watched/unwatched episodes of this series. Whether to create all cards as "normal" (i.e. unique), blur the source image, or use generic series backdrop art. The default behavior is to use the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) set in the preferences file.
 
-A complete summary of the available options is located [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action).
+A complete summary of the available options is located [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles).
 
 ### Media Directory
 Optional attribute to override the [media directory](#library-path) for a given series. Can be specified if your library series aren't formatted as `title (year)`.
