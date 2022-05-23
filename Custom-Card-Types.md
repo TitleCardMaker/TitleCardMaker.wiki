@@ -11,6 +11,17 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 | `anime` | [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) |
 | `star wars` | [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) |
 
+# User-Submitted Custom Card Types
+There is a companion repository for user-submitted custom `CardType`s, located [here](https://github.com/CollinHeist/TitleCardMaker-CardTypes). The Maker allows for these types to be specified within a series/library, and then downloaded and used at runtime.
+
+Below is a showcase of all the user-submitted types available:
+
+| Creator | `card_type` Specification | Example |
+| :---: | :---: | :--- |
+| Wdvh | `Wdvh/WhiteTextStandard` | <img src="https://user-images.githubusercontent.com/17693271/169709359-ffc9e109-b327-44e9-b78a-7276f77fe917.jpg" height="200"/> |
+| Wdvh | `Wdvh/WhiteTextAbsolute` | <img src="https://user-images.githubusercontent.com/17693271/169709482-6bb023ab-4986-464e-88d6-0e05ad75d0d3.jpg" height="200"/>
+| Yozora | `Yozora/SlimTitleCard` | <img src="https://cdn.discordapp.com/attachments/975108033531219979/977614937457303602/S01E04.jpg" height="200"/> |
+
 # Creating a Custom Card Type
 > NOTE: The creation of custom cards types does require a moderate level of technical/programming know-how
 
@@ -35,13 +46,5 @@ For those with at least a basic understanding  of - or willingness to learn - Py
    - `is_custom_font()`: Method to determine whether a custom font has been used
    - `is_custom_season_titles()`: Method to determine whether custom season titles/text has been used
    - `create()`: Method for creating the title card object defined by the class
-5. Add the newly created class as an imported module, and then as a mapped class to the `CARD_TYPES` dictionary with in `TitleCard.py` - for example if I created a class called `NewCards`, and I wanted this to be used if the `card_type` YAML is `new_card_type` I would add:
-```python3
-from modules.NewCards import NewCards   # Add import for this new class
-
-class TitleCard:
-    CARD_TYPES = {
-        'new_card_type': NewCards,      # Add identifier for card_type value in YAML to this new Class
-        # ...
-    }
-```
+5. Make the modifications outlined on the companion repository [here](https://github.com/CollinHeist/TitleCardMaker-CardTypes/wiki/Creating-a-Custom-Card-Type).
+6. Follow the contribution process described [here](https://github.com/CollinHeist/TitleCardMaker-CardTypes#contributing).
