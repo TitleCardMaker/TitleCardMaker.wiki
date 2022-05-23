@@ -2,6 +2,7 @@
 The TitleCardMaker has been designed to permit the creation of any style/type of Title Card, and the card type can then be specified globally or per-show. How to specify the global card type is described [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes/#card-type).
 
 # Existing Card Types
+## Built-in Types
 Below is the table of card types mapping `card_type` descriptors to `CardType` objects/styles:
 
 | `card_type` Descriptor | `CardType` Class |
@@ -11,7 +12,7 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 | `anime` | [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) |
 | `star wars` | [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) |
 
-# User-Submitted Custom Card Types
+## User-Submitted Custom Card Types
 There is a companion repository for user-submitted custom `CardType`s, located [here](https://github.com/CollinHeist/TitleCardMaker-CardTypes). The Maker allows for these types to be specified within a series/library, and then downloaded and used at runtime.
 
 Below is a showcase of all the user-submitted types available:
