@@ -73,7 +73,7 @@ The fixer can be used to "manually" create title cards. This section of the fixe
 > NOTE: A majority of the font customization arguments are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts).
 
 ### `--card-type`
-Specify the card type of the title card to create. This must be a [valid card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types).
+Specify the card type of the title card to create. This must be a [valid card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types), or it can be a [remote card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#user-submitted-custom-card-types) hosted on the GitHub.
 
 ### `--title-card`
 Specify the input (source) image, and destination card filename. Paths with spaces need to be surrounded in quotes (`" "`). An example of this option:
