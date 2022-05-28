@@ -1,0 +1,13 @@
+# Background
+This "style" of title card isn't really a card at all, as it completely omits all text. It takes the given source image, and uses that as the card. The intent of this is to allow for the Maker to "manage" non-Maker-made cards, as well as allow for blurring/un-blurring of cards as watched.
+
+This card is used whenever `card_type` is specified as `textless`.
+
+# Example
+<img src="https://user-images.githubusercontent.com/17693271/170836149-423f9a95-1269-4738-9f41-8cf296cd2ab7.jpg" width="600">
+
+# Title Characteristics
+All titles are completely omitted from the resulting card.
+
+# Default Title Font
+All titles are completely omitted from the resulting card.
