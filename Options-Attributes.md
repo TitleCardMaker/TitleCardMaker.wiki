@@ -10,6 +10,8 @@ options:
   - /series/tv.yml
   - /series/anime.yml
   card_type: standard
+  card_extension: jpg
+  source_priority: tmdb, plex
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
   card_extension: jpg
   validate_fonts: true
@@ -22,6 +24,7 @@ options:
 | [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ❌ |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
+| [Source Priority](#source-priority) | `source_priority` | Any order/combination of `tmdb` and `plex` | `tmdb, plex` | ❌ |
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
 | [Card Extension](#card-extension) | `card_extension` | One of `jpg`, `jpeg`, `png`, `tiff`, or `gif` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
@@ -66,6 +69,20 @@ However, the Maker is designed to permit the creation of __any style of card__. 
 <img src="https://i.ibb.co/cTwGGyn/The-Mandalorian-2019-S01-E03.jpg" width="600">
 
 The specifics of creating new types of cards and adding them to the Maker are detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types).
+
+## Source Priority
+The Maker will attempt to automatically gather source images (the images used in the title cards) from a variety of sources. This option can be used to specify which sources to look for images from, as well as the relative priority of them. 
+
+Currently there are only two "interfaces" for source images, `tmdb`, and `plex` - these can be combined in the following configurations:
+
+| `source_priority` | Description |
+| :---: | :---: |
+| `plex` | Only get sources images from Plex |
+| `tmdb` | Only get source images from TMDb |
+| `plex, tmdb` | Get source images from Plex first, then TMDb |
+| `tmdb, plex` | Get source images from TMDb first, then Plex<sup>1</sup> |
+
+> <sup>1</sup> Plex will only be queried for source images _after_ that episode has been "permanently blacklisted" - i.e. has failed more than the [specified retry count](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count). 
 
 ## Card Filename Format
 The format for naming title cards. The default value of `{full_name} - S{season:02}E{episode:02}` results in cards titled as `ShowName (Year) - SxxEyy`, which is the recommended Plex naming convention for media. If you'd like to modify the names of these cards to match your specific media naming conventions, then the following format options are available:
