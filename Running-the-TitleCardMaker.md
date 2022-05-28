@@ -25,7 +25,7 @@ optional arguments:
   -t HH:MM, --time HH:MM, --runtime HH:MM
                         When to first run the TitleCardMaker (in 24-hour time)
   -f FREQUENCY[unit], --frequency FREQUENCY[unit]
-                        How often to run the TitleCardMaker (default "12h"). Units can be m/h/d for minutes/hours/days
+                        How often to run the TitleCardMaker (default "12h"). Units can be m/h/d/w for minutes/hours/days/weeks
   -m FILE, --missing FILE
                         File to write the list of missing assets to
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL}, --log {DEBUG,INFO,WARNING,ERROR,CRITICAL}
@@ -43,7 +43,7 @@ Whether (and how many times) to execute the TitleCardMaker. This is required to 
 Schedule the Maker to run on a set interval, starting on this time. Should be specified in military/24-hour time - i.e. `17:30` would be `5:30 PM`, `9:00` is `9:00 AM`. If specified, the Maker will _never_ exit on it's own (unless an error occurs). 
 
 ## `-f`, `--frequency`
-On what interval to run the Maker. This should be specified as `INTERVAL[unit]`, with the acceptable units being `m`, `h`, and `d` for minutes, hours, and days respectively. For example, providing `--frequency 12h` would run the Maker every 12 hours, `--frequency 1d` is once a day.
+On what interval to run the Maker. This should be specified as `INTERVAL[unit]`, with the acceptable units being `m`, `h`, `d`, and `w` for minutes, hours, days, and weeks respectively. For example, providing `--frequency 12h` would run the Maker every 12 hours, `--frequency 1d` is once a day.
 
 Must be used in conjunction with the above `-t`/`--time`/`--runtime` argument. If provided on its own, nothing will happen!
 
