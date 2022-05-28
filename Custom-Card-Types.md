@@ -7,10 +7,10 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 
 | `card_type` Descriptor | `CardType` Class |
 | :---: | :---: | 
-| `standard` | [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) |
-| `generic` | [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) |
+| `standard` or `generic` | [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) |
 | `anime` | [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) |
 | `star wars` | [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) |
+| `textless` | [TextlessTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/TextlessTitleCard) |
 
 ## User-Submitted Custom Card Types
 There is a companion repository for user-submitted custom `CardType`s, located [here](https://github.com/CollinHeist/TitleCardMaker-CardTypes). The Maker allows for these types to be specified within a series/library, and then downloaded and used at runtime.
