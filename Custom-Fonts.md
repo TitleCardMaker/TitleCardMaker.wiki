@@ -64,7 +64,7 @@ What 'case' to apply to the _episode title text_ - i.e. uppercase, lowercase, et
 | `upper` | Uppercase | `EXAMPLE OF AN EPISODE TITLE` |
 | `lower` | Lowercase | `example of an episode title` |
 | `title` | Titlecase | `Example of an Episode Title` |
-| `blank` | Empty | `` |
+| `blank` | Empty | ` ` |
 
 ## Character Replacements
 Not all fonts are created equal, and in the wide-range of episode titles that exist, there are some characters that are not supported by a given font. If left un-replaced, passing an unsupported character to the Maker will result in a blank space (` `), which is not always desirable.
