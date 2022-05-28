@@ -19,5 +19,6 @@
   * [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard)
   * [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard)
   * [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard)
+  * [TextlessTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/TextlessTitleCard)
 * [Multi Episode Cards](https://github.com/CollinHeist/TitleCardMaker/wiki/Multi-Episode-Cards)
 * [FAQ and Terminology](https://github.com/CollinHeist/TitleCardMaker/wiki/FAQ-and-Terminology)
