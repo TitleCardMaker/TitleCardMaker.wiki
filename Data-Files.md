@@ -52,6 +52,21 @@ title:
 
 Will produce a Title Card with title text as "Longish" / "Episode Title:" / "With Many, Many Parts", independent of the card type's characteristics. This *can* lead to poorly formatted cards, but is intended as a way to manually specify title formatting should the Maker's splitting algorithm fail for some specific titles.
 
+
+### Preferred Title
+The `preferred_title` key is used to contain a title for an episode that will be used _instead of_ the `title` key. The same specification rules are used for this as `title`.
+
+The intention of this is to allow for [translated titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation) to be added and used automatically by the Maker. For example, the french titles of Mr. Robot will be used instead of the english ones if the series YAML looks like:
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    translation:
+      language: fr
+      key: preferred_title
+```
+
 ## Arbitrary Data
 > NOTE: This section mostly ties into the creation of [custom card types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types), and is not applicable to most users
 
