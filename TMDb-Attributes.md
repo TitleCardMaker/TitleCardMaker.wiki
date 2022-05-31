@@ -8,7 +8,15 @@ This is an optional YAML section for outlining how the Maker should interact wit
 # Title Translation
 When a given series uses the Maker's [title translation](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#title-translation) functionality, such as the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard#adding-kanji), the Maker queries TMDb for a translated title of a given episode to add to the series' datafile.
 
-These translations are user submitted, so there is no guarantee a given episode will have a given translation. [Blacklisting](#retry-count) is used to limit translation queries.
+For example, the following (when added to a series YAML file) adds Spanish titles to the datafile under the "label" or "key" `spanish`:
+
+```yaml
+translation:
+  language: es
+  key: spanish
+```
+
+> NOTE: These translations are user submitted, so there is no guarantee a given episode will have a given translation. [Blacklisting](#retry-count) is used to limit translation queries.
 
 ## Generic Translations
 For some reason, many episode titles are "translated" as `Episode x` independent of the actual episode title. The Maker will attempt to recognize "translations" of this form and reject them. So for example, if TMDb has a French title as `Épisode {number}` or the Japanese title as `第{number}話`; that data will _not_ be added to the datafile.
