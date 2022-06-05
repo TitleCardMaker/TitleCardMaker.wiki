@@ -14,7 +14,7 @@ The first command (`pipenv install`) installs all the required Python packages. 
 All the runtime options (except `--no-color`) can be specified/changed within the Docker container by specifying environment variables. The following table details which environment variables are used to specify each option:
 
 | Environment Variable | Runtime Option |
-| :---: | :--- |
+| :---: | :---: |
 | `TCM_PREFERENCES` | [--preferences](#-p---preferences---preference-file) |
 | `TCM_RUNTIME` | [--runtime](-t---time---runtime) |
 | `TCM_FREQUENCY` | [--frequency](#-f---frequency) |
