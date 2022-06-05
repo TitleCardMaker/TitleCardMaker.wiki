@@ -3,10 +3,12 @@ The Maker is invoked from `main.py` using Python. The most basic commands for th
 
 ```console
 $ pipenv install
-$ pipenv run python main.py -r
+$ pipenv run python3 main.py -r
 ```
 
 The first command (`pipenv install`) installs all the required Python packages. The second command (`pipenv run python main.py -r`) runs the Maker.
+
+> NOTE: If using the Docker container, then just launching the container is sufficient to run the Maker. 
 
 # Docker Options
 All the runtime options (except `--no-color`) can be specified/changed within the Docker container by specifying environment variables. The following table details which environment variables are used to specify each option:
