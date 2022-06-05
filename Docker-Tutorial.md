@@ -13,13 +13,12 @@ The following steps will walk you through a fresh installation using the [docker
 2. [Choosing an Installation Directory](#step-2-choosing-an-installation-directory)
 3. [Identifying Your Media Directories](#step-3-identifying-your-media-directories)
 4. [Choosing the Right Container](#step-4-choosing-the-right-container)
-6. [Creating the Global Preferences File](#step-5-creating-the-global-preferences-file)
-7. [Creating the Series YAML File](#step-6-creating-the-series-yaml-file)
-8. [Creating Data Files](#step-7-creating-data-files)
-9. [Adding Source Images](#step-8-adding-source-images)
-10. [Running the Maker](#step-9-running-the-maker)
-5. [Creating the Docker Container](#step-11-creating-the-docker-container)
-12. [Patting Yourself on the Back](#step-12-patting-yourself-on-the-back)
+5. [Creating the Global Preferences File](#step-5-creating-the-global-preferences-file)
+6. [Creating the Series YAML File](#step-6-creating-the-series-yaml-file)
+7. [Creating Data Files](#step-7-creating-data-files)
+8. [Adding Source Images](#step-8-adding-source-images)
+9. [Creating the Docker Container](#step-9-creating-the-docker-container)
+10. [Patting Yourself on the Back](#step-10-patting-yourself-on-the-back)
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
@@ -207,7 +206,7 @@ For the example, we'll assume you have two Plex libraries called "TV" and "Anime
 
 There is a lot of detail here. All aspects are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
-# Step 8. Creating Data Files
+# Step 7. Creating Data Files
 Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). If you enable Sonarr, the Maker will automatically create and update these for you. 
 
 For this example, we'll be creating them manually to create the three cards shown at the beginning. Start by creating a folder called `source` underneath your TitleCardMaker installation directory.
@@ -244,14 +243,14 @@ data:
       abs_number: 2
 ```
 
-# Step 7. Adding Source Images
+# Step 8. Adding Source Images
 If you've enabled TMDb, then the Maker will (attempt to) download the images for each episode automatically. For this example, download the following images manually:
 
 - Download [Mr. Robot S01E02](https://www.themoviedb.org/t/p/original/rjM4hZGeTSG1ckxWa91DBUIWD5S.jpg) and save it at `source/Mr. Robot (2015)/s1e2.jpg`
 - Download [Demon Slayer - Kimetsu no Yaiba S03E10](https://www.themoviedb.org/t/p/original/9vq4YJdsQ53D4CqQQumRHg6gLgg.jpg) and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/s3e10.jpg`
 - Download [The Mandalorian S01E02](https://i.ibb.co/dKNrk1d/s1e2.jpg) and save it at `source/The Mandalorian (2019)/s1e2.jpg`
 
-# Step 8. Creating and Running the Docker Container
+# Step 9. Creating and Running the Docker Container
 After you've selected a tag, your installation directory, and any media directories, we're ready to create and run the container. The container created here will run immediately, and then every 12 hours starting at 10:00 PM (feel free to change these).
 
 > NOTE: See a more detailed list of the available docker variables [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#docker-options)
@@ -310,10 +309,10 @@ $ docker run -dit \
 collinheist/titlecardmaker:master
 ```
 
-# Step 9. The Results
+# Step 10. The Results
 If you've enabled Sonarr, this will modify the datafiles we just created and add all the episode info from Sonarr. However, existing episode data is not overwritten in this process.
 
 The Maker will then systematically create title cards for each show we defined in [step 7](#step-7-creating-the-series-yaml-file). These will be located under `media/TV/Mr. Robot (2015)/Season 1/Mr. Robot (2015) - S01E02.jpg`, `media/Anime/Demon Slayer - Kimetsu no Yaiba (2019)/Season 3/Demon Slayer - Kimetsu no Yaiba (2019) - S03E10.jpg`, and `media/TV/The Mandalorian (2019)/Season 1/The Mandalorian (2019) - S01E02.jpg`.
 
-# Step 10. Patting Yourself on the Back
+# Step 11. Patting Yourself on the Back
 Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
