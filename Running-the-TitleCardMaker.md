@@ -13,31 +13,35 @@ This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
 $ pipenv run python3 main.py --help
-usage: main.py [-h] [-p FILE] [-r] [--time HH:MM] [-f FREQUENCY[unit]] [-m FILE] [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL}] [-nc]
+usage: main.py [-h] [-p FILE] [-r] [-t HH:MM] [-f FREQUENCY[unit]] [-m FILE] [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL}]
+               [-nc]
 
 Start the TitleCardMaker
 
 optional arguments:
   -h, --help            show this help message and exit
-  -p FILE, --preference-file FILE
-                        Specify the global preferences file
+  -p FILE, --preferences FILE, --preference-file FILE
+                        File to read global preferences from. Environment variable TCM_PREFERENCES. Defaults to "./preferences.yml"
   -r, --run             Run the TitleCardMaker
-  -t HH:MM, --time HH:MM, --runtime HH:MM
-                        When to first run the TitleCardMaker (in 24-hour time)
+  -t HH:MM, --runtime HH:MM, --time HH:MM
+                        When to first run the TitleCardMaker (in 24-hour time). Environment variable TCM_RUNTIME
   -f FREQUENCY[unit], --frequency FREQUENCY[unit]
-                        How often to run the TitleCardMaker (default "12h"). Units can be m/h/d/w for minutes/hours/days/weeks
-  -m FILE, --missing FILE
-                        File to write the list of missing assets to
+                        How often to run the TitleCardMaker. Units can be m/h/d/w for minutes/hours/days/weeks.
+                        Environment variable TCM_FREQUENCY. Defaults to "12h"  -m FILE, --missing FILE, --missing-file FILE
+                        File to write the list of missing assets to. Environment variable TCM_MISSING. Defaults to
+                        "./missing.yml"
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL}, --log {DEBUG,INFO,WARNING,ERROR,CRITICAL}
-                        Level of logging verbosity to use
-  -nc, --no-color       Whether to omit color from all print messages
+                        Level of logging verbosity to use. Environment variable TCM_LOG. Defaults to "INFO"
+  -nc, --no-color       Omit color from all print messages
 ```
 
-## `-p`, `--preference-file`
-Specify the global [preference file](#configuring-the-titlecardmaker) for configuring the Maker. If unspecified, the Maker looks for a file called __preferences.yml__ within the local execution directory.
+## `-p`, `--preferences`, `--preference-file`
+Specify the global [preference file](#configuring-the-titlecardmaker) for configuring the Maker. If unspecified, the Maker looks for a file called `preferences.yml` within the local execution directory<sup>1</sup>.
+
+> <sup>1</sup> _Unless_ using the Docker container, which looks at `/config/preferences.yml`
 
 ## `-r`, `--run`
-Whether (and how many times) to execute the TitleCardMaker. This is required to actually have the Maker do anything.
+Whether to run the TitleCardMaker right away. This is required to actually have the Maker do anything, unless using the [--time](#-t--time--runtime) argument.
 
 ## `-t`, `--time`, `--runtime`
 Schedule the Maker to run on a set interval, starting on this time. Should be specified in military/24-hour time - i.e. `17:30` would be `5:30 PM`, `9:00` is `9:00 AM`. If specified, the Maker will _never_ exit on it's own (unless an error occurs). 
@@ -47,7 +51,7 @@ On what interval to run the Maker. This should be specified as `INTERVAL[unit]`,
 
 Must be used in conjunction with the above `-t`/`--time`/`--runtime` argument. If provided on its own, nothing will happen!
 
-## `-m`,  `--missing`
+## `-m`,  `--missing`, `--missing-file`
 File to write all missing assets to after the Maker has finished executing. If unspecified, the Maker writes to __missing.yml__ within the local execution directory.
 
 ## `-l`, `--log`
