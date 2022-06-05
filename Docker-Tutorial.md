@@ -17,8 +17,9 @@ The following steps will walk you through a fresh installation using the [docker
 6. [Creating the Series YAML File](#step-6-creating-the-series-yaml-file)
 7. [Creating Data Files](#step-7-creating-data-files)
 8. [Adding Source Images](#step-8-adding-source-images)
-9. [Creating the Docker Container](#step-9-creating-the-docker-container)
-10. [Patting Yourself on the Back](#step-10-patting-yourself-on-the-back)
+9. [Creating the Docker Container](#step-9-creating-and-running-the-docker-container)
+10. [The Results](#step-10-the-results)
+11. [Patting Yourself on the Back](#step-11-patting-yourself-on-the-back)
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
