@@ -8,6 +8,23 @@ $ pipenv run python main.py -r
 
 The first command (`pipenv install`) installs all the required Python packages. The second command (`pipenv run python main.py -r`) runs the Maker.
 
+# Docker Options
+All the runtime options (except `--no-color`) can be specified/changed within the Docker container by specifying environment variables. The following table details which environment variables are used to specify each option:
+
+| Environment Variable | Runtime Option |
+| :---: | :---: |
+| `TCM_PREFERENCES` | [--preferences](#-p---preferences---preference-file) |
+| `TCM_RUNTIME` | [--runtime](-t---time---runtime) |
+| `TCM_FREQUENCY` | [--frequency](#-f---frequency) |
+| `TCM_MISSING` | [--missing](#-m---missing---missing-file) |
+| `TCM_LOG` | [--log](#-l---log) |
+
+All of these can be specified like `-e {variable}={value}` (with `{}` omitted) in the `docker run` command. For example, to specify the preference file to something _other_ than `/config/preferences.yml`, I'd add the following to my docker command:
+
+```console
+-e TCM_PREFERENCES="/yaml_files/preferences.yml"
+```
+
 # Runtime Options
 This file's `-h` or `--help` (help) menu is shown below:
 
@@ -41,7 +58,7 @@ Specify the global [preference file](#configuring-the-titlecardmaker) for config
 > <sup>1</sup> _Unless_ using the Docker container, which looks at `/config/preferences.yml`
 
 ## `-r`, `--run`
-Whether to run the TitleCardMaker right away. This is required to actually have the Maker do anything, unless using the [--time](#-t--time--runtime) argument.
+Whether to run the TitleCardMaker right away. This is required to actually have the Maker do anything, unless using the [--time](#-t---time---runtime) argument.
 
 ## `-t`, `--time`, `--runtime`
 Schedule the Maker to run on a set interval, starting on this time. Should be specified in military/24-hour time - i.e. `17:30` would be `5:30 PM`, `9:00` is `9:00 AM`. If specified, the Maker will _never_ exit on it's own (unless an error occurs). 
@@ -51,7 +68,7 @@ On what interval to run the Maker. This should be specified as `INTERVAL[unit]`,
 
 Must be used in conjunction with the above `-t`/`--time`/`--runtime` argument. If provided on its own, nothing will happen!
 
-## `-m`,  `--missing`, `--missing-file`
+## `-m`, `--missing`, `--missing-file`
 File to write all missing assets to after the Maker has finished executing. If unspecified, the Maker writes to __missing.yml__ within the local execution directory.
 
 ## `-l`, `--log`
