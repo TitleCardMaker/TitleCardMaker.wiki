@@ -1,7 +1,17 @@
 # Background
 The TitleCardMaker has been designed to permit the creation of any style/type of Title Card, and the card type can then be specified globally or per-show. How to specify the global card type is described [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes/#card-type).
 
-# Existing Card Types
+# Card Types
+There are three ways of using a type of card within the Maker. The built-in types (created by me), user-submitted types (created by.. users), and local files (presumably created by yourself!).
+
+These are all specified via the `card_type` attribute for a specific series, library, or globally, and an example of each is shown below:
+
+```yaml
+card_type: anime                   # Built-in type
+card_type: Wdvh/WhiteTextAbsolute  # User-created type
+card_type: /path/to/card.py        # Local file
+```
+
 ## Built-in Types
 Below is the table of card types mapping `card_type` descriptors to `CardType` objects/styles:
 
