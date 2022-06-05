@@ -14,12 +14,14 @@ The first command (`pipenv install`) installs all the required Python packages. 
 All the runtime options (except `--no-color`) can be specified/changed within the Docker container by specifying environment variables. The following table details which environment variables are used to specify each option:
 
 | Environment Variable | Runtime Option |
-| :---: | :---: |
+| :---: | :--- |
 | `TCM_PREFERENCES` | [--preferences](#-p---preferences---preference-file) |
 | `TCM_RUNTIME` | [--runtime](-t---time---runtime) |
 | `TCM_FREQUENCY` | [--frequency](#-f---frequency) |
 | `TCM_MISSING` | [--missing](#-m---missing---missing-file) |
 | `TCM_LOG` | [--log](#-l---log) |
+| `PGID` | Group ID to use for all Maker-made files |
+| `PUID` | User ID to use for all Maker-made files |
 
 All of these can be specified like `-e {variable}={value}` (with `{}` omitted) in the `docker run` command. For example, to specify the preference file to something _other_ than `/config/preferences.yml`, I'd add the following to my docker command:
 
