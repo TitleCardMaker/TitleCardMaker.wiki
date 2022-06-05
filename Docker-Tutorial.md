@@ -102,67 +102,17 @@ There are two choices/tags of docker container to use, both are outlined below:
 
 These tags are identical to the branches you see here on GitHub.
 
-# Step 5. Creating the Docker Container
-After you've selected a tag, your installation directory, and any media directories, we're ready to create the container.
-
-## Linux and MacOS
-From the command line, execute the following (the command has been broken into multiple lines for easier reading):
-
-```console
-$ docker run -dit \
--v "FULL_INSTALL_DIRECTORY":"FULL_INSTALL_DIRECTORY" \
--v "MEDIA_DIRECTORY":"MEDIA_DIRECTORY" \
---name TitleCardMaker \
-collinheist/titlecardmaker:TAG_HERE
-```
-
-Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-choosing-a-installation-directory); `MEDIA_DIRECTORY` with the complete path from [Step 3](#step-3-identifying-your-media-directories); and `TAG_HERE` with your chosen tag (`master` or `develop`) from [Step 4](#step-4-choosing-the-right-container). If you have and are mounting more than one Media directory, follow the same structure (`-v "DIR":"DIR"`) as the other mounts.
-
-In my example, this command looks like:
-
-```console
-$ docker run -dit \
--v "/Documents/TitleCardMaker/":"/Documents/TitleCardMaker/" \
--v "/Documents/Media/":"/Documents/Media/" \
---name TitleCardMaker \
-collinheist/titlecardmaker:master
-```
-
-## Windows
-From the command line, execute the following (the command has been broken into multiple lines for easier reading):
-
-```console
-$ docker run -dit ^
--v "FULL_INSTALL_DIRECTORY":"FULL_INSTALL_DIRECTORY" ^
--v "MEDIA_DIRECTORY":"MEDIA_DIRECTORY" ^
---name TitleCardMaker ^
-collinheist/titlecardmaker:TAG_HERE
-```
-
-Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-choosing-a-installation-directory); `MEDIA_DIRECTORY` with the complete path from [Step 3](#step-3-identifying-your-media-directories); and `TAG_HERE` with your chosen tag (`master` or `develop`) from [Step 4](#step-4-choosing-the-right-container). If you have and are mounting more than one Media directory, follow the same structure (`-v "DIR":"DIR"`) as the other mounts.
-
-In my example, this command looks like:
-
-```console
-$ docker run -dit \
--v "C:\Documents\TitleCardMaker\":"C:\Documents\TitleCardMaker\" ^
--v "C:\Documents\Media\":"C:\Documents\Media\" ^
---name TitleCardMaker ^
-collinheist/titlecardmaker:master
-```
-
-# Step 6. Creating the Global Preferences File
+# Step 5. Creating the Global Preferences File
 ## Starting Point
 Copy the below text and save it as `preferences.yml` in your chosen installation folder.
 
 ```yaml
 options:
-  source: FULL_INSTALL_DIRECTORY/source/
-  series: FULL_INSTALL_DIRECTORY/tv.yml
-  card_type: standard
+  source: /config/source/
+  series: /config/tv.yml
 
 archive:
-  path: FULL_INSTALL_DIRECTORY/archives/
+  path: /config/archives/
   
 plex:
   url: YOUR_PLEX_URL
@@ -177,7 +127,7 @@ tmdb:
 ```
 
 ## Paths
-Replace `FULL_INSTALL_DIRECTORY` with your actual TitleCardMaker installation directory (see [Step 2](#step-2-choosing-a-installation-directory)) in both `options` and `archive`.
+This will store all source and archive files in your installation directory from  see [Step 2](#step-2-choosing-a-installation-directory).
 
 ## Plex Settings
 Adding your Plex configuration details allows the Maker to automatically refresh the metadata of a show after it's created title cards.
@@ -189,7 +139,7 @@ If you _are_ using Plex, replace `YOUR_PLEX_URL` with the URL of your Plex serve
 ## Sonarr
 Adding your Sonarr configuration details allows the Maker to automatically get episode titles, and improves the accuracy and speed of the automated image gathering process.
 
-If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll need to manually create your own [datafiles](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files), which is covered in [Step 10](#step-10-creating-data-files).
+If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll need to manually create your own [datafiles](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files), which is covered in [Step 9](#step-9-creating-data-files).
 
 If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr URL; and `YOUR_SONARR_API_KEY` with your Sonarr's API key. This API key can be accessed via Settings > General > Security > API Key (see below). For each series you want to get episodes from, you need to make sure to add it within Sonarr.
 
@@ -200,11 +150,11 @@ If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr
 ## TMDb
 Adding an API key for TMDb allows the Maker to automatically download source images for title cards, logos for [summaries](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options), and [translated episode titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation).
 
-If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images, which is covered in [Step 11](#step-11-adding-source-images).
+If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images, which is covered in [Step 10](#step-10-adding-source-images).
 
 If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key from TMDb. To get the API key, follow [TMDb's instructions](https://developers.themoviedb.org/3/getting-started/introduction).
 
-# Step 7. Creating the Series YAML File
+# Step 6. Creating the Series YAML File
 ## Starting Point
 Copy the below text and save it as `tv.yml` in the TitleCardMaker folder.
 
@@ -223,7 +173,7 @@ series:
     library: TV
     font:
       color: "#CE3F39"
-      file: YOUR_INSTALL_DIRECTORY/fonts/MR ROBOT.ttf
+      file: /config/fonts/MR ROBOT.ttf
     seasons:
       0: "specials_0.0"
       1: "season_1.0"
@@ -249,7 +199,7 @@ series:
     episode_text_format: "Chapter {abs_number}"
 ```
 
-Replace `YOUR_INSTALL_DIRECTORY` and `MEDIA_DIRECTORY` with the complete paths from Step 2 and 3.
+Replace `MEDIA_DIRECTORY` with the complete paths from Step 3.
 
 Create a folder called `fonts` in your TitleCardMaker installation directory, and then download the Mr. Robot font from [here](https://fontmeme.com/fonts/mr-robot-font/), and save it at `fonts/MR ROBOT.ttf`.
 
@@ -295,34 +245,76 @@ data:
       abs_number: 2
 ```
 
-# Step 9. Adding Source Images
+# Step 8. Adding Source Images
 If you've enabled TMDb, then the Maker will (attempt to) download the images for each episode automatically. For this example, download the following images manually:
 
 - Download [Mr. Robot S01E02](https://www.themoviedb.org/t/p/original/rjM4hZGeTSG1ckxWa91DBUIWD5S.jpg) and save it at `source/Mr. Robot (2015)/s1e2.jpg`
 - Download [Demon Slayer - Kimetsu no Yaiba S03E10](https://www.themoviedb.org/t/p/original/9vq4YJdsQ53D4CqQQumRHg6gLgg.jpg) and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/s3e10.jpg`
 - Download [The Mandalorian S01E02](https://i.ibb.co/dKNrk1d/s1e2.jpg) and save it at `source/The Mandalorian (2019)/s1e2.jpg`
 
-# Step 10. Running the Maker
-With all the required files created, the only thing left is to run the Maker! Execute the following command to run the Maker within your Docker container:
+# Step 9. Creating and Running the Docker Container
+After you've selected a tag, your installation directory, and any media directories, we're ready to create and run the container. The container created here will run immediately, and then every 12 hours starting at 10:00 PM (feel free to change these).
+
+> NOTE: See a more detailed list of the available docker variables [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#docker-options)
+
+## Linux and MacOS
+From the command line, execute the following (the command has been broken into multiple lines for easier reading):
 
 ```console
-$ docker exec -it TitleCardMaker pipenv run python main.py --run
+$ docker run -dit \
+-v "FULL_INSTALL_DIRECTORY":"/config/" \
+-v "MEDIA_DIRECTORY":"MEDIA_DIRECTORY" \
+--name TitleCardMaker \
+-e TCM_RUNTIME="22:00" \
+-e TCM_FREQUENCY="12h" \
+collinheist/titlecardmaker:TAG_HERE
 ```
 
+Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-choosing-a-installation-directory); `MEDIA_DIRECTORY` with the complete path from [Step 3](#step-3-identifying-your-media-directories); and `TAG_HERE` with your chosen tag (`master` or `develop`) from [Step 4](#step-4-choosing-the-right-container). If you have and are mounting more than one Media directory, follow the same structure (`-v "DIR":"DIR"`) as the other mounts.
+
+In my example, this command looks like:
+
+```console
+$ docker run -dit \
+-v "/Documents/TitleCardMaker/":"/config/" \
+-v "/Documents/Media/":"/Documents/Media/" \
+--name TitleCardMaker \
+-e TCM_RUNTIME="22:00" \
+-e TCM_FREQUENCY="12h" \
+collinheist/titlecardmaker:master
+```
+
+## Windows
+From the command line, execute the following (the command has been broken into multiple lines for easier reading):
+
+```console
+$ docker run -dit ^
+-v "FULL_INSTALL_DIRECTORY":"/config/" ^
+-v "MEDIA_DIRECTORY":"MEDIA_DIRECTORY" ^
+--name TitleCardMaker ^
+-e TCM_RUNTIME="22:00" ^
+-e TCM_FREQUENCY="12h" ^
+collinheist/titlecardmaker:TAG_HERE
+```
+
+Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-choosing-a-installation-directory); `MEDIA_DIRECTORY` with the complete path from [Step 3](#step-3-identifying-your-media-directories); and `TAG_HERE` with your chosen tag (`master` or `develop`) from [Step 4](#step-4-choosing-the-right-container). If you have and are mounting more than one Media directory, follow the same structure (`-v "DIR":"DIR"`) as the other mounts.
+
+In my example, this command looks like:
+
+```console
+$ docker run -dit \
+-v "C:\Documents\TitleCardMaker\":"/config/" ^
+-v "C:\Documents\Media\":"C:\Documents\Media\" ^
+--name TitleCardMaker ^
+-e TCM_RUNTIME="22:00" ^
+-e TCM_FREQUENCY="12h" ^
+collinheist/titlecardmaker:master
+```
+
+# Step 10. The Results
 If you've enabled Sonarr, this will modify the datafiles we just created and add all the episode info from Sonarr. However, existing episode data is not overwritten in this process.
 
-The Maker will then systematically create title cards for each show we defined in [step 9](#step-9-creating-the-series-yaml-file). These will be located under `media/TV/Mr. Robot (2015)/Season 1/Mr. Robot (2015) - S01E02.jpg`, `media/Anime/Demon Slayer - Kimetsu no Yaiba (2019)/Season 3/Demon Slayer - Kimetsu no Yaiba (2019) - S03E10.jpg`, and `media/TV/The Mandalorian (2019)/Season 1/The Mandalorian (2019) - S01E02.jpg`.
+The Maker will then systematically create title cards for each show we defined in [step 8](#step-9-creating-the-series-yaml-file). These will be located under `media/TV/Mr. Robot (2015)/Season 1/Mr. Robot (2015) - S01E02.jpg`, `media/Anime/Demon Slayer - Kimetsu no Yaiba (2019)/Season 3/Demon Slayer - Kimetsu no Yaiba (2019) - S03E10.jpg`, and `media/TV/The Mandalorian (2019)/Season 1/The Mandalorian (2019) - S01E02.jpg`.
 
-> NOTE: If you get an error when executing `pipenv` commands, try prefacing the command with `python3 -m pipenv ...`
-
-# Step 11. Running the Maker on a Schedule
-The above command will run the Maker once and then stop. If you'd like to configure the Maker to automatically run on a set interval (starting at a set time), you can use the following command:
-
-```console
-$ docker exec -it TitleCardMaker pipenv run python main.py --runtime 22:00 --frequency 12h
-```
-
-This runs the Maker every 12 hours, starting at 22:00 (10:00 PM local time). These can be adjusted, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-t---time---runtime) for details.
-
-# Step 12. Patting Yourself on the Back
+# Step 11. Patting Yourself on the Back
 Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
