@@ -1,5 +1,5 @@
 # Background
-This style of title card is based off Redit user [/u/Olivier_286](https://www.reddit.com/user/Olivier_286)'s style. Although it is referred to as the "star wars" card style, there is nothing preventing you from using it for any series.
+This style of title card is based off Reddit user [/u/Olivier_286](https://www.reddit.com/user/Olivier_286)'s style. Although it is referred to as the "star wars" card style, there is nothing preventing you from using it for any series.
 
 This card is used whenever `card_type` is specified as `star wars`.
 
