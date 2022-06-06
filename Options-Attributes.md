@@ -16,6 +16,7 @@ options:
   card_extension: jpg
   validate_fonts: true
   zero_pad_seasons: false
+  hide_season_folders: false
 ```
 
 # Attributes
@@ -29,6 +30,7 @@ options:
 | [Card Extension](#card-extension) | `card_extension` | One of `jpg`, `jpeg`, `png`, `tiff`, or `gif` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Zero Pad Season Folders](#zero-pad-season-folders) | `zero_pad_seasons` | Boolean (`true` or `false`) | `false` | ❌ |
+| [Hide Season Folders](#hide-season-folders) | `hide_season_folders` | Boolean (`true` or `false`) | `false` | ❌ |
 
 ## Source Directory
 The source directory specified is the default location for which all source data and images will be searched for and stored by the Maker. For example, if specified as:
@@ -124,4 +126,11 @@ The below table shows how season folders will be created depending on if this op
 | 1 | `Season 1` | `Season 01` |
 | 2 | `Season 2` | `Season 02` |
 | ... | ... | ... |
-| 10 | `Season 10` | `Season 10` | :
+| 10 | `Season 10` | `Season 10` |
+
+## Hide Season Folders
+Whether to omit season sub-folders when creating title cards. This setting applies to the archive folder structure as well. This is disabled by default.
+
+If enabled (i.e. `hide_season_folders: true`), then all cards will be created directly under their main media/archive folder.
+
+> NOTE: This option overrides whether or not seasons are [zero-padded](#zero-pad-season-folders).
