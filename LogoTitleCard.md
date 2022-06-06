@@ -5,7 +5,7 @@ This card is practically identical to the [StandardTitleCard](https://github.com
 - Supports customizing the background color
 - Requires specific "extras" to work (see [details](#how-to-use)/[recommendation](#recommended-template) below)
 
-This card can is used whenever `card_type` is specified as `logo`, or `reality tv`.
+This card type is used whenever `card_type` is specified as `logo`, or `reality tv`.
 
 # Example
 <img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" width="600"/>
