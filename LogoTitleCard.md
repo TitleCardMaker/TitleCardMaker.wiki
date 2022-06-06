@@ -1,0 +1,98 @@
+# Background
+This card is practically identical to the [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard), with a few major differences:
+
+- It does not use unique images for each card - instead using a logo to make all cards spoiler-free
+- Supports customizing the background color
+- Requires specific "extras" to work (see details/recommendation below)
+
+This card can is used whenever `card_type` is specified as `logo`, or `reality tv`.
+
+# Example
+<img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" width="600"/>
+
+# How to Use
+## Specification
+This card uses the [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) data within a series YAML file. It is _required_ that a logo be provided, and optional to adjust the background to something other than black (the default).
+
+This would look like the following:
+
+```yaml
+extras:
+  logo:        # Some file goes here
+  background:  # Optional color/hexcode goes here
+```
+
+## Example
+The below example showcases _how_ to specify some logo file and a red background for the series of Survivor:
+
+```yaml
+series:
+  Survivor:
+    year: 2000
+    card_type: reality tv
+    extras:
+      logo: ./source/Survivor (2000)/logo.png
+      background: red  # Could also be a hex code like #FF0000
+```
+
+## Recommended Template
+To save yourself some typing, it's recommended to use a [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) for all series of this style. Below is an example:
+
+```yaml
+templates:
+  reality-tv:
+    year: <<year>>
+    library: <<library>>
+    card_type: reality tv
+    extras:
+      logo: ./source/<<title>> (<<year>>)/logo.png
+      background: <<background>> 
+```
+
+Which could then be used/specified like so:
+
+```yaml
+series:
+  Survivor:
+    template: {name: reality-tv, year: 2000, library: TV, title: Survivor, background: black}
+```
+
+# Title Characteristics
+## Maximum Line Width
+This card begins splitting titles at `32` characters. This was selected using the default font, and leaves a small side margin.
+
+## Maximum Line Count
+This card will split titles into *at most* `2` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)). With the standard font, this stops the title just below where the logo can be placed.
+
+## Title Style
+This card will split titles `bottom heavy`, meaning titles will be split such that they're longer at the bottom than the top. For example:
+
+```
+The One Where
+Rachel's Sister Babysits
+```
+
+# Default Title Font
+## Font
+The default font used for titles is `Sequel-Neue`, seen below:
+
+<img src="https://user-images.githubusercontent.com/17693271/159142116-b15e1c95-f787-4519-bb2f-2c1c25b0fe2c.jpg" width="400"/>
+
+> NOTE: This font's upper and lowercase characters are identical.
+
+## Case
+The default font case is `upper`.
+
+## Color
+The default font color is `#EBEBEB`.
+
+## Replacements
+The default font swaps the `[]` and `()` characters, so a font replacement is used:
+
+```yaml
+replacements:
+  "[": (
+  "]": )
+  "(": [
+  ")": ]
+```
