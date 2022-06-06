@@ -44,7 +44,7 @@ If this is present for a given series or template (see below), then an error wil
 ## Recommended Template
 To save repeating this translation syntax for every anime you want Kanji added to, it's recommended to use a template. An example of which is shown below:
 
-```
+```yaml
 templates:
   anime_with_kanji:
     year: <<year>>
