@@ -64,6 +64,8 @@ series:
       11-22: season_2.0
       23-32: season_3.0
       33-45: season_4.0
+    extras:             # Not used by this card 
+      background: black
 ```
 
 # Attributes
@@ -150,6 +152,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Episode Ranges](#season-titles) | `episode_ranges`, `{start}-{end}` | Absolute episode number to text (and/or source) | - | ❌ |
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html) | - | ❌ |
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ❌ |
+| [Extras](#extras) | `extras`, `{anything}` | Anything | ❌ |
 
 > <sup>1</sup> For all currently implemented card types, this is `'EPISODE {episode_number}'`
 
@@ -250,3 +253,14 @@ Which language titles should be requested in, must be an [ISO-639-1 language cod
 
 #### Title Translation Key
 Under which key within the series datafile should these translations be stored. This cannot be `title`, or `abs_number` (because why would you do that?).
+
+### Extras
+To support any type of card, arbitrary "extra" information can be specified within a given series, and this data will be passed to the card.
+
+For example, the [LogoTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard) requires a logo and optionally a background. These aren't explicitly handled, but must be specified here, like so:
+
+```yaml
+extras:
+  logo: /path/to/some/logo.png
+  background: grey
+```
