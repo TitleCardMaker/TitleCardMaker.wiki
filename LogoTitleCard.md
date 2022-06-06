@@ -3,7 +3,7 @@ This card is practically identical to the [StandardTitleCard](https://github.com
 
 - It does not use unique images for each card - instead using a logo to make all cards spoiler-free
 - Supports customizing the background color
-- Requires specific "extras" to work (see details/recommendation below)
+- Requires specific "extras" to work (see [details](#how-to-use)/[recommendation](#recommended-template) below)
 
 This card can is used whenever `card_type` is specified as `logo`, or `reality tv`.
 
