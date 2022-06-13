@@ -16,7 +16,9 @@ translation:
   key: spanish
 ```
 
-> NOTE: These translations are user submitted, so there is no guarantee a given episode will have a given translation. [Blacklisting](#retry-count) is used to limit translation queries.
+If you'd like the Spanish titles to be utilized _automatically_ when generating title cards, the key needs to be specified as `preferred_title` so the Maker knows to use it instead of the standard English one - this is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#preferred-title).
+
+> NOTE: These translations are user submitted, so there is no guarantee a given episode will have a given translation (or if it will be correct). [Blacklisting](#retry-count) is used to limit translation queries.
 
 ## Generic Translations
 For some reason, many episode titles are "translated" as `Episode x` independent of the actual episode title. The Maker will attempt to recognize "translations" of this form and reject them. So for example, if TMDb has a French title as `Épisode {number}` or the Japanese title as `第{number}話`; that data will _not_ be added to the datafile.
