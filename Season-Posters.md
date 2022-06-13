@@ -1,5 +1,5 @@
 # Background
-In addition to title cards, the Maker can also automatically create season posters. By default, these are not created unless explicitly stated.
+In addition to title cards, the Maker can also automatically create season posters.
 
 The Maker looks for all files named like `season{number}.jpg` within the source directory - i.e. files like `season0.jpg`, `season1.jpg`, and `season2.jpg`. Any files present will have season posters made (unless posters are [disabled](#creation)). In addition to using these season files, the series' logo file (`logo.png`) is also used.
 
