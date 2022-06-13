@@ -265,7 +265,7 @@ The Maker supports adding translated episode titles under an arbitrary key withi
 Which language titles should be requested in, must be an [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html).
 
 #### Title Translation Key
-Under which key within the series datafile should these translations be stored. This cannot be `title`, or `abs_number` (because why would you do that?).
+Under which key within the series datafile should these translations be stored. If the translated titles are preferred _instead of_ the original (English) titles, this key should be `preferred_title`.
 
 ### Extras
 To support any type of card, arbitrary "extra" information can be specified within a given series, and this data will be passed to the card.
