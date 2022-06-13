@@ -32,7 +32,6 @@ archive:
   summary:
     create: true 
     background_color: '#1A1A1A'
-    logo_filename: logo.png
     minimum_episodes: 5
   
 plex:
