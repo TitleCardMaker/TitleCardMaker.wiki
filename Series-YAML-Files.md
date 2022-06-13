@@ -40,7 +40,7 @@ series:
       validate: false
       color: "#CE3F39"
       size: 95%
-      file: /TitleCardMaker/fonts/MR ROBOT.ttf
+      file: ./fonts/MR ROBOT.ttf
       case: upper
       replacements:
         é: e
@@ -66,6 +66,15 @@ series:
       33-45: season_4.0
     extras:             # Not used by this card 
       background: black
+    season_posters:
+      create: true
+      titles:
+        0: Specials
+      font:
+        file: ./fonts/MR ROBOT.ttf
+        color: "#CE3F39"
+        size: 95%
+        kerning: 105%
 ```
 
 # Attributes
@@ -147,6 +156,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Unwatched Style](#styles) | `unwatched_style` | Either `ignore`, `art`, or `blur` | Global [unwatched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-style) | ❌ |
 | [Media Directory](#media-directory) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
 | [Font](#font) | `font` | A font identifier, or font customization options | - | ❌ |
+| [Season Posters](#season-posters) | `season_posters` | A [season poster specification](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters) | - | ❌ |
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Season Titles](#season-titles) | `season`, `{integer}` | Season number to text (and/or source) | Default season titles<sup>2</sup> | ❌ |
 | [Episode Ranges](#season-titles) | `episode_ranges`, `{start}-{end}` | Absolute episode number to text (and/or source) | - | ❌ |
@@ -236,6 +246,9 @@ series:
       file: ./fonts/StarWars.ttf
       size: 110%
 ```  
+
+### Season Posters
+Customize automatic season poster creation for this series. All customization is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters).
 
 ### Season Hiding
 Whether to hide season titles in cards created for this series. Not all card types utilize season titles (see `StarWarsTitleCard`), so this attribute is not always utilized.
