@@ -42,7 +42,6 @@ archive:
   summary:
     create: true
     background_color: "#51A5DB" # A nice blue background
-    logo_filename: logo.png
     minimum_episodes: 4
 ```
 
@@ -53,7 +52,6 @@ archive:
 | [Archive All Variations](#archive-all-variations) | `all_variations` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Summary Enable](#enable) | `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Summary Background Color](#background-color) | `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
-| [Summary Logo Filename](#logo-filename) | `summary`, `logo_filename` | Any valid filename | `logo.png` | ❌ |
 | [Summary Minimum Episodes](#minimum-episodes) | `summary`, `minimum_episodes` | Any number | `1` | ❌ |
 
 ## Archive Path
@@ -72,21 +70,6 @@ A show summary is a montage of title cards for a given profile, and its purpose 
 
 ### Background Color
 The background color to use for summary image creation. Default value is seen and listed above.
-
-### Logo Filename
-The logo filename to search for (and write to) for all logos used in summary creation. This is the name of the file within the show's source directory, so for the simplified `preferences.yml` show below..
-
-```yaml
-options:
-  source: ./source/
-
-archive:
-  path: ./archives/
-  summary:
-    logo_filename: summary-logo.png
-```
-
-A summary for series the `Show (Year)` would be looked for at `/source/Show (Year)/summary-logo.png`,
 
 ### Minimum Episodes
 The minimum number of episodes that must exist before creating a show summary. This is intended to prevent *odd* looking summaries containing one/two title cards, as the summary was created when the show was first airing. This value is inclusive, so if set to 5, and the associated archive directory has 5 title cards, a summary will be created.
