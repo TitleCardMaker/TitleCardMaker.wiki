@@ -1,5 +1,5 @@
 # Background
-The Mini Maker (a.k.a. the file `mini_maker.py`) is a command-line tool for "manually" creating images, such as title cards, show summaries, or genre cards.
+The Mini Maker (a.k.a. the file `mini_maker.py`) is a command-line tool for "manually" creating images, such as title cards, show summaries, genre cards, or season posters.
 
 # Runtime Options
 This file's `-h` or `--help` (help) menu is shown below:
@@ -62,6 +62,22 @@ Show Summaries:
                         Create a ShowSummary for the given directory
   --background-color COLOR
                         Specify background color for the created ShowSummary
+
+Season Poster:
+  Manual SeasonPoster creation
+
+  --season-poster SOURCE LOGO DESTINATION
+                        Create a season poster with the given assets
+  --season-text SEASON_TEXT
+                        Season text for the created season poster
+  --season-font FONT_FILE
+                        A custom font file for this season poster
+  --season-font-color #HEX
+                        A custom font color for this season poster
+  --season-font-size SCALE%
+                        A font scale (as percentage) for this season poster
+  --season-font-kerning SCALE%
+                        Specify the font kerning scale (as percentage) for this season poster
 ```
 
 ## `--preference-file`, `-p`
@@ -183,3 +199,24 @@ $ pipenv run python fixer.py --show-summary ./some_directory/ logo_file.png
 
 ### `--background-color`
 Color to use for the background of the ShowSummary being created with [--show-summary](#--show-summary).
+
+## Season Posters
+All season poster options follow the customization options present [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters#attributes).
+
+### `--season-poster`
+Create a [season poster](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters) for the given source image and logo. The first argument is the input poster image, the second the logo to use, and the third is the file to write the season poster to.
+
+### `--season-text`
+Season text to add to the created season poster.
+
+### `--season-font`
+Font file to use for the created season poster.
+
+### `--season-font-color`
+Font color to use for the created season poster.
+
+### `--season-font-size`
+Font size to use for the created season poster.
+
+### `--season-font-kerning`
+Font kerning to use for the season poster
