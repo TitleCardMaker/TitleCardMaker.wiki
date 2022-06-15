@@ -47,8 +47,10 @@ series:
       vertical_shift: 10
       interline_spacing: 5
     translation:
-      language: fr
-      key: french_title
+    - language: fr
+      key: preferred_title
+    - language: es
+      key: spanish_title
     seasons:
       hide: false
       0: 
@@ -260,6 +262,17 @@ The `seasons` and `episode_ranges` options are described in greater detail [here
 
 ### Title Translation
 The Maker supports adding translated episode titles under an arbitrary key within the series' datafile. This is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation), and is utilized by the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) class to add kanji to a card.
+
+You can specify any number of translations per-series, as long as they're specified as list, like so:
+
+```yaml
+translation:
+- language:  # language code here
+  key:       #          key here
+- language:  # another language code here
+  key:       #         key here
+# etc.
+```
 
 #### Title Translation Language
 Which language titles should be requested in, must be an [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html).
