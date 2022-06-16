@@ -34,7 +34,7 @@ Below is a table of all the current options/attributes for controlling whether/h
 | Name | YAML Attribute | Allowed Values | Default Value | Required |
 | :---: | :---: | :---: | :---: | :---: |
 | [Creation](#creation) | `create` | Boolean (`true` or `false`) | `true` | ❌ |
-| [Season Titles](#season-titles) | `titles` | A mapping of season numbers to titles | Season titles | ❌ |
+| [Season Titles](#season-titles) | `titles` | A mapping of season numbers to titles | Any customized season titles, then generic ones | ❌ |
 | [Font File](#font-file) | `font`, `file` | A font file | Default season poster font | ❌ |
 | [Font Color](#font-color) | `font`, `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#CFCFCF` |  ❌ |
 | [Font Kerning](#font-kerning) | `font`, `kerning` | Any number, formatted as `value%` | `100%` | ❌ |
