@@ -24,6 +24,12 @@ The following steps will walk you through a fresh installation, and creation of 
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
+<section><summary><h1>Test</h1></summary>
+
+Test stuff
+
+</section>
+
 # Step 0. Prerequisites
 <details><Summary>Referring to Files</summary>
 
@@ -67,8 +73,6 @@ This is YAML, and can be written as normal text in whatever plain text editor yo
 
 </details>
 
-<details>
-
 # Step 1. Installing Python
 Python version 3.9 is __required__ to use the Maker. First check if Python is already installed:
 
@@ -93,7 +97,7 @@ Follow [this guide](https://docs.python-guide.org/starting/install3/osx/) on ins
 Go to the [python homepage](https://www.python.org/downloads/windows/) and download the latest __installer version__ of `3.9.x`, the 64-bit version. Run the installer, and be sure to select the `Add to Path` checkbox during installation.
 
 Then you will need to enable Powershell scripts, follow the instructions [here](https://windowsloop.com/enable-powershell-scripts-execution-windows-10) to do this.
-</details>
+
 </details>
 
 # Step 2. Installing Git
