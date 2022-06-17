@@ -66,6 +66,9 @@ This is YAML, and can be written as normal text in whatever plain text editor yo
 > NOTE: It is important, when writing your own YAML and copying the YAML from this tutorial, that you use the spacing as shown. YAML files use indents to detect what information is _underneath_ or "an attribute of" other info.
 
 </details>
+
+---
+
 </details>
 
 <details><Summary><h1>Step 1. Installing Python</h1></Summary>
@@ -95,6 +98,9 @@ Go to the [python homepage](https://www.python.org/downloads/windows/) and downl
 Then you will need to enable Powershell scripts, follow the instructions [here](https://windowsloop.com/enable-powershell-scripts-execution-windows-10) to do this.
 
 </details>
+
+---
+
 </details>
 
 <details><Summary><h1>Step 2. Installing Git</h1></Summary>
@@ -125,6 +131,9 @@ Follow [these instructions](https://git-scm.com/download/mac), I personally reco
 4. Finish the installation.
 
 </details>
+
+---
+
 </details>
 
 <details><Summary><h1>Step 3. Upgrading Pip</h1></Summary>
@@ -135,6 +144,8 @@ Pip is the Python _package_ manager, and is used to install the Python dependenc
 $ python3 -m pip install --upgrade pip
 ```
 
+---
+
 </details>
 
 <details><Summary><h1>Step 4. Installing Pipenv</h1></Summary>
@@ -144,6 +155,8 @@ Pipenv is used to create virtual environments which are used to keep Maker packa
 ```console
 $ pip3 install pipenv
 ```
+
+---
 
 </details>
 
@@ -191,6 +204,9 @@ The specific directories shown above might not be (and probably aren't) applicab
 - All locations where you want the Maker to create cards (i.e. your media libraries)
 
 </details>
+
+---
+
 </details>
 
 <details><Summary><h1>Step 6. Installing the TitleCardMaker</h1></Summary>
@@ -204,6 +220,8 @@ $ cd TitleCardMaker
 ```
 
 This will create a folder `TitleCardMaker` folder within the current directory. The following steps assume you remain in the directory in which TitleCardMaker was installed.
+
+---
 
 </details>
 
@@ -224,6 +242,8 @@ $ pipenv run python main.py --run
 This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
 
 > NOTE: If you get an error when executing `pipenv` commands, try prefacing the command with `python3 -m pipenv ...`
+
+---
 
 </details>
 
@@ -300,6 +320,9 @@ If you _are_ using ImageMagick within a docker container, then this section is r
 If are are _not_ using ImageMagick within a docker container, then you can delete the entire `imagemagick` section.
 
 </details>
+
+---
+
 </details>
 
 <details><Summary><h1>Step 9. Creating the Series YAML File</h1></Summary>
@@ -360,6 +383,9 @@ For the example, we'll assume you have two Plex libraries called "TV" and "Anime
 There is a lot of detail here. All aspects are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
 </details>
+
+---
+
 </details>
 
 <details><Summary><h1>Step 10. Creating Data Files</h1></Summary>
@@ -408,6 +434,9 @@ data:
 ```
 
 </details>
+
+---
+
 </details>
 
 <details><Summary><h1>Step 11. Adding Source Images</h1></Summary>
@@ -417,6 +446,8 @@ If you've enabled TMDb, then the Maker will (attempt to) download the images for
 - Download [Mr. Robot S01E02](https://www.themoviedb.org/t/p/original/rjM4hZGeTSG1ckxWa91DBUIWD5S.jpg) and save it at `source/Mr. Robot (2015)/s1e2.jpg`
 - Download [Demon Slayer - Kimetsu no Yaiba S03E10](https://www.themoviedb.org/t/p/original/9vq4YJdsQ53D4CqQQumRHg6gLgg.jpg) and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/s3e10.jpg`
 - Download [The Mandalorian S01E02](https://i.ibb.co/dKNrk1d/s1e2.jpg) and save it at `source/The Mandalorian (2019)/s1e2.jpg`
+
+---
 
 </details>
 
@@ -434,6 +465,8 @@ The Maker will then systematically create title cards for each show we defined i
 
 > NOTE: If you get an error when executing `pipenv` commands, try prefacing the command with `python3 -m pipenv ...`
 
+---
+
 </details>
 
 <details><Summary><h1>Step 13. Running the Maker on a Schedule</h1></Summary>
@@ -445,6 +478,8 @@ $ pipenv run python main.py --runtime 22:00 --frequency 12h
 ```
 
 This runs the Maker every 12 hours, starting at 22:00 (10:00 PM local time). These can be adjusted, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-t---time---runtime) for details.
+
+---
 
 </details>
 
