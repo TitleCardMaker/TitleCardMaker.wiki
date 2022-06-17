@@ -109,10 +109,12 @@ $ git --version
 If this doesn't print some variation of `git version x.xx.xx`, you'll need to install git.
 
 <details><summary>Linux</summary>
+
 Follow [these instructions](https://git-scm.com/download/linux).
 </details>
 
 <details><summary>MacOS</summary>
+
 Follow [these instructions](https://git-scm.com/download/mac), I personally recommend using homebrew.
 </details>
 
