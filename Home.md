@@ -118,11 +118,14 @@ Follow [these instructions](https://git-scm.com/download/linux).
 Follow [these instructions](https://git-scm.com/download/mac), I personally recommend using homebrew.
 </details>
 
-## Windows
+<details><summary>Windows</summary>
+
 1. Download the 64-bit Standalone Installer from [here](https://git-scm.com/download/win).
 2. Run the installer, and click through until you get to the "Choosing the default editor used by Git" step. I _strongly_ recommend changing the default editor to something other than Vim (such as Sublime Text, Notepad++).
 3. Continue clicking through until you get to the "Adjusting your PATH environment" step and make sure that the (Recommended) option of "Git from the command line and also from 3rd-party software" option is selected.
 4. Finish the installation.
+
+</details>
 
 # Step 3. Upgrading Pip
 Pip is the Python _package_ manager, and is used to install the Python dependencies for the Maker. Execute the following command to upgrade pip:
