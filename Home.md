@@ -34,6 +34,9 @@ Throughout this process, I will often write file or directories as `/some/docume
 I also do not know your specific file layout, so a lot of the file references here are relative to the TitleCardMaker directory created in [step 6](#step-6-installing-the-titlecardmaker). This means when I write `source/some file` (for example) that is _within_ the `TitleCardMaker` directory, wherever you choose to install that.
 </details>
 
+<details>
+<summary>Running Commands</summary>
+
 ## Running Commands
 Text that is formatted as (Notice the preceding `$`):
 
@@ -48,6 +51,8 @@ Is a command, and is intended to be run in the _terminal_ (sometimes called _con
 And on Windows this is `Powershell`:
 
 <img src="https://user-images.githubusercontent.com/17693271/162634215-9aee9a90-b5ce-4aa5-9b83-ab7bbaf3192b.jpg" width="300">
+
+</details>
 
 ## Other Text
 There will also be text, often referred to as [YAML](https://github.com/CollinHeist/TitleCardMaker/wiki/FAQ-and-Terminology#what-is-yaml) that will be written like (notice the highlighting and use of colons `:`):
