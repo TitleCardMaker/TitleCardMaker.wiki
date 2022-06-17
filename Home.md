@@ -80,23 +80,23 @@ $ python3 --version
 If this doesn't print `Python 3.9.x`, you'll need to install Python.
 
 <details><summary>Linux</summary>
+
 ## Linux
 Doing this for any arbitrary Linux distribution is not feasible for me to describe here, but there are likely many articles that can help with this.
-
 </details>
 
 <details><summary>MacOS</summary>
+
 ## MacOS
 Follow [this guide](https://docs.python-guide.org/starting/install3/osx/) on installing using homebrew.
-
 </details>
 
 <details><summary>Windows</summary>
+
 ## Windows
 Go to the [python homepage](https://www.python.org/downloads/windows/) and download the latest __installer version__ of `3.9.x`, the 64-bit version. Run the installer, and be sure to select the `Add to Path` checkbox during installation.
 
 Then you will need to enable Powershell scripts, follow the instructions [here](https://windowsloop.com/enable-powershell-scripts-execution-windows-10) to do this.
-
 </details>
 
 # Step 2. Installing Git
