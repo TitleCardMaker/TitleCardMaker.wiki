@@ -26,6 +26,7 @@ The following steps will walk you through a fresh installation, and creation of 
 
 # Step 0. Prerequisites
 <details>
+<Summary>Referring to Files</summary>
 ## Referring to Files
 Throughout this process, I will often write file or directories as `/some/document` (using the forward slash `/`). Although this is the correct way to specify filepaths on Linux and MacOS, Windows users should _interpret_ these as their Windows counterparts - i.e. `\some\document`.
 
