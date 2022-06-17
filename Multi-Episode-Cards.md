@@ -66,4 +66,4 @@ The Maker will not automatically identify and create MultiEpisode cards for the 
 - Multi-part episodes have a titling scheme that's not [identified](#identifiable-titles) by the Maker
   * For example, the Avatar season 1 finale titles are `Chapter Nineteen: The Siege of the North, Part 1` and `Chapter Twenty: The Siege of the North, Part 2`
 
-In all of these situations, the [fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer) can be used to manually create the desired cards.
+In all of these situations, the [mini maker](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Mini-Maker#manual-title-card-creation) can be used to manually create the desired cards.
