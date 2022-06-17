@@ -25,8 +25,7 @@ The following steps will walk you through a fresh installation, and creation of 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
 # Step 0. Prerequisites
-<details>
-<Summary>Referring to Files</summary>
+<details><Summary>Referring to Files</summary>
 
 ## Referring to Files
 Throughout this process, I will often write file or directories as `/some/document` (using the forward slash `/`). Although this is the correct way to specify filepaths on Linux and MacOS, Windows users should _interpret_ these as their Windows counterparts - i.e. `\some\document`.
@@ -34,8 +33,7 @@ Throughout this process, I will often write file or directories as `/some/docume
 I also do not know your specific file layout, so a lot of the file references here are relative to the TitleCardMaker directory created in [step 6](#step-6-installing-the-titlecardmaker). This means when I write `source/some file` (for example) that is _within_ the `TitleCardMaker` directory, wherever you choose to install that.
 </details>
 
-<details>
-<summary>Running Commands</summary>
+<details><summary>Running Commands</summary>
 
 ## Running Commands
 Text that is formatted as (Notice the preceding `$`):
@@ -79,17 +77,27 @@ Python version 3.9 is __required__ to use the Maker. First check if Python is al
 $ python3 --version
 ```
 
-If this doesn't print `Python 3.9.x`, you'll need to install Python. 
+If this doesn't print `Python 3.9.x`, you'll need to install Python.
+
+<details><summary>Linux</summary>
 ## Linux
 Doing this for any arbitrary Linux distribution is not feasible for me to describe here, but there are likely many articles that can help with this.
 
+</details>
+
+<details><summary>MacOS</summary>
 ## MacOS
 Follow [this guide](https://docs.python-guide.org/starting/install3/osx/) on installing using homebrew.
 
+</details>
+
+<details><summary>Windows</summary>
 ## Windows
 Go to the [python homepage](https://www.python.org/downloads/windows/) and download the latest __installer version__ of `3.9.x`, the 64-bit version. Run the installer, and be sure to select the `Add to Path` checkbox during installation.
 
 Then you will need to enable Powershell scripts, follow the instructions [here](https://windowsloop.com/enable-powershell-scripts-execution-windows-10) to do this.
+
+</details>
 
 # Step 2. Installing Git
 First check if git is already installed:
