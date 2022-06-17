@@ -54,7 +54,9 @@ And on Windows this is `Powershell`:
 
 </details>
 
-## Other Text
+<details><summary>YAML</summary>
+
+## YAML
 There will also be text, often referred to as [YAML](https://github.com/CollinHeist/TitleCardMaker/wiki/FAQ-and-Terminology#what-is-yaml) that will be written like (notice the highlighting and use of colons `:`):
 
 ```yaml
@@ -67,6 +69,8 @@ This is YAML, and can be written as normal text in whatever plain text editor yo
 > NOTE: When writing things text in YAML files with a colon followed by a space (`: `), this _must_ be entered in quotes. So for example: `Avatar: The Last Airbender` would need to be entered as `"Avatar: The Last Airbender"`
 
 > NOTE: It is important, when writing your own YAML and copying the YAML from this tutorial, that you use the spacing as shown. YAML files use indents to detect what information is _underneath_ or "an attribute of" other info.
+
+</details>
 
 # Step 1. Installing Python
 Python version 3.9 is __required__ to use the Maker. First check if Python is already installed:
