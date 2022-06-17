@@ -6,7 +6,8 @@ This is an optional YAML section for outlining how the Maker should interact wit
 plex:
   url: http://192.168.0.1:32400/
   token: pz_fZwxW-ygxaac-t_Pw
-  unwatched: blur
+  watched_style: unique
+  unwatched_style: blur
 ```
 
 # Attributes
