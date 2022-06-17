@@ -27,7 +27,6 @@ The following steps will walk you through a fresh installation, and creation of 
 # Step 0. Prerequisites
 <details><Summary>Referring to Files</summary>
 
-## Referring to Files
 Throughout this process, I will often write file or directories as `/some/document` (using the forward slash `/`). Although this is the correct way to specify filepaths on Linux and MacOS, Windows users should _interpret_ these as their Windows counterparts - i.e. `\some\document`.
 
 I also do not know your specific file layout, so a lot of the file references here are relative to the TitleCardMaker directory created in [step 6](#step-6-installing-the-titlecardmaker). This means when I write `source/some file` (for example) that is _within_ the `TitleCardMaker` directory, wherever you choose to install that.
@@ -35,7 +34,6 @@ I also do not know your specific file layout, so a lot of the file references he
 
 <details><summary>Running Commands</summary>
 
-## Running Commands
 Text that is formatted as (Notice the preceding `$`):
 
 ```console
@@ -54,7 +52,6 @@ And on Windows this is `Powershell`:
 
 <details><summary>YAML</summary>
 
-## YAML
 There will also be text, often referred to as [YAML](https://github.com/CollinHeist/TitleCardMaker/wiki/FAQ-and-Terminology#what-is-yaml) that will be written like (notice the highlighting and use of colons `:`):
 
 ```yaml
@@ -70,6 +67,8 @@ This is YAML, and can be written as normal text in whatever plain text editor yo
 
 </details>
 
+<details>
+
 # Step 1. Installing Python
 Python version 3.9 is __required__ to use the Maker. First check if Python is already installed:
 
@@ -81,22 +80,20 @@ If this doesn't print `Python 3.9.x`, you'll need to install Python.
 
 <details><summary>Linux</summary>
 
-## Linux
 Doing this for any arbitrary Linux distribution is not feasible for me to describe here, but there are likely many articles that can help with this.
 </details>
 
 <details><summary>MacOS</summary>
 
-## MacOS
 Follow [this guide](https://docs.python-guide.org/starting/install3/osx/) on installing using homebrew.
 </details>
 
 <details><summary>Windows</summary>
 
-## Windows
 Go to the [python homepage](https://www.python.org/downloads/windows/) and download the latest __installer version__ of `3.9.x`, the 64-bit version. Run the installer, and be sure to select the `Add to Path` checkbox during installation.
 
 Then you will need to enable Powershell scripts, follow the instructions [here](https://windowsloop.com/enable-powershell-scripts-execution-windows-10) to do this.
+</details>
 </details>
 
 # Step 2. Installing Git
