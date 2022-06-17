@@ -24,7 +24,7 @@ The following steps will walk you through a fresh installation, and creation of 
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
-<section><summary><h1>Test</h1></summary>
+<section><summary>Test</summary>
 
 Test stuff
 
