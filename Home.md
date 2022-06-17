@@ -106,12 +106,15 @@ First check if git is already installed:
 $ git --version
 ```
 
-If this doesn't print some variation of `git version x.xx.xx`, you'll need to install git. 
-## Linux
-Follow [these instructions](https://git-scm.com/download/linux).
+If this doesn't print some variation of `git version x.xx.xx`, you'll need to install git.
 
-## MacOS
+<details><summary>Linux</summary>
+Follow [these instructions](https://git-scm.com/download/linux).
+</details>
+
+<details><summary>MacOS</summary>
 Follow [these instructions](https://git-scm.com/download/mac), I personally recommend using homebrew.
+</details>
 
 ## Windows
 1. Download the 64-bit Standalone Installer from [here](https://git-scm.com/download/win).
