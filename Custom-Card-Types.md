@@ -19,7 +19,8 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 | :---: | :---: | :---: |
 | [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) | `anime` | <img src="https://i.ibb.co/HDQMFyT/Demon-Slayer-Kimetsu-no-Yaiba-2019-S03-E10.jpg" height="175"/> |
 | [LogoTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard) | `logo` or `reality tv` | <img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" height="175"/> |
-| [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `standard` or `generic` | <img src="https://preview.redd.it/7ieu5h0fwvs71.jpg?width=3200&format=pjpg&auto=webp&s=8d82de7562cc258f649a3ff726f21971df902fb9" height="175"/> |
+| [RomanNumeralTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/RomanNumeralTitleCard) | `roman` or `roman numeral` | <img src="https://user-images.githubusercontent.com/17693271/173495131-5712c9ff-e0f4-4370-8f95-d99c5192df60.jpg" height="175"> |
+| [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `standard` or `generic` | <img src="https://user-images.githubusercontent.com/17693271/162633928-9c943ede-b309-4cf0-9798-9a196ed8791e.jpg" height="175"> |
 | [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) | `star wars` | <img src="https://user-images.githubusercontent.com/17693271/170836059-136fa6eb-40ef-4cd7-9aca-8ad8e0537239.jpg" height="175"/> |
 | [TextlessTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/TextlessTitleCard) | `textless` | <img src="https://user-images.githubusercontent.com/17693271/170836149-423f9a95-1269-4738-9f41-8cf296cd2ab7.jpg" height="175"/> |
 
