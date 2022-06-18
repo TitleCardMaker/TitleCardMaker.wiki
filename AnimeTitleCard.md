@@ -12,8 +12,7 @@ This card type is used whenever `card_type` is specified as `anime`.
 
 
 # Adding Kanji
-<details><summary><h2>Details</h2></summary>
-
+## Details
 This card type looks for data under the `kanji` key within a series' datafile. If present, the text is added above the episode title (see example). This text can be automatically added by the Maker, with some configuration.
 
 If TMDb is not [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) and [per-series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#tmdb-sync) enabled, then this data must be entered manually. Within a given datafile, add the kanji text like so (for the given example):
@@ -37,9 +36,7 @@ series:
       key: kanji
 ```
 
-</details>
-
-<details><summary><h2>Requiring Kanji</h2></summary>
+## Requiring Kanji
 
 By default, if a kanji translation cannot be found or is not present for a given card, the title card will still be created. This might not be desired behavior, so series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) can be specified to skip a card if there is no Kanji present. How this looks in YAML is shown below:
 
@@ -50,9 +47,7 @@ extras:
 
 If this is present for a given series or template (see below), then an error will be printed and the card will be skipped until Kanji has been identified from TMDb, or entered manually into the datafile.
 
-</details>
-
-<details><summary><h2>Recommended Template</h2></summary>
+## Recommended Template
 
 To save repeating this translation syntax for every anime you want Kanji added to, it's recommended to use a template. An example of which is shown below:
 
