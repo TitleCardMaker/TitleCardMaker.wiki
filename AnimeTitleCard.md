@@ -10,7 +10,6 @@ This card type is used whenever `card_type` is specified as `anime`.
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/174454693-cbb22253-0fb2-4fdb-9729-29c73560baa0.jpg" width="600"/>
 
-
 # Adding Kanji
 ## Details
 This card type looks for data under the `kanji` key within a series' datafile. If present, the text is added above the episode title (see example). This text can be automatically added by the Maker, with some configuration.
@@ -72,10 +71,6 @@ series:
 ```
 
 The Maker will then automatically look for kanji translations on TMDb, and skip all cards for which no translation was found.
-
-</details>
-
----
 
 <details><summary><h1>Title Characteristics</h1></summary>
 
