@@ -22,15 +22,16 @@ The Maker identifies multi episode candidates by going through every episode wit
 # Identifiable Titles
 The Maker matches a few 'styles' of partless titles, they are:
 
-| Style | Regex | Example |
-| :---: | :---: | :--- |
-| `Title (digit)` | `^(.*?)\s*\((?:Part\s+)?\d+\)` | Finale (1) |
-| `Title (Part digit)` | `^(.*?)\s*\((?:Part\s+)?\d+\)` | Finale (Part 1) |
-| `Title - Part digit` | `^(.*?)(?::\|\s*-\|,)\s*Part \d*` | Finale - Part 1 |
-| `Title: Part digit` | `^(.*?)(?::\|\s*-\|,)\s*Part \d*` | Finale: Part 1 |
-| `Title, Part digit` | `^(.*?)(?::\|\s*-\|,)\s*Part \d*` | Finale, Part 1 |
+| Style | Example |
+| :---: | :--- |
+| `Title (digit)` | `Finale (1)` |
+| `Title Part word` | `Finale Part 1` or `Finale Part One` |
+| `Title (Part word)` | `Finale (Part 1)` or `Finale (Part One)` |
+| `Title - Part word` | `Finale - Part 1` or `Finale - Part One` |
+| `Title: Part word` | `Finale: Part 1` or `Finale: Part One` |
+| `Title, Part word` | `Finale, Part 1` or `Finale, Part One` |
 
-> NOTE: Each regex uses case-insensitive matching
+> NOTE: All matching is case-insensitive
 
 I've implemented the most common multipart episode naming schemes, but if there is a style that's missing, [submit an issue](https://github.com/CollinHeist/TitleCardMaker/issues/new).
 
