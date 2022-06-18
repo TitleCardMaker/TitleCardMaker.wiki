@@ -4,9 +4,14 @@ The default title card style based off Reddit user [/u/UniversalPolymath](https:
 This card type is used whenever `card_type` is specified as `standard`, or `generic`.
 
 # Example
-<img src="https://preview.redd.it/7ieu5h0fwvs71.jpg?width=3200&format=pjpg&auto=webp&s=8d82de7562cc258f649a3ff726f21971df902fb9" width="600">
+## Spoiler
+<img src="https://user-images.githubusercontent.com/17693271/174455240-78bfb707-bfb6-4258-a6fa-ba0e2c0ca751.jpg" width="600"/>
 
-# Title Characteristics
+## Blurred
+<img src="https://user-images.githubusercontent.com/17693271/174455245-36f66b00-8b79-4e19-89d1-92ec4cf55faf.jpg" width="600">
+
+<details><summary><h1>Title Characteristics</h1></summary>
+
 ## Maximum Line Width
 This card begins splitting titles at `32` characters. This was selected using the default font, and leaves a small side margin.
 
@@ -45,3 +50,5 @@ replacements:
   "(": [
   ")": ]
 ```
+
+</details>
