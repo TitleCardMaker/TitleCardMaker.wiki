@@ -47,8 +47,9 @@ optional arguments:
   -t HH:MM, --runtime HH:MM, --time HH:MM
                         When to first run the TitleCardMaker (in 24-hour time). Environment variable TCM_RUNTIME
   -f FREQUENCY[unit], --frequency FREQUENCY[unit]
-                        How often to run the TitleCardMaker. Units can be m/h/d/w for minutes/hours/days/weeks.
-                        Environment variable TCM_FREQUENCY. Defaults to "12h"  -m FILE, --missing FILE, --missing-file FILE
+                        How often to run the TitleCardMaker. Units can be s/m/h/d/w for
+                        seconds/minutes/hours/days/weeks. Environment variable TCM_FREQUENCY. Defaults to "12h" 
+  -m FILE, --missing FILE, --missing-file FILE
                         File to write the list of missing assets to. Environment variable TCM_MISSING. Defaults to
                         "./missing.yml"
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL}, --log {DEBUG,INFO,WARNING,ERROR,CRITICAL}
@@ -68,7 +69,7 @@ Whether to run the TitleCardMaker right away. This is required to actually have 
 Schedule the Maker to run on a set interval, starting on this time. Should be specified in military/24-hour time - i.e. `17:30` would be `5:30 PM`, `9:00` is `9:00 AM`. If specified, the Maker will _never_ exit on it's own (unless an error occurs). 
 
 ## `-f`, `--frequency`
-On what interval to run the Maker. This should be specified as `INTERVAL[unit]`, with the acceptable units being `m`, `h`, `d`, and `w` for minutes, hours, days, and weeks respectively. For example, providing `--frequency 12h` would run the Maker every 12 hours, `--frequency 1d` is once a day.
+On what interval to run the Maker. This should be specified as `INTERVAL[unit]`, with the acceptable units being `s`, `m`, `h`, `d`, and `w` for seconds, minutes, hours, days, and weeks respectively. For example, providing `--frequency 12h` would run the Maker every 12 hours, `--frequency 1d` is once a day.
 
 Must be used in conjunction with the above `-t`/`--time`/`--runtime` argument. If provided on its own, nothing will happen!
 
@@ -77,6 +78,8 @@ File to write all missing assets to after the Maker has finished executing. If u
 
 ## `-l`, `--log`
 Minimum log level to use when executing the Maker. If unspecified, the Maker uses log level `INFO`. This must be one of `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`.
+
+> NOTE: This setting only adjusts the log level in the terminal/console, the Maker keeps a rolling scheduled log (up to 8 separate 6-hour log files) within the local `logs` directory of the Maker. This is _always_ in `DEBUG` level.
 
 ### DEBUG
 The most verbose level of logging, this level is primarily intended to keep track of the major actions taken by the Maker. Examples of messages at this level are:
