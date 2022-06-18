@@ -13,5 +13,5 @@ This card is used whenever `card_type` is specified as `textless`.
 # Title Characteristics
 All titles are completely omitted from the resulting card.
 
-## Default Title Font
+# Default Title Font
 All titles are completely omitted from the resulting card.
