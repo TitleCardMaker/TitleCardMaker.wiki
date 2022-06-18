@@ -1,5 +1,5 @@
 # Background
-This style of title card is based off Redit user [/u/Recker_Man](https://www.reddit.com/user/Recker_Man)'s style. Although it is referred to as the "anime" card style, there is nothing preventing you from using it for any series. The only thing about this card that indicates its anime design is the ability to add kanji text above the episode title.
+This style of title card is based off Reddit user [/u/Recker_Man](https://www.reddit.com/user/Recker_Man)'s style. Although it is referred to as the "anime" card style, there is nothing preventing you from using it for any series. The only thing about this card that indicates its anime design is the ability to add kanji text above the episode title.
 
 This card type is used whenever `card_type` is specified as `anime`.
 
