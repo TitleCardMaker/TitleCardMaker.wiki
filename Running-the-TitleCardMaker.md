@@ -134,7 +134,7 @@ This level logs all non-critical errors - i.e. errors that something went wrong,
 This level logs all critical errors - i.e. those that prevent the Maker from operating at all, and will lead to an immediate exit. Examples of messages at this level are:
 
 - Some error in the [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker)
-- Cannot identify ImageMagick installation
+- Failure to identify an ImageMagick installation
 - Poorly formatted YAML files that are "unreadable"
 - Sonarr cannot be queried (likely an invalid URL or API key)
 - Unauthorized Plex access (likely an invalid URL or X-Token)
