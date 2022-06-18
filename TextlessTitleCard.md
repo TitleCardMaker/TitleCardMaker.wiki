@@ -4,10 +4,14 @@ This "style" of title card isn't really a card at all, as it completely omits al
 This card is used whenever `card_type` is specified as `textless`.
 
 # Example
+## Spoiler
 <img src="https://user-images.githubusercontent.com/17693271/170836149-423f9a95-1269-4738-9f41-8cf296cd2ab7.jpg" width="600">
+
+## Blurred
+<img src="https://user-images.githubusercontent.com/17693271/174455418-865e228f-ff53-4cf7-b6e9-f19e7e76f4ca.jpg" width="600"/>
 
 # Title Characteristics
 All titles are completely omitted from the resulting card.
 
-# Default Title Font
+## Default Title Font
 All titles are completely omitted from the resulting card.
