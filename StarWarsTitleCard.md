@@ -4,9 +4,14 @@ This style of title card is based off Reddit user [/u/Olivier_286](https://www.r
 This card is used whenever `card_type` is specified as `star wars`.
 
 # Example
-<img src="https://user-images.githubusercontent.com/17693271/170836059-136fa6eb-40ef-4cd7-9aca-8ad8e0537239.jpg" width="600">
+## Spoiler
+<img src="https://user-images.githubusercontent.com/17693271/174455340-8e719427-f031-40c4-a1e8-38fda48d8b23.jpg" width="600"/>
 
-# Title Characteristics
+## Blurred
+<img src="https://user-images.githubusercontent.com/17693271/174455335-e9e8fa1f-1f51-433f-8f18-8483b062c113.jpg" width="600"/>
+
+<details><summary><h1>Title Characteristics</h1></summary>
+
 ## Maximum Line Width
 This card begins splitting titles at `16` characters. This was selected using the default font, and leaves a small side margin.
 
@@ -41,3 +46,5 @@ replacements:
   "Ō": O
   "ō": o
 ```
+
+</details>
