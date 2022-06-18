@@ -81,7 +81,10 @@ Minimum log level to use when executing the Maker. If unspecified, the Maker use
 
 > NOTE: This setting only adjusts the log level in the terminal/console, the Maker keeps a rolling scheduled log (up to 8 separate 6-hour log files) within the local `logs` directory of the Maker. This is _always_ in `DEBUG` level.
 
-### DEBUG
+Below are some examples of the types of messages printed at each log level.
+
+<details><summary>DEBUG</summary>
+
 The most verbose level of logging, this level is primarily intended to keep track of the major actions taken by the Maker. Examples of messages at this level are:
 
 - [Generic translation](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#generic-translations) detected for an episode title
@@ -93,7 +96,8 @@ The most verbose level of logging, this level is primarily intended to keep trac
 - Episode title that is too long and might be poorly formatted for a given card type
 - Card has been deleted to update it's [unwatched status](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action)
 
-### INFO
+</details><details><summary>INFO</summary>
+
 This level gives feedback on what the Maker is doing. Examples of messages at this level are:
 
 - New episodes being added to datafiles from Sonarr
@@ -101,7 +105,8 @@ This level gives feedback on what the Maker is doing. Examples of messages at th
 - Skipping ShowSummary creation because there are [not enough episodes](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-minimum-episodes)
 - [Title translation](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation) added to a datafile
 
-### WARNING
+</details><details><summary>WARNING</summary>
+
 This level logs potentially problematic behavior, and can be useful in identifying potential user errors. Examples of messages at this level are:
 
 - Characters missing from a font (if [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#font-validation) is enabled)
@@ -113,7 +118,8 @@ This level logs potentially problematic behavior, and can be useful in identifyi
 - No [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files) specified - i.e. no cards to make!
 - Series cannot be found within the given library within Plex
 
-### ERROR
+</details><details><summary>ERROR</summary>
+
 This level logs all non-critical errors - i.e. errors that something went wrong, but the Maker is able to continue. Examples of messages at this level are:
 
 - Poorly formatted datafiles
@@ -123,13 +129,16 @@ This level logs all non-critical errors - i.e. errors that something went wrong,
 - Specified library cannot be found within Plex
 - Cannot load card for Episode within Plex
 
-### CRITICAL
+</details><details><summary>CRITICAL</summary>
+
 This level logs all critical errors - i.e. those that prevent the Maker from operating at all, and will lead to immediately exit. Examples of messages at this level are:
 
 - Some error in the [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker)
 - Cannot identify ImageMagick installation
 - Poorly formatted YAML files that are "unreadable"
 - Sonarr cannot be queried (likely an invalid URL or API key)
+
+</details>
 
 ## `-nc`, `--no-color`
 Whether to disable color printing for messages output by the Maker. This should be enabled if your terminal / command prompt does not support color output, and the print outs have text like `[33;20m` before print statements. 
