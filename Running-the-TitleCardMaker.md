@@ -94,7 +94,7 @@ The most verbose level of logging, this level is primarily intended to keep trac
 - Success or failure to create a title card or ShowSummary
   - Failure logs all the ImageMagick commands for the card, to aid in debugging
 - Episode title that is too long and might be poorly formatted for a given card type
-- Card has been deleted to update it's [unwatched status](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action)
+- Card has been deleted to update it's [style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles)
 
 </details><details><summary>INFO</summary>
 
