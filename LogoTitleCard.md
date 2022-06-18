@@ -8,7 +8,13 @@ This card is practically identical to the [StandardTitleCard](https://github.com
 This card type is used whenever `card_type` is specified as `logo`, or `reality tv`.
 
 # Example
+## Spoiler
 <img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" width="600"/>
+
+## Blurred
+This card is inherently "spoiler-free" (beyond title spoilers), but still supports blurring the logo/background (if desired).
+
+<img src="https://user-images.githubusercontent.com/17693271/174454935-25ac2ec5-b20a-4b84-91fc-75153ae91afe.jpg" width="600"/>
 
 # How to Use
 ## Specification
@@ -57,7 +63,8 @@ series:
     template: {name: reality-tv, year: 2000, library: TV, title: Survivor, background: black}
 ```
 
-# Title Characteristics
+<details><summary><h1>Title Characteristics</h1></summary>
+
 ## Maximum Line Width
 This card begins splitting titles at `32` characters. This was selected using the default font, and leaves a small side margin.
 
@@ -96,3 +103,5 @@ replacements:
   "(": [
   ")": ]
 ```
+
+</details>
