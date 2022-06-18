@@ -1,5 +1,5 @@
 # Background
-This style of title card is based off the official Devilman Crybaby title cards (see [here](https://preview.redd.it/octvcr6xo0n81.jpg?width=3282&format=pjpg&auto=webp&s=8b3a2921a913e9ea8fa4a9e3be138e9f068da91e)). It features large roman numerals indicating the episode number over the title. Season titles and episode text is omitted.
+This style of title card is based off the official Devilman Crybaby title cards (see [here](https://preview.redd.it/octvcr6xo0n81.jpg?width=3282&format=pjpg&auto=webp&s=8b3a2921a913e9ea8fa4a9e3be138e9f068da91e)). It features large roman numerals indicating the episode number just behind the title. All season titles and episode text is omitted.
 
 This card type is used whenever `card_type` is specified as `roman` or `roman numeral`.
 
