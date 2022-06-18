@@ -14,10 +14,28 @@ template: TEMPLATE_NAME
 This is _identical_ to specifying `template: {name: TEMPLATE_NAME}` (see below).
 
 ## Normal
-If the template being used has variables, then you must specify the template as a "dictionary", like so:
+If the template being used has variables, then you must specify the template as a "dictionary" in one of the following ways
+
+> NOTE: Each way is completely identical, and which you use is just preference
 
 ```yaml
-template: {name: TEMPLATE_NAME, ... }
+# Option 1
+template: {name: TEMPLATE_NAME, variable_1: value_1, variable_2: value_2, ...}
+
+# Option 2
+template:
+  name: TEMPLATE_NAME
+  variable_1: value_1
+  variable_2: value_2
+  # ...
+  
+# Option 3
+template: {
+  name: TEMPLATE_NAME
+  variable_1: value_1
+  variable_2: value_2
+  # ...
+  }
 ```
 
 # Variables
@@ -32,7 +50,10 @@ templates:
 
 series:
   Breaking Bad:
-    template: {name: typical-card, year: 2008, library_name: TV}
+    template:
+      name: typical-card
+      year: 2008
+      library_name: TV}
 ```
 
 This uses the template under the name `typical-card`, and passes into the template variables `<<year>>` and `<<library_name>>` the values `2008` and `TV` respectively. Note that not all parts of a template need variables (in fact none of them do), such as the value of `card_type` being fixed at `standard`.
@@ -52,7 +73,11 @@ templates:
 series:
   Breaking Bad:
     year: 2008
-    template: {name: tvdb-folder-naming, year: 2008, series_name: Breaking Bad, tvdb_id: 81189}
+    template:
+      name: tvdb-folder-naming
+      year: 2008
+      series_name: Breaking Bad
+      tvdb_id: 81189
 ```
 
 This would effectively assign the media directory of Breaking Bad to `./media/Breaking Bad (2008) [81189]/`.
@@ -69,7 +94,9 @@ templates:
 
 series:
   Breaking Bad:
-    template: {name: standard-tv, year: 2008}
+    template:
+      name: standard-tv
+      year: 2008
     tmdb_sync: true
 ```
 
