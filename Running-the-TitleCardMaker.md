@@ -16,7 +16,7 @@ All the runtime options (except `--no-color`) can be specified/changed within th
 | Environment Variable | Runtime Option |
 | :---: | :---: |
 | `TCM_PREFERENCES` | [--preferences](#-p---preferences---preference-file) |
-| `TCM_RUNTIME` | [--runtime](-t---time---runtime) |
+| `TCM_RUNTIME` | [--runtime](#-t---time---runtime) |
 | `TCM_FREQUENCY` | [--frequency](#-f---frequency) |
 | `TCM_MISSING` | [--missing](#-m---missing---missing-file) |
 | `TCM_LOG` | [--log](#-l---log) |
