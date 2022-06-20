@@ -31,6 +31,7 @@ Below is a showcase of all the user-submitted types available:
 
 | Creator | `card_type` Specification | Example |
 | :---: | :---: | :---: |
+| Beedman | `Beedman/GradientLogoTitleCard` | <img src="https://github.com/Beedman/TitleCardMaker-CardTypes/blob/master/Beedman/The%20Afterparty%20(2022)%20-%20S01E02%20-%20Brett.jpg?raw=true" height="175"/> |
 | lyonza | `lyonza/WhiteTextBroadcast` | <img src="https://user-images.githubusercontent.com/1803189/170856525-4b6fa8c7-ef16-494d-9e93-b2403f2cbfd1.png" height="175"/> |
 | Wdvh | `Wdvh/StarWarsTitleOnly` | <img src="https://github.com/Wdvh/TitleCardMaker-CardTypes/blob/c14f1b3759983a63e66982ba6517e2bc3f651dca/Wdvh/S01E01.jpg" height="175"/> |
 | Wdvh | `Wdvh/WhiteTextStandard` | <img src="https://user-images.githubusercontent.com/17693271/169709359-ffc9e109-b327-44e9-b78a-7276f77fe917.jpg" height="175"/> |
