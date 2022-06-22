@@ -194,8 +194,8 @@ ImageMagick can also be installed in a Docker container. The installation of Doc
 You will __need__ to mount/pass the necessary volumes 1:1 for both the Maker _and_ your Media directories, in order for the Maker to work. For example, if you have installed the Maker at `/Documents/TitleCardMaker/`, and your Media is at `/Documents/Media/`, then you can mount using either of these commands:
 
 ```bash
-docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/:/Documents/
-docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/TitleCardMaker/:/Documents/TitleCardMaker/ -v /Documents/Media/:/Documents/Media/
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/:/Documents/ dpokidov/imagemagick
+docker run --name="ImageMagick" --entrypoint="/bin/bash" -dit -v /Documents/TitleCardMaker/:/Documents/TitleCardMaker/ -v /Documents/Media/:/Documents/Media/ dpokidov/imagemagick
 ```
 
 The specific directories shown above might not be (and probably aren't) applicable to your installation, you just need to make sure the following directories are mounted:
