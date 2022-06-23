@@ -109,7 +109,7 @@ Because the container's filesystem is separated from your machine's, you need to
 
 Identify where you want to store all the configuration files for the Maker (such as your preferences, source files, etc.) For this example, I'll be installing the Maker at `/Documents/TitleCardMaker/`. 
 
-Get the __complete__ filepath of this installation directory (such as `/Documents/TitleCardMaker/` or `C:\Documents\TitleCardMaker`). This is the volume we'll mount into the docker container, so take note of it for [Step 5]().
+Get the __complete__ filepath of this installation directory (such as `/Documents/TitleCardMaker/` or `C:\Documents\TitleCardMaker`). This is the volume we'll mount into the docker container, so take note of it for [Step 5](#step-5-creating-the-global-preferences-file).
 
 </details>
 
@@ -121,9 +121,9 @@ Get the __complete__ filepath of this installation directory (such as `/Document
 
 If you want the Maker to create title cards and store them alongside their associated media (i.e. video and card files in the same folders), then you will also need to mount your media directories into the Maker.
 
-For this example, I'll assume my media is at `/Documents/Media/`. Get the __complete__ filepath of this directory. This is another volume we'll mount into the docker container, so take note of it for [Step 5]().
+For this example, I'll assume my media is at `/Documents/Media/`. Get the __complete__ filepath of this directory. This is another volume we'll mount into the docker container, so take note of it for [Step 5](#step-5-creating-the-global-preferences-file). This will be mounted to `/Media` in the container.
 
-> NOTE: If your libraries are in separate folders or drives, that's no problem. You can mount any number of volumes when creating the Docker container. Just take note of each of these directories for the following step.
+> NOTE: If your libraries are in separate folders or drives, that's no problem. You can mount any number of volumes when creating the Docker container. Just take note of each of these directories for the following steps.
 
 ---
 
@@ -221,10 +221,10 @@ Copy the below text and save it at `TitleCardMaker/config/tv.yml`.
 ```yaml
 libraries:
   TV:
-    path: YOUR_MEDIA_DIRECTORY/TV/
+    path: /Media/TV/
 
   Anime:
-    path: YOUR_MEDIA_DIRECTORY/Anime/
+    path: /Media/Anime/
     card_type: anime
 
 series:
@@ -354,7 +354,7 @@ $ docker run -dit \
 -v "FULL_INSTALL_DIRECTORY/source":"/source" \
 -v "FULL_INSTALL_DIRECTORY/archive":"/archive" \
 -v "FULL_INSTALL_DIRECTORY/log":"/maker/logs" \
--v "MEDIA_DIRECTORY":"MEDIA_DIRECTORY" \
+-v "MEDIA_DIRECTORY":"/Media" \
 -e TCM_PREFERENCES="/config/preferences.yml" \
 -e TCM_MISSING="/config/missing.yml" \
 -e TCM_RUNTIME="22:00" \
@@ -368,9 +368,14 @@ In my example, this command looks like:
 
 ```console
 $ docker run -dit \
--v "/Documents/TitleCardMaker/":"/config/" \
--v "/Documents/Media/":"/Documents/Media/" \
 --name TitleCardMaker \
+-v "/Documents/TitleCardMaker/config":"/config" \
+-v "/Documents/TitleCardMaker/source":"/source" \
+-v "/Documents/TitleCardMaker/archive":"/archive" \
+-v "/Documents/TitleCardMaker/log":"/maker/logs" \
+-v "/Documents/Media/":"/Media" \
+-e TCM_PREFERENCES="/config/preferences.yml" \
+-e TCM_MISSING="/config/missing.yml" \
 -e TCM_RUNTIME="22:00" \
 -e TCM_FREQUENCY="12h" \
 collinheist/titlecardmaker:master
@@ -383,9 +388,14 @@ From the command line, execute the following (the command has been broken into m
 
 ```console
 $ docker run -dit ^
--v "FULL_INSTALL_DIRECTORY":"/config/" ^
--v "MEDIA_DIRECTORY":"MEDIA_DIRECTORY" ^
 --name TitleCardMaker ^
+-v "FULL_INSTALL_DIRECTORY/config":"/config" ^
+-v "FULL_INSTALL_DIRECTORY/source":"/source" ^
+-v "FULL_INSTALL_DIRECTORY/archive":"/archive" ^
+-v "FULL_INSTALL_DIRECTORY/log":"/maker/logs" ^
+-v "MEDIA_DIRECTORY":"/Media" ^
+-e TCM_PREFERENCES="/config/preferences.yml" ^
+-e TCM_MISSING="/config/missing.yml" ^
 -e TCM_RUNTIME="22:00" ^
 -e TCM_FREQUENCY="12h" ^
 collinheist/titlecardmaker:TAG_HERE
@@ -396,10 +406,15 @@ Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-ch
 In my example, this command looks like:
 
 ```console
-$ docker run -dit \
--v "C:\Documents\TitleCardMaker\":"/config/" ^
--v "C:\Documents\Media\":"C:\Documents\Media\" ^
+$ docker run -dit ^
 --name TitleCardMaker ^
+-v "C:\Documents\TitleCardMaker\config":"/config" ^
+-v "C:\Documents\TitleCardMaker\source":"/source" ^
+-v "C:\Documents\TitleCardMaker\archive":"/archive" ^
+-v "C:\Documents\TitleCardMaker\log":"/maker/logs" ^
+-v "C:\Documents\Media\":"/Media" ^
+-e TCM_PREFERENCES="/config/preferences.yml" ^
+-e TCM_MISSING="/config/missing.yml" ^
 -e TCM_RUNTIME="22:00" ^
 -e TCM_FREQUENCY="12h" ^
 collinheist/titlecardmaker:master
