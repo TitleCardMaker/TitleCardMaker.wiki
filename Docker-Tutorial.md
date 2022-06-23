@@ -23,13 +23,16 @@ The following steps will walk you through a fresh installation using the [docker
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
-# Step 0. Prerequisites
-## Referring to Files
+<details><Summary><h1>Step 0. Prerequisites</h1></Summary>
+<details><Summary>Referring to Files</summary>
+
 Throughout this process, I will often write file or directories as `/some/document` (using the forward slash `/`). Although this is the correct way to specify filepaths on Linux and MacOS, Windows users should _interpret_ these as their Windows counterparts - i.e. `\some\document`.
 
 I also do not know your specific file layout, so a lot of the file references here are relative to the TitleCardMaker directory created in [step 6](#step-6-installing-the-titlecardmaker). This means when I write `source/some file` (for example) that is _within_ the `TitleCardMaker` directory, wherever you choose to install that.
+</details>
 
-## Running Commands
+<details><summary>Running Commands</summary>
+
 Text that is formatted as (Notice the preceding `$`):
 
 ```console
@@ -43,8 +46,10 @@ Is a command, and is intended to be run in the _terminal_ (sometimes called _con
 And on Windows this is `Powershell`:
 
 <img src="https://user-images.githubusercontent.com/17693271/162634215-9aee9a90-b5ce-4aa5-9b83-ab7bbaf3192b.jpg" width="300">
+</details>
 
-## Other Text
+<details><summary>YAML</summary>
+
 There will also be text, often referred to as [YAML](https://github.com/CollinHeist/TitleCardMaker/wiki/FAQ-and-Terminology#what-is-yaml) that will be written like (notice the highlighting and use of colons `:`):
 
 ```yaml
@@ -58,7 +63,14 @@ This is YAML, and can be written as normal text in whatever plain text editor yo
 
 > NOTE: It is important, when writing your own YAML and copying the YAML from this tutorial, that you use the spacing as shown. YAML files use indents to detect what information is _underneath_ or "an attribute of" other info.
 
-# Step 1. Installing Docker
+</details>
+
+---
+
+</details>
+
+<details><Summary><h1>Step 1. Installing Docker</h1></Summary>
+
 First check if Docker is installed:
 
 ```console
@@ -67,22 +79,43 @@ $ docker version --format '{{.Server.Version}}'
 
 If this doesn't print some version number like `xx.yy.zz`, you'll need to install Docker.
 
-## Linux
+<details><summary>Linux</summary>
 
-## MacOS
+</details>
 
-## Windows
+<details><summary>MacOS</summary>
 
-# Step 2. Choosing an Installation Directory
-## Background
+</details>
+
+<details><summary>Windows</summary>
+
+</details>
+
+---
+
+</details>
+
+<details><Summary><h1>Step 2. Choosing an Installation Directory</h1></Summary>
+
+<details><summary>Background</summary>
+
 Docker containers aren't "installed" like a typical program in that you don't put a Docker container into a specific folder; instead, think of it as installing a completely _separate_ file system on your machine.
 
 Because the container's filesystem is separated from your machine's, you need to pass your local configuration and media files into the Docker container. This will allow the Maker to access your files. This is done by "mounting" or "mapping" (interchangeable terms) a "volume".
 
-## Selecting a Folder
+</details>
+
+<details><summary>Selecting a Folder</summary>
+
 Identify where you want to store all the configuration files for the Maker (such as your preferences, source files, etc.) For this example, I'll be installing the Maker at `/Documents/TitleCardMaker/`. 
 
 Get the __complete__ filepath of this installation directory (such as `/Documents/TitleCardMaker/` or `C:\Documents\TitleCardMaker`). This is the volume we'll mount into the docker container, so take note of it for [Step 5]().
+
+</details>
+
+---
+
+</details>
 
 # Step 3. Identifying Your Media Directories
 If you want the Maker to create title cards and store them alongside their associated media (i.e. video and card files in the same folders), then you will also need to mount your media directories into the Maker.
@@ -103,15 +136,15 @@ These tags are identical to the branches you see here on GitHub.
 
 # Step 5. Creating the Global Preferences File
 ## Starting Point
-Copy the below text and save it as `preferences.yml` in your chosen installation folder.
+Copy the below text and save it at `TitleCardMaker/config/preferences.yml` in your chosen installation folder.
 
 ```yaml
 options:
-  source: /config/source/
+  source: /source/
   series: /config/tv.yml
 
 archive:
-  path: /config/archives/
+  path: /archive/
   
 plex:
   url: YOUR_PLEX_URL
@@ -155,7 +188,7 @@ If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key 
 
 # Step 6. Creating the Series YAML File
 ## Starting Point
-Copy the below text and save it as `tv.yml` in the TitleCardMaker folder.
+Copy the below text and save it at `TitleCardMaker/config/tv.yml`.
 
 ```yaml
 libraries:
@@ -172,7 +205,7 @@ series:
     library: TV
     font:
       color: "#CE3F39"
-      file: /config/fonts/MR ROBOT.ttf
+      file: /fonts/MR ROBOT.ttf
     seasons:
       0: "specials_0.0"
       1: "season_1.0"
@@ -261,9 +294,14 @@ From the command line, execute the following (the command has been broken into m
 
 ```console
 $ docker run -dit \
--v "FULL_INSTALL_DIRECTORY":"/config/" \
--v "MEDIA_DIRECTORY":"MEDIA_DIRECTORY" \
 --name TitleCardMaker \
+-v "FULL_INSTALL_DIRECTORY/config":"/config" \
+-v "FULL_INSTALL_DIRECTORY/source":"/source" \
+-v "FULL_INSTALL_DIRECTORY/archive":"/archive" \
+-v "FULL_INSTALL_DIRECTORY/log":"/maker/logs" \
+-v "MEDIA_DIRECTORY":"MEDIA_DIRECTORY" \
+-e TCM_PREFERENCES="/config/preferences.yml" \
+-e TCM_MISSING="/config/missing.yml" \
 -e TCM_RUNTIME="22:00" \
 -e TCM_FREQUENCY="12h" \
 collinheist/titlecardmaker:TAG_HERE
