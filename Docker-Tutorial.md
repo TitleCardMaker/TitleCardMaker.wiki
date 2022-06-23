@@ -117,14 +117,20 @@ Get the __complete__ filepath of this installation directory (such as `/Document
 
 </details>
 
-# Step 3. Identifying Your Media Directories
+<details><Summary><h1>Step 3. Identifying Your Media Directories</h1></Summary>
+
 If you want the Maker to create title cards and store them alongside their associated media (i.e. video and card files in the same folders), then you will also need to mount your media directories into the Maker.
 
 For this example, I'll assume my media is at `/Documents/Media/`. Get the __complete__ filepath of this directory. This is another volume we'll mount into the docker container, so take note of it for [Step 5]().
 
 > NOTE: If your libraries are in separate folders or drives, that's no problem. You can mount any number of volumes when creating the Docker container. Just take note of each of these directories for the following step.
 
-# Step 4. Choosing the Right Container
+---
+
+</details>
+
+<details><Summary><h1>Step 4. Choosing the Right Container</h1></Summary>
+
 There are two choices/tags of docker container to use, both are outlined below:
 
 | Docker Tag | Description | Note |
@@ -134,8 +140,14 @@ There are two choices/tags of docker container to use, both are outlined below:
 
 These tags are identical to the branches you see here on GitHub.
 
-# Step 5. Creating the Global Preferences File
-## Starting Point
+---
+
+</details>
+
+<details><Summary><h1>Step 5. Creating the Global Preferences File</h1></Summary>
+
+<details><summary>Starting Point</summary>
+
 Copy the below text and save it at `TitleCardMaker/config/preferences.yml` in your chosen installation folder.
 
 ```yaml
@@ -157,18 +169,24 @@ sonarr:
 tmdb:
   api_key: YOUR_TMDB_API_KEY
 ```
+</details>
 
-## Paths
+<details><summary>Paths</summary>
+
 This will store all source and archive files in your installation directory from  see [Step 2](#step-2-choosing-a-installation-directory).
+</details>
 
-## Plex Settings
+<details><summary>Plex Settings</summary>
+
 Adding your Plex configuration details allows the Maker to automatically refresh the metadata of a show after it's created title cards.
 
 If you are _not_ using Plex, or do not want the Maker to automatically set the title cards within Plex, delete the entire `plex` section. If you still want Plex to pull in the cards the "manual way" (i.e. matching filenames), you will need to configure Plex to [use local assets](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#configuring-plex-to-use-local-assets)
 
 If you _are_ using Plex, replace `YOUR_PLEX_URL` with the URL of your Plex server; and `YOUR_PLEX_TOKEN` with your Plex X-Token - the process to get this is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#finding-the-x-plex-token).
+</details>
 
-## Sonarr
+<details><summary>Sonarr</summary>
+
 Adding your Sonarr configuration details allows the Maker to automatically get episode titles, and improves the accuracy and speed of the automated image gathering process.
 
 If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll need to manually create your own [datafiles](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files), which is covered in [Step 9](#step-9-creating-data-files).
@@ -178,13 +196,21 @@ If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr
 <img src="https://i.ibb.co/fH5wtSK/Screen-Shot-2022-03-06-at-10-33-08-PM.jpg" width="800">
 
 > NOTE: The provided Sonarr URL should be the API v3 type of URL, so if you access Sonarr at `http://192.168.0.1:8989`, then you should provide `http://192.168.0.1:8989/api/v3/` as the URL
+</details>
 
-## TMDb
+<details><summary>TMDB</summary>
+
 Adding an API key for TMDb allows the Maker to automatically download source images for title cards, logos for [summaries](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options), and [translated episode titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation).
 
 If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images, which is covered in [Step 10](#step-10-adding-source-images).
 
 If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key from TMDb. To get the API key, follow [TMDb's instructions](https://developers.themoviedb.org/3/getting-started/introduction).
+
+</details>
+
+---
+
+</details>
 
 # Step 6. Creating the Series YAML File
 ## Starting Point
