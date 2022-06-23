@@ -362,7 +362,9 @@ $ docker run -dit \
 collinheist/titlecardmaker:TAG_HERE
 ```
 
-Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-choosing-a-installation-directory); `MEDIA_DIRECTORY` with the complete path from [Step 3](#step-3-identifying-your-media-directories); and `TAG_HERE` with your chosen tag (`master` or `develop`) from [Step 4](#step-4-choosing-the-right-container). If you have and are mounting more than one Media directory, follow the same structure (`-v "DIR":"DIR"`) as the other mounts.
+Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-choosing-a-installation-directory); `MEDIA_DIRECTORY` with the complete path from [Step 3](#step-3-identifying-your-media-directories); and `TAG_HERE` with your chosen tag (`master` or `develop`) from [Step 4](#step-4-choosing-the-right-container). If you have and are mounting more than one Media directory, follow the same structure (`-v "MEDIA_DIR":"/MediaDirName"`) as the other mounts.
+
+> NOTE: If you wish to use a specific group and user ID (GID/UID), then those can be passed to this command as well, like `-e PGID="314" -e PUID="314"`
 
 In my example, this command looks like:
 
