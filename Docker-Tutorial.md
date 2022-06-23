@@ -212,8 +212,10 @@ If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key 
 
 </details>
 
-# Step 6. Creating the Series YAML File
-## Starting Point
+<details><Summary><h1>Step 6. Creating the Series YAML File</h1></Summary>
+
+<details><summary>Starting Point</summary>
+
 Copy the below text and save it at `TitleCardMaker/config/tv.yml`.
 
 ```yaml
@@ -260,18 +262,28 @@ series:
 Replace `MEDIA_DIRECTORY` with the complete paths from Step 3.
 
 Create a folder called `fonts` in your TitleCardMaker installation directory, and then download the Mr. Robot font from [here](https://fontmeme.com/fonts/mr-robot-font/), and save it at `fonts/MR ROBOT.ttf`.
+</details>
 
-## Explanation
+<details><summary>Explanation</summary>
+
 For the example, we'll assume you have two Plex libraries called "TV" and "Anime", and that they live under the `Media` directory.
 
 There is a lot of detail here. All aspects are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
-# Step 7. Creating Data Files
+</details>
+
+---
+
+</details>
+
+<details><Summary><h1>Step 7. Creating Data Files</h1></Summary>
+
 Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). If you enable Sonarr, the Maker will automatically create and update these for you. 
 
 For this example, we'll be creating them manually to create the three cards shown at the beginning. Start by creating a folder called `source` underneath your TitleCardMaker installation directory.
 
-## Mr. Robot
+<details><summary>Mr. Robot</summary>
+
 Create a folder underneath `source` called `Mr. Robot (2015)`. Within *that* folder, copy the below text and save it in a text file called `data.yml`:
 
 ```yaml
@@ -280,8 +292,10 @@ data:
     2:
       title: eps1.1_ones-and-zeroes.mpeg
 ```
+</details>
 
-## Demon Slayer - Kimetsu no Yaiba
+<details><summary>Demon Slayer - Kimetsu no Yaiba</summary>
+
 Create a folder underneath `source` called `Demon Slayer - Kimetsu no Yaiba (2019)`. Within *that* folder, copy the below text and save it in a text file called `data.yml`:
 
 ```yaml
@@ -291,8 +305,10 @@ data:
       title: Never Give Up
       kanji: 絶対諦めない
 ```
+</details>
 
-## The Mandalorian
+<details><summary>The Mandalorian</summary>
+
 Create a folder underneath `source` called `The Mandalorian (2019)`. Within *that* folder, copy the below text and save it in a text file called `data.yml`:
 
 ```yaml
@@ -303,19 +319,32 @@ data:
       abs_number: 2
 ```
 
-# Step 8. Adding Source Images
+</details>
+
+---
+
+</details>
+
+<details><Summary><h1>Step 8. Adding Source Images</h1></Summary>
+
 If you've enabled TMDb, then the Maker will (attempt to) download the images for each episode automatically. For this example, download the following images manually:
 
 - Download [Mr. Robot S01E02](https://www.themoviedb.org/t/p/original/rjM4hZGeTSG1ckxWa91DBUIWD5S.jpg) and save it at `source/Mr. Robot (2015)/s1e2.jpg`
 - Download [Demon Slayer - Kimetsu no Yaiba S03E10](https://www.themoviedb.org/t/p/original/9vq4YJdsQ53D4CqQQumRHg6gLgg.jpg) and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/s3e10.jpg`
 - Download [The Mandalorian S01E02](https://i.ibb.co/dKNrk1d/s1e2.jpg) and save it at `source/The Mandalorian (2019)/s1e2.jpg`
 
-# Step 9. Creating and Running the Docker Container
+---
+
+</details>
+
+<details><Summary><h1>Step 9. Creating and Running the Docker Container</h1></Summary>
+
 After you've selected a tag, your installation directory, and any media directories, we're ready to create and run the container. The container created here will run immediately, and then every 12 hours starting at 10:00 PM (feel free to change these).
 
 > NOTE: See a more detailed list of the available docker variables [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#docker-options)
 
-## Linux and MacOS
+<details><summary>Linux and MacOS</summary>
+
 From the command line, execute the following (the command has been broken into multiple lines for easier reading):
 
 ```console
@@ -346,8 +375,10 @@ $ docker run -dit \
 -e TCM_FREQUENCY="12h" \
 collinheist/titlecardmaker:master
 ```
+</details>
 
-## Windows
+<details><summary>Windows</summary>
+
 From the command line, execute the following (the command has been broken into multiple lines for easier reading):
 
 ```console
@@ -373,11 +404,28 @@ $ docker run -dit \
 -e TCM_FREQUENCY="12h" ^
 collinheist/titlecardmaker:master
 ```
+</details>
 
-# Step 10. The Results
+---
+
+</details>
+
+<details><Summary><h1>Step 10. The Results</h1></Summary>
+
 If you've enabled Sonarr, this will modify the datafiles we just created and add all the episode info from Sonarr. However, existing episode data is not overwritten in this process.
 
 The Maker will then systematically create title cards for each show we defined in [step 7](#step-7-creating-the-series-yaml-file). These will be located under `media/TV/Mr. Robot (2015)/Season 1/Mr. Robot (2015) - S01E02.jpg`, `media/Anime/Demon Slayer - Kimetsu no Yaiba (2019)/Season 3/Demon Slayer - Kimetsu no Yaiba (2019) - S03E10.jpg`, and `media/TV/The Mandalorian (2019)/Season 1/The Mandalorian (2019) - S01E02.jpg`.
 
-# Step 11. Patting Yourself on the Back
+If you've enabled Sonarr, it will also create title cards for all other episodes of those series.
+
+---
+
+</details>
+
+<details><Summary><h1>Step 11. Patting Yourself on the Back</h1></Summary>
+
 Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
+
+---
+
+</details>
