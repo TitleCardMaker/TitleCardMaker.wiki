@@ -205,7 +205,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Season Titles](#season-titles) | `season`, `{integer}` | Season number to text (and/or source) | Default season titles<sup>2</sup> | ❌ |
 | [Episode Ranges](#season-titles) | `episode_ranges`, `{start}-{end}` | Absolute episode number to text (and/or source) | - | ❌ |
-| [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html) | - | ❌ |
+| [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) | - | ❌ |
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ❌ |
 | [Extras](#extras) | `extras`, `{anything}` | Anything | ❌ |
 
@@ -318,7 +318,7 @@ translation:
 ```
 
 #### Title Translation Language
-Which language titles should be requested in, must be an [ISO-639-1 language code](https://www.iso.org/iso-639-language-codes.html).
+Which language titles should be requested in, must be an [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
 
 #### Title Translation Key
 Under which key within the series datafile should these translations be stored. If the translated titles are preferred _instead of_ the original (English) titles, this key should be `preferred_title`.
