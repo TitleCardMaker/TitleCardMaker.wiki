@@ -77,6 +77,8 @@ extras:
 
 <details><summary><h1>Title Characteristics</h1></summary>
 
+---
+
 ## Maximum Line Width
 This card begins splitting titles at `32` characters. This was selected using the default font, and leaves a small side margin.
 
