@@ -100,21 +100,64 @@ This optional section of the series YAML file is used to define media libraries 
 
 > <sup>1</sup> This attribute is required for all listed libraries
 
-### Library Name
+<details><summary><h3>Library Name</h3></summary>
+
 This library name is used to map the `library` key within a given series to the media directory for the created cards. This name is also used to find series within the given library within Plex to add the title cards (unless [plex_name](#plex-name) is specified). In the above example, the cards will be created within the `/Media/TV Shows/Mr. Robot (2015)/` directory, and the metadata of "Mr. Robot" within the Plex "TV Shows" library will be refreshed if any new cards are created.
 
 > NOTE: Because YAML does not allow duplicate values - i.e. two libraries of the same name - if you are mapping multiple directories to the same Plex library, give them unique names, and then the same [plex_name](#plex-name).
 
-### Library Path
+</details>
+
+<details><summary><h3>Library Path</h3></summary>
+
 Required for each listed library, this path indicates the top-level media directory for cards created under this library. All series will be created below this card as the format `/{library}/{series name} ({year})/`, unless overwritten with the [media directory option](#media) for a specific series.
 
 > NOTE: It is __not__ required that this path corresponds to the actual location of the media for this series, or for this library.
 
-### Plex Name
+</details>
+
+<details><summary><h3>Plex Name</h3></summary>
+
 Optional name of the library within Plex a given series will be found in.
 
-### Library Card Type
+</details>
+
+<details><summary><h3>Library Card type</h3></summary>
+
 The default [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) to use for all series under this library.
+
+</details>
+
+<details><summary><h3>Example</h3></summary>
+
+The following example defines a few things:
+ - Two libraries labelled `Anime` and `TV`
+ - The `Anime` library is located at `/media/Anime`, and `TV` at `/media/TV Shows`
+ - The `Anime` library is labelled `Anime` within Plex, while `TV` is labelled `Television`
+ - The default card type for the `Anime` library is [anime](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) while the `TV` library defaults to the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-type).
+ - Both libraries are used by a single series.
+
+```yaml
+libraries:
+  Anime:
+    path: /media/Anime
+    card_type: anime
+  TV:
+    path: /media/TV Shows
+    plex_name: Television
+
+series:
+  Cowboy Bebop:
+    year: 1998
+    library: Anime
+  Only Murders in the Building:
+    year: 2021
+    library: TV
+```
+
+This will automatically create cards at `/media/Anime/Cowboy Bebop (1998)/` and `/media/TV Shows/Only Murders in the Building (2021)/`
+
+</details>
 
 ## Fonts
 This optional section of the file can be used to define any number of custom fonts that can be referenced by multiple series [here](#font). These should be specified under a label, that can be referred to by a series. For example, the below YAML creates a custom font labelled `font_label_1` and then two example shows (`Example Show` and `Example 2`) uses all the font characteristics it defines.
