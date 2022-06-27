@@ -63,6 +63,18 @@ series:
     template: {name: reality-tv, year: 2000, library: TV, title: Survivor, background: black}
 ```
 
+# Customization
+<details><summary><h2>Separator Character</h2></summary>
+
+The character between the season and episode text (a.k.a. the separator) can also be customized. By default, a `·` character is used. This can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+
+```yaml
+extras:
+  separator: "-"
+```
+
+</details>
+
 <details><summary><h1>Title Characteristics</h1></summary>
 
 ## Maximum Line Width
