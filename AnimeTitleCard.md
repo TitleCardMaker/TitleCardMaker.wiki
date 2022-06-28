@@ -117,6 +117,12 @@ The default font case is `title`.
 The default font color is `white`.
 
 ## Replacements
-The default font does not use any font replacements.
+The default font uses the following replacements:
+
+```yaml
+replacements:
+  "♡": ""
+  "☆": ""
+```
 
 </details>
