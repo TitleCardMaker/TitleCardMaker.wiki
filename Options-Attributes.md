@@ -153,10 +153,32 @@ The image extension to use for all cards created by the TitleCardMaker. I have n
 
 There is no real reason, beyond minor performance differences and filesize, to select one extension over another.
 
+<details><summary><b>Example</b></summary>
+
+The following example sets the global image extension for all title cards to `.png` (which, due to it's uncompressed nature, will slow down card creation):
+
+```yaml
+options:
+  card_extension: png
+```
+
+</details>
+
 ## Font Validation
 Whether to globally validate all characters for a font (both custom and generic) before creating a title card. This is enabled by default, but can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#validation) for each series.
 
 This is described in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#font-validation).
+
+<details><summary><b>Example</b></summary>
+
+The following example globally disables font validation, but it can still be enabled for each series individually.
+
+```yaml
+options:
+  validate_fonts: false
+```
+
+</details>
 
 ## Zero Pad Season Folders
 Whether to zero-pad the season folders when creating title cards. This is disabled by default. 
@@ -171,9 +193,31 @@ The below table shows how season folders will be created depending on if this op
 | ... | ... | ... |
 | 10 | `Season 10` | `Season 10` |
 
+<details><summary><b>Example</b></summary>
+
+The following example creates folders with zero-padded digits, producing folders like `Season 01`, `Season 02`, etc.
+
+```yaml
+options:
+  zero_pad_seasons: true
+```
+
+</details>
+
 ## Hide Season Folders
 Whether to omit season sub-folders when creating title cards. This setting applies to the archive folder structure as well. This is disabled by default.
 
 If enabled (i.e. `hide_season_folders: true`), then all cards will be created directly under their main media/archive folder.
 
 > NOTE: This option overrides whether or not seasons are [zero-padded](#zero-pad-season-folders).
+
+<details><summary><b>Example</b></summary>
+
+The following example disables season folders altogethe.
+
+```yaml
+options:
+  hide_season_folders: true
+```
+
+</details>
