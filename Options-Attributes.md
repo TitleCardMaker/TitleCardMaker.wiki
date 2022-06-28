@@ -11,7 +11,8 @@ options:
   - /series/anime.yml
   card_type: standard
   card_extension: jpg
-  source_priority: tmdb, plex
+  episode_data_source: sonarr
+  image_source_priority: tmdb, plex
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
   card_extension: jpg
   validate_fonts: true
@@ -25,7 +26,8 @@ options:
 | [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | :heavy_check_mark: |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
-| [Source Priority](#source-priority) | `source_priority` | Any order/combination of `tmdb` and `plex` | `tmdb, plex` | ❌ |
+| [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `sonarr`, `plex`, or `tmdb` | `sonarr` | ❌ |
+| [Image Source Priority](#image-source-priority) | `image_source_priority` | Any order/combination of `tmdb` and `plex` | `tmdb, plex` | ❌ |
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
 | [Card Extension](#card-extension) | `card_extension` | One of `jpg`, `jpeg`, `png`, `tiff`, or `gif` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
@@ -89,7 +91,25 @@ options:
 
 </details>
 
-## Source Priority
+## Episode Data Source
+The default source to pull episode data from. In this context, episode data refers to episode titles/numbers for a given series. The default value is `sonarr`.
+
+If `sonarr` is specified, Sonarr must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes), and the series must be present in Sonarr (not necessarily downloaded, just added to Sonarr). If `plex` is specified, Plex must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes), and only episodes that exist in the given series' library will be downloaded. If `tmdb` is specified, TMDb must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes).
+
+This can be overwritten on a per-series basis, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-data-source).
+
+<details><summary><b>Example</b></summary>
+
+The following example sets the global default episode data source to `plex`, effectively only creating cards for episodes that you "own".
+
+```yaml
+options:
+  episode_data_source: plex
+```
+
+</details>
+
+## Image Source Priority
 The Maker will attempt to automatically gather source images (the images used in the title cards) from a variety of sources. This option can be used to specify which sources to look for images from, as well as their relative priority.
 
 Currently there are only two "interfaces" for source images, `tmdb`, and `plex` - these can be combined in the following configurations:
@@ -102,6 +122,8 @@ Currently there are only two "interfaces" for source images, `tmdb`, and `plex` 
 | `tmdb, plex` | Get source images from TMDb first, then Plex<sup>1</sup> |
 
 > <sup>1</sup> Plex will only be queried for source images _after_ that episode has been "permanently blacklisted" - i.e. has failed more than the [specified retry count](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count). 
+
+For obvious reasons, `tmdb` is only a valid image source if TMDb is [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes), and `plex` is only valid if Plex is [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes).
 
 If `plex` is specified as an image source, the currently selected episode thumbnail will be pulled.
 
