@@ -30,6 +30,7 @@ series:
     year: 2015
     name: Mr. Robot
     library: TV
+    filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
     card_type: standard
     template: {name: no-sync, archive: false}
     episode_text_format: "EPISODE {episode_number}"
@@ -191,6 +192,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Series Year](#series-year) | `year` | Any 4-digit integer | - | :heavy_check_mark: |
 | [Series Name](#series-name) | `name` | Any string | - | ❌ |
 | [Library](#library) | `library` | Any listed [library](#library-name) | - | ❌ |
+| [Filename Format](#filename-format) | `filename_format` | A valid card [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | ❌ |
 | [Card Type](#card-type) | `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | `standard`, this series' library card type | ❌ |
 | [Episode Text Format](#episode-text-format) | `episode_text_format` | Python format string | This series' card type's `EPISODE_TEXT_FORMAT`<sup>1</sup> | ❌ |
 | [Archive Enable](#archive) | `archive` | Boolean (`true` or `false`) | `true` | ❌ |
@@ -222,10 +224,46 @@ This optional attribute can be used to override a series' name. Really only nece
 ### Library
 In order to automatically create title cards for a library within Plex, this attribute must be specified and match a [library name](#library-name). If unspecified, cards will only be created within an archive.
 
-### Card Type
-This optional attribute specified what type of card to create for the given series. _Must_ be a known [custom card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types). 
+<details><summary><h3>Filename Format</h3></summary>
 
-### Episode Text Format
+This optional attribute can be used to override the filename format for all cards created for this series. If unspecified, the global format is used.
+
+The specification for this format is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format).
+
+<details><summary>Example</summary>
+
+The following example names files like `Breaking Bad [tt0903747] - S01E01 - Pilot.jpg` for Season 1 Episode 1 of Breaking Bad:
+
+```yaml
+series:
+  Breaking Bad:
+    year: 2015
+    filename_format: "Breaking Bad [tt0903747] - S{season:02}E{episode:02} - {title}"
+```
+
+</details>
+</details>
+
+<details><summary><h3>Card Type</h3></summary>
+
+This optional attribute specifies what type of card to create for the given series. _Must_ be a known [custom card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types). 
+
+<details><summary>Example</summary>
+
+The following example specifies the [RomanNumeral](https://github.com/CollinHeist/TitleCardMaker/wiki/RomanNumeralTitleCard) card type for Tower of God:
+
+```yaml
+series:
+  Tower of God:
+    year: 2020
+    card_type: roman
+```
+
+</details>
+</details>
+
+<details><summary><h3>Episode Text Format</h3></summary>
+
 Format string for how to format all episode text for this series. The following format options are available:
 
 | Option | Description |
@@ -237,23 +275,97 @@ Format string for how to format all episode text for this series. The following 
 
 For example, the format string of `EPISODE {episode_number} ({abs_number})` would produce `EPISODE 1 (10)` for an episode that is episode number 1 of its season, but episode 10 of the series.
 
-### Archive
+<details><summary>Example</summary>
+
+The following example formats the episode text like `ep2.1` for Season 2 episode 1 of Mr. Robot:
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    episode_text_format: "ep{season_number}.{episode_number}"
+```
+
+</details>
+</details>
+
+<details><summary><h3>Archive</h3></summary>
+
 Whether to archive this series. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) archive.
 
-### Sonarr Sync
+<details><summary>Example</summary>
+
+The following example prevents Mr. Robot from being archived:
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    archive: false
+```
+
+</details>
+</details>
+
+<details><summary><h3>Sonarr Sync</h3></summary>
+
 Whether to sync this series with Sonarr. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) instance of Sonarr.
 
-Disabling this prevents new episodes being added automatically.
+Disabling this prevents new episodes being added automatically _if_ the series' [episode data source]() is Sonarr.
 
-### Special Syncing
-Whether to sync all specials from Sonarr to this series' datafile. This requires a [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and [locally](#sonarr-sync) instance of Sonarr, and overwrites the [global prefernce](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing).
+<details><summary>Example</summary>
+
+The following example disables Sonarr syncing for Mr. Robot:
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    sonarr_sync: false
+```
+
+</details>
+</details>
+
+<details><summary><h3>Special Syncing</h3></summary>
+
+Whether to sync all specials from this series episode source to this series' datafile. This overwrites the [global prefernce](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing).
 
 If disabled, you can still manually add specials to the datafile of this series, the Maker will just not add them for you.
 
-### TMDb Sync
+<details><summary>Example</summary>
+
+The following example disables syncing specials for Mr. Robot:
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    sync_specials: false
+```
+
+</details>
+</details>
+
+<details><summary><h3>TMDb Sync</h3></summary>
+
 Whether to sync this series with TMDb. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) instance of TMDb. 
 
-Disabling this prevents the Maker from automatically downloading source images.
+Disabling this prevents the Maker from automatically downloading source images from TMDb for this series _if_ TMDb is an enabled [image source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-priority).
+
+<details><summary>Example</summary>
+
+The following example disables TMDb syncing for Mr. Robot:
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    tmdb_sync: false
+```
+
+</details>
+</details>
 
 ### Styles
 How to modify the cards created for either watched/unwatched episodes of this series. Whether to create all cards as "normal" (i.e. unique), blur the source image, or use generic series backdrop art. The default behavior is to use the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) set in the preferences file.
