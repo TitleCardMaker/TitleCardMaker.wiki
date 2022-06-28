@@ -229,7 +229,7 @@ options:
 ## Hide Season Folders
 Whether to omit season sub-folders when creating title cards. This setting applies to the archive folder structure as well. This is disabled by default.
 
-If enabled (i.e. `hide_season_folders: true`), then all cards will be created directly under their main media/archive folder.
+If enabled then all cards will be created directly under their main media/archive folder. This can be useful for integrating the Maker with Emby/Jellyfin.
 
 > NOTE: This option overrides whether or not seasons are [zero-padded](#zero-pad-season-folders).
 
