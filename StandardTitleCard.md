@@ -53,7 +53,7 @@ The default font case is `upper`.
 The default font color is `#EBEBEB`.
 
 ## Replacements
-The default font swaps the `[]` and `()` characters, so a font replacement is used:
+The default font swaps the `[]` and `()` characters, and doesn't contain some commonly used title characters, so the following font replacements are used:
 
 ```yaml
 replacements:
@@ -61,6 +61,8 @@ replacements:
   "]": )
   "(": [
   ")": ]
+  "―": "-" # Weird Unicode dash
+  "…": "..."
 ```
 
 </details>
