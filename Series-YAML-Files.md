@@ -588,7 +588,7 @@ Specifying the TMDb ID can help the Maker find a series on TMDb it otherwise can
 
 This can be determined by finding the series on TMDb's website and getting the number from the main URL. For example:
 
-<img src="https://user-images.githubusercontent.com/17693271/176328856-4dff018f-16ec-4070-8cc2-fd7ea09c079c.jpg" width="400"/>
+<img src="https://user-images.githubusercontent.com/17693271/176328856-4dff018f-16ec-4070-8cc2-fd7ea09c079c.jpg" width="450"/>
 
 The TMDb ID of Mr. Robot is 62560.
 
