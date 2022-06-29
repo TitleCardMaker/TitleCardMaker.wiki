@@ -68,7 +68,7 @@ Now that Tautulli will write the rating key (think of this as a unique number th
 
 <details><Summary><h3>Docker</h3></summary>
 
-1. You need to make sure the file we created in Step 1 is accessible _within_ that container. This means passing the volume into the container. For example, if I created `update_card.sh` at `/mnt/user/appdata/tautulli/update_card.sh`, then I need to ensure that `/mnt/user/appdata/tautulli/` is passed into the container, let's choose to mount this at `/tautulli`.
+1. You need to make sure the file we created in Step 1 is accessible _within_ the TitleCardMaker container. This means passing the volume into the container. For example, if I created `update_card.sh` at `/mnt/user/appdata/tautulli/update_card.sh`, then I need to ensure that `/mnt/user/appdata/tautulli/` is passed into the container, let's choose to mount this at `/tautulli`.
 2. Now we want to define the environment variables `TCM_TAUTULLI_UPDATE_LIST` and (optionally) `TCM_TAUTULLI_UPDATE_FREQUENCY` in our Docker container so the Maker _knows_ what file to look at. In my example, this is `-e TCM_TAUTULLI_UPDATE_LIST="/tautulli/update.txt"` since the script `update_card.sh` writes to `update.txt` in that same directory. 
 3. Launch the updated TitleCardMaker container. This command might look like:
 
