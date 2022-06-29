@@ -6,6 +6,8 @@ In this example, there is an instance of Plex with (at least) one library called
 
 > NOTE: This example lists _every_ possible customization of a series, and because of that is very messy and not indicative of a realistic use-case of the Maker. It is more intended to showcase the possibilities/format of each option.
 
+<details><summary>Click to Expand</summary>
+
 ```yaml
 libraries:
   TV:
@@ -29,6 +31,7 @@ series:
   Mr Robot:
     year: 2015
     name: Mr. Robot
+    episode_data_source: plex
     library: TV
     filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
     card_type: standard
@@ -79,6 +82,8 @@ series:
         size: 95%
         kerning: 105%
 ```
+
+</details>
 
 # Attributes
 There are four major sections within a series YAML file. They are:
@@ -191,6 +196,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | :---: | :---: | :---: | :---: | :---: |
 | [Series Year](#series-year) | `year` | Any 4-digit integer | - | :heavy_check_mark: |
 | [Series Name](#series-name) | `name` | Any string | - | ❌ |
+| [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `sonarr`, `plex`, or `tmdb` | Global [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) | ❌ |
 | [Library](#library) | `library` | Any listed [library](#library-name) | - | ❌ |
 | [Filename Format](#filename-format) | `filename_format` | A valid card [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | ❌ |
 | [Card Type](#card-type) | `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | `standard`, this series' library card type | ❌ |
@@ -215,14 +221,95 @@ Each series listed under the `series` key defines a new set of title cards to cr
 
 > <sup>2</sup> This is `0` -> `Specials`, `1` -> `Season 1`, `2` -> `Season 2`, etc.
 
-### Series Year
-This required attribute is the first air-date year of the series. 
+<details><summary><h3>Series Year</h3></summary>
 
-### Series Name
+This required attribute is the first air-date year of the series. This is the same year that shows up in Plex, Sonarr, or TMDb.
+
+<details><summary>Example</summary>
+
+The following example showcases the most basic requirements for an entry. This specifies the Maker to create cards for Mr. Robot (2015) only if archiving is enabled globally (as no library has been set). 
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+```
+
+</details>
+</details>
+
+<details><summary><h3>Series Name</h3></summary>
+
 This optional attribute can be used to override a series' name. Really only necessary if there are two series of the same name as YAML does not permit duplicate attributes.
 
-### Library
+<details><summary>Example</summary>
+
+The following example showcases a typical use-case for this option, in which two different series have the same name. One name _must_ be different so there are no duplicate entries in the YAML.
+
+```yaml
+series:
+  Doctor Who:
+    year: 1963
+
+  Doctor Who (2015):
+    year: 2015
+    name: Doctor Who
+```
+
+</details>
+</details>
+
+<details><summary><h3>Episode Data Source</h3></summary>
+
+Where to source episode data - i.e. episode titles and numbers - for this series. If unspecified, the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) is used by default.
+
+Setting this to `plex` for series like "Firefly", "Star Wars: The Clone Wars" or some Anime that are stored in "arc" order (as opposed to the aired seasons you'd find on Sonarr or TMDb) can save you the effort of manually adjusting your datafiles to these custom orders. This also has the added bonus of only creating cards for episodes that you personally have on your server.
+
+This can be `sonarr`, `plex`, or `tmdb` (each requiring the associated settings to be enabled, and the associated `sonarr_sync` or `tmdb_sync` as `true`). There is more detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source).
+
+> NOTE: If a series' source is `plex`, then that series _must_ have an associated [library](#library) so the Maker can find the series on Plex in order to pull data from.
+
+<details><summary>Example</summary>
+
+The following example sources episode titles/info for Firefly from Plex.
+
+```yaml
+libraries:
+  TV Shows:
+    path: /media/TV
+
+series:
+  Firefly:
+    year: 2002
+    library: TV Shows
+    episode_data_source: plex
+```
+
+</details>
+</details>
+
+<details><summary><h3>Library</h3></summary>
+
 In order to automatically create title cards for a library within Plex, this attribute must be specified and match a [library name](#library-name). If unspecified, cards will only be created within an archive.
+
+<details><summary>Example</summary>
+
+The following example specifies a library labelled `TV`, and adds Breaking Bad to it - meaning the Maker will attempt to create title cards for Breaking Bad and load them into Plex under the library name `TV Shows`.
+
+```yaml
+libraries:
+  TV:
+    path: /media/TV
+    plex_name: TV Shows
+
+series:
+  Breaking Bad:
+    year: 2008
+    library: TV
+```
+
+</details>
+</details>
 
 <details><summary><h3>Filename Format</h3></summary>
 
@@ -237,7 +324,7 @@ The following example names files like `Breaking Bad [tt0903747] - S01E01 - Pilo
 ```yaml
 series:
   Breaking Bad:
-    year: 2015
+    year: 2008
     filename_format: "Breaking Bad [tt0903747] - S{season:02}E{episode:02} - {title}"
 ```
 
