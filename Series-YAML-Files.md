@@ -72,6 +72,9 @@ series:
       33-45: season_4.0
     extras:             # Not used by this card 
       background: black
+    sonarr_id: 100
+    tmdb_id: 62560
+    tvdb_id: 289590
     season_posters:
       create: true
       titles:
@@ -216,6 +219,9 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) | - | ❌ |
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ❌ |
 | [Extras](#extras) | `extras`, `{anything}` | Anything | ❌ |
+| [Sonarr ID](#database-ids) | `sonarr_id` | Any number | ❌ |
+| [TMDb ID](#database-ids) | `tmdb_id` | Any number | ❌ |
+| [TVDB ID](#database-ids) | `tvdb_id` | Any number | ❌ |
 
 > <sup>1</sup> For all currently implemented card types, this is `'EPISODE {episode_number}'`
 
@@ -532,3 +538,76 @@ extras:
   logo: /path/to/some/logo.png
   background: grey
 ```
+
+<details><summary><h3>Database ID's</h3></summary>
+
+In order to better find episodes for title translation or source image gathering, the Maker can use the the ID of that series to make matching more accurate/faster. These are not required, as typically the Maker is able to determine them at runtime and/or find the series on TMDb/Plex/Sonarr by the name and year, but specifying them is permitted.
+
+A series can have its `sonarr_id`, `tvdb_id`, and `tmdb_id` specified.
+
+<details><summary>Sonarr</summary>
+
+Sonarr doesn't typically "expose" a series' ID, however the [fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer#--sonarr-list-ids) can be used to list all ID's. This is only typically necessary if your name within YAML doesn't match that within Sonarr.
+
+For example, if I have my YAML generating cards for `Agents of SHIELD`, but the series is named `Marvel's Agents of S.H.I.E.L.D.`, by specifying the Sonarr ID manually, the Maker will be able to find that series more accurately. The ID for this series is `32`, as shown in the excerpt from the fixer printout:
+
+```
+30 : It's Always Sunny in Philadelphia                                                                                  
+     Colgados en Filadelfia                                 
+31 : Los Espookys                                                                                                       
+32 : Marvel's Agents of S.H.I.E.L.D.                                                                                    
+     Marvel Agents of SHIELD                                                                                            
+     Agents of SHIELD                                                                                                   
+     Marvels Agents of SHIELD                                                                                           
+     Agents Of S.H.I.E.L.D.                                 
+     Marvels Agents of S H I E L D                                                                                      
+     A SHIELD ügynökei                                                                                                  
+     A SHIELD ugynokei                                      
+     Agentes de S H I E L D                                                                                             
+     Agentes de S H I E L D                                                                                             
+33 : Marvel's Daredevil                                                                                                 
+     Daredevil                                                                                                          
+     Marvels Daredevil          
+```
+
+</details>
+
+<details><summary>TVDb</summary>
+
+Specifying the TVDb ID can help the Maker find a series on TMDb and within Plex.
+
+This can be found on a series' main landing page on TVDb. For example:
+
+<img src="https://user-images.githubusercontent.com/17693271/176329086-a01e9c13-3616-46a8-8c3e-bb52ef8e0715.jpg" height="300"/>
+
+The TVDb ID of Mr. Robot is `289590`.
+
+</details>
+
+<details><summary>TMDb</summary>
+
+Specifying the TMDb ID can help the Maker find a series on TMDb it otherwise cannot.
+
+This can be determined by finding the series on TMDb's website and getting the number from the main URL. For example:
+
+<img src="https://user-images.githubusercontent.com/17693271/176328856-4dff018f-16ec-4070-8cc2-fd7ea09c079c.jpg" width="400"/>
+
+The TMDb ID of Mr. Robot is 62560.
+
+</details>
+
+<details><summary>Example</summary>
+
+The following example specifies all three ID's for Mr. Robot.
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    sonarr_id: 100
+    tvdb_id: 289590
+    tmdb_id: 62560
+```
+
+</details>
+</details>
