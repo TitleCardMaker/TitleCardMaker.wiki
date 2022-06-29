@@ -219,9 +219,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) | - | ❌ |
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ❌ |
 | [Extras](#extras) | `extras`, `{anything}` | Anything | ❌ |
-| [Sonarr ID](#database-ids) | `sonarr_id` | Any number | ❌ |
-| [TMDb ID](#database-ids) | `tmdb_id` | Any number | ❌ |
-| [TVDB ID](#database-ids) | `tvdb_id` | Any number | ❌ |
+| [Database ID's](#database-ids) | `sonarr_id` or `tmdb_id` or `tvdb_id` | Any number | ❌ |
 
 > <sup>1</sup> For all currently implemented card types, this is `'EPISODE {episode_number}'`
 
