@@ -22,7 +22,7 @@ Because most users have Tautulli (and TitleCardMaker) running in Docker containe
 3. If you're on Linux/MacOS, make sure the created file is executable by executing `chmod +x ./update_card.sh` from the command line/terminal.
 
 ## Step 2. Setting up Tautulli
-We now need to tell Tautulli to execute that script whenever an episode has been watched.
+We now need to tell Tautulli to execute the above script whenever an episode has been watched.
 
 1. Navigate to your Tautulli web UI (probably some URL like `http://196.168.x.xx:8181/home`). 
 2. In the top right corner, click the Gear icons and then enter the Settings menu.
@@ -40,9 +40,10 @@ We now need to tell Tautulli to execute that script whenever an episode has been
 6. On the `Configuration` tab, select the `Script Folder` from the dropdown menu and navigate to the folder where the file from [Step 1](#step-1-adding-the-script).
 7. Select the `Script File` as the file we created, `update_card.sh`
 8. Enter some script timeout - I'd recommend between 30-120 seconds
-9. Optionally enter some description like `Update TitleCardMaker`. Your Configuration should look like this:
+9. Optionally enter some description like `Update TitleCardMaker`.
 
-   <img src="https://user-images.githubusercontent.com/17693271/176354761-0dde0993-df35-4d18-bcb4-1d369735a4cf.jpg" height="600"/>
+   <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176354761-0dde0993-df35-4d18-bcb4-1d369735a4cf.jpg" height="600"/></details>
+
 10. Go to the `Triggers` tab and toggle the `Watched` checkbox.
 
     <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176355039-b2160214-a3f9-48d9-bc3e-6b26f61195c9.jpg" height="500"/></details>
@@ -55,5 +56,33 @@ We now need to tell Tautulli to execute that script whenever an episode has been
     <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176355357-85cd1481-8856-417d-829d-e5bc458e1e6e.jpg" height="500"/></details>
 
     This ensures the script is only run when **you** watch an episode of TV (not anyone watching anything).
-12. 
+12. Go to the `Arguments` tab, expand `Watched` and in the text box enter the following:
+    ```console
+    {rating_key}
+    ```
+    <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176356064-90ec4d56-2149-4901-9a45-b35e0bf46ad3.jpg" height="500"/></details>
+13. Select `Save` - and voilá, the Tautulli configuration is done.
+
+## Integrating with TitleCardMaker
+Now that Tautulli will write the rating key (think of this as a unique number the Maker can use to identify which episode you just watched) to the file (`update.txt`) every time you watch an episode of TV, the only remaining part is to tell the Maker what file to look at, and how often.
+
+<details><Summary><h3>Docker</h3></summary>
+
+1. You need to make sure the file we created in Step 1 is accessible _within_ that container. This means passing the volume into the container. For example, if I created `update_card.sh` at `/mnt/user/appdata/tautulli/update_card.sh`, then I need to ensure that `/mnt/user/appdata/tautulli/` is passed into the container, let's choose to mount this at `/tautulli`.
+2. Now we want to define the environment variables `TCM_TAUTULLI_UPDATE_LIST` and (optionally) `TCM_TAUTULLI_UPDATE_FREQUENCY` in our Docker container so the Maker _knows_ what file to look at. In my example, this is `-e TCM_TAUTULLI_UPDATE_LIST="/tautulli/update.txt"` since the script `update_card.sh` writes to `update.txt` in that same directory. 
+3. Launch the updated TitleCardMaker container. This command might look like:
+
+   ```console
+   docker run -dit --name TitleCardMaker \
+   {...} \
+   -v "/mnt/user/appdata/tautulli/":"/tautulli/" \
+   -e TCM_TAUTULLI_UPDATE_LIST="/tautulli/update.txt" \
+   -e TCM_TAUTULLI_UPDATE_FREQUENCY="4m" \
+   collinheist/titlecardmaker:master
+   ```
+   Where `{...}` is the rest of your normal Docker configuration.
+
+</details>
+
+<details><Summary><h3>Non-Docker</h3></summary>
  
