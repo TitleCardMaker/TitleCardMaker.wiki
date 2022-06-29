@@ -29,12 +29,16 @@ Each episode is listed within the season under the episode number. All the data 
 
 When identifying new episodes with a series' specified [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-data-source) - i.e. Sonarr/Plex/TMDb - matching is done using only the season and episode numbers, even if the specific episode information within the datafile doesn't match what's in that data source (such as a different title).
 
-### Absolute Number
+<details><summary><h3>Absolute Number</h3></summary>
+
 The `abs_number` key is used within an episode to contain an episode's absolute numbering. This data is written to automatically by the Maker if Sonarr syncing is enabled [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and [for the series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#sonarr-sync) for all episodes *with* an absolute number.
 
 This value is used for [episode text formatting](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format) when the `{abs_number}` key is specified, or for custom season titles when [episode ranges](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-ranges) are specified.
 
-### Title
+</details>
+
+<details><summary><h3>Title</h3></summary>
+
 The `title` key is (somewhat obviously) used within an episode to contain the episode's title. If specified directly, then the title is split by the Maker (based upon the series' card type characteristics). For example, if specified as:
 
 ```yaml
@@ -52,7 +56,10 @@ title:
 
 Will produce a Title Card with title text as "Longish" / "Episode Title:" / "With Many, Many Parts", independent of the card type's characteristics. This *can* lead to poorly formatted cards, but is intended as a way to manually specify title formatting should the Maker's splitting algorithm fail for some specific titles.
 
-### Preferred Title
+</details>
+
+<details><summary><h3>Preferred Title</h3></summary>
+
 The `preferred_title` key is used to contain a title for an episode that will be used _instead of_ the `title` key. The same specification rules are used for this as `title`.
 
 The intention of this is to allow for [translated titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation) to be added and used automatically by the Maker. For example, the french titles of Mr. Robot will be used instead of the english ones if the series YAML looks like:
@@ -65,6 +72,8 @@ series:
       language: fr
       key: preferred_title
 ```
+
+</details>
 
 ## Arbitrary Data
 > NOTE: This section mostly ties into the creation of [custom card types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types), and is not applicable to most users
