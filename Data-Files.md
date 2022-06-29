@@ -22,12 +22,12 @@ data:
 
 # File Structure
 ## Seasons
-Each season has a section of the format `Season {x}`, with Specials using season number 0.
+Each season is a section of the format `Season {x}`, with Specials using season number 0.
 
 ## Episodes
 Each episode is listed within the season under the episode number. All the data listed within these entries is what's used to create title cards.
 
-When identifying new episodes with Sonarr (enabled [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and [for the series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#sonarr-sync)), matching is done using only the season and episode numbers, even if the specific episode information within the datafile doesn't match what's in Sonarr.
+When identifying new episodes with a series' specified [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-data-source) - i.e. Sonarr/Plex/TMDb - matching is done using only the season and episode numbers, even if the specific episode information within the datafile doesn't match what's in that data source (such as a different title).
 
 ### Absolute Number
 The `abs_number` key is used within an episode to contain an episode's absolute numbering. This data is written to automatically by the Maker if Sonarr syncing is enabled [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and [for the series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#sonarr-sync) for all episodes *with* an absolute number.
@@ -51,7 +51,6 @@ title:
 ```
 
 Will produce a Title Card with title text as "Longish" / "Episode Title:" / "With Many, Many Parts", independent of the card type's characteristics. This *can* lead to poorly formatted cards, but is intended as a way to manually specify title formatting should the Maker's splitting algorithm fail for some specific titles.
-
 
 ### Preferred Title
 The `preferred_title` key is used to contain a title for an episode that will be used _instead of_ the `title` key. The same specification rules are used for this as `title`.
