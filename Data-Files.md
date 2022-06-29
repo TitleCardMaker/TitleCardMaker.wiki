@@ -75,7 +75,8 @@ series:
 
 </details>
 
-## Arbitrary Data
+<details><summary><h3>Arbitrary Data</h3></summary>
+
 > NOTE: This section mostly ties into the creation of [custom card types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types), and is not applicable to most users
 
 Because the Maker is designed to support any style of title card, datafiles are generalized to permit arbitrary data within each episode that is then passed to the series' respective card type class during initialization, as well as the given [episode text format string](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format).
@@ -95,3 +96,5 @@ data:
 ```
 
 Because the "extra" `air_date` attribute is present for Episode 2, that data will be passed as a keyword argument to whatever `CardType` associated with this series, and might be used to modify the resulting Title card in some way. But this data will *not* be passed to the card for Episode 1. Whether this information is required or not is up to the creator of the `CardType` class.
+
+</details>
