@@ -73,7 +73,7 @@ Now that Tautulli will write the rating key (think of this as a unique number th
 3. Launch the updated TitleCardMaker container. This command might look like:
 
    ```console
-   docker run -dit --name TitleCardMaker \
+   $ docker run -dit --name TitleCardMaker \
    {...} \
    -v "/mnt/user/appdata/tautulli/":"/tautulli/" \
    -e TCM_TAUTULLI_UPDATE_LIST="/tautulli/update.txt" \
