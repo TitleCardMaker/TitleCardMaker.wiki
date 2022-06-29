@@ -77,6 +77,34 @@ series:
 
 </details>
 
+<details><summary><h3>Database ID's</h3></summary>
+
+In order to better find episodes for title translation or source image gathering, the Maker can use the the ID of the episode to make matching more accurate/faster. These are not required, as typically the Maker is able to find an episode at runtime, or get them from Sonarr or Plex, but specifying them is permitted.
+
+An episode can have its `imdb_id`, and `tvdb_id` specified.
+
+<details><summary>IMDb</summary>
+
+An episode's IMDb ID can be found in the URL of the episode's IMDb webpage, for example:
+
+<img src="https://user-images.githubusercontent.com/17693271/176349207-2caa0d63-56af-44c2-9b7a-1c883f9ae8d8.jpg" width="450"/>
+
+The IMDb ID of this episode is `tt7748418`
+
+</details>
+
+<details><summary>TVDb</summary>
+
+An episode's TVDb ID can be found in the URL of the episode's TVDb webpage, for example:
+
+<img src="https://user-images.githubusercontent.com/17693271/176350020-f9376683-bd92-47a3-8053-daf0e6103c0f.jpg" width="450"/>
+
+The TVDb ID of this episode is `7337251`.
+
+</details>
+
+</details>
+
 <details><summary><h3>Arbitrary Data</h3></summary>
 
 > NOTE: This section mostly ties into the creation of [custom card types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types), and is not applicable to most users
