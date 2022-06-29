@@ -35,7 +35,7 @@ When identifying new episodes with a series' specified [episode data source](htt
 
 The `abs_number` key is used within an episode to contain an episode's absolute numbering. This data is written to automatically by the Maker if Sonarr syncing is enabled [globally](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and [for the series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#sonarr-sync) for all episodes *with* an absolute number.
 
-This value is used for [episode text formatting](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format) when the `{abs_number}` key is specified, or for custom season titles when [episode ranges](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-ranges) are specified.
+This value is used for [episode text formatting](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format) when the `{abs_number}` key is specified, or for custom season titles when [episode ranges](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#season-titles) are specified.
 
 </details>
 
