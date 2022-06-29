@@ -21,6 +21,8 @@ data:
 ```
 
 # File Structure
+In broad terms, datafiles are organized in groups of episodes within seasons (see example).
+
 ## Seasons
 Each season is a section of the format `Season {x}`, with Specials using season number 0.
 
