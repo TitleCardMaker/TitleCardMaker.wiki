@@ -4,9 +4,9 @@ If Plex is [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki
 To address this, the Maker can integrate with [Tautulli](https://tautulli.com/) and bypass the normal (long) run process to specifically remake cards almost immediately after an episode has been watched. This is done by using Tautulli's ability to execute a custom script after an event has occurred, in this case an episode was watched.
 
 # Setup
-The Maker cannot set up this Tautulli integration for you, as setting up the custom notification agent must be done by the user (you!). The process is quite simple, and detailed below.
+The Maker cannot set up this Tautulli integration for you, as setting up the custom notification agent must be done within the web interface. The process is quite simple, and detailed below.
 
-> NOTE: The process of installing and setting up Tautulli is not covered here. It's fairly easily (especially compared to some other Plex-integration apps). 
+> NOTE: The process of installing and setting up Tautulli is not covered here. But it is fairly easily, especially compared to some other Plex-integration apps.
 
 ## Step 1. Adding the Script
 Because most users have Tautulli (and TitleCardMaker) running in Docker containers, it is not feasible to have the Maker and Tautulli directly communicate with eachother. To circumvent this, the two containers "communicate" only through a shared file. Adding this is step 1.
@@ -61,9 +61,12 @@ We now need to tell Tautulli to execute the above script whenever an episode has
     {rating_key}
     ```
     <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176356064-90ec4d56-2149-4901-9a45-b35e0bf46ad3.jpg" height="500"/></details>
-13. Select `Save` - and voilá, the Tautulli configuration is done.
+13. Select `Save` to exit the Notification Agent setup.
+14. **Set watched percentage to 80%**
 
-## Integrating with TitleCardMaker
+and voilá, the Tautulli configuration is done.
+
+## Step 3. Integrating with TitleCardMaker
 Now that Tautulli will write the rating key (think of this as a unique number the Maker can use to identify which episode you just watched) to the file (`update.txt`) every time you watch an episode of TV, the only remaining part is to tell the Maker what file to look at, and how often.
 
 <details><Summary><h3>Docker</h3></summary>
