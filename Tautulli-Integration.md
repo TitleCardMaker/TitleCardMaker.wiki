@@ -8,7 +8,8 @@ The Maker cannot set up this Tautulli integration for you, as setting up the cus
 
 > NOTE: The process of installing and setting up Tautulli is not covered here. But it is fairly easily, especially compared to some other Plex-integration apps.
 
-## Step 1. Adding the Script
+<details><summary><h2>Step 1. Adding the Script</h2></summary>
+
 Because most users have Tautulli (and TitleCardMaker) running in Docker containers, it is not feasible to have the Maker and Tautulli directly communicate with eachother. To circumvent this, the two containers "communicate" only through a shared file. Adding this is step 1.
 
 1. Navigate to the configuration directory for your instance of Tautulli. This might be `/Documents/Tautulli/config`, or `/mnt/user/appdata/tautulli/` on Unraid. The specific directory isn't important, but it must be accessible within both your Tautulli docker container, and your host computer (if it is running in Docker).
@@ -21,7 +22,10 @@ Because most users have Tautulli (and TitleCardMaker) running in Docker containe
    The technical details of this file aren't relevant, but it basically writes whatever text we send to the file from Tautulli to a local file `update.txt`.
 3. If you're on Linux/MacOS, make sure the created file is executable by executing `chmod +x ./update_card.sh` from the command line/terminal.
 
-## Step 2. Setting up Tautulli
+</details>
+
+<details><summary><h2>Step 2. Setting up Tautulli</h2></summary></details>
+
 We now need to tell Tautulli to execute the above script whenever an episode has been watched.
 
 1. Navigate to your Tautulli web UI (probably some URL like `http://196.168.x.xx:8181/home`). 
@@ -65,6 +69,8 @@ We now need to tell Tautulli to execute the above script whenever an episode has
 14. **Set watched percentage to 80%**
 
 and voilá, the Tautulli configuration is done.
+
+</details>
 
 ## Step 3. Integrating with TitleCardMaker
 Now that Tautulli will write the rating key (think of this as a unique number the Maker can use to identify which episode you just watched) to the file (`update.txt`) every time you watch an episode of TV, the only remaining part is to tell the Maker what file to look at, and how often.
