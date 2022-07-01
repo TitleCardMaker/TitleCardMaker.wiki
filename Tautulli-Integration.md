@@ -24,7 +24,7 @@ Because most users have Tautulli (and TitleCardMaker) running in Docker containe
 
 </details>
 
-<details><summary><h2>Step 2. Setting up Tautulli</h2></summary></details>
+<details><summary><h2>Step 2. Setting up Tautulli</h2></summary>
 
 We now need to tell Tautulli to execute the above script whenever an episode has been watched.
 
