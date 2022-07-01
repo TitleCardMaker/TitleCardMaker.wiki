@@ -1,6 +1,8 @@
 # Background
 This is an optional YAML section for outlining how the Maker should interact with an instance of Plex. Cards are created and placed alongside video files inside a Plex library, but setting up these options allows the Maker to directly set the title cards within Plex.
 
+Plex can also be used to determine an episode's watched status and modify a title card based on it.
+
 # Complete Example
 ```yaml
 plex:
@@ -55,3 +57,5 @@ Style of cards to create for all _unwatched_ episodes. If an episode's watch sta
 Every time the Maker is run, it checks the "spoil status" of the last-loaded card to see if it needs to be updated. This means that if a spoiler-free card was loaded and then the episode was watched within Plex, the next time the Maker runs it will delete and remake the title card in a spoiler variant (unless `art_all` or `blur_all` is the specified unwatched action).
 
 The Maker will also check the _type_ of spoiler-free card that's been loaded, so using `blur` and then switching to `art` will initiate a recreation of all the previously blurred cards.
+
+> NOTE: This process can be done immediately after an episode has been watched by integrating the Maker with Tautulli. This process is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Tautulli-Integration)
