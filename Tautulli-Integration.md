@@ -22,6 +22,8 @@ Because most users have Tautulli (and TitleCardMaker) running in Docker containe
    The technical details of this file aren't relevant, but it basically writes whatever text we send to the file from Tautulli to a local file `update.txt`.
 3. If you're on Linux/MacOS, make sure the created file is executable by executing `chmod +x ./update_card.sh` from the command line/terminal.
 
+---
+
 </details>
 
 <details><summary><h2>Step 2. Setting up Tautulli</h2></summary>
@@ -70,9 +72,12 @@ We now need to tell Tautulli to execute the above script whenever an episode has
 
 and voilá, the Tautulli configuration is done.
 
+---
+
 </details>
 
-## Step 3. Integrating with TitleCardMaker
+<details><summary><h2>Step 3. Integrating with TitleCardMaker</h2></summary>
+
 Now that Tautulli will write the rating key (think of this as a unique number the Maker can use to identify which episode you just watched) to the file (`update.txt`) every time you watch an episode of TV, the only remaining part is to tell the Maker what file to look at, and how often.
 
 <details><Summary><h3>Docker</h3></summary>
@@ -94,4 +99,8 @@ Now that Tautulli will write the rating key (think of this as a unique number th
 </details>
 
 <details><Summary><h3>Non-Docker</h3></summary>
+
+---
+
+</details>
  
