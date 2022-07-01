@@ -100,6 +100,14 @@ Now that Tautulli will write the rating key (think of this as a unique number th
 
 <details><Summary><h3>Non-Docker</h3></summary>
 
+1. Identify the full path to the `update_card.sh` file we created in Step 1. For example, if my `update_card.sh` was at `/Documents/tautulli/update_card.sh`, then the update file would be `/Documents/tautulli/update.txt`.
+2. Identify how often you want the Maker to check this file - the more frequent, the faster cards will be remade but the more processing power is spent checking the file (although minor). For this example, I'll check the file every minute (`1m`).
+3. Specify this filepath and frequency as arguments to `main.py` run command. In my example, this looks like:
+
+   ```yaml
+   $ pipenv run python main.py --run --tautulli-update-list "/Documents/tautulli/update.txt" --tautull-update-frequency 1m
+   ```
+
 ---
 
 </details>
