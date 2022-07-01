@@ -68,9 +68,9 @@ We now need to tell Tautulli to execute the above script whenever an episode has
     ```
     <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176356064-90ec4d56-2149-4901-9a45-b35e0bf46ad3.jpg" height="500"/></details>
 13. Select `Save` to exit the Notification Agent setup.
-14. **Set watched percentage to 80%**
+14. Finally, Plex reports episodes as "watched" when 90% of their runtime has been viewed, so Tautulli needs to be configured to match this as well. Go to `General` on the sidebar, then `TV Episode Watched Percent` and enter `90` (the other settings don't matter).
 
-and voilá, the Tautulli configuration is done.
+    <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176942307-adb77cfe-b63f-47eb-bd01-0e7513003d53.jpg" height="500"/></details>
 
 ---
 
