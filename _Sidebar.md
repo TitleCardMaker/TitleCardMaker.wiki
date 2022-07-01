@@ -1,5 +1,6 @@
 * [Getting Started](https://github.com/CollinHeist/TitleCardMaker/wiki)
   * [Getting Started on Docker](https://github.com/CollinHeist/TitleCardMaker/wiki/Docker-Tutorial)
+  * [Integrating with Tautulli](https://github.com/CollinHeist/TitleCardMaker/wiki/Tautulli-Integration)
 * [Running the TitleCardMaker](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker)
   * [Running the Mini Maker](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Mini-Maker)
   * [Running the Fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer)
