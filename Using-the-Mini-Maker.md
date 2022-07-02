@@ -4,6 +4,8 @@ The Mini Maker (a.k.a. the file `mini_maker.py`) is a command-line tool for "man
 # Runtime Options
 This file's `-h` or `--help` (help) menu is shown below:
 
+<details><summary>Click to Expand</summary>
+
 ```console
 # pipenv run python3 mini_maker.py --help
 usage: mini_maker.py [-h] [-p PREFERENCE_FILE] [--title-card SOURCE DESTINATION] [--card-type TYPE] [--blur]
@@ -80,6 +82,8 @@ Season Poster:
                         Specify the font kerning scale (as percentage) for this season poster
 ```
 
+</details>
+
 ## `--preference-file`, `-p`
 Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) to read for any related fix commands (notably ImageMagick).
 
@@ -87,6 +91,20 @@ Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki
 The fixer can be used to "manually" create title cards. This section of the fixer allows for the customization of these cards.
 
 > NOTE: A majority of the font customization arguments are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts).
+
+## Examples
+### Typical Example
+The following example creates a standard title card at `card.jpg` using the source image at `./source/Breaking Bad (2005)/s1e1.jpg` with the title and season/episode text set according to the episode.
+
+> NOTE: This command has been spaced into multiple lines (the `\` characters) to improve readability; this is not required for the actual command.
+
+```console
+$ pipenv run python \
+--title-card "./source/Breaking Bad (2005)/s1e1.jpg" "card.jpg" \
+--title "Pilot" \
+--season "SEASON 1" \
+--episode "EPISODE 1"
+```
 
 ### `--card-type`
 Specify the card type of the title card to create. This must be a [valid card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types), or it can be a [remote card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#user-submitted-custom-card-types) hosted on the GitHub.
