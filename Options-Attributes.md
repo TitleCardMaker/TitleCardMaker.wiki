@@ -114,7 +114,7 @@ The Maker will attempt to automatically gather source images (the images used in
 
 Currently there are only two "interfaces" for source images, `tmdb`, and `plex` - these can be combined in the following configurations:
 
-| `source_priority` | Description |
+| `image_source_priority` | Description |
 | :---: | :---: |
 | `plex` | Only get sources images from Plex |
 | `tmdb` | Only get source images from TMDb |
