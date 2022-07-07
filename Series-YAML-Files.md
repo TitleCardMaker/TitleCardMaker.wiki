@@ -240,6 +240,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>Series Name</h3></summary>
@@ -261,6 +263,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>Episode Data Source</h3></summary>
@@ -290,6 +294,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>Library</h3></summary>
@@ -313,6 +319,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>Filename Format</h3></summary>
@@ -333,6 +341,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>Card Type</h3></summary>
@@ -351,6 +361,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>Episode Text Format</h3></summary>
@@ -378,6 +390,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>Archive</h3></summary>
@@ -396,6 +410,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>Sonarr Sync</h3></summary>
@@ -416,6 +432,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>Special Syncing</h3></summary>
@@ -436,6 +454,8 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
 <details><summary><h3>TMDb Sync</h3></summary>
@@ -456,20 +476,70 @@ series:
 ```
 
 </details>
+
+---
 </details>
 
-### Styles
-How to modify the cards created for either watched/unwatched episodes of this series. Whether to create all cards as "normal" (i.e. unique), blur the source image, or use generic series backdrop art. The default behavior is to use the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) set in the preferences file.
+<details><summary><h3>Styles</h3></summary>
+
+How to modify the cards created for either watched/unwatched episodes of this series. Whether to create all cards as "normal", blur the source image, or use generic series backdrop art. The default behavior is to use the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) set in the preferences file.
 
 A complete summary of the available options is located [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles).
 
-### Media Directory
+<details><summary>Example</summary>
+
+The following example blurs all unwatched episodes of Better Call Saul within Plex, and creates unblurred (standard) cards for watched episodes. In order for the Maker to properly determine the watch status of each episode, Plex must be enabled, and Better Call Saul must be present in the library called `TV`.
+
+```yaml
+libraries:
+  TV:
+    path: /media/TV/
+
+series:
+  Better Call Saul:
+    year: 2015
+    library: TV
+    watched_style: unique
+    unwatched_style: blur
+```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>Media Directory</h3></summary>
+
 Optional attribute to override the [media directory](#library-path) for a given series. Can be specified if your library series aren't formatted as `title (year)`.
 
 > NOTE: It is __not__ required that this path corresponds to the actual location of the media for this series, or for this library.
 
-### Font
+<details><summary>Example</summary>
+
+The following example creates the cards for Money Heist at the directory `/media/TV/La casa de papel (2017)/`, instead of the library-default of `/media/TV/Money Heist (2017)/` (as determined by the series name/year).
+
+```yaml
+libraries:
+  TV:
+    path: /media/TV/
+
+series:
+  Money Heist:
+    year: 2017
+    library: TV
+    media_directory: "/media/TV/La casa de papel (2017)/"
+```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>Font</h3></summary>
+
 Custom font to use for this series. This can be a font identifier present under [fonts](#fonts), or it can be any font options (all detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)).
+
+<details><summary>Example</summary>
 
 For example, the two following YAML sections are both valid and specify the exact same font characteristics:
 
@@ -480,12 +550,17 @@ fonts:
     color: "#AB8630"
     file: ./fonts/StarWars.ttf
     size: 110%
-# ---------------------------------------------- Option 1
+
 series:
   The Mandalorian:
     year: 2019
-    font: Star Wars Font # Matches fonts label
-# ---------------------------------------------- Option 2
+    font: Star Wars Font    # This must match the fonts label
+```
+
+The above is identical to:
+
+```yaml
+series:
   The Mandalorian:
     year: 2019
     font:
@@ -493,32 +568,97 @@ series:
       color: "#AB8630"
       file: ./fonts/StarWars.ttf
       size: 110%
-```  
+```
 
-### Season Posters
+</details>
+
+---
+</details>
+
+<details><summary><h3>Season Posters</h3></summary>
+
 Customize automatic season poster creation for this series. All customization is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters).
 
-### Season Hiding
+<details><summary>Example</summary>
+
+The following example will automatically create season posters for Mr. Robot, looking for the files `season1.jpg`, `season2.jpg`, etc. The resulting files will be at locations like `/media/TV/Mr. Robot (2015)/Season 1/Season1.jpg`, etc.
+
+```yaml
+libraries:
+  TV:
+    path: /media/TV/
+
+series:
+  Mr. Robot:
+    year: 2015
+    library: TV
+    season_posters:
+      titles:
+        1: season_1.0
+        2: season_2.0
+        3: season_3.0
+        4: season_4.0
+```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>Season Hiding</h3></summary>
+
 Whether to hide season titles in cards created for this series. Not all card types utilize season titles (see `StarWarsTitleCard`), so this attribute is not always utilized.
 
-### Season Titles
+<details><summary>Example</summary>
+
+The following example will create cards that have no season titles.
+
+```yaml
+series:
+  Abbot Elementary:
+    year: 2021
+    seasons:
+      hide: true
+```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>Season Titles</h3></summary>
+
 The `seasons` and `episode_ranges` options are described in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification).
 
 > NOTE: Both season titles _and_ episode ranges cannot both be specified for a given series.
 
-### Title Translation
-The Maker supports adding translated episode titles under an arbitrary key within the series' datafile. This is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation), and is utilized by the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) class to add kanji to a card.
+<details><summary>Example</summary>
 
-You can specify any number of translations per-series, as long as they're specified as list, like so:
+The following example will create the title cards for One Piece with their arc titles used as season text. Not all arcs are listed below (for obvious reasons..).
 
 ```yaml
-translation:
-- language:  # language code here
-  key:       #          key here
-- language:  # another language code here
-  key:       #         key here
-# etc.
+series:
+  One Piece:
+    year: 1999
+    episode_ranges:
+      1-3: Romance Dawn
+      4-8: Orange Town
+      9-18: Syrup Village
+      19-30: Baratie
+      31-44: Arlong Park
+      # etc.
 ```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>Title Translation</h3></summary>
+
+The Maker supports adding translated episode titles under an arbitrary key within the series' datafile. This is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation), and is utilized by the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) class to add kanji to a card.
+
+You can specify any number of translations per-series, as long as they're specified as list - see the following example for details.
 
 #### Title Translation Language
 Which language titles should be requested in, must be an [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
@@ -526,16 +666,49 @@ Which language titles should be requested in, must be an [ISO-639-1 language cod
 #### Title Translation Key
 Under which key within the series datafile should these translations be stored. If the translated titles are preferred _instead of_ the original (English) titles, this key should be `preferred_title`.
 
-### Extras
-To support any type of card, arbitrary "extra" information can be specified within a given series, and this data will be passed to the card.
+<details><summary>Example</summary>
 
-For example, the [LogoTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard) requires a logo and optionally a background. These aren't explicitly handled, but must be specified here, like so:
+The following example will create the title cards for Attack on Titan with their French titles, and with Kanji (as that's supported by the `AnimeTitleCard`).
 
 ```yaml
-extras:
-  logo: /path/to/some/logo.png
-  background: grey
+series:
+  Attack on Titan:
+    year: 2013
+    card_type: anime
+    translation:
+    - language: fr
+      key: preferred_title
+    - language: ja
+      key: kanji
 ```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>Extras</h3></summary>
+
+To support any type of card, arbitrary "extra" information can be specified within a given series, and this data will be passed to that series' card. This allows for any data to be entered for a series and given to the card type, and is especially useful for [user-submitted card types](https://github.com/CollinHeist/TitleCardMaker-CardTypes).
+
+<details><summary>Example</summary>
+
+For example, the [LogoTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard) requires a logo and optionally a background. These aren't explicitly handled, but can (and must for the logo) be specified as an extra - this is shown below:
+
+```yaml
+series:
+  Survivor:
+    year: 2000
+    card_type: reality tv
+    extras:
+      logo: ./source/Survivor (2000)/logo.png
+      background: skyblue
+```
+
+</details>
+
+---
+</details>
 
 <details><summary><h3>Database ID's</h3></summary>
 
