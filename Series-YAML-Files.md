@@ -72,6 +72,7 @@ series:
       33-45: season_4.0
     extras:             # Not used by this card 
       background: black
+    imdb_id: tt4158110
     sonarr_id: 100
     tmdb_id: 62560
     tvdb_id: 289590
@@ -219,7 +220,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) | - | ❌ |
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ❌ |
 | [Extras](#extras) | `extras`, `{anything}` | Anything | ❌ |
-| [Database ID's](#database-ids) | `sonarr_id` or `tmdb_id` or `tvdb_id` | Any number | ❌ |
+| [Database ID's](#database-ids) | `imdb_id` or `sonarr_id` or `tmdb_id` or `tvdb_id` | Any number | ❌ |
 
 > <sup>1</sup> For all currently implemented card types, this is `'EPISODE {episode_number}'`
 
@@ -716,6 +717,18 @@ In order to better find episodes for title translation or source image gathering
 
 A series can have its `sonarr_id`, `tvdb_id`, and `tmdb_id` specified.
 
+<details><summary>IMDb</summary>
+
+Specifying the IMDb ID of a series can improve matching within TMDb and Plex.
+
+This can be found on a series' main landing page on IMDb. For example:
+
+<img src="https://user-images.githubusercontent.com/17693271/178052465-7b71fe99-624c-412c-b78a-875c96e674ae.jpg" width="450"/>
+
+The IMDb ID of Mr. Robot is `tt4158110`.
+
+</details>
+
 <details><summary>Sonarr</summary>
 
 Sonarr doesn't typically "expose" a series' ID, however the [fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer#--sonarr-list-ids) can be used to list all ID's. This is only typically necessary if your name within YAML doesn't match that within Sonarr.
@@ -775,6 +788,7 @@ The following example specifies all three ID's for Mr. Robot.
 series:
   Mr. Robot:
     year: 2015
+    imdb_id: tt4158110
     sonarr_id: 100
     tvdb_id: 289590
     tmdb_id: 62560
