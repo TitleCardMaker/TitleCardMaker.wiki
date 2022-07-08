@@ -721,7 +721,7 @@ A series can have its `sonarr_id`, `tvdb_id`, and `tmdb_id` specified.
 
 Specifying the IMDb ID of a series can improve matching within TMDb and Plex.
 
-This can be found on a series' main landing page on IMDb. For example:
+This can be found on a series' IMDb page getting the `tt...` string from the main URL. For example:
 
 <img src="https://user-images.githubusercontent.com/17693271/178052465-7b71fe99-624c-412c-b78a-875c96e674ae.jpg" width="450"/>
 
