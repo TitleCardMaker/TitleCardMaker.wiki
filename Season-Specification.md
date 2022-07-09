@@ -23,7 +23,7 @@ seasons:
 > NOTE: Just like titles can be changed without specifying a custom source; sources _can_ be specified without specifying a custom season title, and the `source_applies_to` field is optional. If omitted, the given source applies to all images in the season.
 
 # Episode Ranges
-This attributes allows the specification of arbitrary season titles by _absolute episode number_. If an episode has no absolute number, then the generic season title is used instead. These titles will be ignored if season hiding is enabled, and not all card types necessarily utilize custom season titles. 
+This attributes allows the specification of arbitrary season titles by _absolute episode number_. If an episode has no absolute number, then the episode's episode number will be used. These titles will be ignored if season hiding is enabled, and not all card types necessarily utilize custom season titles. 
 
 ## Example
 The following example sets the season title for episodes 1-10 to `Part 1`, and episodes 11-20 to `Part 2`; it also uses a file `backdrop-part2.jpg` within the series' source directory for all unwatched episodes between 11-20. Watched episodes use the series' [watched_style](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles) setting.
