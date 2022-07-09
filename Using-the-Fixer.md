@@ -4,9 +4,11 @@ The "fixer" (shorthand for the `fixer.py` file) is a command-line tool for doing
 # Runtime Options
 This file's `-h` or `--help` (help) menu is shown below:
 
+<details><summary>Click to Expand</summary>
+
 ```console
 # pipenv run python3 fixer.py --help
-usage: fixer.py [-h] [-p PREFERENCE_FILE] [--import-archive ARCHIVE_DIRECTORY PLEX_LIBRARY]
+usage: fixer.py [-h] [-p PREFERENCE_FILE] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY]
                 [--import-series NAME YEAR] [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
                 [--read-all-series FILE] [--sonarr-list-ids]
                 [--tmdb-download-images TITLE YEAR SEASON EPISODES DIRECTORY] [--delete-blacklist]
@@ -20,7 +22,7 @@ optional arguments:
                         Preference YAML file for parsing ImageMagick/Sonarr/TMDb options
 
 Miscellaneous:
-  --import-archive ARCHIVE_DIRECTORY PLEX_LIBRARY, --load-archive ARCHIVE_DIRECTORY PLEX_LIBRARY
+  --import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY, --import-archive ARCHIVE_DIRECTORY PLEX_LIBRARY, --load-archive ARCHIVE_DIRECTORY PLEX_LIBRARY
                         Import an archive of Title Cards into Plex
   --import-series NAME YEAR, --load-series NAME YEAR
                         Override/set the name of the series imported with --import-archive
@@ -28,6 +30,8 @@ Miscellaneous:
                         Delete all images with the specified directory(ies)
   --delete-extension EXTENSION
                         Extension of images to delete with --delete-cards
+  --forget-cards PLEX_LIBRARY NAME YEAR, --forget-loaded-cards PLEX_LIBRARY NAME YEAR
+                        Remove records of the loaded cards for the given series/library
 
 Sonarr:
   --read-all-series FILE
@@ -44,11 +48,13 @@ TheMovieDatabase:
                         Add title translations from TMDb to the given datafile
 ```
 
+</details>
+
 ## `--preference-file`, `-p`
 Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) to read for any related fix commands (notably ImageMagick).
 
 ## Miscellaneous Arguments
-### `--import-archive`, `--load-archive`
+### `--import-cards`, `--import-archive`, `--load-archive`
 Import an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards directly into Plex. This argument takes two arguments, the folder to the archive to import, and the library within Plex the series exists under.
 
 For example, rather than recreate all 1,000 cards of One Piece (which can take hours), the following command will import my cards directly to the series within the "Anime" library:
@@ -83,6 +89,21 @@ An example of using this argument to delete all images in multiple folders is sh
 
 ### `--delete-extension`
 Extension of image files to delete with `--delete-cards`. If unspecified, `.jpg` is used.
+
+### `--forget-cards`, `--forget-loaded-cards`
+Remove the cards associated with the given library + series from the Maker's "loaded" database. This effectively forces the cards to be reloaded by TCM on the next run. 
+
+This can be useful if you changed the cards manually or with Plex Meta Manager and need to revert to Maker-made cards. 
+
+<details><summary>Example</summary>
+
+The following example deletes all the loaded card details for Breaking Bad within the library `TV Shows` on Plex. This means the next time the Maker is run, these cards will be reloaded into Plex.
+
+```console
+$ pipenv run python fixer.py --forget-cards "TV Shows" "Breaking Bad" 2008
+```
+
+</details>
 
 ## Sonarr Functionality
 ### `--sonarr-list-ids`
