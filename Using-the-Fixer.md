@@ -51,7 +51,7 @@ TheMovieDatabase:
 </details>
 
 ## `--preference-file`, `-p`
-Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) to read for any related fix commands (notably ImageMagick).
+Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) to read for any related fix commands.
 
 ## Miscellaneous Arguments
 ### `--import-cards`, `--import-archive`, `--load-archive`
