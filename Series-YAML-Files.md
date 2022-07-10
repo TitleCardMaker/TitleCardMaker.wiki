@@ -85,6 +85,11 @@ series:
         color: "#CE3F39"
         size: 95%
         kerning: 105%
+    archive_variations:
+    - card_type: anime
+    - card_type: Beedman/GradientLogoTitleCard
+      extras:
+        logo: ./source/Mr. Robot (2015)/logo.png
 ```
 
 </details>
@@ -221,6 +226,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ❌ |
 | [Extras](#extras) | `extras`, `{anything}` | Anything | ❌ |
 | [Database ID's](#database-ids) | `imdb_id` or `sonarr_id` or `tmdb_id` or `tvdb_id` | Any valid ID | ❌ |
+| [Archive Variations](#archive-variations) | `archive_variations` | A list of modifications | ❌ |
 
 > <sup>1</sup> For all currently implemented card types, this is `'EPISODE {episode_number}'`
 
@@ -795,4 +801,37 @@ series:
 ```
 
 </details>
+
+---
+</details>
+
+<details><summary><h3>Archive Variations</h3></summary>
+
+In order make [archiving](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) different variations of the same series more efficient, this attribute can take any number of variations to apply _on top of_ the base YAML for this series. These variations will always ignore the `library` and `media_directory` specification of the series, meaning they'll only ever be created in the [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes).
+
+This is most typically used with different `card_type`'s.
+
+<details><summary>Example</summary>
+
+The following example shows a situation where the cards for The Mandalorian are created in the [star wars](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) style, but archive variations of this series are kept in the [standard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) and the [Wdvh/StarWarsTitleOnly](https://github.com/CollinHeist/TitleCardMaker-CardTypes) style.
+
+```yaml
+libraries:
+  TV:
+    path: /media/TV/
+
+series:
+  The Mandalorian:
+    year: 2019
+    library: TV
+    card_type: star wars
+    episode_text_format: "Chapter {abs_number}"
+    archive_variations:
+    - card_type: standard
+    - card_type: Wdvh/StarWarsTitleOnly
+```
+
+</details>
+
+---
 </details>
