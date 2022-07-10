@@ -18,6 +18,8 @@ translation:
 
 If you'd like the Spanish titles to be utilized _automatically_ when generating title cards, the key needs to be specified as `preferred_title` so the Maker knows to use it instead of the standard English one - this is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#preferred-title).
 
+If a translation is not available when a card is first created and then a translation is later added, then the card will be deleted by the Maker so it can be remade with this new translation.
+
 > NOTE: These translations are user submitted, so there is no guarantee a given episode will have a given translation (or if it will be correct). [Blacklisting](#retry-count) is used to limit translation queries.
 
 ## Generic Translations
