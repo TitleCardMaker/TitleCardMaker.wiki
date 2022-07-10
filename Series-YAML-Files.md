@@ -224,9 +224,9 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Episode Ranges](#season-titles) | `episode_ranges`, `{start}-{end}` | Absolute episode number to text (and/or source) | - | ❌ |
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) | - | ❌ |
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ❌ |
-| [Extras](#extras) | `extras`, `{anything}` | Anything | ❌ |
-| [Database ID's](#database-ids) | `imdb_id` or `sonarr_id` or `tmdb_id` or `tvdb_id` | Any valid ID | ❌ |
-| [Archive Variations](#archive-variations) | `archive_variations` | A list of modifications | ❌ |
+| [Extras](#extras) | `extras`, `{anything}` | Anything | - | ❌ |
+| [Database ID's](#database-ids) | `imdb_id` or `sonarr_id` or `tmdb_id` or `tvdb_id` | Any valid ID | - | ❌ |
+| [Archive Variations](#archive-variations) | `archive_variations` | A list of modifications | - | ❌ |
 
 > <sup>1</sup> For all currently implemented card types, this is `'EPISODE {episode_number}'`
 
