@@ -176,7 +176,7 @@ It is _highly_ recommended that you edit this file before using it in the Maker,
 Download the source images for the given season of the given series into the specified directory. For example:
 
 ```console
-# pipenv run python fixer.py --tmdb-download-images "Breaking Bad" 2008 1 2-10 ./breaking_bad/
+$ pipenv run python fixer.py --tmdb-download-images "Breaking Bad" 2008 1 2-10 ./breaking_bad/
 ```
 
 Would download images source images for Season 1 episodes 2 through 10 of Breaking Bad into `./breaking_bad/`; named like `s1e2.jpg`, `s1e3.jpg`, etc.
