@@ -41,7 +41,7 @@ Sonarr:
 TheMovieDatabase:
   Fixes for how the Maker interacts with TheMovieDatabase
 
-  --tmdb-download-images TITLE YEAR SEASON EPISODES DIRECTORY
+  --tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY
                         Download the title card source images for the given season of the given series
   --delete-blacklist    Delete the existing TMDb blacklist file
   --add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL
