@@ -7,7 +7,7 @@ This file's `-h` or `--help` (help) menu is shown below:
 <details><summary>Click to Expand</summary>
 
 ```console
-# pipenv run python3 fixer.py --help
+$ pipenv run python3 fixer.py --help
 usage: fixer.py [-h] [-p FILE] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY] [--import-series NAME YEAR]
                 [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
                 [--forget-cards PLEX_LIBRARY NAME YEAR] [--read-all-series FILE] [--read-tags TAG [TAG ...]]
@@ -146,7 +146,7 @@ $ pipenv run python fixer.py --sonarr-list-ids
 Read all series from [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and generate a _very_ basic [series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) that contains each entry. For example:
 
 ```console
-# pipenv run python fixer.py --read-all-series output_file.yml
+$ pipenv run python fixer.py --read-all-series output_file.yml
 ```
 
 Will write to `output_file.yml` in the local directory a file that looks like: 
