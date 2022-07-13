@@ -8,11 +8,11 @@ This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
 # pipenv run python3 fixer.py --help
-usage: fixer.py [-h] [-p PREFERENCE_FILE] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY]
-                [--import-series NAME YEAR] [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
-                [--read-all-series FILE] [--sonarr-list-ids]
-                [--tmdb-download-images TITLE YEAR SEASON EPISODES DIRECTORY] [--delete-blacklist]
-                [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
+usage: fixer.py [-h] [-p FILE] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY] [--import-series NAME YEAR]
+                [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
+                [--forget-cards PLEX_LIBRARY NAME YEAR] [--read-all-series FILE] [--read-tags TAG [TAG ...]]
+                [--sonarr-list-ids] [--tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY]
+                [--delete-blacklist] [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
 
 Manual fixes for the TitleCardMaker
 
@@ -176,10 +176,10 @@ It is _highly_ recommended that you edit this file before using it in the Maker,
 Download the source images for the given season of the given series into the specified directory. For example:
 
 ```console
-# pipenv run python fixer.py --tmdb-download-images "Breaking Bad" 2008 1 11 ./breaking_bad/
+# pipenv run python fixer.py --tmdb-download-images "Breaking Bad" 2008 1 2-10 ./breaking_bad/
 ```
 
-Would download images source images for Season 1 of Breaking Bad into `./breaking_bad/`; named like `s1e1.jpg`, `s1e2.jpg`, etc.
+Would download images source images for Season 1 episodes 2 through 10 of Breaking Bad into `./breaking_bad/`; named like `s1e2.jpg`, `s1e3.jpg`, etc.
 
 ### `--delete-blacklist`
 Delete the current blacklist used by the Maker. This can be useful if a set of requests was blacklisted a while ago, but you'd like to check if those requests would still fail - i.e. if there was no source image for some title cards, but perhaps they've since been uploaded.
