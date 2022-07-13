@@ -10,6 +10,7 @@ plex:
   token: pz_fZwxW-ygxaac-t_Pw
   watched_style: unique
   unwatched_style: blur
+  integrate_with_pmm_overlays: true
 ```
 
 # Attributes
@@ -19,13 +20,20 @@ plex:
 | [Plex Token](#plex-token) | `token` | An X-Plex-Token | `N/A` | ❌<sup>1</sup> |
 | [Watched Style](#watched-style) | `watched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
 | [Unwatched Style](#unwatched-style) | `unwatched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
+| [PMM Overlay Integration](#pmm-overlay-integration) | `integrate_with_pmm_overlays` | Boolean (`true` or `false`) | `false` | ❌ |
 
 > <sup>1</sup> A Plex token is only not required if the device running the Maker is a _trusted device_.
 
-## Plex URL
+<details><summary><h2>Plex URL</h2></summary>
+
 URL of Plex to send API requests to, should include the port number (`32400`).
 
-## Plex Token
+---
+
+</details>
+
+<details><summary><h2>Plex Token</h2></summary>
+
 Plex uses a "api key" of sorts for all API requests coming from _untrusted_ devices. If the device running the Maker is trusted, this option is not required, as Plex will ignore the value in all requests.
 
 ### Finding the X-Plex-Token
@@ -34,7 +42,12 @@ If the IP of the device running the Maker is untrusted and you do not already kn
 ### Adding the Maker as a Trusted Device
 If you would like to authenticate the Maker's device so your internal requests do not need a token, then follow the procedure listed [here](https://support.plex.tv/articles/200890058-authentication-for-local-network-access/).
 
-## Styles
+---
+
+</details>
+
+<details><summary><h2>Styles</h2></summary>
+
 The Maker can use the watched status of an episode within Plex to determine whether to modify the source image of the card or not. The default behavior of `unique` is to use a unique image for each episode. These settings can each be changed globally (here), or [per-series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles).
 
 Below is a summary of the available options:
@@ -59,3 +72,17 @@ Every time the Maker is run, it checks the "spoil status" of the last-loaded car
 The Maker will also check the _type_ of spoiler-free card that's been loaded, so using `blur` and then switching to `art` will initiate a recreation of all the previously blurred cards.
 
 > NOTE: This process can be done immediately after an episode has been watched by integrating the Maker with Tautulli. This process is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Tautulli-Integration)
+
+---
+
+</details>
+
+<details><summary><h2>PMM Overlay Integration</h2></summary>
+
+If Plex Meta Manager (PMM) is being used to apply episode/title card overlays, it's important that TCM and PMM don't "compete" for who uploads a card. Enabling this setting ensures the Maker resets PMM's tracker after a new title card has been uploaded, making PMM re-apply the overlay _on top of_ the title card, instead of _in place of_ it.
+
+> NOTE: There's no downside to enabling this setting even if you aren't using PMM overlays for every series, all the Maker does is remove PMM's `Overlay` label from an episode after a card has been uploaded.
+
+---
+
+</details>
