@@ -107,9 +107,9 @@ $ pipenv run python fixer.py --forget-cards "TV Shows" "Breaking Bad" 2008
 
 ## Sonarr Functionality
 ### `--sonarr-list-ids`
-Prints an output of all ID's and associated series used by [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes). If this looks like nonsense, then you can safely ignore this.
+Prints an output of all ID's and associated series used by [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes). Currently the only use for these ID's is to manually specify a series' [Sonarr ID](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#database-ids) in YAML.
 
-An example printout of this is:
+<details><summary>Example Printout</summary>
 
 ```console
 $ pipenv run python fixer.py --sonarr-list-ids
@@ -141,6 +141,8 @@ $ pipenv run python fixer.py --sonarr-list-ids
 ```
 
 > NOTE: Notice how some series ID's (all in this example) have more than one listed name. This is because Sonarr stores a main _title_, as well as a series of _alternate titles_ for identifying a given series. These all share the same ID.
+
+</details>
 
 ### `--read-all-series`
 Read all series from [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and generate a _very_ basic [series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) that contains each entry. For example:
