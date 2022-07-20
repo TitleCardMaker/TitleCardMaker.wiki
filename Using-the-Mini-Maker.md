@@ -162,7 +162,7 @@ How much to scale the kerning for letters of title text. If unspecified, no scal
 How much to scale the stroke width for title text. If unspecified, no scaling (`100%`) is used.
 
 ## Genre Cards
-Genre cards are images that can (currently) only be created by the fixer, and are intended as collection posters for either manual use or with Plex Meta Manager. An example of a genre card, as created by the fixer, and how they can be showcased in Plex are shown below:
+Genre cards are images that can (currently) only be created by the Mini Maker, and are intended as collection posters for either manual use or with Plex Meta Manager. An example of a genre card, and how they can be showcased in Plex, are shown below:
 
 <img src="https://user-images.githubusercontent.com/17693271/166091004-c8cf6afe-7cdf-4ba2-b16d-8a1c13236df8.jpg" height="400"/> <img src="https://user-images.githubusercontent.com/17693271/166091075-ddc34b0d-e267-4359-99ad-b73f210f2bc8.jpg" height="400"/>
 
