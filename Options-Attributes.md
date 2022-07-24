@@ -16,8 +16,7 @@ options:
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
   card_extension: jpg
   validate_fonts: true
-  zero_pad_seasons: false
-  hide_season_folders: false
+  season_folder_format: "Season {season:02}"
 ```
 
 # Attributes
@@ -31,8 +30,7 @@ options:
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
 | [Card Extension](#card-extension) | `card_extension` | One of `jpg`, `jpeg`, `png`, `tiff`, or `gif` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
-| [Zero Pad Season Folders](#zero-pad-season-folders) | `zero_pad_seasons` | Boolean (`true` or `false`) | `false` | ❌ |
-| [Hide Season Folders](#hide-season-folders) | `hide_season_folders` | Boolean (`true` or `false`) | `false` | ❌ |
+| [Season Folder Format](#season-folder-format) | `season_folder_format` | A valid format string | `Season {season}` | ❌ |
 
 ## Source Directory
 The default location for all source data and images will be searched for and stored by the Maker.
@@ -202,44 +200,35 @@ options:
 
 </details>
 
-## Zero Pad Season Folders
-Whether to zero-pad the season folders when creating title cards. This is disabled by default. 
+## Season Folder Format
+Format to use for season folders - this does _not_ apply to the Specials (0th) folders, which is always `Specials` (unless hidden). This option can be used to disable season folder altogether if a blank format (e.g. `""`) is given, or can be used to zero-pad the season numbers. 
 
-The below table shows how season folders will be created depending on if this option is enabled or not.
+This option also allows for non-English season folder names like `Temporada` or `Saison`.
 
-| Season Number | Not Zero-Padded | Zero-Padded |
-| :---: | :---: | :---: |
-| 0 | `Specials` | `Specials` |
-| 1 | `Season 1` | `Season 01` |
-| 2 | `Season 2` | `Season 02` |
-| ... | ... | ... |
-| 10 | `Season 10` | `Season 10` |
+The below table shows how to use this option for some of the most common folder name conventions:
 
-<details><summary><b>Example</b></summary>
+| `season_folder_format` | Season Number | Folder Name |
+| :---: | :---: | :--- |
+| `""`<sup>1</sup> | 0 | ` ` |
+| `""`<sup>1</sup> | 1 | ` ` |
+| `""`<sup>1</sup> | 10 | ` ` |
+| `Season {season}` | 0 | `Specials` |
+| `Season {season}` | 1 | `Season 1` |
+| `Season {season}` | 10 | `Season 10` |
+| `Season {season:02}` | 0 | `Specials` |
+| `Season {season:02}` | 1 | `Season 01` |
+| `Season {season:02}` | 10 | `Season 10` |
+| `Temporada {season:03}` | 0 | `Specials` |
+| `Temporada {season:03}` | 1 | `Temporada 001` |
+| `Temporada {season:03}` | 2 | `Temporada 010` |
 
-The following example creates folders with zero-padded digits, producing folders like `Season 01`, `Season 02`, etc.
-
-```yaml
-options:
-  zero_pad_seasons: true
-```
-
-</details>
-
-## Hide Season Folders
-Whether to omit season sub-folders when creating title cards. This setting applies to the archive folder structure as well. This is disabled by default.
-
-If enabled then all cards will be created directly under their main media/archive folder. This can be useful for integrating the Maker with Emby/Jellyfin.
-
-> NOTE: This option overrides whether or not seasons are [zero-padded](#zero-pad-season-folders).
+> <sup>1</sup> If enabled then all cards will be created directly under their main media/archive folder. This can be useful for integrating the Maker with Emby/Jellyfin.
 
 <details><summary><b>Example</b></summary>
 
-The following example disables season folders altogethe.
+The following example creates Spanish-titled folders with zero-padded digits, producing folders like `Temporada 01`, `Temporada 02`, etc.
 
 ```yaml
 options:
-  hide_season_folders: true
+  season_folder_format: "Temporada {season:02}"
 ```
-
-</details>
