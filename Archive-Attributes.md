@@ -37,7 +37,7 @@ archive:
 | [Archive All Variations](#archive-all-variations) | `archive`, `all_variations` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Summary Enable](#enable) | `archive`, `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Summary Background Color](#background-color) | `archive`, `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
-| [Summary Created By](#created-by) | `archive`, `summary`, `created_by` | Any string | `` | ❌ |
+| [Summary Created By](#created-by) | `archive`, `summary`, `created_by` | Any string | ` ` | ❌ |
 | [Summary Minimum Episodes](#minimum-episodes) | `archive`, `summary`, `minimum_episodes` | Any number | `1` | ❌ |
 
 ## Archive Path
