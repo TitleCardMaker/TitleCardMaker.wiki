@@ -20,6 +20,7 @@
 * [Custom Card Types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types)
   * [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard)
   * [LogoTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard)
+  * [PosterTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/PosterTitleCard)
   * [RomanNumeralTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/RomanNumeralTitleCard)
   * [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard)
   * [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard)
