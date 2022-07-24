@@ -1,5 +1,13 @@
 # Background
-The Mini Maker (a.k.a. the file `mini_maker.py`) is a command-line tool for "manually" creating images, such as title cards, show summaries, genre cards, or season posters.
+The Mini Maker (a.k.a. the file `mini_maker.py`) is a command-line tool for "manually" creating images. An example of each possible created image is shown below:
+
+| Image Type | Example |
+| :--------: | :-----: |
+| [Title Card](#title-cards) | <img alt="Example Title Card" src="https://user-images.githubusercontent.com/17693271/180630251-84bd8f9c-b718-475b-b101-8c5d53004065.jpg" height="250"/> |
+| [Collection Poster](#collection-posters) | <img alt="Example Collection Poster" src="https://user-images.githubusercontent.com/17693271/180630284-57e6d14a-025b-439f-9a84-696749b92c8d.jpg" height="250"/> |
+| [Genre Card](#genre-cards) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/166091004-c8cf6afe-7cdf-4ba2-b16d-8a1c13236df8.jpg" height="250"/> |
+| [Show Summary](#show-summaries) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/180630477-7f55ec11-a8b6-4744-9efe-18e53955763f.jpg" height="250"/> |
+| [Season Poster](#season-posters) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/172294392-ecababbe-eeef-4e28-b08c-814b7e02f4c7.png" height="250"/> |
 
 # Runtime Options
 This file's `-h` or `--help` (help) menu is shown below:
@@ -8,28 +16,34 @@ This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
 # pipenv run python3 mini_maker.py --help
-usage: mini_maker.py [-h] [-p PREFERENCE_FILE] [--title-card SOURCE DESTINATION] [--card-type TYPE] [--blur]
-                     [--episode EPISODE_TEXT] [--season SEASON_TEXT] [--title TITLE_LINE [TITLE_LINE ...]]
+usage: mini_maker.py [-h] [-p FILE] [--title-card SOURCE DESTINATION] [--card-type TYPE] [--blur]
+                     [--episode EPISODE_TEXT] [--season SEASON_TEXT] [--title TITLE_LINE [TITLE_LINE ...]]             
                      [--font FONT_FILE] [--font-size SCALE%] [--font-color #HEX] [--vertical-shift PIXELS]
-                     [--interline-spacing PIXELS] [--kerning SCALE%] [--stroke-width SCALE%]
-                     [--genre-card SOURCE GENRE DESTINATION] [--borderless] [--genre-card-batch SOURCE_DIRECTORY]
-                     [--show-summary IMAGE_DIRECTORY LOGO] [--background-color COLOR]
+                     [--interline-spacing PIXELS] [--kerning SCALE%] [--stroke-width SCALE%]                           
+                     [--collection-poster SOURCE DESTINATION] [--collection-title TITLE_LINE [TITLE_LINE ...]]
+                     [--collection-font FONT] [--collection-font-color COLOR] [--collection-font-size SCALE%]
+                     [--omit-collection] [--collection-borderless] [--genre-card SOURCE GENRE DESTINATION]
+                     [--borderless] [--genre-card-batch SOURCE_DIRECTORY] [--show-summary IMAGE_DIRECTORY LOGO]
+                     [--background-color COLOR] [--created-by CREATOR] [--season-poster SOURCE LOGO DESTINATION]
+                     [--season-text SEASON_TEXT] [--season-font FONT_FILE] [--season-font-color COLOR]
+                     [--season-font-size SCALE%] [--season-font-kerning SCALE%]
 
 Manually make cards
 
 optional arguments:
   -h, --help            show this help message and exit
-  -p PREFERENCE_FILE, --preference-file PREFERENCE_FILE
-                        Preference YAML file for parsing ImageMagick/Sonarr/TMDb options
+  -p FILE, --preferences FILE, --preference-file FILE
+                        File to read global preferences from. Environment variable TCM_PREFERENCES. Defaults to
+                        "/mnt/user/Media/TitleCardMaker/preferences.yml"
 
-Title Cards:     
-  Manual TitleCardMaker interaction                      
+Title Cards:
+  Manual TitleCardMaker interaction
 
-  --card-type TYPE      Create a title card of a specific type
-  --title-card SOURCE DESTINATION                                                                                       
+  --title-card SOURCE DESTINATION
                         Create a title card with the given source image, written to the given destination
-  --blur                Blur the source image for this card
-  --episode EPISODE_TEXT                                                                                                
+  --card-type TYPE      Create a title card of a specific type
+  --blur                Blur the source image for this card 
+  --episode EPISODE_TEXT
                         The episode text for this card
   --season SEASON_TEXT  The season text for this card
   --title TITLE_LINE [TITLE_LINE ...]
@@ -48,22 +62,40 @@ Title Cards:
   --stroke-width SCALE%, --stroke SCALE%
                         Specify the font black stroke scale (as percentage)
 
+Collection Posters:
+  Manual collection poster creation
+
+  --collection-poster SOURCE DESTINATION
+                        Create a collection poster with the given files
+  --collection-title TITLE_LINE [TITLE_LINE ...]
+                        Collection title for this collection poster
+  --collection-font FONT
+                        Custom font for the collection text of the specified poster
+  --collection-font-color COLOR
+                        A custom font color for this collection poster
+  --collection-font-size SCALE%
+                        A font scale (as percentage) for this collection poster
+  --omit-collection     Omit the "COLLECTION" text from this collection poster
+  --collection-borderless
+                        Omit the white border from this collection poster
+
 Genre Cards:
   Manual genre card creation
 
   --genre-card SOURCE GENRE DESTINATION
                         Create a genre card with the given text
-  --borderless          Make the specified Genre Card transparent
+  --borderless          Omit the white border from this genre card
   --genre-card-batch SOURCE_DIRECTORY
                         Create all genre cards for images in the given directory based on their file names
 
 Show Summaries:
-  Manual ShowSummary creation
+  Manual ShowSummary creation 
 
   --show-summary IMAGE_DIRECTORY LOGO
-                        Create a ShowSummary for the given directory
+                        Create a show summary for the given directory
   --background-color COLOR
-                        Specify background color for the created ShowSummary
+                        Specify background color for the created show summary
+  --created-by CREATOR  Specify a custom username for the "Created by .." text on the created show sumamry
 
 Season Poster:
   Manual SeasonPoster creation
@@ -74,7 +106,7 @@ Season Poster:
                         Season text for the created season poster
   --season-font FONT_FILE
                         A custom font file for this season poster
-  --season-font-color #HEX
+  --season-font-color COLOR
                         A custom font color for this season poster
   --season-font-size SCALE%
                         A font scale (as percentage) for this season poster
@@ -87,8 +119,11 @@ Season Poster:
 ## `--preference-file`, `-p`
 Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) to read for any related fix commands (notably ImageMagick).
 
-## Manual Title Card Creation
-The fixer can be used to "manually" create title cards. This section of the fixer allows for the customization of these cards.
+# Image Creation
+
+<details><summary><h2>Title Cards</h2></summary>
+
+The mini maker can be used to "manually" create title cards. This section of the fixer allows for the customization of these cards.
 
 > NOTE: A majority of the font customization arguments are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts).
 
@@ -161,7 +196,51 @@ How much to scale the kerning for letters of title text. If unspecified, no scal
 ### `--stroke-width`
 How much to scale the stroke width for title text. If unspecified, no scaling (`100%`) is used.
 
-## Genre Cards
+---
+
+</details>
+
+<details><summary><h2>Collection Posters</h2></summary>
+
+Collection posters are images that can only be created with the mini maker, and are intended as collection posters for either manual use or with Plex Meta Manager.
+
+### `--collection-poster`
+Create a collection psoter for the given source image. The first argument is the input source image, the second is the file to write the poster to.
+
+### `--collection-title`
+Specify the collection title for the created collection poster. If unspecified, no title will be added. To specify multiple lines, separate the title with spaces - for example:
+
+```console
+$ pipenv run python mini_maker.py --collection-poster in_file.jpg out_poster.jpg --collection-title "Batman" "& ROBIN"
+```
+
+Will create a file `out_poster.jpg` with the collection title being "`BATMAN`" (top line) and "`& ROBIN`" (bottom line).
+
+### `--collection-font`
+Specify a custom font file for the collection title text (i.e. does not change the font of `COLLECTION`). If 
+
+### `--collection-font-color`
+Font color to use for the created collection poster's title text (i.e. does not affect the word `COLLECTION`).
+
+### `--collection-font-size`
+Font size to use for the created collection poster's title text (i.e. does not affect the word `COLLECTION`).
+
+### `--omit-collection`
+Whether to omit the word `COLLECTION` from the created collection poster.
+
+### `--collection-borderless`
+Whether to create the collection poster without the white border. This can be used to create a transparent version of the poster (if the output file is specified as an image that supports transparency like `png` or `gif`).
+
+An example of a transparent poster is shown below:
+
+<img alt="transparent collection poster" src="https://user-images.githubusercontent.com/17693271/180630123-1c231f00-41da-477c-93c8-8b7f4981a02a.png" height="400"/>
+
+---
+
+</details>
+
+<details><summary><h2>Genre Cards</h2></summary>
+
 Genre cards are images that can (currently) only be created by the Mini Maker, and are intended as collection posters for either manual use or with Plex Meta Manager. An example of a genre card, and how they can be showcased in Plex, are shown below:
 
 <img src="https://user-images.githubusercontent.com/17693271/166091004-c8cf6afe-7cdf-4ba2-b16d-8a1c13236df8.jpg" height="400"/> <img src="https://user-images.githubusercontent.com/17693271/166091075-ddc34b0d-e267-4359-99ad-b73f210f2bc8.jpg" height="400"/>
@@ -205,7 +284,12 @@ Will create three genre cards with text `ACTION`, `ADVENTURE`, and `NEWS` as tex
 ### `--font-size`, `--size`
 The font size scalar to use for genre text. This must be specified as `SCALE%` (i.e. `105%`). If unspecified, no scaling (`100%`) is used.
 
-## Show Summaries
+---
+
+</details>
+
+<details><summary><h2>Show Summaries</h2></summary>
+
 ### `--show-summary`
 Create a [ShowSummary](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options) for an arbitrary directory. The first argument is the directory to make a summary of (the Maker will search recursively for images, so images can be in any sub-directories). The second argument is the logo file to use at the top of the summary.
 
@@ -218,7 +302,12 @@ $ pipenv run python fixer.py --show-summary ./some_directory/ logo_file.png
 ### `--background-color`
 Color to use for the background of the ShowSummary being created with [--show-summary](#--show-summary).
 
-## Season Posters
+---
+
+</details>
+
+<details><summary><h2>Season Posters</h2></summary>
+
 All season poster options follow the customization options present [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters#attributes).
 
 ### `--season-poster`
@@ -237,4 +326,8 @@ Font color to use for the created season poster.
 Font size to use for the created season poster.
 
 ### `--season-font-kerning`
-Font kerning to use for the season poster
+Font kerning to use for the created season poster.
+
+---
+
+</details>
