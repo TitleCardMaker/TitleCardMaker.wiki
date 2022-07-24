@@ -18,22 +18,6 @@ archive
 
 If a non-standard card type/class is being used, then the associated archive directories will have modified names (such as `Generic Season Titles, Custom Font - Star Wars Style`).
 
-## Table of Sub-Directories
-Given a show's attributes (such as custom/generic font, or custom/generic season titles, etc.) the following directories will be produced in that show's archive **in addition to the `Generic Season Titles, Generic Font` archive**<sup>1</sup>:
-
-| Custom Font | Custom Season Titles | Hidden Season Titles | Archive Directories |
-| :---: | :---: | :---: | :--- |
-|❌|❌|❌|-|
-|❌|❌|:heavy_check_mark:|`No Season Titles, Generic Font` |
-|❌|:heavy_check_mark:|❌|`Custom Season Titles, Generic Font` |
-|❌|:heavy_check_mark:|:heavy_check_mark:|`No Season Titles, Generic Font`, `Custom Season Titles, Generic Font` |
-|:heavy_check_mark:|❌|❌|`Generic Season Titles, Custom Font`|
-|:heavy_check_mark:|❌|:heavy_check_mark:|`Generic Season Titles, Custom Font`, `No Season Titles, Custom Font`, `No Season Titles, Generic Font`|
-|:heavy_check_mark:|:heavy_check_mark:|❌|`Generic Season Titles, Custom Font`, `Custom Season Titles, Custom Font`, `Custom Season Titles, Generic Font`|
-|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|`Generic Season Titles, Custom Font`, `Custom Season Titles, Custom Font`, `Custom Season Titles, Generic Font`, `No Season Titles, Custom Font`, `No Season Titles, Generic Font`|
-
-> <sup>1</sup> Unless `all_variations` is disabled; in which case only the specified archive will be created.
-
 # Complete Example
 ```yaml
 archive:
@@ -61,6 +45,22 @@ The location all archives of all series will be created and maintained under. If
 
 ## Archive All Variations
 Whether to archive all variations/profiles. If disabled (`false`), then only the profile of each series will be created - i.e. custom font/season titles will _only_ make the custom variation. If enabled (`true`), then all sub-profiles of each series are created - so custom values also have their generic variations made. This is enabled by default.
+
+### Table of Sub-Directories
+Given a show's attributes (such as custom/generic font, or custom/generic season titles, etc.) the following directories will be produced in that show's archive **in addition to the `Generic Season Titles, Generic Font` archive**<sup>1</sup>:
+
+| Custom Font | Custom Season Titles | Hidden Season Titles | Archive Directories |
+| :---: | :---: | :---: | :--- |
+|❌|❌|❌|-|
+|❌|❌|:heavy_check_mark:|`No Season Titles, Generic Font` |
+|❌|:heavy_check_mark:|❌|`Custom Season Titles, Generic Font` |
+|❌|:heavy_check_mark:|:heavy_check_mark:|`No Season Titles, Generic Font`, `Custom Season Titles, Generic Font` |
+|:heavy_check_mark:|❌|❌|`Generic Season Titles, Custom Font`|
+|:heavy_check_mark:|❌|:heavy_check_mark:|`Generic Season Titles, Custom Font`, `No Season Titles, Custom Font`, `No Season Titles, Generic Font`|
+|:heavy_check_mark:|:heavy_check_mark:|❌|`Generic Season Titles, Custom Font`, `Custom Season Titles, Custom Font`, `Custom Season Titles, Generic Font`|
+|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|`Generic Season Titles, Custom Font`, `Custom Season Titles, Custom Font`, `Custom Season Titles, Generic Font`, `No Season Titles, Custom Font`, `No Season Titles, Generic Font`|
+
+> <sup>1</sup> Unless `all_variations` is disabled; in which case only the specified archive will be created.
 
 ## Summary Options
 ### Enable
