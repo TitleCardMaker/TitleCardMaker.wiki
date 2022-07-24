@@ -42,17 +42,19 @@ archive:
   summary:
     create: true
     background_color: "#51A5DB" # A nice blue background
+    created_by: CollinHeist
     minimum_episodes: 4
 ```
 
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
-| [Archive Path](#archive-path) | `path` | Any valid directory | - | :heavy_check_mark: |
-| [Archive All Variations](#archive-all-variations) | `all_variations` | Boolean (`true` or `false`) | `true` | ❌ |
-| [Summary Enable](#enable) | `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
-| [Summary Background Color](#background-color) | `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
-| [Summary Minimum Episodes](#minimum-episodes) | `summary`, `minimum_episodes` | Any number | `1` | ❌ |
+| [Archive Path](#archive-path) | `archive`, `path` | Any valid directory | - | :heavy_check_mark: |
+| [Archive All Variations](#archive-all-variations) | `archive`, `all_variations` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Summary Enable](#enable) | `archive`, `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
+| [Summary Background Color](#background-color) | `archive`, `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
+| [Summary Created By](#created-by) | `archive`, `summary`, `created_by` | Any string | `` | ❌ |
+| [Summary Minimum Episodes](#minimum-episodes) | `archive`, `summary`, `minimum_episodes` | Any number | `1` | ❌ |
 
 ## Archive Path
 The location all archives of all series will be created and maintained under. If this option is omitted, no archive will be created.
@@ -66,10 +68,16 @@ Whether to create show summary images for each archived series. This is disabled
 
 A show summary is a montage of title cards for a given profile, and its purpose is to give a quick visual indication of the look of cards. For example, below are two different summary images created for the same series:
 
-<img src="https://i.ibb.co/r6ygHMn/Summary.jpg" width="500"> <img src="https://i.ibb.co/cw32VdH/Summary.jpg" width="500">
+<img alt="Example Summary 1" src="https://user-images.githubusercontent.com/17693271/180631704-f445c764-19a0-44a2-920c-d4779c1435c9.jpeg" width="400"/> <img alt="Example Summary 2" src="https://user-images.githubusercontent.com/17693271/180631705-706468b1-5c26-4eb0-8b96-7994bcd40ac1.jpeg" width="400"/>
+
 
 ### Background Color
 The background color to use for summary image creation. Default value is seen and listed above.
+
+### Created By
+Custom string (probably your name/username) to use as the footer of the summary. If omitted, a "generic" footer image of the project's GitHub is used; and if provided then it's used in a format like `Created by {created_by} with TitleCardMaker`. An example of this with the value of `CollinHeist` is shown below:
+
+<img alt="example show summary" src="https://user-images.githubusercontent.com/17693271/180124239-059a5f39-439f-4d6d-ae48-d7d4d713896a.jpg" height="400">
 
 ### Minimum Episodes
 The minimum number of episodes that must exist before creating a show summary. This is intended to prevent *odd* looking summaries containing one/two title cards, as the summary was created when the show was first airing. This value is inclusive, so if set to 5, and the associated archive directory has 5 title cards, a summary will be created.
