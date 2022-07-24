@@ -302,6 +302,9 @@ $ pipenv run python fixer.py --show-summary ./some_directory/ logo_file.png
 ### `--background-color`
 Color to use for the background of the ShowSummary being created with [--show-summary](#--show-summary).
 
+### `--created-by`
+Custom text (name/username) to use for the created ShowSummary. This is documented in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#created-by).
+
 ---
 
 </details>
