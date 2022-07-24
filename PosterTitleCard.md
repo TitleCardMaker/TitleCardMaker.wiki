@@ -60,8 +60,6 @@ series:
 
 This will use `logo_season1.png`, `logo_season2.png`, etc. depending on the episode's given season. You can also use `{episode_number}`.
 
-## Recommended template
-
 </details>
 
 <details><summary><h1>Title Characteristics</h1></summary>
