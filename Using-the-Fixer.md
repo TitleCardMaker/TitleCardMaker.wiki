@@ -12,7 +12,8 @@ usage: fixer.py [-h] [-p FILE] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY] [
                 [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
                 [--forget-cards PLEX_LIBRARY NAME YEAR] [--read-all-series FILE] [--read-tags TAG [TAG ...]]
                 [--sonarr-list-ids] [--tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY]
-                [--delete-blacklist] [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
+                [--unblacklist TITLE YEAR] [--delete-blacklist]
+                [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
 
 Manual fixes for the TitleCardMaker
 
@@ -43,6 +44,8 @@ TheMovieDatabase:
 
   --tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY
                         Download the title card source images for the given season of the given series
+  --unblacklist TITLE YEAR
+                        Unblacklist all requests for the given series
   --delete-blacklist    Delete the existing TMDb blacklist file
   --add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL
                         Add title translations from TMDb to the given datafile
@@ -182,6 +185,15 @@ $ pipenv run python fixer.py --tmdb-download-images "Breaking Bad" 2008 1 2-10 .
 ```
 
 Would download images source images for Season 1 episodes 2 through 10 of Breaking Bad into `./breaking_bad/`; named like `s1e2.jpg`, `s1e3.jpg`, etc.
+
+### `--unblacklist`
+Remove all blacklist entries for the given series. The first argument is the series title, the second is the year. For example:
+
+```console
+$ pipenv run python fixer.py --unblacklist "Breaking Bad" 2008
+```
+
+This removes all blacklisted queries for Breaking Bad.
 
 ### `--delete-blacklist`
 Delete the current blacklist used by the Maker. This can be useful if a set of requests was blacklisted a while ago, but you'd like to check if those requests would still fail - i.e. if there was no source image for some title cards, but perhaps they've since been uploaded.
