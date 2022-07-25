@@ -23,14 +23,15 @@ options:
   card_type: standard
   card_extension: jpg
   source_priority: tmdb, plex
+  season_folder_format: "Season {season:02}"
   filename_format: "{full_name} - S{season:02}E{episode:02}"
   validate_fonts: true
-  zero_pad_seasons: false
 
 archive:
   path: ./archives/
   summary:
     create: true 
+    created_by: CollinHeist
     background_color: '#1A1A1A'
     minimum_episodes: 5
   
