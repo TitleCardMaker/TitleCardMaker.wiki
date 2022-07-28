@@ -22,10 +22,12 @@ options:
     - ./tv.yml
   card_type: standard
   card_extension: jpg
-  source_priority: tmdb, plex
-  season_folder_format: "Season {season:02}"
   filename_format: "{full_name} - S{season:02}E{episode:02}"
+  image_source_priority: tmdb, plex
+  episode_data_source: tmdb
+  season_folder_format: "Season {season:02}"
   validate_fonts: true
+  sync_specials: False
 
 archive:
   path: ./archives/
