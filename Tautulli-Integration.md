@@ -105,7 +105,7 @@ Now that Tautulli will write the rating key (think of this as a unique number th
 3. Specify this filepath and frequency as arguments to `main.py` run command. In my example, this looks like:
 
    ```yaml
-   $ pipenv run python main.py --run --tautulli-update-list "/Documents/tautulli/update.txt" --tautull-update-frequency 1m
+   $ pipenv run python main.py --run --tautulli-update-list "/Documents/tautulli/update.txt" --tautulli-update-frequency 1m
    ```
 
 ---
