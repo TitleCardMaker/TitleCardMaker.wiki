@@ -109,7 +109,7 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 | Sync Mode | `mode` | Either `sync` or `append` | `append` | ❌ |
 | Compact Mode | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
 | Filter Libraries | `libraries` | Any list of library names | - | ❌ |
-| Docker Volumes | `volumes` | Any mapping of Docker volume paths | - | ❌ |
+| Docker Volumes | `volumes` | Any Sonarr directories corresponding to TitleCardMaker directories | - | ❌ |
 
 > <sup>1</sup>A file must be specified in order to actually make TCM do anything, but if omitted no error will be thrown.
 
@@ -168,5 +168,27 @@ series:
 </details>
 
 ---
+
+### Filter Libraries
+Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
+
+### Docker Volumes
+If your instance of Sonarr is running in a Docker container, the media paths it reports likely does not match  TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Sonarr and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `sonarr_path: tcm_path`, see the example for more.
+
+<details><summary>Example</summary>
+
+If I have mounted `/documents/Media/` on my machine to `/media/` within the Sonarr docker container, and have then mounted `/documents/Media/` to `/libraries/media/` within the TitleCardMaker docker container, then the following would be a suitable volume specification:
+
+```yaml
+sonarr:
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    volumes:
+      /documents/Media/: /libraries/Media/
+```
+
+</details>
 
 </details>
