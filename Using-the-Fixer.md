@@ -10,10 +10,9 @@ This file's `-h` or `--help` (help) menu is shown below:
 $ pipenv run python3 fixer.py --help
 usage: fixer.py [-h] [-p FILE] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY] [--import-series NAME YEAR]
                 [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
-                [--forget-cards PLEX_LIBRARY NAME YEAR] [--read-all-series FILE] [--read-tags TAG [TAG ...]]
-                [--sonarr-list-ids] [--tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY]
-                [--unblacklist TITLE YEAR] [--delete-blacklist]
-                [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
+                [--forget-cards PLEX_LIBRARY NAME YEAR] [--sonarr-list-ids]
+                [--tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY] [--unblacklist TITLE YEAR]
+                [--delete-blacklist] [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
 
 Manual fixes for the TitleCardMaker
 
@@ -35,8 +34,6 @@ Miscellaneous:
                         Remove records of the loaded cards for the given series/library
 
 Sonarr:
-  --read-all-series FILE
-                        Create a generic series YAML file for all the series in Sonarr
   --sonarr-list-ids     List all the ID's for all shows within Sonarr
 
 TheMovieDatabase:
@@ -146,35 +143,6 @@ $ pipenv run python fixer.py --sonarr-list-ids
 > NOTE: Notice how some series ID's (all in this example) have more than one listed name. This is because Sonarr stores a main _title_, as well as a series of _alternate titles_ for identifying a given series. These all share the same ID.
 
 </details>
-
-### `--read-all-series`
-Read all series from [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) and generate a _very_ basic [series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) that contains each entry. For example:
-
-```console
-$ pipenv run python fixer.py --read-all-series output_file.yml
-```
-
-Will write to `output_file.yml` in the local directory a file that looks like: 
-
-```yaml
-libraries:
-  Anime:
-    path: /volume1/Media/Anime
-  TV Shows:
-    path: /volume1/Media/TV Shows
-series:
-  30 Rock:
-    library: TV Shows
-    media_directory: /volume1/Media/TV Shows/30 Rock (2006)
-    year: 2006
-  '86: Eighty Six':
-    library: Anime
-    media_directory: /volume1/Media/Anime/86 - Eighty Six (2021)
-    year: 2021
-  # etc..
-```
-
-It is _highly_ recommended that you edit this file before using it in the Maker, as the specified filepaths and library names are likely incorrect.
 
 ## TMDb Functionality
 ### `--tmdb-download-images`
