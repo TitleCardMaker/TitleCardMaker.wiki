@@ -11,6 +11,15 @@ plex:
   watched_style: unique
   unwatched_style: blur
   integrate_with_pmm_overlays: true
+  sync:
+    file: ./yaml/plex_sync.yml
+    mode: append
+    compact_mode: true
+    libraries:
+      - TV Shows
+      - Anime
+    volumes: 
+      /plex/media/: /maker/media/
 ```
 
 # Attributes
@@ -21,6 +30,7 @@ plex:
 | [Watched Style](#watched-style) | `watched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
 | [Unwatched Style](#unwatched-style) | `unwatched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
 | [PMM Overlay Integration](#pmm-overlay-integration) | `integrate_with_pmm_overlays` | Boolean (`true` or `false`) | `false` | ❌ |
+| [YAML Syncing](#yaml-sync) | `sync` | A sync configuration | - | ❌ |
 
 > <sup>1</sup> A Plex token is only not required if the device running the Maker is a _trusted device_.
 
@@ -82,6 +92,80 @@ The Maker will also check the _type_ of spoiler-free card that's been loaded, so
 If Plex Meta Manager (PMM) is being used to apply episode/title card overlays, it's important that TCM and PMM don't "compete" for who uploads a card. Enabling this setting ensures the Maker resets PMM's tracker after a new title card has been uploaded, making PMM re-apply the overlay _on top of_ the title card, instead of _in place of_ it.
 
 > NOTE: There's no downside to enabling this setting even if you aren't using PMM overlays for every series, all the Maker does is remove PMM's `Overlay` label from an episode after a card has been uploaded.
+
+---
+
+</details>
+
+<details><summary><h2>YAML Sync</h2></summary>
+
+TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Sonarr _automatically_, without the need to add all series manually. This behavior is disabled by default.
+
+Below is a summary of all configuration options for syncing to a series YAML file from Sonarr:
+
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| YAML File | `file` | Any valid filepath | - | ❌<sup>1</sup> |
+| Sync Mode | `mode` | Either `sync` or `append` | `append` | ❌ |
+| Compact Mode | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
+| Filter Libraries | `libraries` | Any list of library names | - | ❌ |
+| Docker Volumes | `volumes` | Any mapping of Docker volume paths | - | ❌ |
+
+> <sup>1</sup>A file must be specified in order to actually make TCM do anything, but if omitted no error will be thrown.
+
+Each of these options is explained in greater detail below.
+
+### YAML File
+The filepath that the Maker should create/modify with series YAML.
+
+Specifying a file here __does not__ mean that the Maker will create title cards for it - the file must also be listed as a YAML file in the [global options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files).
+
+### Sync Mode
+The mode in which the Maker should write/update the specified [YAML file](#yaml-file). `append` mode will look at the file and skip and not modify any series/libraries that are already defined; while `sync` mode will completely replace the file contents each time (meaning if a series is deleted from Plex, or filtered out, it will be deleted from the YAML file as well).
+
+A majority of users should use `append` mode so they can specify custom behavior (fonts, titles, card types, etc.) to their YAML. If you modify the specified YAML file and then run the Maker with `sync` mode, all your modifications will be replaced.
+
+### Compact Mode
+Whether the Maker should write the series YAML in "compact" mode or not. This is entirely an aesthetic option, but can make scrolling through very long files (if you have a lot of series being synced) much easier.
+
+<details><summary>Example</summary>
+
+If `compact_mode: false` is specified, the YAML file will be formatted like this:
+
+```yaml
+libraries:
+  TV:
+    path: /media/TV
+series:
+  11.22.63:
+    library: TV
+    year: 2016
+  30 Rock:
+    year: 2006
+    library: TV
+  American Vandal:
+    library: TV
+    year: 2017
+  Breaking Bad:
+    year: 2008
+    library: TV
+  # ...
+```
+
+If `compact_mode: true` is specified, these same series would be written as:
+```yaml
+libraries:
+  TV:
+    path: /media/TV
+series:
+  11.22.63: {year: 2016, library: TV}
+  30 Rock: {year: 2006, library: TV}
+  American Vandal: {year: 2017, library: TV}
+  Breaking Bad: {year: 2008, library: TV}
+  # ...
+```
+
+</details>
 
 ---
 
