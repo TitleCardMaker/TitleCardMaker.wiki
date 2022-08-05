@@ -26,7 +26,7 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 | [TextlessTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/TextlessTitleCard) | `textless` | <img src="https://user-images.githubusercontent.com/17693271/170836149-423f9a95-1269-4738-9f41-8cf296cd2ab7.jpg" height="175"/> |
 
 ## User-Submitted Custom Card Types
-There is a companion repository for user-submitted custom `CardType`s, located [here](https://github.com/CollinHeist/TitleCardMaker-CardTypes). The Maker allows for these types to be specified within a series/library, and then downloaded and used at runtime.
+There is a companion repository for user-submitted custom `CardType`s, located [here](https://github.com/CollinHeist/TitleCardMaker-CardTypes). The Maker allows for these types to be specified anywhere, and then downloaded and used at runtime.
 
 Below is a showcase of all the user-submitted types available:
 
