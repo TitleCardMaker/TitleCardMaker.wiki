@@ -17,6 +17,7 @@ options:
   card_extension: jpg
   validate_fonts: true
   season_folder_format: "Season {season:02}"
+  sync_specials: False
 ```
 
 # Attributes
@@ -31,6 +32,7 @@ options:
 | [Card Extension](#card-extension) | `card_extension` | One of `jpg`, `jpeg`, `png`, `tiff`, or `gif` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Season Folder Format](#season-folder-format) | `season_folder_format` | A valid format string | `Season {season}` | ❌ |
+| [Sync Specials](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | `true` | ❌ |
 
 ## Source Directory
 The default location for all source data and images will be searched for and stored by the Maker.
@@ -232,3 +234,8 @@ The following example creates Spanish-titled folders with zero-padded digits, pr
 options:
   season_folder_format: "Temporada {season:02}"
 ```
+
+## Special Syncing
+Whether to sync specials (episodes from season 0) when getting new episodes from the specified [episode data source](#episode-data-source). This is enabled by default (meaning specials will be skipped).
+
+It is often difficult to find high quality images for special episodes, so these can be skipped altogether by enabling this setting. This can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#special-syncing) for each series.
