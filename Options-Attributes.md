@@ -34,7 +34,8 @@ options:
 | [Season Folder Format](#season-folder-format) | `season_folder_format` | A valid format string | `Season {season}` | ❌ |
 | [Sync Specials](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | `true` | ❌ |
 
-## Source Directory
+<details><summary><h2>Source Directory</h2></summary>
+
 The default location for all source data and images will be searched for and stored by the Maker.
 
 <details><summary><b>Example</b></summary>
@@ -48,7 +49,12 @@ options:
 
 </details>
 
-## Series YAML Files
+---
+
+</details>
+
+<details><summary><h2>Series YAML Files</h2></summary>
+
 Separate YAML files that specify for which series to create title cards for, as well as outline specifically how those cards are to be created. This can be a single file, or a list of files which will be parsed in the listed order.
 
 The exact structure and contents of this file is outlined [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
@@ -73,7 +79,12 @@ options:
 
 </details>
 
-## Card Type
+---
+
+</details>
+
+<details><summary><h2>Card Type</h2></summary>
+
 The default card type/style to use for title card creation. The default value of `standard` uses the `StandardTitleCard` class, defined [here](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard).
 
 This can be overwritten on a per-series or library basis; see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#card-type).
@@ -91,7 +102,12 @@ options:
 
 </details>
 
-## Episode Data Source
+---
+
+</details>
+
+<details><summary><h2>Episode Data Source</h2></summary>
+
 The default source to pull episode data from. In this context, episode data refers to episode titles/numbers for a given series. The default value is `sonarr`.
 
 If `sonarr` is specified, Sonarr must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes), and the series must be present in Sonarr (not necessarily downloaded, just added to Sonarr). If `plex` is specified, Plex must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes), and only episodes that exist in the given series' library will be downloaded. If `tmdb` is specified, TMDb must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes).
@@ -109,7 +125,12 @@ options:
 
 </details>
 
-## Image Source Priority
+---
+
+</details>
+
+<details><summary><h2>Image Source Priority</h2></summary>
+
 The Maker will attempt to automatically gather source images (the images used in the title cards) from a variety of sources. This option can be used to specify which sources to look for images from, as well as their relative priority.
 
 Currently there are only two "interfaces" for source images, `tmdb`, and `plex` - these can be combined in the following configurations:
@@ -138,7 +159,12 @@ options:
 
 </details>
 
-## Card Filename Format
+---
+
+</details>
+
+<details><summary><h2>Card Filename Format</h2></summary>
+
 The format for how to name the files of title cards. The default value of `{full_name} - S{season:02}E{episode:02}` results in cards titled as `ShowName (Year) - SxxEyy`, which is the recommended Plex naming convention for media. If you'd like to modify the names of these cards to match your specific media naming conventions, then the following format options are available:
 
 > The example values will be using Mr. Robot Season 4 Episode 1 (absolute episode 33), titled "401 Unauthorized"
@@ -170,7 +196,12 @@ For the above example, producing a file like `Mr. Robot (2015) - S04E01 - 401 Un
 
 </details>
 
-## Card Extension
+---
+
+</details>
+
+<details><summary><h2>Card Extension</h2></summary>
+
 The image extension to use for all cards created by the TitleCardMaker. I have never tested anything except `jpg`, `jpeg`, and `png`, but theoretically Plex can take any image format when loading these.
 
 There is no real reason, beyond minor performance differences and filesize, to select one extension over another.
@@ -186,7 +217,12 @@ options:
 
 </details>
 
-## Font Validation
+---
+
+</details>
+
+<details><summary><h2>Font Validation</h2></summary>
+
 Whether to globally validate all characters for a font (both custom and generic) before creating a title card. This is enabled by default, but can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#validation) for each series.
 
 This is described in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#font-validation).
@@ -202,7 +238,12 @@ options:
 
 </details>
 
-## Season Folder Format
+---
+
+</details>
+
+<details><summary><h2>Season Folder Format</h2></summary>
+
 Format to use for season folders - this does _not_ apply to the Specials (0th) folders, which is always `Specials` (unless hidden). This option can be used to disable season folder altogether if a blank format (e.g. `""`) is given, or can be used to zero-pad the season numbers. 
 
 This option also allows for non-English season folder names like `Temporada` or `Saison`.
@@ -237,7 +278,28 @@ options:
 
 </details>
 
-## Special Syncing
+---
+
+</details>
+
+<details><summary><h2>Special Syncing</h2></summary>
+
 Whether to sync specials (episodes from season 0) when getting new episodes from the specified [episode data source](#episode-data-source). This is enabled by default (meaning specials will be skipped).
 
 It is often difficult to find high quality images for special episodes, so these can be skipped altogether by enabling this setting. This can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#special-syncing) for each series.
+
+<details><summary><b>Example</b></summary>
+
+The following example globally enables special syncing for all series episodes gathered from Sonarr.
+
+```yaml
+options:
+  episode_data_source: sonarr
+  sync_specials: true
+```
+
+</details>
+
+---
+
+</details>
