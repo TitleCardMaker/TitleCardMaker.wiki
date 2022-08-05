@@ -39,6 +39,7 @@ series:
     episode_text_format: "EPISODE {episode_number}"
     watched_style: unique
     unwatched_style: blur
+    archive_style: unique
     media_directory: /Media_2/TV Shows/Mr. Robot/
     font:
       validate: false
@@ -76,6 +77,7 @@ series:
     sonarr_id: 100
     tmdb_id: 62560
     tvdb_id: 289590
+    archive_name: French Titles
     season_posters:
       create: true
       titles:
@@ -210,12 +212,12 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Filename Format](#filename-format) | `filename_format` | A valid card [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | ❌ |
 | [Card Type](#card-type) | `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | `standard`, this series' library card type | ❌ |
 | [Episode Text Format](#episode-text-format) | `episode_text_format` | Python format string | This series' card type's `EPISODE_TEXT_FORMAT`<sup>1</sup> | ❌ |
-| [Archive Enable](#archive) | `archive` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
-| [Watched Style](#styles) | `watched_style` | Either `ignore`, `art`, or `blur` | Global [watched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#watched-style) | ❌ |
-| [Unwatched Style](#styles) | `unwatched_style` | Either `ignore`, `art`, or `blur` | Global [unwatched setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-style) | ❌ |
+| [Watched Style](#styles) | `watched_style` | Either `ignore`, `art`, or `blur` | Global [watched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#watched-style) | ❌ |
+| [Unwatched Style](#styles) | `unwatched_style` | Either `ignore`, `art`, or `blur` | Global [unwatched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-style) | ❌ |
+| [Archive Style](#styles) | `archive_style` | Either `ignore`, `art, or `blur` | The series [unwatched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-style) | ❌ |
 | [Media Directory](#media-directory) | `media_directory` | Any valid path | [Library](#library) path | ❌ |
 | [Font](#font) | `font` | A font identifier, or font customization options | - | ❌ |
 | [Season Posters](#season-posters) | `season_posters` | A [season poster specification](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters) | - | ❌ |
@@ -226,6 +228,8 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ❌ |
 | [Extras](#extras) | `extras`, `{anything}` | Anything | - | ❌ |
 | [Database ID's](#database-ids) | `imdb_id` or `sonarr_id` or `tmdb_id` or `tvdb_id` | Any valid ID | - | ❌ |
+| [Archive Enable](#archive) | `archive` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Archive Name](#archive-name) | `archive_name` | Any string | Default [name](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#table-of-sub-directories) | ❌ |
 | [Archive Variations](#archive-variations) | `archive_variations` | A list of modifications | - | ❌ |
 
 > <sup>1</sup> For all currently implemented card types, this is `'EPISODE {episode_number}'`
@@ -401,26 +405,6 @@ series:
 ---
 </details>
 
-<details><summary><h3>Archive</h3></summary>
-
-Whether to archive this series. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) archive.
-
-<details><summary>Example</summary>
-
-The following example prevents Mr. Robot from being archived:
-
-```yaml
-series:
-  Mr. Robot:
-    year: 2015
-    archive: false
-```
-
-</details>
-
----
-</details>
-
 <details><summary><h3>Sonarr Sync</h3></summary>
 
 Whether to sync this series with Sonarr. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) instance of Sonarr.
@@ -491,11 +475,13 @@ series:
 
 How to modify the cards created for either watched/unwatched episodes of this series. Whether to create all cards as "normal", blur the source image, or use generic series backdrop art. The default behavior is to use the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) set in the preferences file.
 
+By default, a series' [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) uses the specified _watched_ style, but if you want a different style to be used then this can be manually specified via `archive_style`. 
+
 A complete summary of the available options is located [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles).
 
 <details><summary>Example</summary>
 
-The following example blurs all unwatched episodes of Better Call Saul within Plex, and creates unblurred (standard) cards for watched episodes. In order for the Maker to properly determine the watch status of each episode, Plex must be enabled, and Better Call Saul must be present in the library called `TV`.
+The following example blurs all unwatched episodes of Better Call Saul within Plex, and creates unblurred (standard) cards for watched episodes. The archived cards are created in the blurred style as well. In order for the Maker to properly determine the watch status of each episode, Plex must be enabled, and Better Call Saul must be present in the library called `TV`.
 
 ```yaml
 libraries:
@@ -508,6 +494,7 @@ series:
     library: TV
     watched_style: unique
     unwatched_style: blur
+    archive_style: blur
 ```
 
 </details>
@@ -798,6 +785,48 @@ series:
     sonarr_id: 100
     tvdb_id: 289590
     tmdb_id: 62560
+```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>Archive</h3></summary>
+
+Whether to archive this series. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) archive.
+
+<details><summary>Example</summary>
+
+The following example prevents Mr. Robot from being archived:
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    archive: false
+```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>Archive Name</h3></summary>
+
+Custom name to use for the archive of this series. If specified, no sub-variations will be created - i.e. a series with a custom font will _not_ create a generic font archive as well - unless manually specified with [archive variations](#archive-variations). Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) archive.
+
+<details><summary>Example</summary>
+
+The following example will name the [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) for Mr. Robot named "Seasonless Variation". No other archives will be created.
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    seasons:
+      hide: true
+    archive_name: Seasonless Variation
 ```
 
 </details>
