@@ -24,7 +24,7 @@ usage: mini_maker.py [-h] [-p FILE] [--title-card SOURCE DESTINATION] [--card-ty
                      [--collection-font FONT] [--collection-font-color COLOR] [--collection-font-size SCALE%]
                      [--omit-collection] [--collection-borderless] [--genre-card SOURCE GENRE DESTINATION]
                      [--borderless] [--genre-card-batch SOURCE_DIRECTORY] [--show-summary IMAGE_DIRECTORY LOGO]
-                     [--background-color COLOR] [--created-by CREATOR] [--season-poster SOURCE LOGO DESTINATION]
+                     [--background COLOR_OR_IMAGE] [--created-by CREATOR] [--season-poster SOURCE LOGO DESTINATION]
                      [--season-text SEASON_TEXT] [--season-font FONT_FILE] [--season-font-color COLOR]
                      [--season-font-size SCALE%] [--season-font-kerning SCALE%] [--top-placement]
 
@@ -93,8 +93,8 @@ Show Summaries:
 
   --show-summary IMAGE_DIRECTORY LOGO
                         Create a show summary for the given directory
-  --background-color COLOR
-                        Specify background color for the created show summary
+  --background COLOR_OR_IMAGE
+                        Specify background color or image for the created show summary
   --created-by CREATOR  Specify a custom username for the "Created by .." text on the created show sumamry
 
 Season Poster:
@@ -112,6 +112,7 @@ Season Poster:
                         A font scale (as percentage) for this season poster
   --season-font-kerning SCALE%
                         Specify the font kerning scale (as percentage) for this season poster
+  --top-placement       Create the season poster with the logo and season text at the top
 ```
 
 </details>
@@ -299,8 +300,10 @@ An example of using this argument is below:
 $ pipenv run python fixer.py --show-summary ./some_directory/ logo_file.png
 ```
 
-### `--background-color`
-Color to use for the background of the ShowSummary being created with [--show-summary](#--show-summary).
+### `--background`
+Color or path to an image to use for the background of the ShowSummary being created with [--show-summary](#--show-summary). An example of an image summary created with a background _image_ as opposed to a _color_ is shown below:
+
+<img src="https://user-images.githubusercontent.com/17693271/181836780-a0e92b55-3ffc-4e3a-b933-f43ca69a681e.jpg" width="600"/>
 
 ### `--created-by`
 Custom text (name/username) to use for the created ShowSummary. This is documented in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#created-by).
