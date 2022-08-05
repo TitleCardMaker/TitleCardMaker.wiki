@@ -332,7 +332,7 @@ Font size to use for the created season poster.
 Font kerning to use for the created season poster.
 
 ### `--top-placement`
-Create this poster with top-placement.
+Create this poster with top-placement. If omitted, the poster will be created with bottom-placement.
 
 ---
 
