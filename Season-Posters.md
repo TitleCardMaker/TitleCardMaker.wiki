@@ -7,7 +7,7 @@ The Maker looks for all files named like `season{number}.jpg` within the source 
 
 # Example
 ## Example Season Posters
-A generic, customized, and top-placement season poster are both shown below:
+Examples of different variations of season posters are shown below:
 
 <img src="https://user-images.githubusercontent.com/17693271/172294407-2a6f67c3-2ce8-4f68-a846-2cb05bd827ff.png" height="400"/> <img src="https://user-images.githubusercontent.com/17693271/172294392-ecababbe-eeef-4e28-b08c-814b7e02f4c7.png" height="400"/> <img alt="top heavy season poster" src="https://user-images.githubusercontent.com/17693271/180699749-1e205de7-079b-45b5-a502-ed6158f5e480.jpg" height="400"/>
 
