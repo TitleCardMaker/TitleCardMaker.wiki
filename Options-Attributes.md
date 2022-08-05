@@ -235,6 +235,8 @@ options:
   season_folder_format: "Temporada {season:02}"
 ```
 
+</details>
+
 ## Special Syncing
 Whether to sync specials (episodes from season 0) when getting new episodes from the specified [episode data source](#episode-data-source). This is enabled by default (meaning specials will be skipped).
 
