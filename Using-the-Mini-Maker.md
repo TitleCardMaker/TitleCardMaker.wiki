@@ -26,7 +26,7 @@ usage: mini_maker.py [-h] [-p FILE] [--title-card SOURCE DESTINATION] [--card-ty
                      [--borderless] [--genre-card-batch SOURCE_DIRECTORY] [--show-summary IMAGE_DIRECTORY LOGO]
                      [--background-color COLOR] [--created-by CREATOR] [--season-poster SOURCE LOGO DESTINATION]
                      [--season-text SEASON_TEXT] [--season-font FONT_FILE] [--season-font-color COLOR]
-                     [--season-font-size SCALE%] [--season-font-kerning SCALE%]
+                     [--season-font-size SCALE%] [--season-font-kerning SCALE%] [--top-placement]
 
 Manually make cards
 
@@ -330,6 +330,9 @@ Font size to use for the created season poster.
 
 ### `--season-font-kerning`
 Font kerning to use for the created season poster.
+
+### `--top-placement`
+Create this poster with top-placement.
 
 ---
 
