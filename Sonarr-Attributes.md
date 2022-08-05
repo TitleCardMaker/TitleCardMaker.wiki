@@ -30,13 +30,13 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
-| YAML File | `file` | Any valid filepath | - | ❌<sup>1</sup> |
-| Sync Mode | `mode` | Either `sync` or `append` | `append` | ❌ |
-| Compact Mode | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
-| Filter Monitored Only | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ |
-| Filter Tags | `tags` | Any list of tags (strings) | - | ❌ |
-| Docker Volumes | `volumes` | Any mapping of Docker volume paths | - | ❌ |
-| Plex Libraries | `plex_libraries` | Any library paths | - | ❌ |
+| [YAML File](#yaml-file) | `file` | Any valid filepath | - | ❌<sup>1</sup> |
+| [Sync Mode](#sync-mode) | `mode` | Either `sync` or `append` | `append` | ❌ |
+| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ |
+| [Filter Tags](#filter-tags) | `tags` | Any list of tags | - | ❌ |
+| [Docker Volumes](#docker-volumes) | `volumes` | Any Sonarr directories corresponding to TitleCardMaker directories | - | ❌ |
+| [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | ❌ |
 
 > <sup>1</sup>A file must be specified in order to actually make TCM do anything, but if omitted no error will be thrown.
 
@@ -94,8 +94,74 @@ series:
 
 </details>
 
+### Filter Monitored Only
+Whether to only sync series that are Monitored within Sonarr. If enabled, unmonitored series will be rejected. 
+
+### Filter Tags
+Optional list of tags to filter the synced series by. If specified, only series that have at least one of the provided tags will be synced. This must be specified as a _list_, like so:
+
+```yaml
+tags:
+- tag1
+- tag2
+```
+
+<details><summary>Example</summary>
+
+The following example will only sync series to the specified file that are tagged with either `dolby-vision`, or `ongoing` will be written:
+
+```yaml
+sonarr:
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    tags:
+    - dolby-vision
+    - ongoing
+```
+
+</details>
+
+### Plex Libraries
+Sonarr doesn't keep track of which library within Plex a series is present under, so each synced series' library will be determined by it's path. These path/libraries are defined here. If your Sonarr container is in a docker container, the paths listed in this option should be the paths in the TitleCardMaker container (after converting with [docker volumes](#docker-volumes)).
+
+<details><summary>Example</summary>
+
+In this example, I have the `TV Shows` library under `/media/TV/`, and the `Anime` library under `/media/Anime/`:
+
+```yaml
+sonarr:
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    plex_libraries:
+      /media/TV/: TV Shows
+      /media/Anime: Anime
+```
+
+</details>
+
+### Docker Volumes
+If your instance of Sonarr is running in a Docker container, the media paths it reports likely does not match  TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Sonarr and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `sonarr_path: tcm_path`, see the example for more.
+
+<details><summary>Example</summary>
+
+If I have mounted `/documents/Media/` on my machine to `/media/` within the Sonarr docker container, and have then mounted `/documents/Media/` to `/libraries/media/` within the TitleCardMaker docker container, then the following would be a suitable volume specification:
+
+```yaml
+sonarr:
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    volumes:
+      /documents/Media/: /libraries/Media/
+```
+
+</details>
+
 ---
-
-
 
 </details>
