@@ -167,8 +167,6 @@ series:
 
 </details>
 
----
-
 ### Filter Libraries
 Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
 
@@ -190,5 +188,7 @@ sonarr:
 ```
 
 </details>
+
+---
 
 </details>
