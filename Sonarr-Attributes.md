@@ -6,6 +6,18 @@ This is an optional YAML section for outlining how the Maker should interact wit
 sonarr:
   url: http://192.168.0.1:8989/api/v3/
   api_key: abcdef01234567890
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    mode: append
+    compact_mode: true
+    monitored_only: true
+    tags:
+    - ongoing
+    volumes:
+      /sonarr/media/tv: /maker/media/tv
+    plex_libraries:
+      /maker/media/tv: TV
+      /maker/media/anime: anime
 ```
 
 # Attributes
@@ -13,6 +25,7 @@ sonarr:
 | :---: | :---: | :---: | :---: | :---: |
 | [Sonarr URL](#sonarr-url) | `url` | A valid Sonarr API URL | - | :heavy_check_mark: |
 | [Sonarr API Key](#sonarr-api-key) | `api_key` | A valid [Sonarr API key](https://wiki.servarr.com/en/sonarr/settings#security) | - | :heavy_check_mark: |
+| [YAML Syncing](#yaml-syncing) | `sync` | A [sync configuration](#yaml-syncing) | - | ❌ |
 
 ## Sonarr URL
 URL to send API requests to Sonarr. Sonarr supports two different API endpoints, and using the /v3/ API endpoint is *strongly recommended* as I don't believe the older API is updated and might lead to some broken features.
