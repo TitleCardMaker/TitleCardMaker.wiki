@@ -19,7 +19,8 @@ Below is a complete example of a valid (except for the URL/API keys) preference 
 options:
   source: ./source/
   series:
-    - ./tv.yml
+    - ./yaml/tv.yml
+    - ./yaml/anime.yml
   card_type: standard
   card_extension: jpg
   filename_format: "{full_name} - S{season:02}E{episode:02}"
@@ -43,10 +44,31 @@ plex:
   watched_style: unique
   unwatched_style: blur
   integrate_with_pmm_overlays: false
+  sync:
+    file: ./yaml/plex_sync.yml
+    mode: append
+    compact_mode: true 
+    libraries:
+    - TV Shows
+    - Anime
+    volumes: 
+      /plex/media/: /maker/media/
 
 sonarr:
   url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address here
   api_key: d91238d71938581edfaccd        # Your Sonarr API key here
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    mode: append
+    compact_mode: true
+    monitored_only: true
+    tags:
+      - downloaded
+    volumes:
+      /sonarr/media/tv: /maker/media/tv
+    plex_libraries:
+      /maker/media/tv: TV
+      /maker/media/anime: Anime
 
 tmdb:
   api_key: d91238d71938581edfaccd        # Your TMDb API key here
