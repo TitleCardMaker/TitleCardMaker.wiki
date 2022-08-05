@@ -6,10 +6,10 @@ The Maker looks for all files named like `season{number}.jpg` within the source 
 > NOTE: These can also be created manually with the [mini maker](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Mini-Maker#season-posters).
 
 # Example
-## Example Season Poster
-A generic and customized season poster are both shown below:
+## Example Season Posters
+A generic, customized, and top-placement season poster are both shown below:
 
-<img src="https://user-images.githubusercontent.com/17693271/172294407-2a6f67c3-2ce8-4f68-a846-2cb05bd827ff.png" height="400"/> <img src="https://user-images.githubusercontent.com/17693271/172294392-ecababbe-eeef-4e28-b08c-814b7e02f4c7.png" height="400"/>
+<img src="https://user-images.githubusercontent.com/17693271/172294407-2a6f67c3-2ce8-4f68-a846-2cb05bd827ff.png" height="400"/> <img src="https://user-images.githubusercontent.com/17693271/172294392-ecababbe-eeef-4e28-b08c-814b7e02f4c7.png" height="400"/> <img alt="top heavy season poster" src="https://user-images.githubusercontent.com/17693271/180699749-1e205de7-079b-45b5-a502-ed6158f5e480.jpg" height="400"/>
 
 ## Example YAML
 The following example showcases all possible options for customizing season poster creation:
@@ -17,6 +17,7 @@ The following example showcases all possible options for customizing season post
 ```yaml
 season_posters:
   create: true
+  placement: bottom
   titles:
     0: Specials
     1: season_1.0
@@ -34,6 +35,7 @@ Below is a table of all the current options/attributes for controlling whether/h
 | Name | YAML Attribute | Allowed Values | Default Value | Required |
 | :---: | :---: | :---: | :---: | :---: |
 | [Creation](#creation) | `create` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Placement](#placement) | `placement` | `top` or `bottom` | `bottom` | ❌ |
 | [Season Titles](#season-titles) | `titles` | A mapping of season numbers to titles | Any customized season titles, then generic ones | ❌ |
 | [Font File](#font-file) | `font`, `file` | A font file | Default season poster font | ❌ |
 | [Font Color](#font-color) | `font`, `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#CFCFCF` |  ❌ |
@@ -44,6 +46,15 @@ Below is a table of all the current options/attributes for controlling whether/h
 Whether to create season posters or not. Defaults to `true`.
 
 Technically, you can disable season poster creation this way, but realistically just wouldn't put any season images in this series' source folder.
+
+## Placement
+Orientation for all created season posters. This determines where the logo and season text should be placed. The default behavior is `bottom` placement. Examples of both are shown below:
+
+| `placement` Value | Example Poster |
+| :---: | :---: |
+| `top` | <img src="https://user-images.githubusercontent.com/17693271/183002922-1baf17d3-84a3-40da-ba6b-c6ed98b33386.jpg" height="300"/> |
+| `bottom` | <img src="https://user-images.githubusercontent.com/17693271/183002929-d02f6149-8e16-4d9c-8b62-b70bc4c50341.jpg" height="300"/> |
+
 
 ## Season Titles
 The titles to use for season posters. The first values used are any [custom season titles](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification), followed by the "generic" titles of season 0 being `Specials`, 1 is `Season One`, etc.
