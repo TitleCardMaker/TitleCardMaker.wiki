@@ -1,5 +1,5 @@
 # Background
-If Plex is [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes), the Maker can monitor an episode's watched status (i.e. watched/unwatched) and modify its card accordingly (such as blurring/un-blurring). Enabling this functionality is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles). Normally, the process of replacing a card only happens every time the maker is run, which most users will not schedule very frequently (usually every 12 hours).
+If Plex is [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes), the Maker can monitor an episode's watched status (i.e. watched/unwatched) and modify its card accordingly (such as blurring/un-blurring). Enabling this functionality is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles). Normally, the process of replacing a card only happens every time the Maker is run, which most users will not schedule very frequently (usually every 12 hours).
 
 To address this, the Maker can integrate with [Tautulli](https://tautulli.com/) and bypass the normal (long) run process to specifically remake cards almost immediately after an episode has been watched. This is done by using Tautulli's ability to execute a custom script after an episode has been watched.
 
