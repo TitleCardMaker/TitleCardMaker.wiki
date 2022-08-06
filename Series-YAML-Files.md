@@ -1,6 +1,8 @@
 # Background
 These YAML files are used to indicate to the Maker which series (interchangeably referred to as shows) to create title cards for. They describe card characteristics (type, fonts, season titles, etc.), as well as details of whether that show should sync to individual interfaces.
 
+Creating and populating these files is the only way to 'tell' TitleCardMaker what series to automatically create title cards for. These can be automatically generated/synced to your instance of [Plex](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes) or [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) so that the Maker can automatically create all cards for all series within your libraries; or they can be manually created and edited.
+
 # Complete Example
 In this example, there is an instance of Plex with (at least) one library called `TV` located under the `/Media/TV Shows/` directory. The Maker will automatically create cards for the "Mr. Robot" series.
 
