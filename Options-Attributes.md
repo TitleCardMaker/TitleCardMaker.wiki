@@ -89,8 +89,6 @@ The default card type/style to use for title card creation. The default value of
 
 This can be overwritten on a per-series or library basis; see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#card-type).
 
-Any valid card type is allowed, but [user-created](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#user-submitted-custom-card-types) types are not. Those can only be set for a library/series.
-
 <details><summary><b>Example</b></summary>
 
 The following example sets the global default card type to the [RomanNumeralTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/RomanNumeralTitleCard):
