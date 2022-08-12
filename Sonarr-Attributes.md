@@ -127,6 +127,7 @@ series:
 
 Whether to only sync series that are Monitored within Sonarr. If enabled, unmonitored series will be rejected. 
 
+</details>
 <details><summary><h3>Filter Tags</h3></summary>
 
 Optional list of tags to filter the synced series by. If specified, only series that have at least one of the provided tags will be synced. This must be specified as a _list_, like so:
