@@ -20,6 +20,10 @@ plex:
       - Anime
     volumes: 
       /plex/media/: /maker/media/
+    exclusions:
+    - series: Pokémon (1997)
+    - tag: ignore-tag
+    - yam: ./yaml/ignore.yml
 ```
 
 # Attributes
@@ -109,23 +113,29 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 | Sync Mode | `mode` | Either `sync` or `append` | `append` | ❌ |
 | Compact Mode | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
 | Filter Libraries | `libraries` | Any list of library names | - | ❌ |
-| Docker Volumes | `volumes` | Any Sonarr directories corresponding to TitleCardMaker directories | - | ❌ |
+| Docker Volumes | `volumes` | Any corresponding Sonarr directories and TitleCardMaker directories | - | ❌ |
+| Exclusions | `exclusions` | Any list of excluded entries | - | ❌ |
 
 > <sup>1</sup>A file must be specified in order to actually make TCM do anything, but if omitted no error will be thrown.
 
 Each of these options is explained in greater detail below.
 
-### YAML File
+<details><summary><h3>YAML File</h3></summary>
+
 The filepath that the Maker should create/modify with series YAML.
 
 Specifying a file here __does not__ mean that the Maker will create title cards for it - the file must also be listed as a YAML file in the [global options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files).
 
-### Sync Mode
+</details>
+<details><summary><h3>Sync Mode</h3></summary>
+
 The mode in which the Maker should write/update the specified [YAML file](#yaml-file). `append` mode will look at the file and skip and not modify any series/libraries that are already defined; while `sync` mode will completely replace the file contents each time (meaning if a series is deleted from Plex, or filtered out, it will be deleted from the YAML file as well).
 
 A majority of users should use `append` mode so they can specify custom behavior (fonts, titles, card types, etc.) to their YAML. If you modify the specified YAML file and then run the Maker with `sync` mode, all your modifications will be replaced.
 
-### Compact Mode
+</details>
+<details><summary><h3>Compact Mode</h3></summary>
+
 Whether the Maker should write the series YAML in "compact" mode or not. This is entirely an aesthetic option, but can make scrolling through very long files (if you have a lot of series being synced) much easier.
 
 <details><summary>Example</summary>
@@ -166,11 +176,14 @@ series:
 ```
 
 </details>
+</details>
+<details><summary><h3>Filter Libraries</h3></summary>
 
-### Filter Libraries
 Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
 
-### Docker Volumes
+</details>
+<details><summary><h3>Docker Volumes</h3></summary>
+
 If your instance of Sonarr is running in a Docker container, the media paths it reports likely does not match  TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Sonarr and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `sonarr_path: tcm_path`, see the example for more.
 
 <details><summary>Example</summary>
@@ -186,6 +199,22 @@ sonarr:
     volumes:
       /documents/Media/: /libraries/Media/
 ```
+
+</details>
+</details>
+<details><summary><h3>Exclusions</h3></summary>
+
+A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't have downloaded, don't want cards for, or have custom cards specified in another file.
+
+There are three _types_ of exclusions, listed below:
+
+| Exclusion Name | Description | Example |
+| :---: | :---: | :---: |
+| `series` | Full name of a series | `series: Breaking Bad (2008)` |
+| `tag` | Name of a Sonarr tag | `tag: ongoing` |
+| `yaml` | [Series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to exclude _all_ entries of<sup>1</sup> | `yaml: ./path/to/yaml_file.yml` |
+
+> <sup>1</sup>This can be useful if you have many series to exclude, or you have a YAML file of customized cards that you don't want the sync to override. All entries in the given file's `series` will be ignored.
 
 </details>
 
