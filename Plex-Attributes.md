@@ -23,7 +23,6 @@ plex:
       /plex/media/: /maker/media/
     exclusions:
     - series: Pokémon (1997)
-    - tag: ignore-tag
     - yam: ./yaml/ignore.yml
 ```
 
