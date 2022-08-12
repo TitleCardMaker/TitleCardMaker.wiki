@@ -66,17 +66,22 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 
 Each of these options is explained in greater detail below.
 
-### YAML File
+<details><summary><h3>YAML File</h3></summary>
+
 The filepath that the Maker should create/modify with series YAML.
 
 Specifying a file here __does not__ mean that the Maker will create title cards for it - the file must also be listed as a YAML file in the [global options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files).
 
-### Sync Mode
+</details>
+<details><summary><h3>Sync Mode</h3></summary>
+
 The mode in which the Maker should write/update the specified [YAML file](#yaml-file). `append` mode will look at the file and skip and not modify any series/libraries that are already defined; while `sync` mode will completely replace the file contents each time (meaning if a series is deleted from Sonarr, or filtered out, it will be deleted from the YAML file as well).
 
 A majority of users should use `append` mode so they can specify custom behavior (fonts, titles, card types, etc.) to their YAML. If you modify the specified YAML file and then run the Maker with `sync` mode, all your modifications will be replaced.
 
-### Compact Mode
+</details>
+<details><summary><h3>Compact Mode</h3></summary>
+
 Whether the Maker should write the series YAML in "compact" mode or not. This is entirely an aesthetic option, but can make scrolling through very long files (if you have a lot of series being synced) much easier.
 
 <details><summary>Example</summary>
@@ -117,11 +122,13 @@ series:
 ```
 
 </details>
+</details>
+<details><summary><h3>Filter Monitored Only</h3></summary>
 
-### Filter Monitored Only
 Whether to only sync series that are Monitored within Sonarr. If enabled, unmonitored series will be rejected. 
 
-### Filter Tags
+<details><summary><h3>Filter Tags</h3></summary>
+
 Optional list of tags to filter the synced series by. If specified, only series that have at least one of the provided tags will be synced. This must be specified as a _list_, like so:
 
 ```yaml
@@ -146,8 +153,9 @@ sonarr:
 ```
 
 </details>
+</details>
+<details><summary><h3>Plex Libraries</h3></summary>
 
-### Plex Libraries
 Sonarr doesn't keep track of which library within Plex a series is present under, so each synced series' library will be determined by it's path. These path/libraries are defined here. If your Sonarr container is in a docker container, the paths listed in this option should be the paths in the TitleCardMaker container (after converting with [docker volumes](#docker-volumes)).
 
 <details><summary>Example</summary>
@@ -166,8 +174,9 @@ sonarr:
 ```
 
 </details>
+</details>
+<details><summary><h3>Docker Volumes</h3></summary>
 
-### Docker Volumes
 If your instance of Sonarr is running in a Docker container, the media paths it reports likely does not match  TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Sonarr and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `sonarr_path: tcm_path`, see the example for more.
 
 <details><summary>Example</summary>
@@ -184,6 +193,7 @@ sonarr:
       /documents/Media/: /libraries/Media/
 ```
 
+</details>
 </details>
 <details><summary><h3>Exclusions</h3></summary>
 
