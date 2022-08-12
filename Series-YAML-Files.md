@@ -207,13 +207,13 @@ Each series listed under the `series` key defines a new set of title cards to cr
 
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
-| [Series Year](#series-year) | `year` | Any 4-digit integer | - | :heavy_check_mark: |
+| [Series Year](#series-year) | `year` | Any 4-digit integer | - | :heavy_check_mark:<sup>1</sup> |
 | [Series Name](#series-name) | `name` | Any string | - | ❌ |
 | [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `sonarr`, `plex`, or `tmdb` | Global [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) | ❌ |
 | [Library](#library) | `library` | Any listed [library](#library-name) | - | ❌ |
 | [Filename Format](#filename-format) | `filename_format` | A valid card [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | ❌ |
 | [Card Type](#card-type) | `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | `standard`, this series' library card type | ❌ |
-| [Episode Text Format](#episode-text-format) | `episode_text_format` | Python format string | This series' card type's `EPISODE_TEXT_FORMAT`<sup>1</sup> | ❌ |
+| [Episode Text Format](#episode-text-format) | `episode_text_format` | Python format string | This series' card type's default | ❌ |
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
@@ -234,23 +234,29 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Archive Name](#archive-name) | `archive_name` | Any string | Default [name](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#table-of-sub-directories) | ❌ |
 | [Archive Variations](#archive-variations) | `archive_variations` | A list of modifications | - | ❌ |
 
-> <sup>1</sup> For all currently implemented card types, this is `'EPISODE {episode_number}'`
+> <sup>1</sup> The year is not required if the series is listed under its _full name_ - i.e. `Breaking Bad (2008)` instead of just `Breaking Bad`.
 
 > <sup>2</sup> This is `0` -> `Specials`, `1` -> `Season 1`, `2` -> `Season 2`, etc.
 
 <details><summary><h3>Series Year</h3></summary>
 
-This required attribute is the first air-date year of the series. This is the same year that shows up in Plex, Sonarr, or TMDb.
+This required attribute is the first air-date year of the series. If the series is listed under its _full name_, then the year can be omitted.  See the example for details.
 
 <details><summary>Example</summary>
 
-The following example showcases the most basic requirements for an entry. This specifies the Maker to create cards for Mr. Robot (2015) only if archiving is enabled globally (as no library has been set). 
+The following example showcases the most basic requirements for an entry. It also showcases the two ways in which this data can be specified (normally and under its full name).
 
 ```yaml
 series:
+  # Normal method, year required
   Mr. Robot:
     year: 2015
+
+  # Full name method, year optional
+  Mr. Robot (2015): {}
 ```
+
+In the full name method, because there are no customizations given to Mr. Robot, it can be given as "blank" with `{}`. In general this is not necessary, as you'll specify a library or some other attribute.
 
 </details>
 
