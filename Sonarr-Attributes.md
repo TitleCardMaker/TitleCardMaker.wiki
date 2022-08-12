@@ -21,6 +21,7 @@ sonarr:
       /maker/media/anime: anime
     exclusions:
     - series: Pokémon (1997)
+    - tag: widescreen-shows
     - yaml: ./yaml/ignore.yml
 ```
 
