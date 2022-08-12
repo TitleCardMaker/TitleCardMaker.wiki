@@ -8,6 +8,7 @@ Plex can also be used to determine an episode's watched status and modify a titl
 plex:
   url: http://192.168.0.1:32400/
   token: pz_fZwxW-ygxaac-t_Pw
+  verify_ssl: true
   watched_style: unique
   unwatched_style: blur
   integrate_with_pmm_overlays: true
@@ -31,6 +32,7 @@ plex:
 | :---: | :---: | :---: | :---: | :---: |
 | [Plex URL](#plex-url) | `url` | A valid Plex URL | - | :heavy_check_mark: |
 | [Plex Token](#plex-token) | `token` | An X-Plex-Token | `N/A` | ❌<sup>1</sup> |
+| [Verify SSL](#verify-ssl) | `verify_ssl` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Watched Style](#watched-style) | `watched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
 | [Unwatched Style](#unwatched-style) | `unwatched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
 | [PMM Overlay Integration](#pmm-overlay-integration) | `integrate_with_pmm_overlays` | Boolean (`true` or `false`) | `false` | ❌ |
@@ -57,6 +59,13 @@ If the IP of the device running the Maker is untrusted and you do not already kn
 If you would like to authenticate the Maker's device so your internal requests do not need a token, then follow the procedure listed [here](https://support.plex.tv/articles/200890058-authentication-for-local-network-access/).
 
 ---
+
+</details>
+<details><summary><h2>Verify SSL</h2></summary>
+
+By default, TCM will attempt to verify the security of the API requests made to Plex. However, for some users running TCM or Plex on machines without valid SSL certificates, this can result in Plex communication failures. Disabling this setting can prevent those errors.
+
+Disabling SSL verification does have marginal security risks, but given that TCM will likely be communicating with Plex internally (local to your network), the real risk is quite low.
 
 </details>
 
