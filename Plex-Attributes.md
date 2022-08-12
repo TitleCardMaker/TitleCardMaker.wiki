@@ -193,11 +193,11 @@ Libraries within Plex to filter the synced series by. If specified, only series 
 </details>
 <details><summary><h3>Docker Volumes</h3></summary>
 
-If your instance of Sonarr is running in a Docker container, the media paths it reports likely does not match  TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Sonarr and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `sonarr_path: tcm_path`, see the example for more.
+If your instance of Plex is running in a Docker container, the media paths it reports likely does not match TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Plex and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `plex_path: tcm_path`, see the example for more.
 
 <details><summary>Example</summary>
 
-If I have mounted `/documents/Media/` on my machine to `/media/` within the Sonarr docker container, and have then mounted `/documents/Media/` to `/libraries/media/` within the TitleCardMaker docker container, then the following would be a suitable volume specification:
+If I have mounted `/documents/Media/` on my machine to `/media/` within the Plex docker container, and have then mounted `/documents/Media/` to `/libraries/media/` within the TitleCardMaker docker container, then the following would be a suitable volume specification:
 
 ```yaml
 sonarr:
