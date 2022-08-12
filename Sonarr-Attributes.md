@@ -4,8 +4,9 @@ This is an optional YAML section for outlining how the Maker should interact wit
 # Complete Example
 ```yaml
 sonarr:
-  url: http://192.168.0.1:8989/api/v3/
+  url: http://192.168.0.1:8989/
   api_key: abcdef01234567890
+  verify_ssl: true
   sync:
     file: ./yaml/sonarr_sync.yml
     mode: append
@@ -25,6 +26,7 @@ sonarr:
 | :---: | :---: | :---: | :---: | :---: |
 | [Sonarr URL](#sonarr-url) | `url` | A valid Sonarr API URL | - | :heavy_check_mark: |
 | [Sonarr API Key](#sonarr-api-key) | `api_key` | A valid [Sonarr API key](https://wiki.servarr.com/en/sonarr/settings#security) | - | :heavy_check_mark: |
+| [Verify SSL](#verify-ssl) | `verify_ssl` | Boolean (`true` or `false`) | `true` | ❌ |
 | [YAML Syncing](#yaml-syncing) | `sync` | A [sync configuration](#yaml-syncing) | - | ❌ |
 
 ## Sonarr URL
@@ -34,6 +36,11 @@ URL to send API requests to Sonarr. Sonarr supports two different API endpoints,
 Sonarr requires an API key to validate external requests. This can be accessed via Settings > General > Security > API Key (shown below).
 
 <img src="https://i.ibb.co/fH5wtSK/Screen-Shot-2022-03-06-at-10-33-08-PM.jpg" height="300">
+
+## Verify SSL
+By default, TCM will attempt to verify the security of the API requests made to Sonarr. However, for some users running TCM or Sonarr on machines _without_ valid SSL certificates, this can result in Sonarr communication failures. Disabling this setting can prevent those errors.
+
+Disabling SSL verification does have marginal security risks, but given that TCM will likely be communicating with Sonarr internally (local to your network), the real risk is quite low.
 
 <details><summary><h2>YAML Sync</h2></summary>
 
