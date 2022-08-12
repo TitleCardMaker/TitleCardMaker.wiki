@@ -19,6 +19,9 @@ sonarr:
     plex_libraries:
       /maker/media/tv: TV
       /maker/media/anime: anime
+    exclusions:
+    - series: Pokémon (1997)
+    - yaml: ./yaml/ignore.yml
 ```
 
 # Attributes
@@ -57,6 +60,7 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 | [Filter Tags](#filter-tags) | `tags` | Any list of tags | - | ❌ |
 | [Docker Volumes](#docker-volumes) | `volumes` | Any Sonarr directories corresponding to TitleCardMaker directories | - | ❌ |
 | [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | ❌ |
+| [Exclusions](#exclusions) | `exclusions` | Any list of excluded series | - | ❌ |
 
 > <sup>1</sup>A file must be specified in order to actually make TCM do anything, but if omitted no error will be thrown.
 
@@ -178,6 +182,30 @@ sonarr:
     file: ./yaml/sonarr_sync.yml
     volumes:
       /documents/Media/: /libraries/Media/
+```
+
+</details>
+<details><summary><h3>Exclusions</h3></summary>
+
+A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't have downloaded, don't want cards for, or have custom cards specified in another file.
+
+There are three _types_ of exclusions, listed below:
+
+| Exclusion Name | Description | Example |
+| :---: | :---: | :---: |
+| `series` | Full name of a series | `series: Breaking Bad (2008)` |
+| `tag` | Any Sonarr tag | `tag: exclude-tag` |
+| `yaml` | [Series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to exclude _all_ entries of<sup>1</sup> | `yaml: ./path/to/yaml_file.yml` |
+
+> <sup>1</sup>This can be useful if you have many series to exclude, or you have a YAML file of customized cards that you don't want the sync to override. All entries in the given file's `series` will be ignored.
+
+This _must_ be given as a list, like so:
+
+```yaml
+exclusions:
+- series: ...
+- tag: ...
+- yaml: ...
 ```
 
 </details>
