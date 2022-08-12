@@ -57,6 +57,7 @@ plex:
 sonarr:
   url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address here
   api_key: d91238d71938581edfaccd        # Your Sonarr API key here
+  verify_ssl: true
   sync:
     file: ./yaml/sonarr_sync.yml
     mode: append
