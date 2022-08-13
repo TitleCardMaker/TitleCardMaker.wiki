@@ -21,8 +21,8 @@ Below is a complete example of a valid (except for the URL/API keys) preference 
 options:
   source: ./source/
   series:
-    - ./yaml/tv.yml
-    - ./yaml/anime.yml
+  - ./yaml/tv.yml
+  - ./yaml/anime.yml
   card_type: standard
   card_extension: jpg
   filename_format: "{full_name} - S{season:02}E{episode:02}"
