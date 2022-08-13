@@ -15,6 +15,8 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 # Complete Example
 Below is a complete example of a valid (except for the URL/API keys) preference file. Feel free to copy this and modify if to match your own configuration.
 
+> NOTE: I __really__ recommend you modify this. A majority of these options are not relevant to most users (especially the `archive` section), and can cause undesired slow execution.
+
 ```yaml
 options:
   source: ./source/
@@ -41,6 +43,7 @@ archive:
 plex:
   url: http://192.168.0.1:32400/         # Your local plex IP address here
   token: pzdygxzJJdszc-t_Pw_zfZ          # Your Plex token here
+  verify_ssl: true
   watched_style: unique
   unwatched_style: blur
   integrate_with_pmm_overlays: false
