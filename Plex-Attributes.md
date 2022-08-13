@@ -122,9 +122,9 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 | YAML File | `file` | Any valid filepath | - | ❌<sup>1</sup> |
 | Sync Mode | `mode` | Either `sync` or `append` | `append` | ❌ |
 | Compact Mode | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
-| Filter Libraries | `libraries` | Any list of library names | - | ❌ |
-| Docker Volumes | `volumes` | Any corresponding Sonarr directories and TitleCardMaker directories | - | ❌ |
-| Exclusions | `exclusions` | Any list of excluded entries | - | ❌ |
+| Filter Libraries | `libraries` | A list of any library names | - | ❌ |
+| Docker Volumes | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ❌ |
+| Exclusions | `exclusions` | A list of any excluded entries | - | ❌ |
 
 > <sup>1</sup>A file must be specified in order to actually make TCM do anything, but if omitted no error will be thrown.
 
