@@ -58,10 +58,10 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 | [Sync Mode](#sync-mode) | `mode` | Either `sync` or `append` | `append` | ❌ |
 | [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ |
-| [Filter Tags](#filter-tags) | `tags` | Any list of tags | - | ❌ |
+| [Filter Tags](#filter-tags) | `required_tags` | A list of any tags | - | ❌ |
 | [Docker Volumes](#docker-volumes) | `volumes` | Any Sonarr directories corresponding to TitleCardMaker directories | - | ❌ |
 | [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | ❌ |
-| [Exclusions](#exclusions) | `exclusions` | Any list of excluded series | - | ❌ |
+| [Exclusions](#exclusions) | `exclusions` | A list of any excluded series | - | ❌ |
 
 > <sup>1</sup>A file must be specified in order to actually make TCM do anything, but if omitted no error will be thrown.
 
