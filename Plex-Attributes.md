@@ -214,9 +214,9 @@ sonarr:
 </details>
 <details><summary><h3>Exclusions</h3></summary>
 
-A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't have downloaded, don't want cards for, or have custom cards specified in another file.
+A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't want cards for, or have custom cards specified in another file.
 
-There are three _types_ of exclusions, listed below:
+There are two _types_ of exclusions applicable to Plex, both are listed below:
 
 | Exclusion Name | Description | Example |
 | :---: | :---: | :---: |
