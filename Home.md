@@ -20,7 +20,8 @@ The following steps will walk you through a fresh installation, and creation of 
 11. [Adding Source Images](#step-11-adding-source-images)
 12. [Running the Maker](#step-12-running-the-maker)
 13. [Running the Maker on a Schedule](#step-13-running-the-maker-on-a-schedule)
-14. [Patting Yourself on the Back](#step-14-patting-yourself-on-the-back)
+14. [Syncing with Sonarr or Plex](#step-14-syncing-with-sonarr-or-plex)
+15. [Patting Yourself on the Back](#step-15-patting-yourself-on-the-back)
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
@@ -281,7 +282,7 @@ imagemagick:
 
 <details><summary>Plex Settings</summary>
 
-Adding your Plex configuration details allows the Maker to automatically refresh the metadata of a show after it's created title cards.
+Adding your Plex configuration details allows the Maker to automatically refresh the metadata of a show after it's created title cards. This can also be used to automatically create cards for _all_ series in your Plex library, but that behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#yaml-sync).
 
 If you are _not_ using Plex, or do not want the Maker to automatically set the title cards within Plex, delete the entire `plex` section. If you still want Plex to pull in the cards the "manual way" (i.e. matching filenames), you will need to configure Plex to [use local assets](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#configuring-plex-to-use-local-assets)
 
@@ -291,7 +292,7 @@ If you _are_ using Plex, replace `YOUR_PLEX_URL` with the URL of your Plex serve
 
 <details><summary>Sonarr</summary>
 
-Adding your Sonarr configuration details allows the Maker to automatically get episode titles, and improves the accuracy and speed of the automated image gathering process.
+Adding your Sonarr configuration details allows the Maker to automatically get episode titles, and improves the accuracy and speed of the automated image gathering process. This can also be used to automatically create cards for _all_ series in Sonarr, but that behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#yaml-sync).
 
 If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll need to manually create your own [datafiles](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files), which is covered in [Step 10](#step-10-creating-data-files).
 
@@ -483,7 +484,13 @@ This runs the Maker every 12 hours, starting at 22:00 (10:00 PM local time). The
 
 </details>
 
-<details><Summary><h1>Step 14. Patting Yourself on the Back</h1></Summary>
+<details><Summary><h1>Step 14. Syncing with Sonarr or Plex</h1></Summary>
+
+The manual creation of series YAML files (the files that list which series to create title cards for), detailed in [step 9](#step-9-creating-the-series-yaml-file), can be quite tedious if you have hundreds of series you want to create cards for. To make this easier, TCM can "sync" to either Sonarr or Plex and create a generic series YAML file for you.
+
+If you're using Sonarr, I'd personally recommend that over Plex, as the Plex API is very slow and Sonarr's tags can be utilized to create more customized behavior. Setting up this sync behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#yaml-sync) for Sonarr, and [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#yaml-sync) for Plex.
+
+<details><Summary><h1>Step 15. Patting Yourself on the Back</h1></Summary>
 
 Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
 
