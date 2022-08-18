@@ -490,8 +490,14 @@ The manual creation of series YAML files (the files that list which series to cr
 
 If you're using Sonarr, I'd personally recommend that over Plex, as the Plex API is very slow and Sonarr's tags can be utilized to create more customized behavior. Setting up this sync behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#yaml-sync) for Sonarr, and [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#yaml-sync) for Plex.
 
+---
+
+</details>
+
 <details><Summary><h1>Step 15. Patting Yourself on the Back</h1></Summary>
 
 Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
+
+---
 
 </details>
