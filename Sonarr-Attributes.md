@@ -94,17 +94,13 @@ libraries:
   TV:
     path: /media/TV
 series:
-  11.22.63:
+  11.22.63 (2016):
     library: TV
-    year: 2016
-  30 Rock:
-    year: 2006
+  30 Rock (2006):
     library: TV
-  American Vandal:
+  American Vandal (2017):
     library: TV
-    year: 2017
-  Breaking Bad:
-    year: 2008
+  Breaking Bad (2008):
     library: TV
   # ...
 ```
@@ -115,10 +111,10 @@ libraries:
   TV:
     path: /media/TV
 series:
-  11.22.63: {year: 2016, library: TV}
-  30 Rock: {year: 2006, library: TV}
-  American Vandal: {year: 2017, library: TV}
-  Breaking Bad: {year: 2008, library: TV}
+  11.22.63 (2016): {library: TV}
+  30 Rock (2006): {library: TV}
+  American Vandal (2017): {library: TV}
+  Breaking Bad (2008): {library: TV}
   # ...
 ```
 
