@@ -342,8 +342,7 @@ libraries:
     card_type: anime
 
 series:
-  Mr. Robot:
-    year: 2015
+  Mr. Robot (2015):
     library: TV
     font:
       color: "#CE3F39"
@@ -355,8 +354,7 @@ series:
       3: "season_3.0"
       4: "season_4.0"
   
-  Demon Slayer - Kimetsu no Yaiba:
-    year: 2019
+  "Demon Slayer: Kimetsu no Yaiba (2019)":
     library: Anime
     translation:
       language: ja
@@ -366,8 +364,7 @@ series:
       2: Mugen Train
       3: Entertainment District
 
-  The Mandalorian:
-    year: 2019
+  The Mandalorian (2019):
     library: TV
     card_type: star wars
     episode_text_format: "Chapter {abs_number}"
