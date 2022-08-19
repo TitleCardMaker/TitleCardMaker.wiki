@@ -16,6 +16,7 @@ plex:
     file: ./yaml/plex_sync.yml
     mode: append
     compact_mode: true
+    add_template: my_template
     libraries:
       - TV Shows
       - Anime
@@ -122,6 +123,7 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 | YAML File | `file` | Any valid filepath | - | ❌<sup>1</sup> |
 | Sync Mode | `mode` | Either `sync` or `append` | `append` | ❌ |
 | Compact Mode | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
+| Template | `add_template` | Any template name (string) | - | ❌ |
 | Filter Libraries | `libraries` | A list of any library names | - | ❌ |
 | Docker Volumes | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ❌ |
 | Exclusions | `exclusions` | A list of any excluded entries | - | ❌ |
@@ -157,17 +159,13 @@ libraries:
   TV:
     path: /media/TV
 series:
-  11.22.63:
+  11.22.63 (2016):
     library: TV
-    year: 2016
-  30 Rock:
-    year: 2006
+  30 Rock (2006):
     library: TV
-  American Vandal:
-    library: TV
+  American Vandal (2017):
     year: 2017
-  Breaking Bad:
-    year: 2008
+  Breaking Bad (2008):
     library: TV
   # ...
 ```
@@ -178,12 +176,50 @@ libraries:
   TV:
     path: /media/TV
 series:
-  11.22.63: {year: 2016, library: TV}
-  30 Rock: {year: 2006, library: TV}
-  American Vandal: {year: 2017, library: TV}
-  Breaking Bad: {year: 2008, library: TV}
+  11.22.63 (2016): {library: TV}
+  30 Rock (2006): {library: TV}
+  American Vandal (2017): {library: TV}
+  Breaking Bad (2008): {library: TV}
   # ...
 ```
+
+</details>
+</details>
+<details><summary><h3>Template</h3></summary>
+
+Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced files. This does not define the template, or pass any arguments to the template, just specifies its name for the series. See the example for more details.
+
+Should likely be used in `append` mode, so you can edit the synced file to add the template definition.
+
+<details><summary>Example</summary>
+
+The following example specifies `my_template` for each synced, series:
+
+```yaml
+sonarr: 
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yml/sonarr_sync.yml
+    add_template: my_template
+```
+
+Which, would result in `./yml/sonarr_sync.yml` (hypothetically) looking like:
+
+```yaml
+templates: # CREATED BY ME, NOT THE SYNC
+  my_template:
+    card_type: roman
+    archive: false
+series:
+  11.22.63 (2016): {library: TV, template: my_template}
+  30 Rock (2006): {library: TV, template: my_template}
+  American Vandal (2017): {library: TV, template: my_template}
+  Breaking Bad (2008): {library: TV, template: my_template}
+  # ...
+```
+
+Where the definition of `my_template` was added manually by me.
 
 </details>
 </details>
