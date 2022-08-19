@@ -19,6 +19,7 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 | :---: | :---: | :---: |
 | [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) | `anime` | <img src="https://i.ibb.co/HDQMFyT/Demon-Slayer-Kimetsu-no-Yaiba-2019-S03-E10.jpg" height="175"/> |
 | [LogoTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard) | `logo` or `reality tv` | <img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" height="175"/> |
+| [OlivierTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/OlivierTitleCard) | `olivier` | <img src="https://user-images.githubusercontent.com/17693271/185699576-87fad0ac-86d5-4fb6-9b08-e7db6e47d23f.jpg" height="175"/> | 
 | [PosterTitlecard](https://github.com/CollinHeist/TitleCardMaker/wiki/PosterTitleCard) | `poster` or `gundam` | <img src="https://user-images.githubusercontent.com/17693271/180627387-f72bb58e-e001-4608-b4be-82a26263c628.jpg" height="175"/> |
 | [RomanNumeralTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/RomanNumeralTitleCard) | `roman` or `roman numeral` | <img src="https://user-images.githubusercontent.com/17693271/173495131-5712c9ff-e0f4-4370-8f95-d99c5192df60.jpg" height="175"> |
 | [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `standard` or `generic` | <img src="https://user-images.githubusercontent.com/17693271/162633928-9c943ede-b309-4cf0-9798-9a196ed8791e.jpg" height="175"> |
