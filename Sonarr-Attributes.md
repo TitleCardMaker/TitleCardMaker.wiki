@@ -12,6 +12,7 @@ sonarr:
     mode: append
     compact_mode: true
     monitored_only: true
+    add_template: my_template
     required_tags:
     - ongoing
     volumes:
@@ -57,6 +58,7 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 | [YAML File](#yaml-file) | `file` | Any valid filepath | - | ❌<sup>1</sup> |
 | [Sync Mode](#sync-mode) | `mode` | Either `sync` or `append` | `append` | ❌ |
 | [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Template](#template) | `add_template` | Any template name (string) | - | ❌ |
 | [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Filter Tags](#filter-tags) | `required_tags` | A list of any tags | - | ❌ |
 | [Docker Volumes](#docker-volumes) | `volumes` | Any Sonarr directories corresponding to TitleCardMaker directories | - | ❌ |
@@ -117,6 +119,44 @@ series:
   Breaking Bad (2008): {library: TV}
   # ...
 ```
+
+</details>
+</details>
+<details><summary><h3>Template</h3></summary>
+
+Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced files. This does not define the template, or pass any arguments to the template, just specifies its name for the series. See the example for more details.
+
+Should likely be used in `append` mode, so you can edit the synced file to add the template definition.
+
+<details><summary>Example</summary>
+
+The following example specifies `my_template` for each synced, series:
+
+```yaml
+sonarr: 
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yml/sonarr_sync.yml
+    add_template: my_template
+```
+
+Which, would result in `./yml/sonarr_sync.yml` (hypothetically) looking like:
+
+```yaml
+templates: # CREATED BY ME, NOT THE SYNC
+  my_template:
+    card_type: roman
+    archive: false
+series:
+  11.22.63 (2016): {library: TV, template: my_template}
+  30 Rock (2006): {library: TV, template: my_template}
+  American Vandal (2017): {library: TV, template: my_template}
+  Breaking Bad (2008): {library: TV, template: my_template}
+  # ...
+```
+
+Where the definition of `my_template` was added manually by me.
 
 </details>
 </details>
