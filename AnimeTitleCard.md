@@ -87,6 +87,9 @@ extras:
 ```
 
 </details>
+
+---
+
 <details><summary><h1>Title Characteristics</h1></summary>
 
 ## Maximum Line Width
