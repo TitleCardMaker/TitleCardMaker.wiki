@@ -38,7 +38,9 @@ The One Where
 Rachel's Sister Babysits
 ```
 
-# Default Title Font
+</details>
+<details><summary><h1>Font Characteristics</h1></summary>
+
 ## Font
 The default font used for titles is `Sequel-Neue`, seen below:
 
