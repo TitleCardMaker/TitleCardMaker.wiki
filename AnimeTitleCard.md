@@ -87,7 +87,6 @@ extras:
 ```
 
 </details>
-
 <details><summary><h1>Title Characteristics</h1></summary>
 
 ## Maximum Line Width
@@ -104,7 +103,9 @@ The One Where
 Rachel's Sister Babysits
 ```
 
-# Default Title Font
+</details>
+<details><summary><h1>Default Font</h1></summary>
+
 ## Font
 The default font used for titles is `Flanker Griffo`, seen below:
 
