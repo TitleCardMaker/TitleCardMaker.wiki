@@ -204,7 +204,7 @@ sonarr:
     add_template: my_template
 ```
 
-Which, would result in `./yml/splex_sync.yml` (hypothetically) looking like:
+Which, would result in `./yml/plex_sync.yml` (hypothetically) looking like:
 
 ```yaml
 templates: # CREATED BY ME, NOT THE SYNC
