@@ -88,9 +88,9 @@ extras:
 
 </details>
 
-<details><summary><h1>Title Characteristics</h1></summary>
-
 ---
+
+<details><summary><h1>Title Characteristics</h1></summary>
 
 ## Maximum Line Width
 This card begins splitting titles at `32` characters. This was selected using the default font, and leaves a small side margin.
@@ -106,7 +106,8 @@ The One Where
 Rachel's Sister Babysits
 ```
 
-# Default Title Font
+<details><summary><h1>Default Font</h1></summary>
+
 ## Font
 The default font used for titles is `Sequel-Neue`, seen below:
 
