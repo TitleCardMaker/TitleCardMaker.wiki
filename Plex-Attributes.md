@@ -187,7 +187,7 @@ series:
 </details>
 <details><summary><h3>Template</h3></summary>
 
-Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced files. This does not define the template, or pass any arguments to the template, just specifies its name for the series. See the example for more details.
+Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced files. This does not define or pass any arguments to the template, just specifies its name for the series. See the example for more details.
 
 Should likely be used in `append` mode, so you can edit the synced file to add the template definition.
 
@@ -200,11 +200,11 @@ sonarr:
   url: ...
   api_key: ...
   sync:
-    file: ./yml/sonarr_sync.yml
+    file: ./yml/plex_sync.yml
     add_template: my_template
 ```
 
-Which, would result in `./yml/sonarr_sync.yml` (hypothetically) looking like:
+Which, would result in `./yml/splex_sync.yml` (hypothetically) looking like:
 
 ```yaml
 templates: # CREATED BY ME, NOT THE SYNC
