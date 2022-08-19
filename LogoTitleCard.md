@@ -86,9 +86,9 @@ extras:
   separator: "-"
 ```
 
----
-
 </details>
+
+---
 
 <details><summary><h1>Title Characteristics</h1></summary>
 
