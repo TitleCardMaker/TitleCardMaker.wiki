@@ -11,7 +11,7 @@ This card type is used whenever `card_type` is specified as `standard`, or `gene
 <img src="https://user-images.githubusercontent.com/17693271/174455245-36f66b00-8b79-4e19-89d1-92ec4cf55faf.jpg" width="600">
 
 # Customization
-<details><summary><h2>Separator Character</h2></summary>
+## Separator Character
 
 The character between the season and episode text (a.k.a. the separator) can also be customized. By default, a `•` character is used. This can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
 
@@ -19,8 +19,6 @@ The character between the season and episode text (a.k.a. the separator) can als
 extras:
   separator: "-"
 ```
-
-</details>
 
 <details><summary><h1>Title Characteristics</h1></summary>
 
