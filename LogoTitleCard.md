@@ -106,6 +106,10 @@ The One Where
 Rachel's Sister Babysits
 ```
 
+</details>
+
+---
+
 <details><summary><h1>Default Font</h1></summary>
 
 ## Font
