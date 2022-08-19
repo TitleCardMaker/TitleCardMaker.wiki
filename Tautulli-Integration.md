@@ -104,8 +104,10 @@ Now that Tautulli will write the rating key (think of this as a unique number th
 2. Identify how often you want the Maker to check this file - the more frequent, the faster cards will be remade but the more processing power is spent checking the file (although minor). For this example, I'll check the file every minute (`1m`).
 3. Specify this filepath and frequency as arguments to `main.py` run command. In my example, this looks like:
 
-   ```yaml
-   $ pipenv run python main.py --run --tautulli-update-list "/Documents/tautulli/update.txt" --tautulli-update-frequency 1m
+   ```console
+   $ pipenv run python main.py --run \
+   --tautulli-update-list "/Documents/tautulli/update.txt" \
+   --tautulli-update-frequency 1m
    ```
 
 ---
