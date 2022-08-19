@@ -20,6 +20,8 @@ extras:
   separator: "-"
 ```
 
+---
+
 <details><summary><h1>Title Characteristics</h1></summary>
 
 ## Maximum Line Width
@@ -37,7 +39,7 @@ Rachel's Sister Babysits
 ```
 
 </details>
-<details><summary><h1>Font Characteristics</h1></summary>
+<details><summary><h1>Default Font</h1></summary>
 
 ## Font
 The default font used for titles is `Sequel-Neue`, seen below:
