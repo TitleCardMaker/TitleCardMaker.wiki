@@ -48,6 +48,8 @@ An example of scaling the size and spacing of the roman numerals is shown below:
 <img src="https://user-images.githubusercontent.com/17693271/173733047-26a15d3f-cded-4a51-8b8a-c794b03ea342.jpg" width="400"/>
 <img src="https://user-images.githubusercontent.com/17693271/173733053-c5a3f9de-b460-4cde-806b-f6a0f977676a.jpg" width="400"/>
 
+---
+
 <details><summary><h1>Title Characteristics</h1></summary>
 
 ## Maximum Line Width
