@@ -81,4 +81,5 @@ tmdb:
 
 imagemagick:
   container: ImageMagick                 # Could also use container ID, i.e. 9ab39821bdae
+  timeout: 120
 ```
