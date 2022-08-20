@@ -2,6 +2,7 @@
 The TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Sonarr or Plex _automatically_, without the need to add all your series manually. This behavior is disabled by default.
 
 # Complete Example
+Syncing can be specified for both Plex and Sonarr, with the only differences 
 
 <details><summary><h2>Plex</h2></summary>
 
@@ -91,15 +92,18 @@ The first item in the list defines `sync_mode` and `volumes`, but will not resul
 </details>
 
 # Attributes
-| Name | YAML Attribute | Allowed Values | Default Value | Required | 
-| :---: | :---: | :---: | :---: | :---: |
-| [YAML File](#yaml-file) | `file` | Any valid filepath | - | ❌<sup>1</sup> |
-| [Sync Mode](#sync-mode) | `mode` | Either `sync` or `append` | `append` | ❌ |
-| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
-| [Template](#template) | `add_template` | Any template name (string) | - | ❌ |
-| [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | ❌ |
-| [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ❌ |
-| [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | ❌ |
+| Name | YAML Attribute | Allowed Values | Default Value | Applicable Interfaces | Required | 
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| [YAML File](#yaml-file) | `file` | Any valid filepath | - | `plex` and `sonarr` | ❌<sup>1</sup> |
+| [Sync Mode](#sync-mode) | `mode` | Either `sync` or `append` | `append` | `plex` and `sonarr` | ❌ |
+| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | `plex` and `sonarr` | ❌ |
+| [Template](#template) | `add_template` | Any template name (string) | - | `plex` and `sonarr` | ❌ |
+| [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | `sonarr` | ❌ |
+| [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | `sonarr` | ❌ |
+| [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | `plex` | ❌ |
+| [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | `plex` and `sonarr` | ❌ |
+| [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | `sonarr` | ❌ |
+| [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | `plex` and `sonarr` | ❌ |
 
 > <sup>1</sup>A file must be specified in order to actually make TCM sync anything, but if omitted no error will be thrown.
 
@@ -190,7 +194,42 @@ Where the definition of `my_template` was added manually by me.
 
 </details>
 
+## Filter Monitored Only
+> NOTE: This is only applicable to `sonarr` syncs
+
+Whether to only sync series that are Monitored within Sonarr. If enabled, unmonitored series will be rejected.
+
+## Required Tags
+> NOTE: This is only applicable to `sonarr` syncs
+
+List of tags to filter the synced series by. If specified, only series that have at least one of the provided tags will be synced. This must be specified as a _list_, like so:
+
+```yaml
+required_tags:
+- tag1
+- tag2
+```
+
+<details><summary>Example</summary>
+
+The following example will only sync series to the specified file that are tagged with either `dolby-vision`, or `ongoing` will be written:
+
+```yaml
+sonarr:
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    required_tags:
+    - dolby-vision
+    - ongoing
+```
+
+</details>
+
 ## Filter Libraries
+> NOTE: This is only applicable to `plex` syncs
+
 Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
 
 ## Docker Volumes
