@@ -10,6 +10,8 @@ This card is used whenever `card_type` is specified as `star wars`.
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/174455335-e9e8fa1f-1f51-433f-8f18-8483b062c113.jpg" width="600"/>
 
+---
+
 <details><summary><h1>Title Characteristics</h1></summary>
 
 ## Maximum Line Width
