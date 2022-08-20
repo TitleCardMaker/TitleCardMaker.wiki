@@ -122,7 +122,7 @@ Where the definition of `my_template` was added manually by me.
 Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
 
 </details>
-<details><summary><h3>Docker Volumes</h3></summary>
+<details><summary><h2>Docker Volumes</h2></summary>
 
 If your instance of Plex is running in a Docker container, the media paths it reports likely does not match TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Plex and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `plex_path: tcm_path`, see the example for more.
 
@@ -142,7 +142,7 @@ sonarr:
 
 </details>
 </details>
-<details><summary><h3>Exclusions</h3></summary>
+<details><summary><h2>Exclusions</h2></summary>
 
 A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't want cards for, or have custom cards specified in another file.
 
