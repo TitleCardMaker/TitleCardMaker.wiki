@@ -16,11 +16,11 @@ TitleCardMaker can automatically create/update [series YAML files](https://githu
 | :---: | :---: | :---: | :---: | :---: |
 | [YAML File](#yaml-file) | `file` | Any valid filepath | - | ❌<sup>1</sup> |
 | [Sync Mode](#sync-mode) | `mode` | Either `sync` or `append` | `append` | ❌ |
-| Compact Mode | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
-| Template | `add_template` | Any template name (string) | - | ❌ |
-| Filter Libraries | `libraries` | A list of any library names | - | ❌ |
-| Docker Volumes | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ❌ |
-| Exclusions | `exclusions` | A list of any excluded entries | - | ❌ |
+| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Template](#template) | `add_template` | Any template name (string) | - | ❌ |
+| [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | ❌ |
+| [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ❌ |
+| [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | ❌ |
 
 > <sup>1</sup>A file must be specified in order to actually make TCM sync anything, but if omitted no error will be thrown.
 
