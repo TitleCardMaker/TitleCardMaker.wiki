@@ -12,6 +12,7 @@
   * [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes)
   * [ImageMagick](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes)
 * [Series YAML Files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files)
+  * [Sync](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync)
   * [Templates](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates)
   * [Custom Fonts](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)
   * [Season Specification](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification)
