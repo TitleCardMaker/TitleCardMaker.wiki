@@ -441,13 +441,15 @@ If you've enabled Sonarr, it will also create title cards for all other episodes
 
 The manual creation of series YAML files (the files that list which series to create title cards for), detailed in [step 9](#step-9-creating-the-series-yaml-file), can be quite tedious if you have hundreds of series you want to create cards for. To make this easier, TCM can "sync" to either Sonarr or Plex and create a generic series YAML file for you.
 
-If you're using Sonarr, I'd personally recommend that over Plex, as the Plex API is very slow and Sonarr's tags can be utilized to create more customized behavior. Setting up this sync behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#yaml-sync) for Sonarr, and [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#yaml-sync) for Plex.
+If you're using Sonarr, I'd personally recommend that over Plex, as the Plex API is very slow and Sonarr's tags can be utilized to create more customized behavior. Setting up this sync behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync).
 
 ---
 
 </details>
 
 <details><Summary><h1>Step 12. Patting Yourself on the Back</h1></Summary>
+
+<img src="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fi.imgur.com%2FCncnJmJ.gif&f=1&nofb=1" height="200"/>
 
 Feel free to reach out on [the discord](https://discord.gg/bJ3bHtw8wH) if there has been any hitches along the way, or you have any questions or suggestions! And if you feel so inclined, support the project on [GitHub](https://github.com/sponsors/CollinHeist) or [BuyMeACoffee](https://www.buymeacoffee.com/CollinHeist)!
 
