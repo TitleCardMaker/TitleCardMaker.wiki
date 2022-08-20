@@ -31,16 +31,12 @@ The filepath that the Maker should create/modify with series YAML.
 
 Specifying a file here __does not__ mean that the Maker will create title cards for it - the file must also be listed as a YAML file in the [global options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files).
 
-</details>
 ## Sync Mode
-
 The mode in which the Maker should write/update the specified [YAML file](#yaml-file). `append` mode will look at the file and skip and not modify any series/libraries that are already defined; while `sync` mode will completely replace the file contents each time (meaning if a series is deleted from Plex, or filtered out, it will be deleted from the YAML file as well).
 
 A majority of users should use `append` mode so they can specify custom behavior (fonts, titles, card types, etc.) to their YAML. If you modify the specified YAML file and then run the Maker with `sync` mode, all your modifications will be replaced.
 
-</details>
-<details><summary><h3>Compact Mode</h3></summary>
-
+## Compact Mode
 Whether the Maker should write the series YAML in "compact" mode or not. This is entirely an aesthetic option, but can make scrolling through very long files (if you have a lot of series being synced) much easier.
 
 <details><summary>Example</summary>
@@ -77,9 +73,8 @@ series:
 ```
 
 </details>
-</details>
-<details><summary><h3>Template</h3></summary>
 
+## Template
 Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced files. This does not define or pass any arguments to the template, just specifies its name for the series. See the example for more details.
 
 Should likely be used in `append` mode, so you can edit the synced file to add the template definition.
@@ -115,13 +110,13 @@ series:
 Where the definition of `my_template` was added manually by me.
 
 </details>
-</details>
-<details><summary><h3>Filter Libraries</h3></summary>
 
+## Filter Libraries
 Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
 
 </details>
-<details><summary><h2>Docker Volumes</h2></summary>
+
+## Docker Volumes
 
 If your instance of Plex is running in a Docker container, the media paths it reports likely does not match TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Plex and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `plex_path: tcm_path`, see the example for more.
 
