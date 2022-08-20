@@ -29,7 +29,7 @@ extras:
 ```
 
 ## Example
-The below example showcases _how_ to specify some logo file and a red background for the series of Survivor:
+The following example showcases _how_ to specify some logo file and a red background for the series of Survivor:
 
 ```yaml
 series:
