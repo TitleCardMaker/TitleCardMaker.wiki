@@ -22,14 +22,14 @@ The Maker identifies multi episode candidates by going through every episode wit
 # Identifiable Titles
 The Maker matches a few 'styles' of partless titles, they are:
 
-| Style | Example |
+| Style | Example(s) |
 | :---: | :--- |
-| `Title (digit)` | `Finale (1)` |
-| `Title Part word` | `Finale Part 1` or `Finale Part One` |
-| `Title (Part word)` | `Finale (Part 1)` or `Finale (Part One)` |
-| `Title - Part word` | `Finale - Part 1` or `Finale - Part One` |
-| `Title: Part word` | `Finale: Part 1` or `Finale: Part One` |
-| `Title, Part word` | `Finale, Part 1` or `Finale, Part One` |
+| `Title (digit)` | `Finale (1)`, `Finale (IV)` |
+| `Title Part word` | `Finale Part 1`, `Finale Part One`, `Finale Part IV` |
+| `Title (Part word)` | `Finale (Part 1)`, `Finale (Part One)`, `Finale (Part IV)` |
+| `Title - Part word` | `Finale - Part 1`, `Finale - Part One`, `Finale - Part IV` |
+| `Title: Part word` | `Finale: Part 1`, `Finale: Part One`, `Finale: Part IV` |
+| `Title, Part word` | `Finale, Part 1`, `Finale, Part One`, `Finale, Part IV` |
 
 > NOTE: All matching is case-insensitive
 
