@@ -18,6 +18,7 @@ The following example showcases all possible options for customizing season post
 season_posters:
   create: true
   placement: bottom
+  omit_gradient: true
   titles:
     0: Specials
     1: season_1.0
@@ -36,6 +37,7 @@ Below is a table of all the current options/attributes for controlling whether/h
 | :---: | :---: | :---: | :---: | :---: |
 | [Creation](#creation) | `create` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Placement](#placement) | `placement` | `top` or `bottom` | `bottom` | ❌ |
+| [Omit Gradient](#omit-gradient) | `omit_gradient` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Season Titles](#season-titles) | `titles` | A mapping of season numbers to titles | Any customized season titles, then generic ones | ❌ |
 | [Font File](#font-file) | `font`, `file` | A font file | Default season poster font | ❌ |
 | [Font Color](#font-color) | `font`, `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#CFCFCF` |  ❌ |
@@ -55,6 +57,8 @@ Orientation for all created season posters. This determines where the logo and s
 | `top` | <img src="https://user-images.githubusercontent.com/17693271/183002922-1baf17d3-84a3-40da-ba6b-c6ed98b33386.jpg" height="300"/> |
 | `bottom` | <img src="https://user-images.githubusercontent.com/17693271/183002929-d02f6149-8e16-4d9c-8b62-b70bc4c50341.jpg" height="300"/> |
 
+## Omit Gradient
+By default, the Maker adds a gradient overlay to all created season posters - this is done to improve readability of the standard white font. However, this is not always desirable, and the gradient overlay can be disabled by setting this option to `true`.
 
 ## Season Titles
 The titles to use for season posters. The first values used are any [custom season titles](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification), followed by the "generic" titles of season 0 being `Specials`, 1 is `Season One`, etc.
