@@ -233,7 +233,7 @@ sonarr:
 Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
 
 ## Docker Volumes
-If your instance of Plex is running in a Docker container, the media paths it reports likely does not match TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Plex and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `plex_path: tcm_path`, see the example for more.
+If your instances of Plex/Sonarr are running in a Docker container, the reported media paths might not match TitleCardMaker. To accommodate this, you can define the volumes you've mounted to the containers and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `plex_path: tcm_path` or `sonarr_path: tcm_path`, see the example for details.
 
 <details><summary>Example</summary>
 
