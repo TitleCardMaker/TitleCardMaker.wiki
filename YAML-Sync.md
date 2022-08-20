@@ -14,8 +14,8 @@ TitleCardMaker can automatically create/update [series YAML files](https://githu
 
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
-| YAML File | `file` | Any valid filepath | - | ❌<sup>1</sup> |
-| Sync Mode | `mode` | Either `sync` or `append` | `append` | ❌ |
+| [YAML File](#yaml-file) | `file` | Any valid filepath | - | ❌<sup>1</sup> |
+| [Sync Mode](#sync-mode) | `mode` | Either `sync` or `append` | `append` | ❌ |
 | Compact Mode | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
 | Template | `add_template` | Any template name (string) | - | ❌ |
 | Filter Libraries | `libraries` | A list of any library names | - | ❌ |
@@ -26,14 +26,13 @@ TitleCardMaker can automatically create/update [series YAML files](https://githu
 
 Each of these options is explained in greater detail below.
 
-<details><summary><h2>YAML File</h2></summary>
-
+## YAML File
 The filepath that the Maker should create/modify with series YAML.
 
 Specifying a file here __does not__ mean that the Maker will create title cards for it - the file must also be listed as a YAML file in the [global options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files).
 
 </details>
-<details><summary><h2>Sync Mode</h2></summary>
+## Sync Mode
 
 The mode in which the Maker should write/update the specified [YAML file](#yaml-file). `append` mode will look at the file and skip and not modify any series/libraries that are already defined; while `sync` mode will completely replace the file contents each time (meaning if a series is deleted from Plex, or filtered out, it will be deleted from the YAML file as well).
 
