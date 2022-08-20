@@ -64,8 +64,33 @@ sonarr:
 
 </details>
 
-# Attributes
+# Syncing Multiple Files
+Multiple series YAML files can be synced at once. To enable this, the sync must be specified as a _list_. If done, the item specified will apply to all subsequent syncs. This is implemented to avoid having to repeatedly specify anything.
 
+See the example for more details.
+
+<details><summary><h2>Example</h2></summary>
+
+```yaml
+sync:
+- sync_mode: append
+  volumes:
+    /docker/tv/: /tcm/tv/
+
+- file: ./yaml/sync_file_1.yaml
+  add_template: template_1
+
+- file: ./yaml/sync_file_2.yaml
+  exclusions:
+  - series: Breaking Bad (2008)
+  sync_mode: sync
+```
+
+The first item in the list defines `sync_mode` and `volumes`, but will not result in any sync because there is no `file` specification. However, because it is the first element, these will be carried over into the two following syncs. The third element in the list showcases how these "carried-over" attributes can be overwritten with the `sync_mode` being set to `sync`.
+
+</details>
+
+# Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
 | [YAML File](#yaml-file) | `file` | Any valid filepath | - | ❌<sup>1</sup> |
@@ -195,9 +220,12 @@ There are two _types_ of exclusions applicable to Plex, both are listed below:
 | Exclusion Name | Description | Example |
 | :---: | :---: | :---: |
 | `series` | Full name of a series | `series: Breaking Bad (2008)` |
-| `yaml` | [Series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to exclude _all_ entries of<sup>1</sup> | `yaml: ./path/to/yaml_file.yml` |
+| `tag` | Sonarr tag<sup>1</sup> | `tag: ignore_tag` |
+| `yaml` | [Series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to exclude _all_ entries of<sup>2</sup> | `yaml: ./path/to/yaml_file.yml` |
 
-> <sup>1</sup>This can be useful if you have many series to exclude, or you have a YAML file of customized cards that you don't want the sync to override. All entries in the given file's `series` will be ignored.
+> <sup>1</sup>This is only applicable when specified for within a `sonarr` sync.
+
+> <sup>2</sup>This can be useful if you have many series to exclude, or you have a YAML file of customized cards that you don't want the sync to override. All entries in the given file's `series` will be ignored.
 
 This _must_ be given as a list, like so:
 
