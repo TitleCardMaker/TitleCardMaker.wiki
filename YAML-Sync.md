@@ -1,0 +1,165 @@
+<details><summary><h2>YAML Sync</h2></summary>
+
+TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Sonarr _automatically_, without the need to add all series manually. This behavior is disabled by default.
+
+> NOTE: Plex syncing is _very_ slow - taking 10+ minutes (depending on your library size) - this is due to the speed of the Plex API, and is outside of TCM's control. Keep this in mind as it might appear as though the startup sequence is frozen/stalled.
+
+Below is a summary of all configuration options for syncing to a series YAML file from Sonarr:
+
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: |
+| YAML File | `file` | Any valid filepath | - | ❌<sup>1</sup> |
+| Sync Mode | `mode` | Either `sync` or `append` | `append` | ❌ |
+| Compact Mode | `compact_mode` | Boolean (`true` or `false`) | `true` | ❌ |
+| Template | `add_template` | Any template name (string) | - | ❌ |
+| Filter Libraries | `libraries` | A list of any library names | - | ❌ |
+| Docker Volumes | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ❌ |
+| Exclusions | `exclusions` | A list of any excluded entries | - | ❌ |
+
+> <sup>1</sup>A file must be specified in order to actually make TCM do anything, but if omitted no error will be thrown.
+
+Each of these options is explained in greater detail below.
+
+<details><summary><h3>YAML File</h3></summary>
+
+The filepath that the Maker should create/modify with series YAML.
+
+Specifying a file here __does not__ mean that the Maker will create title cards for it - the file must also be listed as a YAML file in the [global options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files).
+
+</details>
+<details><summary><h3>Sync Mode</h3></summary>
+
+The mode in which the Maker should write/update the specified [YAML file](#yaml-file). `append` mode will look at the file and skip and not modify any series/libraries that are already defined; while `sync` mode will completely replace the file contents each time (meaning if a series is deleted from Plex, or filtered out, it will be deleted from the YAML file as well).
+
+A majority of users should use `append` mode so they can specify custom behavior (fonts, titles, card types, etc.) to their YAML. If you modify the specified YAML file and then run the Maker with `sync` mode, all your modifications will be replaced.
+
+</details>
+<details><summary><h3>Compact Mode</h3></summary>
+
+Whether the Maker should write the series YAML in "compact" mode or not. This is entirely an aesthetic option, but can make scrolling through very long files (if you have a lot of series being synced) much easier.
+
+<details><summary>Example</summary>
+
+If `compact_mode: false` is specified, the YAML file will be formatted like this:
+
+```yaml
+libraries:
+  TV:
+    path: /media/TV
+series:
+  11.22.63 (2016):
+    library: TV
+  30 Rock (2006):
+    library: TV
+  American Vandal (2017):
+    year: 2017
+  Breaking Bad (2008):
+    library: TV
+  # ...
+```
+
+If `compact_mode: true` is specified, these same series would be written as:
+```yaml
+libraries:
+  TV:
+    path: /media/TV
+series:
+  11.22.63 (2016): {library: TV}
+  30 Rock (2006): {library: TV}
+  American Vandal (2017): {library: TV}
+  Breaking Bad (2008): {library: TV}
+  # ...
+```
+
+</details>
+</details>
+<details><summary><h3>Template</h3></summary>
+
+Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced files. This does not define or pass any arguments to the template, just specifies its name for the series. See the example for more details.
+
+Should likely be used in `append` mode, so you can edit the synced file to add the template definition.
+
+<details><summary>Example</summary>
+
+The following example specifies `my_template` for each synced, series:
+
+```yaml
+sonarr: 
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yml/plex_sync.yml
+    add_template: my_template
+```
+
+Which, would result in `./yml/plex_sync.yml` (hypothetically) looking like:
+
+```yaml
+templates: # CREATED BY ME, NOT THE SYNC
+  my_template:
+    card_type: roman
+    archive: false
+series:
+  11.22.63 (2016): {library: TV, template: my_template}
+  30 Rock (2006): {library: TV, template: my_template}
+  American Vandal (2017): {library: TV, template: my_template}
+  Breaking Bad (2008): {library: TV, template: my_template}
+  # ...
+```
+
+Where the definition of `my_template` was added manually by me.
+
+</details>
+</details>
+<details><summary><h3>Filter Libraries</h3></summary>
+
+Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
+
+</details>
+<details><summary><h3>Docker Volumes</h3></summary>
+
+If your instance of Plex is running in a Docker container, the media paths it reports likely does not match TitleCardMaker. To accommodate this, you can define the volumes you've mounted to Plex and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `plex_path: tcm_path`, see the example for more.
+
+<details><summary>Example</summary>
+
+If I have mounted `/documents/Media/` on my machine to `/media/` within the Plex docker container, and have then mounted `/documents/Media/` to `/libraries/media/` within the TitleCardMaker docker container, then the following would be a suitable volume specification:
+
+```yaml
+sonarr:
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    volumes:
+      /documents/Media/: /libraries/Media/
+```
+
+</details>
+</details>
+<details><summary><h3>Exclusions</h3></summary>
+
+A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't want cards for, or have custom cards specified in another file.
+
+There are two _types_ of exclusions applicable to Plex, both are listed below:
+
+| Exclusion Name | Description | Example |
+| :---: | :---: | :---: |
+| `series` | Full name of a series | `series: Breaking Bad (2008)` |
+| `yaml` | [Series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to exclude _all_ entries of<sup>1</sup> | `yaml: ./path/to/yaml_file.yml` |
+
+> <sup>1</sup>This can be useful if you have many series to exclude, or you have a YAML file of customized cards that you don't want the sync to override. All entries in the given file's `series` will be ignored.
+
+This _must_ be given as a list, like so:
+
+```yaml
+exclusions:
+- series: ...
+- yaml: ...
+- yaml: ...
+```
+
+</details>
+
+---
+
+</details>
