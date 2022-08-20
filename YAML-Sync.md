@@ -5,8 +5,62 @@ TitleCardMaker can automatically create/update [series YAML files](https://githu
 
 <details><summary><h2>Plex</h2></summary>
 
+```yaml
+plex:
+  url: # YOUR URL
+  sync:
+  - mode: append
+    compact_mode: true
+    volumes: 
+      /plex/media/: /maker/media/
+    exclusions:
+    - series: Pokémon (1997)
+    - yam: ./yaml/ignore.yml
+
+  - file: ./yaml/plex_sync_anime.yml
+    add_template: anime_template
+    libraries:
+    - Anime
+    
+  - file: ./yaml/plex_sync_tv.yml
+    add_template: tv_template
+    libraries:
+    - TV
+```
+
 </details>
 <details><summary><h2>Sonarr</h2></summary>
+
+```yaml
+sonarr:
+  url: http://192.168.0.1:8989/
+  api_key: abcdef01234567890
+  sync:
+  - mode: append
+    compact_mode: true
+    monitored_only: true
+    plex_libraries:
+      /maker/media/tv: TV
+      /maker/media/anime: anime
+    volumes:
+      /sonarr/media/tv: /maker/media/tv
+    exclusions:
+    - series: Pokémon (1997)
+    - tag: widescreen-shows
+    - yaml: ./yaml/ignore.yml
+  
+  - file: ./yaml/sonarr_sync_anime.yml
+    required_tags:
+    - anime
+    - ongoing
+    add_template: anime_template
+
+  - file: ./yaml/sonarr_sync_tv.yml
+    required_tags:
+    - tv
+    - ongoing
+    add_template: tv_template
+```
 
 </details>
 
