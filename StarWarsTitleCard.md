@@ -26,7 +26,11 @@ The One Where Rachel's
 Sister Babysits
 ```
 
-# Default Title Font
+---
+
+</details>
+<details><summary><h1>Default Font</h1></summary>
+
 ## Font
 The default font used for titles is `Montice Base`, shown below:
 
@@ -46,5 +50,7 @@ replacements:
   "Ō": O
   "ō": o
 ```
+
+---
 
 </details>
