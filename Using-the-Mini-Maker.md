@@ -130,11 +130,10 @@ The mini maker can be used to "manually" create title cards. This section of the
 
 > NOTE: A majority of the font customization arguments are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts).
 
-## Examples
-> NOTE: All the following commands have been spaced into multiple lines (the `\` characters) to improve readability; this is not required.
-
-### Typical Example
+### Example
 The following example creates a standard title card at `card.jpg` using the source image at `./source/Breaking Bad (2005)/s1e1.jpg` with the title and season/episode text set according to the episode.
+
+> NOTE: The following command has been spaced into multiple lines (the `\` characters) to improve readability; this is not required.
 
 ```console
 $ pipenv run python \
