@@ -36,7 +36,7 @@ plex:
 | [Watched Style](#watched-style) | `watched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
 | [Unwatched Style](#unwatched-style) | `unwatched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
 | [PMM Overlay Integration](#pmm-overlay-integration) | `integrate_with_pmm_overlays` | Boolean (`true` or `false`) | `false` | ❌ |
-| [YAML Syncing](#yaml-sync) | `sync` | A [sync configuration](#yaml-sync) | - | ❌ |
+| [YAML Syncing](#yaml-sync) | `sync` | A [sync configuration](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync/) | - | ❌ |
 
 > <sup>1</sup> A Plex token is only not required if the device running the Maker is a _trusted device_.
 
