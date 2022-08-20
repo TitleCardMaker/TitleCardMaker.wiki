@@ -1,10 +1,16 @@
-<details><summary><h2>YAML Sync</h2></summary>
+# Background
+TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Sonarr or Plex _automatically_, without the need to add all your series manually. This behavior is disabled by default.
 
-TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Sonarr _automatically_, without the need to add all series manually. This behavior is disabled by default.
+# Complete Example
 
-> NOTE: Plex syncing is _very_ slow - taking 10+ minutes (depending on your library size) - this is due to the speed of the Plex API, and is outside of TCM's control. Keep this in mind as it might appear as though the startup sequence is frozen/stalled.
+<details><summary><h2>Plex</h2></summary>
 
-Below is a summary of all configuration options for syncing to a series YAML file from Sonarr:
+</details>
+<details><summary><h2>Sonarr</h2></summary>
+
+</details>
+
+# Attributes
 
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
@@ -16,18 +22,18 @@ Below is a summary of all configuration options for syncing to a series YAML fil
 | Docker Volumes | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ❌ |
 | Exclusions | `exclusions` | A list of any excluded entries | - | ❌ |
 
-> <sup>1</sup>A file must be specified in order to actually make TCM do anything, but if omitted no error will be thrown.
+> <sup>1</sup>A file must be specified in order to actually make TCM sync anything, but if omitted no error will be thrown.
 
 Each of these options is explained in greater detail below.
 
-<details><summary><h3>YAML File</h3></summary>
+<details><summary><h2>YAML File</h2></summary>
 
 The filepath that the Maker should create/modify with series YAML.
 
 Specifying a file here __does not__ mean that the Maker will create title cards for it - the file must also be listed as a YAML file in the [global options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files).
 
 </details>
-<details><summary><h3>Sync Mode</h3></summary>
+<details><summary><h2>Sync Mode</h2></summary>
 
 The mode in which the Maker should write/update the specified [YAML file](#yaml-file). `append` mode will look at the file and skip and not modify any series/libraries that are already defined; while `sync` mode will completely replace the file contents each time (meaning if a series is deleted from Plex, or filtered out, it will be deleted from the YAML file as well).
 
