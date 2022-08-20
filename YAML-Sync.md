@@ -142,6 +142,7 @@ sonarr:
 
 </details>
 </details>
+<details><summary><h3>Exclusions</h3></summary>
 
 A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't want cards for, or have custom cards specified in another file.
 
@@ -163,4 +164,7 @@ exclusions:
 - yaml: ...
 ```
 
+---
+
+</details>
 </details>
