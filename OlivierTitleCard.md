@@ -1,0 +1,67 @@
+# Background
+The default title card style based off Reddit user [/u/UniversalPolymath](https://www.reddit.com/user/UniversalPolymath)'s style. This is the most customizable card type, allowing modification to almost every aspect of the card.
+
+This card type is used whenever `card_type` is specified as `standard`, or `generic`.
+
+# Example
+## Spoiler
+<img src="https://user-images.githubusercontent.com/17693271/185722017-4ddeda3c-a2c5-4099-a29f-ff15e3819683.jpg" width="600"/>
+
+## Blurred
+<img src="https://user-images.githubusercontent.com/17693271/185722018-a9b50b29-6cc8-4f2c-bbcc-69d034791eac.jpg" width="600">
+
+# How to use
+## Specification
+This card uses the [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) data within a series YAML file. It is optional to adjust the color of the episode text (the `EPISODE ONE` text) to something other than `white`.
+
+### Example 
+The following example showcases how to change the episode text color to match the font color:
+
+```yaml
+series:
+  I Am Groot (2022):
+    card_type: olivier
+    font:
+      color: rgb(115, 207, 62)
+    extras:
+      episode_text_color: rgb(115, 207, 62)
+```
+
+---
+
+<details><summary><h1>Title Characteristics</h1></summary>
+
+## Maximum Line Width
+This card begins splitting titles at `26` characters. This was selected using the default font, and leaves a small side margin.
+
+## Maximum Line Count
+This card will split titles into *at most* `5` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)). With the standard font, this takes up over half the image and looks quite messy, but is enough space for pretty long titles.
+
+## Title Style
+This card will split titles `bottom heavy`, meaning titles will be split such that they're longer at the bottom than the top. For example:
+
+```
+The One Where
+Rachel's Sister Babysits
+```
+
+</details>
+<details><summary><h1>Font Characteristics</h1></summary>
+
+## Font
+The default font used for titles is `Montserrat-Bold`, seen below:
+
+<img src="https://user-images.githubusercontent.com/17693271/185721893-b8a34784-2f1a-4bb0-8a56-f7ec9131c813.jpg" width="400"/>
+
+> NOTE: This font's upper and lowercase characters are identical.
+
+## Case
+The default font case is `upper`.
+
+## Color
+The default font color is `white`.
+
+## Replacements
+The default font does not use any font replacements.
+
+</details>
