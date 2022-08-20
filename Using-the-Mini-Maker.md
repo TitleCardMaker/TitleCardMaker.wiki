@@ -16,25 +16,30 @@ This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
 # pipenv run python3 mini_maker.py --help
-usage: mini_maker.py [-h] [-p FILE] [--title-card SOURCE DESTINATION] [--card-type TYPE] [--blur]
-                     [--episode EPISODE_TEXT] [--season SEASON_TEXT] [--title TITLE_LINE [TITLE_LINE ...]]             
-                     [--font FONT_FILE] [--font-size SCALE%] [--font-color #HEX] [--vertical-shift PIXELS]
-                     [--interline-spacing PIXELS] [--kerning SCALE%] [--stroke-width SCALE%]                           
-                     [--collection-poster SOURCE DESTINATION] [--collection-title TITLE_LINE [TITLE_LINE ...]]
-                     [--collection-font FONT] [--collection-font-color COLOR] [--collection-font-size SCALE%]
-                     [--omit-collection] [--collection-borderless] [--genre-card SOURCE GENRE DESTINATION]
-                     [--borderless] [--genre-card-batch SOURCE_DIRECTORY] [--show-summary IMAGE_DIRECTORY LOGO]
-                     [--background COLOR_OR_IMAGE] [--created-by CREATOR] [--season-poster SOURCE LOGO DESTINATION]
+usage: mini_maker.py [-h] [-p FILE] [--borderless] [--no-gradient] [--title-card SOURCE DESTINATION]
+                     [--card-type TYPE] [--blur] [--episode EPISODE_TEXT] [--season SEASON_TEXT]
+                     [--title TITLE_LINE [TITLE_LINE ...]] [--font FONT_FILE] [--font-size SCALE%]
+                     [--font-color #HEX] [--vertical-shift PIXELS] [--interline-spacing PIXELS]                 
+                     [--kerning SCALE%] [--stroke-width SCALE%] [--collection-poster SOURCE DESTINATION]
+                     [--collection-title TITLE_LINE [TITLE_LINE ...]] [--collection-font FONT]
+                     [--collection-font-color COLOR] [--collection-font-size SCALE%] [--omit-collection]
+                     [--genre-card SOURCE GENRE DESTINATION] [--genre-card-batch SOURCE_DIRECTORY]
+                     [--show-summary IMAGE_DIRECTORY LOGO] [--background COLOR_OR_IMAGE]
+                     [--created-by CREATOR] [--season-poster SOURCE LOGO DESTINATION]                           
                      [--season-text SEASON_TEXT] [--season-font FONT_FILE] [--season-font-color COLOR]
                      [--season-font-size SCALE%] [--season-font-kerning SCALE%] [--top-placement]
 
 Manually make cards
 
-optional arguments:
+optional arguments:                                                                                             
   -h, --help            show this help message and exit
   -p FILE, --preferences FILE, --preference-file FILE
-                        File to read global preferences from. Environment variable TCM_PREFERENCES. Defaults to
-                        "/mnt/user/Media/TitleCardMaker/preferences.yml"
+                        File to read global preferences from. Environment variable TCM_PREFERENCES. Defaults
+                        to "{...}/preferences.yml"
+  --borderless, --omit-border
+                        Omit the border from the created Collection/Genre image
+  --no-gradient, --omit-gradient
+                        Omit the gradient from the created Collection/Genre/Season image
 
 Title Cards:
   Manual TitleCardMaker interaction
@@ -42,14 +47,14 @@ Title Cards:
   --title-card SOURCE DESTINATION
                         Create a title card with the given source image, written to the given destination
   --card-type TYPE      Create a title card of a specific type
-  --blur                Blur the source image for this card 
+  --blur                Blur the source image for this card
   --episode EPISODE_TEXT
                         The episode text for this card
   --season SEASON_TEXT  The season text for this card
   --title TITLE_LINE [TITLE_LINE ...]
                         The title text for this card
   --font FONT_FILE, --font-file FONT_FILE
-                        A custom font file for this card
+                        A custom font file for this card 
   --font-size SCALE%, --size SCALE%
                         A font scale (as percentage) for this card
   --font-color #HEX, --color #HEX
@@ -76,20 +81,17 @@ Collection Posters:
   --collection-font-size SCALE%
                         A font scale (as percentage) for this collection poster
   --omit-collection     Omit the "COLLECTION" text from this collection poster
-  --collection-borderless
-                        Omit the white border from this collection poster
 
 Genre Cards:
-  Manual genre card creation
+  Manual genre card creation 
 
   --genre-card SOURCE GENRE DESTINATION
                         Create a genre card with the given text
-  --borderless          Omit the white border from this genre card
   --genre-card-batch SOURCE_DIRECTORY
                         Create all genre cards for images in the given directory based on their file names
 
 Show Summaries:
-  Manual ShowSummary creation 
+  Manual ShowSummary creation
 
   --show-summary IMAGE_DIRECTORY LOGO
                         Create a show summary for the given directory
@@ -229,12 +231,15 @@ Font size to use for the created collection poster's title text (i.e. does not a
 ### `--omit-collection`
 Whether to omit the word `COLLECTION` from the created collection poster.
 
-### `--collection-borderless`
+### `--borderless`
 Whether to create the collection poster without the white border. This can be used to create a transparent version of the poster (if the output file is specified as an image that supports transparency like `png` or `gif`).
 
 An example of a transparent poster is shown below:
 
 <img alt="transparent collection poster" src="https://user-images.githubusercontent.com/17693271/180630123-1c231f00-41da-477c-93c8-8b7f4981a02a.png" height="400"/>
+
+### `--no-gradient`, `--omit-gradient`
+Do not apply the gradient overlay to the created collection poster
 
 ---
 
@@ -261,6 +266,9 @@ Make the created genre card borderless. This removes the white border, and allow
 If omitted _and_ a transparent image is provided, a transparent image will NOT be created. A white background is used instead.
 
 > NOTE: If using to create transparent genre cards, be sure to specify an output file type that supports transparency (such as `.png` or `.gif`).
+
+### `--no-gradient`, `--omit-gradient`
+Do not apply the gradient overlay to the created genre card.
 
 ### `--genre-card-batch`
 Specify the directory of images to 'batch' create multiple genre cards at once. All image files (ending in `jpg`, `jpeg`, `png`, `tiff`, or `gif`) under the given directory are used. For each image, the filename is interpreted as the genre text.
@@ -336,6 +344,9 @@ Font kerning to use for the created season poster.
 
 ### `--top-placement`
 Create this poster with top-placement. If omitted, the poster will be created with bottom-placement.
+
+### `--no-gradient`, `--omit-gradient`
+Do not apply the gradient overlay to the created season poster.
 
 ---
 
