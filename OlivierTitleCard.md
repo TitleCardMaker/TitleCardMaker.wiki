@@ -1,7 +1,7 @@
 # Background
-The default title card style based off Reddit user [/u/UniversalPolymath](https://www.reddit.com/user/UniversalPolymath)'s style. This is the most customizable card type, allowing modification to almost every aspect of the card.
+The default title card style based off Reddit user [/u/Olivier_286](https://www.reddit.com/user/Olivier_286)'s style. This card is structurally very similar to the [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard), except it allows for custom fonts and does not feature the star gradient overlay.
 
-This card type is used whenever `card_type` is specified as `standard`, or `generic`.
+This card type is used whenever `card_type` is specified as `olivier`.
 
 # Example
 ## Spoiler
