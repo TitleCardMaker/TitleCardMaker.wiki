@@ -5,6 +5,15 @@ Yes, it should work on Windows, Linux, and MacOS. [Submit an issue](https://gith
 ## Do I need to know Python to use this?
 Not at all. The only Python you'll need is typing `python ...` to run the Maker.
 
+## How do I get the latest version of TitleCardMaker?
+If you've installed via `git`, navigate to your installation folder (where `main.py` lives), and execute:
+
+```console
+git pull origin
+```
+
+If you installed via Docker, you can execute `docker pull collinheist/titlecardmaker:{tag}` (where `{tag}` is `master` or `develop`), or just recreate the container.
+
 ## Do I need to know how to use ImageMagick to use this?
 Not at all. ImageMagick is the behind-the-scenes tool used by the Maker to create images, but after you've installed it you can never touch it again as far as the Maker is concerned.
 
