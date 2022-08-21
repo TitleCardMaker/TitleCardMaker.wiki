@@ -244,6 +244,8 @@ $ pipenv run python main.py --run
 
 This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
 
+If the print out has "weird" characters - like `←[33;20m` or `←[0m` - at the beginning/end of the print statements, this means your console program does not support color printing. Fix this by adding `--no-color` or `-nc` to your run commands. 
+
 > NOTE: If you get an error when executing `pipenv` commands, try prefacing the command with `python3 -m pipenv ...`
 
 ---
