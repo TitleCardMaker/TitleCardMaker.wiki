@@ -222,6 +222,8 @@ $ cd TitleCardMaker
 
 This will create a folder `TitleCardMaker` folder within the current directory. The following steps assume you remain in the directory in which TitleCardMaker was installed.
 
+> NOTE: If you ever want to update TCM, navigate to this same installation directory and execute `git pull origin`
+
 ---
 
 </details>
