@@ -5,7 +5,7 @@ This card type is used whenever `card_type` is specified as `anime`.
 
 # Examples
 ## Spoiler
-<img src="https://i.ibb.co/HDQMFyT/Demon-Slayer-Kimetsu-no-Yaiba-2019-S03-E10.jpg" width="600">
+<img src="https://user-images.githubusercontent.com/17693271/185820454-4e3dca1c-c0df-4fa0-a7a7-81e070aa9e69.jpg" width="600">
 
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/174454693-cbb22253-0fb2-4fdb-9729-29c73560baa0.jpg" width="600"/>
