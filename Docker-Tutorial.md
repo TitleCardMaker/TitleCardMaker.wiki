@@ -247,14 +247,12 @@ series:
     episode_text_format: "Chapter {abs_number}"
 ```
 
-Replace `MEDIA_DIRECTORY` with the complete paths from Step 3.
-
 Create a folder called `fonts` in your TitleCardMaker installation directory, and then download the Mr. Robot font from [here](https://fontmeme.com/fonts/mr-robot-font/), and save it at `fonts/MR ROBOT.ttf`.
 </details>
 
 <details><summary>Explanation</summary>
 
-For the example, we'll assume you have two Plex libraries called "TV" and "Anime", and that they live under the `Media` directory.
+For the example, we'll assume you have two Plex libraries called "TV" and "Anime", and that they live under the `Media` directory. This directory comes from step 3.
 
 There is a lot of detail here. All aspects are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
