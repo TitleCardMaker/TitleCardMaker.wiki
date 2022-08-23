@@ -120,7 +120,7 @@ Get the __complete__ filepath of this installation directory (such as `/Document
 
 <details><Summary><h1>Step 3. Identifying Your Media Directories</h1></Summary>
 
-If you want the Maker to create title cards and store them alongside their associated media (i.e. video and card files in the same folders), then you will also need to mount your media directories into the Maker.
+If you want the Maker to create title cards and store them alongside their associated media (i.e. video and card files in the same folders), then you will also need to mount your media directories into the Maker. This isn't required (or necessarily recommended), and putting all your cards in a local `card` folder can be easier.
 
 For this example, I'll assume my media is at `/Documents/Media/`. Get the __complete__ filepath of this directory. This is another volume we'll mount into the docker container, so take note of it for [Step 5](#step-5-creating-the-global-preferences-file). This will be mounted to `/Media` in the container.
 
@@ -169,11 +169,6 @@ tmdb:
 ```
 </details>
 
-<details><summary>Paths</summary>
-
-This will store all source and archive files in your installation directory from  see [Step 2](#step-2-choosing-a-installation-directory).
-</details>
-
 <details><summary>Plex Settings</summary>
 
 Adding your Plex configuration details allows the Maker to automatically refresh the metadata of a show after it's created title cards.
@@ -192,8 +187,6 @@ If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case,
 If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr URL; and `YOUR_SONARR_API_KEY` with your Sonarr's API key. This API key can be accessed via Settings > General > Security > API Key (see below). For each series you want to get episodes from, you need to make sure to add it within Sonarr.
 
 <img src="https://i.ibb.co/fH5wtSK/Screen-Shot-2022-03-06-at-10-33-08-PM.jpg" width="800">
-
-> NOTE: The provided Sonarr URL should be the API v3 type of URL, so if you access Sonarr at `http://192.168.0.1:8989`, then you should provide `http://192.168.0.1:8989/api/v3/` as the URL
 </details>
 
 <details><summary>TMDb</summary>
@@ -346,11 +339,8 @@ From the command line, execute the following (the command has been broken into m
 $ docker run -dit \
 --name TitleCardMaker \
 -v "FULL_INSTALL_DIRECTORY/config":"/config" \
--v "FULL_INSTALL_DIRECTORY/source":"/source" \
--v "FULL_INSTALL_DIRECTORY/archive":"/archive" \
 -v "FULL_INSTALL_DIRECTORY/log":"/maker/logs" \
 -v "MEDIA_DIRECTORY":"/Media" \
--e TCM_PREFERENCES="/config/preferences.yml" \
 -e TCM_MISSING="/config/missing.yml" \
 -e TCM_RUNTIME="22:00" \
 -e TCM_FREQUENCY="12h" \
@@ -367,11 +357,8 @@ In my example, this command looks like:
 $ docker run -dit \
 --name TitleCardMaker \
 -v "/Documents/TitleCardMaker/config":"/config" \
--v "/Documents/TitleCardMaker/source":"/source" \
--v "/Documents/TitleCardMaker/archive":"/archive" \
 -v "/Documents/TitleCardMaker/log":"/maker/logs" \
 -v "/Documents/Media/":"/Media" \
--e TCM_PREFERENCES="/config/preferences.yml" \
 -e TCM_MISSING="/config/missing.yml" \
 -e TCM_RUNTIME="22:00" \
 -e TCM_FREQUENCY="12h" \
@@ -387,11 +374,8 @@ From the command line, execute the following (the command has been broken into m
 $ docker run -dit ^
 --name TitleCardMaker ^
 -v "FULL_INSTALL_DIRECTORY/config":"/config" ^
--v "FULL_INSTALL_DIRECTORY/source":"/source" ^
--v "FULL_INSTALL_DIRECTORY/archive":"/archive" ^
 -v "FULL_INSTALL_DIRECTORY/log":"/maker/logs" ^
 -v "MEDIA_DIRECTORY":"/Media" ^
--e TCM_PREFERENCES="/config/preferences.yml" ^
 -e TCM_MISSING="/config/missing.yml" ^
 -e TCM_RUNTIME="22:00" ^
 -e TCM_FREQUENCY="12h" ^
@@ -406,11 +390,8 @@ In my example, this command looks like:
 $ docker run -dit ^
 --name TitleCardMaker ^
 -v "C:\Documents\TitleCardMaker\config":"/config" ^
--v "C:\Documents\TitleCardMaker\source":"/source" ^
--v "C:\Documents\TitleCardMaker\archive":"/archive" ^
 -v "C:\Documents\TitleCardMaker\log":"/maker/logs" ^
 -v "C:\Documents\Media\":"/Media" ^
--e TCM_PREFERENCES="/config/preferences.yml" ^
 -e TCM_MISSING="/config/missing.yml" ^
 -e TCM_RUNTIME="22:00" ^
 -e TCM_FREQUENCY="12h" ^
