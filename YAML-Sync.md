@@ -253,6 +253,53 @@ sonarr:
 
 </details>
 
+## Plex Libraries
+> NOTE: This is only applicable to `sonarr` syncs
+
+If you've grouped your libraries by subfolder, this section can define what paths within TCM should be assigned to which libraries. This needs to be specified as `{path}: {library name}`. This setting can be confusing if both Sonarr and TitleCardMaker are in Docker containers, see the example 2 for details.
+
+These paths should be specified _after_ any replacements done by specifying any [docker volumes](#docker-volumes).
+
+<details><summary>Example 1</summary>
+
+If Sonarr puts my `TV` library at `/media/TV/`, and `Anime` library at `/media/Anime/`, then I want to define those two libraries here, like so:
+
+```yaml
+sonarr:
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    plex_libraries:
+      /media/TV/: TV
+      /media/Anime/: Anime
+```
+
+This means when Sonarr reports to TCM that a given series, such as Breaking Bad, is located at `/media/TV/Breaking Bad (2008)/` then TCM will be able to assign this series to the `TV` library automatically. 
+
+</details>
+
+<details><summary>Example 2</summary>
+
+If Sonarr is in a Docker container and puts Media for the `TV` library at `/sonarr/media/TV/` and the `Anime` library at `/sonarr/media/Anime/`, and I've mounted these paths at `/maker/media/TV` and `/maker/media/Anime` in my TitleCardMaker container, then my `volumes` and `plex_libraries` specification should look like this:
+
+```yaml
+sonarr:
+  url: ...
+  api_key: ...
+  sync:
+    file: ./yaml/sonarr_sync.yml
+    volumes:
+      /sonarr/media/: /maker/media/
+    plex_libraries:
+      /maker/media/TV/: TV
+      /maker/media/Anime/: Anime
+```
+
+This means that Sonarr reports a path like `/sonarr/media/TV/Breaking Bad (2008)/` to TCM. TCM then converts the `/sonarr/media/` portion of that path to with `/maker/media/`, becoming `/maker/media/TV/Breaking Bad (2008)/`. Finally, TCM looks at the specified libraries and matches `/maker/media/TV/` to the `TV` library, meaning this series will be assigned to the `TV` library.
+
+</details>
+
 ## Exclusions
 A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't want cards for, or have custom cards specified in another file.
 
