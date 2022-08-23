@@ -4,6 +4,8 @@ The TitleCardMaker can automatically create/update [series YAML files](https://g
 # Complete Example
 Syncing can be specified for both Plex and Sonarr, with the only differences being speed (Plex being much slower than Sonarr), and that Sonarr has more flexibility for syncing/excluding by _tag_. The basic functionality is otherwise identical, and both can even be set up at once.
 
+> NOTE: This is an __example__ and __will__ need to be changed to work with your setup. Please read about each option, below.
+
 <details><summary><h2>Plex</h2></summary>
 
 ```yaml
