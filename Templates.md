@@ -1,6 +1,8 @@
 # Background
 The idea of templates is borrowed (stolen?) from Plex Meta Manager, and is designed to define a common structure of YAML that can be easily repeated across multiple series. Any number of templates can be specified within a series YAML file, templates are *not* shared across files, and currently optional data is *not* supported.
 
+All templates are automatically passed the series' `title` and `year` (but these can also be manually overwritten/specified).
+
 # Specification
 There are two ways to specify what template to use for a series, the "name only" method, and the "normal" method. 
 
@@ -49,14 +51,13 @@ templates:
     card_type: standard
 
 series:
-  Breaking Bad:
+  Breaking Bad (2008):
     template:
       name: typical-card
-      year: 2008
-      library_name: TV}
+      library_name: TV
 ```
 
-This uses the template under the name `typical-card`, and passes into the template variables `<<year>>` and `<<library_name>>` the values `2008` and `TV` respectively. Note that not all parts of a template need variables (in fact none of them do), such as the value of `card_type` being fixed at `standard`.
+This uses the template under the name `typical-card`, and passes into the template variables `<<year>>` and `<<library_name>>` the value of `TV` respectively. Note that `year` was _not_ supplied - this is because all templates are automatically given `year` and `title`; also note that not all parts of a template need variables (in fact none of them do), such as the value of `card_type` being fixed at `standard`.
 
 If a template has _any_ variables, then those _must_ be provided by the series applying that template. If any variables are omitted, then the series will be skipped by the Maker.
 
@@ -68,15 +69,12 @@ templates:
   tvdb-folder-naming:
     year: <<year>>
     library: TV
-    media_directory: ./media/<<series_name>> (<<year>>) [<<tvdb_id>>]/
+    media_directory: ./media/<<title>> (<<year>>) [<<tvdb_id>>]/
 
 series:
-  Breaking Bad:
-    year: 2008
+  Breaking Bad (2008)
     template:
       name: tvdb-folder-naming
-      year: 2008
-      series_name: Breaking Bad
       tvdb_id: 81189
 ```
 
@@ -93,10 +91,8 @@ templates:
     tmdb_sync: false
 
 series:
-  Breaking Bad:
-    template:
-      name: standard-tv
-      year: 2008
+  Breaking Bad (2008):
+    template: standard-tv
     tmdb_sync: true
 ```
 
@@ -114,8 +110,7 @@ libraries:
     card_type: anime
 
 series:
-  Cowboy Bebop:
-    year: 1998
+  Cowboy Bebop (1998):
     library: Anime
     translation:
       language: ja
@@ -123,15 +118,13 @@ series:
     seasons:
       hide: true
 
-  Demon Slayer - Kimetsu no Yaiba:
-    year: 2019
+  "Demon Slayer: Kimetsu no Yaiba (2019)":
     library: Anime
     translation:
       language: ja
       key: kanji
 
-  Fullmetal Alchemist - Brotherhood:
-    year: 2009
+  "Fullmetal Alchemist: Brotherhood (2009)":
     library: Anime
     translation:
       language: ja
@@ -159,12 +152,12 @@ templates:
       hide: <<seasonless>>
 
 series:
-  Cowboy Bebop:
-    template: {name: anime_with_kanji, year: 1998, seasonless: true}
+  Cowboy Bebop (1998):
+    template: {name: anime_with_kanji, seasonless: true}
 
-  Demon Slayer - Kimetsu no Yaiba:
-    template: {name: anime_with_kanji, year: 2019, seasonless: false}
+  "Demon Slayer: Kimetsu no Yaiba (2019)":
+    template: {name: anime_with_kanji, seasonless: false}
 
-  Fullmetal Alchemist - Brotherhood:
-    template: {name: anime_with_kanji, year: 2009, seasonless: true}
+  "Fullmetal Alchemist: Brotherhood (2009)":
+    template: {name: anime_with_kanji, seasonless: true}
 ```
