@@ -45,6 +45,7 @@ tmdb:
   api_key: abcdef0123456789
   retry_count: 5
   mimimum_resolution: 800x400
+  skip_localized_images: false
 ```
 
 # Attributes
