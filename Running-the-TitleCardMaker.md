@@ -48,6 +48,8 @@ optional arguments:
   -p FILE, --preferences FILE, --preference-file FILE
                         File to read global preferences from. Environment variable TCM_PREFERENCES. Defaults to "./preferences.yml"
   -r, --run             Run the TitleCardMaker
+  -s, --sync, --run-sync
+                        Sync from Sonarr/Plex without running
   -t HH:MM, --runtime HH:MM, --time HH:MM
                         When to first run the TitleCardMaker (in 24-hour time). Environment variable TCM_RUNTIME
   -f FREQUENCY[unit], --frequency FREQUENCY[unit]
@@ -77,6 +79,9 @@ Specify the global [preference file](#configuring-the-titlecardmaker) for config
 
 ## `-r`, `--run`
 Whether to run the TitleCardMaker right away. This is required to actually have the Maker do anything, unless using the [--time](#-t---time---runtime) argument.
+
+## `-s`, `--sync`, `--run-sync`
+[Sync](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync) to any specified series YAML files _without_ running the main TCM loop. This can be useful while you're setting up or debugging your sync setup.
 
 ## `-t`, `--time`, `--runtime`
 Schedule the Maker to run on a set interval, starting on this time. Should be specified in military/24-hour time - i.e. `17:30` would be `5:30 PM`, `9:00` is `9:00 AM`. If specified, the Maker will _never_ exit on it's own (unless an error occurs). 
