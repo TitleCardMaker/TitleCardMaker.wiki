@@ -1,5 +1,5 @@
 # Background
-The default title card style based off Reddit user [/u/Olivier_286](https://www.reddit.com/user/Olivier_286)'s style. This card is structurally very similar to the [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard), except it allows for custom fonts and does not feature the star gradient overlay.
+This style of title card is based off Reddit user [/u/Olivier_286](https://www.reddit.com/user/Olivier_286)'s style. This card is structurally very similar to the [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard), except it allows for custom fonts and does not feature the star gradient overlay.
 
 This card type is used whenever `card_type` is specified as `olivier` or `ishalioh`.
 
