@@ -129,6 +129,7 @@ The default font uses the following replacements:
 replacements:
   "♡": ""
   "☆": ""
+  "✕": "x"
 ```
 
 ---
