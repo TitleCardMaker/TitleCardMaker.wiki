@@ -53,6 +53,7 @@ tmdb:
 | [API Key](#api-key) | `api_key` | A valid TMDb API Key | - | :heavy_check_mark: |
 | [Retry Count](#retry-count) | `retry_count` | A number | `5` | ❌ |
 | [Minimum Resolution](#minimum-resolution) | `minimum_resolution` | A resolution, specified as `WIDTHxHEIGHT` | `0x0` | ❌ |
+| [Localized Image Rejection](#localized-image-rejection) | `skip_localized_images` | Boolean (`true` or `false`) | `false` | ❌ |
 
 ## API Key
 TMDb requires an API key to validate all API queries. Follow the procedure below to obtain your own unique key.
@@ -90,3 +91,8 @@ Beyond filtering out images below the specified minimum resolution, the Maker do
 2. Select the image(s) with the largest pixel count
 3. If multiple images have the same pixel count, select the image(s) with the highest user rating score
 4. If multiple images have the same pixel count *and* user rating, select the first image in this list (as returned by TMDb)
+
+## Localized Image Rejection
+Whether to reject images with langauge codes from TMDb. This option can also be overwritten [per-series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#localized-image-rejection)
+
+When images are uploaded to TMDb, users have the ability to select a language. This can be used to categorize images with subtitles in them, in-universe text (such as signs), or, in rare cases, title cards uploaded directly to TMDb - such as [Fringe S01E01](https://www.themoviedb.org/tv/1705-fringe/season/1/episode/1/images/backdrops?image_language=en). This option allows for rejection of those images.
