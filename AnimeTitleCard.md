@@ -32,13 +32,13 @@ However, if TMDb syncing is enabled, then these can be queried from TMDb automat
 ```yaml
 series:
   "Demon Slayer: Kimetsu no Yaiba (2019)":
+    card_type: anime
     translation:
       language: ja
       key: kanji
 ```
 
 ### Requiring Kanji
-
 By default, if a kanji translation cannot be found or is not present for a given card, the title card will still be created. This might not be desired behavior, so series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) can be specified to skip a card if there is no Kanji present. How this looks in YAML is shown below:
 
 ```yaml
@@ -49,13 +49,13 @@ extras:
 If this is present for a given series or template (see below), then an error will be printed and the card will be skipped until Kanji has been identified from TMDb, or entered manually into the datafile.
 
 ### Recommended Template
-
 To save repeating this translation syntax for every anime you want Kanji added to, it's recommended to use a template. An example of which is shown below:
 
 ```yaml
 templates:
   anime_with_kanji:
     year: <<year>>
+    card_type: anime
     library: Anime   # Change to your library name, or delete completely
     translation:
       language: ja
