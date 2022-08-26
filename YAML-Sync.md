@@ -204,7 +204,7 @@ Whether to only sync series that are Monitored within Sonarr. If enabled, unmoni
 ## Required Tags
 > NOTE: This is only applicable to `sonarr` syncs
 
-List of tags to filter the synced series by. If specified, only series that have at least one of the provided tags will be synced. This must be specified as a _list_, like so:
+List of tags to filter the synced series by. If specified, only series that have _all_ of the provided tags will be synced. This must be specified as a _list_, like so:
 
 ```yaml
 required_tags:
@@ -214,7 +214,7 @@ required_tags:
 
 <details><summary>Example</summary>
 
-The following example will only sync series to the specified file that are tagged with either `dolby-vision`, or `ongoing` will be written:
+The following example will only sync series to the specified file that are tagged with both `dolby-vision` and  `ongoing` will be written:
 
 ```yaml
 sonarr:
