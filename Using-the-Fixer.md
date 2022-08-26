@@ -8,9 +8,9 @@ This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
 $ pipenv run python3 fixer.py --help
-usage: fixer.py [-h] [-p FILE] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY] [--import-series NAME YEAR]
-                [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
-                [--forget-cards PLEX_LIBRARY NAME YEAR] [--sonarr-list-ids]
+usage: fixer.py [-h] [-p FILE] [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
+                [--print-log] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY]
+                [--import-series NAME [YEAR ...]] [--forget-cards PLEX_LIBRARY NAME YEAR] [--sonarr-list-ids]
                 [--tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY] [--unblacklist TITLE YEAR]
                 [--delete-blacklist] [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
 
@@ -22,14 +22,17 @@ optional arguments:
                         Preference YAML file for parsing ImageMagick/Sonarr/TMDb options
 
 Miscellaneous:
-  --import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY, --import-archive ARCHIVE_DIRECTORY PLEX_LIBRARY, --load-archive ARCHIVE_DIRECTORY PLEX_LIBRARY
-                        Import an archive of Title Cards into Plex
-  --import-series NAME YEAR, --load-series NAME YEAR
-                        Override/set the name of the series imported with --import-archive
   --delete-cards DIRECTORY [DIRECTORY ...]
                         Delete all images with the specified directory(ies)
   --delete-extension EXTENSION
                         Extension of images to delete with --delete-cards
+  --print-log           Print the last log file
+
+Plex:
+  --import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY, --import-archive ARCHIVE_DIRECTORY PLEX_LIBRARY, --load-archive ARCHIVE_DIRECTORY PLEX_LIBRARY
+                        Import an archive of Title Cards into Plex
+  --import-series NAME [YEAR ...], --load-series NAME [YEAR ...]
+                        Override/set the name of the series imported with --import-archive
   --forget-cards PLEX_LIBRARY NAME YEAR, --forget-loaded-cards PLEX_LIBRARY NAME YEAR
                         Remove records of the loaded cards for the given series/library
 
@@ -54,6 +57,24 @@ TheMovieDatabase:
 Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) to read for any related fix commands.
 
 ## Miscellaneous Arguments
+### `--delete-cards`
+Delete all cards (images) within any specified directories. This argument takes any number of directories, and will ask for confirmation before any cards are deleted. Files are looked for recursively, so any images in any sub-folders of the specified directories will be identified.
+
+An example of using this argument to delete all images in multiple folders is shown below:
+
+```console
+# pipenv run python fixer.py --delete-cards ./images/folder_1/ ./images/folder_2/ "./images/folder with spaces/"
+```
+
+> NOTE: This argument is used in conjunction with `--delete-extension` argument.
+
+### `--delete-extension`
+Extension of image files to delete with `--delete-cards`. If unspecified, `.jpg` is used.
+
+### `--print-log`
+Print the most recent log file to the console. This can be useful for Docker users who did not mount `/maker/logs/` to a directory outside their container.
+
+## Plex Arguments
 ### `--import-cards`, `--import-archive`, `--load-archive`
 Import an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards directly into Plex. This argument takes two arguments, the folder to the archive to import, and the library within Plex the series exists under.
 
@@ -75,20 +96,6 @@ For example, to import cards specifically for One Piece, the following would be 
 ```
 
 > NOTE: It's important to use quotes (`""`) around titles with spaces in them.
-
-### `--delete-cards`
-Delete all cards (images) within any specified directories. This argument takes any number of directories, and will ask for confirmation before any cards are deleted. Files are looked for recursively, so any images in any sub-folders of the specified directories will be identified.
-
-An example of using this argument to delete all images in multiple folders is shown below:
-
-```console
-# pipenv run python fixer.py --delete-cards ./images/folder_1/ ./images/folder_2/ "./images/folder with spaces/"
-```
-
-> NOTE: This argument is used in conjunction with `--delete-extension` argument.
-
-### `--delete-extension`
-Extension of image files to delete with `--delete-cards`. If unspecified, `.jpg` is used.
 
 ### `--forget-cards`, `--forget-loaded-cards`
 Remove the cards associated with the given library + series from the Maker's "loaded" database. This effectively forces the cards to be reloaded by TCM on the next run. 
