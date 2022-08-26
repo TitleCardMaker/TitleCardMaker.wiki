@@ -31,8 +31,7 @@ However, if TMDb syncing is enabled, then these can be queried from TMDb automat
 
 ```yaml
 series:
-  Demon Slayer - Kimetsu no Yaiba:
-    year: 2019
+  "Demon Slayer: Kimetsu no Yaiba (2019)":
     translation:
       language: ja
       key: kanji
@@ -69,8 +68,8 @@ This could be used like so:
 
 ```yaml
 series:
-  Demon Slayer - Kimetsu no Yaiba:
-    template: {name: anime_with_kanji, year: 2018}
+  "Demon Slayer: Kimetsu no Yaiba (2019)":
+    template: anime_with_kanji
 ```
 
 The Maker will then automatically look for kanji translations on TMDb, and skip all cards for which no translation was found.
