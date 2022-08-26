@@ -23,6 +23,7 @@ options:
   series:
   - ./yaml/tv.yml
   - ./yaml/anime.yml
+  execution_mode: serial
   card_type: standard
   card_extension: jpg
   filename_format: "{full_name} - S{season:02}E{episode:02}"
@@ -66,8 +67,8 @@ sonarr:
     mode: append
     compact_mode: true
     monitored_only: true
-    tags:
-      - downloaded
+    required_tags:
+    - ongoing
     volumes:
       /sonarr/media/tv: /maker/media/tv
     plex_libraries:
@@ -78,6 +79,7 @@ tmdb:
   api_key: d91238d71938581edfaccd        # Your TMDb API key here
   retry_count: 5
   minimum_resolution: 600x300
+  skip_localized_images: false
 
 imagemagick:
   container: ImageMagick                 # Could also use container ID, i.e. 9ab39821bdae
