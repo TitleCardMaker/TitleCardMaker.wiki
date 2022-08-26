@@ -27,6 +27,7 @@ templates:
     archive: <<archive>>
     sonarr_sync: false
     tmdb_sync: false
+    tmdb_skip_localized_images: false
     sync_specials: false
 
 series:
@@ -217,6 +218,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ |
+| [Localized Image Rejection](#tmdb_skip_localized_images) | `tmdb_skip_localized_images` | Boolean (`true` or `false`) | Global [skip_localized_images](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#localized-image-rejection) | ❌ |
 | [Watched Style](#styles) | `watched_style` | Either `ignore`, `art`, or `blur` | Global [watched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#watched-style) | ❌ |
 | [Unwatched Style](#styles) | `unwatched_style` | Either `ignore`, `art`, or `blur` | Global [unwatched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-style) | ❌ |
 | [Archive Style](#styles) | `archive_style` | Either `ignore`, `art, or `blur` | The series [unwatched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-style) | ❌ |
@@ -435,28 +437,6 @@ series:
 ---
 </details>
 
-<details><summary><h3>Special Syncing</h3></summary>
-
-Whether to sync all specials from this series episode source to this series' datafile. This overwrites the [global prefernce](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing).
-
-If disabled, you can still manually add specials to the datafile of this series, the Maker will just not add them for you.
-
-<details><summary>Example</summary>
-
-The following example disables syncing specials for Mr. Robot:
-
-```yaml
-series:
-  Mr. Robot:
-    year: 2015
-    sync_specials: false
-```
-
-</details>
-
----
-</details>
-
 <details><summary><h3>TMDb Sync</h3></summary>
 
 Whether to sync this series with TMDb. Requires a [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) instance of TMDb. 
@@ -472,6 +452,37 @@ series:
   Mr. Robot:
     year: 2015
     tmdb_sync: false
+```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>TMDb Sync</h3></summary>
+
+Whether this series should reject images from TMDb that have a set language. This overrides the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#localized-image-rejection). 
+
+Disabling this prevents the Maker from downloading source images from TMDb if the image has a language.
+
+---
+</details>
+
+<details><summary><h3>Special Syncing</h3></summary>
+
+Whether to sync all specials from this series episode source to this series' datafile. This overwrites the [global prefernce](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing).
+
+If disabled, you can still manually add specials to the datafile of this series, the Maker will just not add them for you.
+
+<details><summary>Example</summary>
+
+The following example disables syncing specials for Mr. Robot:
+
+```yaml
+series:
+  Mr. Robot:
+    year: 2015
+    sync_specials: false
 ```
 
 </details>
