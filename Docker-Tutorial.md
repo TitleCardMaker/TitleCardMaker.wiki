@@ -361,8 +361,8 @@ From the command line, execute the following (the command has been broken into m
 ```console
 docker run -dit `
 --name TitleCardMaker `
--v "FULL_INSTALL_DIRECTORY/config":"/config" `
--v "FULL_INSTALL_DIRECTORY/log":"/maker/logs" `
+-v "FULL_INSTALL_DIRECTORY\config":"/config" `
+-v "FULL_INSTALL_DIRECTORY\log":"/maker/logs" `
 -v "MEDIA_DIRECTORY":"/Media" `
 -e TCM_MISSING="/config/missing.yml" `
 -e TCM_RUNTIME="22:00" `
