@@ -1,7 +1,7 @@
 # Introduction
 The TitleCardMaker can also be installed with Docker. The benefit of using a Docker container is that all the required packages and software are already installed for you (skipping steps 1-7 of to the regular setup process). 
 
-The following steps will walk you through a fresh installation using the [docker container](), and creation of the following Title Cards (for demonstrative purposes):
+The following steps will walk you through a fresh installation using the [docker container](https://hub.docker.com/repository/docker/collinheist/titlecardmaker), and creation of the following Title Cards (for demonstrative purposes):
 
 <img src="https://user-images.githubusercontent.com/17693271/162633928-9c943ede-b309-4cf0-9798-9a196ed8791e.jpg" width="400">
 <img src="https://user-images.githubusercontent.com/17693271/162633951-c6e7b6fd-1115-45ce-b16c-7282f7eb2198.jpg" width="400">
@@ -34,13 +34,15 @@ I also do not know your specific file layout, so a lot of the file references he
 
 <details><summary>Running Commands</summary>
 
-Text that is formatted as..
+Text that is written as..
 
 ```console
-$ some_command
+some_command
 ```
 
-Is a command, and is intended to be run in the _terminal_ (sometimes called _console_). The preceding `$` is _NOT_ a part of the command itself. For MacOS and Linux, this is the `Terminal` application:
+Is a command, and is intended to be run in the _terminal_ (sometimes called _console_).
+
+For MacOS and Linux, this is the `Terminal` application:
 
 <img src="https://user-images.githubusercontent.com/17693271/162634123-99d69c60-750d-485b-88bf-865f7b6552ca.jpg" width="300">
 
@@ -75,22 +77,10 @@ This is YAML, and can be written as normal text in whatever plain text editor yo
 First check if Docker is installed:
 
 ```console
-$ docker version --format '{{.Server.Version}}'
+docker version --format '{{.Server.Version}}'
 ```
 
 If this doesn't print some version number like `xx.yy.zz`, you'll need to install Docker.
-
-<details><summary>Linux</summary>
-
-</details>
-
-<details><summary>MacOS</summary>
-
-</details>
-
-<details><summary>Windows</summary>
-
-</details>
 
 ---
 
@@ -334,7 +324,7 @@ After you've selected a tag, your installation directory, and any media director
 From the command line, execute the following (the command has been broken into multiple lines for easier reading):
 
 ```console
-$ docker run -dit \
+docker run -dit \
 --name TitleCardMaker \
 -v "FULL_INSTALL_DIRECTORY/config":"/config" \
 -v "FULL_INSTALL_DIRECTORY/log":"/maker/logs" \
@@ -352,7 +342,7 @@ Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-ch
 In my example, this command looks like:
 
 ```console
-$ docker run -dit \
+docker run -dit \
 --name TitleCardMaker \
 -v "/Documents/TitleCardMaker/config":"/config" \
 -v "/Documents/TitleCardMaker/log":"/maker/logs" \
@@ -369,30 +359,32 @@ collinheist/titlecardmaker:master
 From the command line, execute the following (the command has been broken into multiple lines for easier reading):
 
 ```console
-$ docker run -dit ^
---name TitleCardMaker ^
--v "FULL_INSTALL_DIRECTORY/config":"/config" ^
--v "FULL_INSTALL_DIRECTORY/log":"/maker/logs" ^
--v "MEDIA_DIRECTORY":"/Media" ^
--e TCM_MISSING="/config/missing.yml" ^
--e TCM_RUNTIME="22:00" ^
--e TCM_FREQUENCY="12h" ^
+docker run -dit `
+--name TitleCardMaker `
+-v "FULL_INSTALL_DIRECTORY/config":"/config" `
+-v "FULL_INSTALL_DIRECTORY/log":"/maker/logs" `
+-v "MEDIA_DIRECTORY":"/Media" `
+-e TCM_MISSING="/config/missing.yml" `
+-e TCM_RUNTIME="22:00" `
+-e TCM_FREQUENCY="12h" `
 collinheist/titlecardmaker:TAG_HERE
 ```
+
+> NOTE: The line-continuation character (`) is optional, and is only present for easier reading. If you are using Shell instead of PowerShell, the equivalent character is `^`.
 
 Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-choosing-a-installation-directory); `MEDIA_DIRECTORY` with the complete path from [Step 3](#step-3-identifying-your-media-directories); and `TAG_HERE` with your chosen tag (`master` or `develop`) from [Step 4](#step-4-choosing-the-right-container). If you have and are mounting more than one Media directory, follow the same structure (`-v "DIR":"DIR"`) as the other mounts.
 
 In my example, this command looks like:
 
 ```console
-$ docker run -dit ^
---name TitleCardMaker ^
--v "C:\Documents\TitleCardMaker\config":"/config" ^
--v "C:\Documents\TitleCardMaker\log":"/maker/logs" ^
--v "C:\Documents\Media\":"/Media" ^
--e TCM_MISSING="/config/missing.yml" ^
--e TCM_RUNTIME="22:00" ^
--e TCM_FREQUENCY="12h" ^
+docker run -dit `
+--name TitleCardMaker `
+-v "C:\Documents\TitleCardMaker\config":"/config" `
+-v "C:\Documents\TitleCardMaker\log":"/maker/logs" `
+-v "C:\Documents\Media\":"/Media" `
+-e TCM_MISSING="/config/missing.yml" `
+-e TCM_RUNTIME="22:00" `
+-e TCM_FREQUENCY="12h" `
 collinheist/titlecardmaker:master
 ```
 </details>
