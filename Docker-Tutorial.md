@@ -370,7 +370,7 @@ docker run -dit `
 collinheist/titlecardmaker:TAG_HERE
 ```
 
-> NOTE: The line-continuation character (`) is optional, and is only present for easier reading. If you are using Shell instead of PowerShell, the equivalent character is `^`.
+> NOTE: The line-continuation character (\`) is optional, and is only present for easier reading. If you are using Shell instead of PowerShell, the equivalent character is `^`.
 
 Replace `FULL_INSTALL_DIRECTORY` with the complete path from [Step 2](#step-2-choosing-a-installation-directory); `MEDIA_DIRECTORY` with the complete path from [Step 3](#step-3-identifying-your-media-directories); and `TAG_HERE` with your chosen tag (`master` or `develop`) from [Step 4](#step-4-choosing-the-right-container). If you have and are mounting more than one Media directory, follow the same structure (`-v "DIR":"DIR"`) as the other mounts.
 
