@@ -34,13 +34,13 @@ I also do not know your specific file layout, so a lot of the file references he
 
 <details><summary>Running Commands</summary>
 
-Text that is formatted as (Notice the preceding `$`):
+Text that is formatted as..
 
 ```console
 $ some_command
 ```
 
-Is a command, and is intended to be run in the _terminal_ (sometimes called _console_). For MacOS and Linux, this is the `Terminal` application:
+Is a command, and is intended to be run in the _terminal_ (sometimes called _console_). The preceding `$` is _NOT_ a part of the command itself. For MacOS and Linux, this is the `Terminal` application:
 
 <img src="https://user-images.githubusercontent.com/17693271/162634123-99d69c60-750d-485b-88bf-865f7b6552ca.jpg" width="300">
 
