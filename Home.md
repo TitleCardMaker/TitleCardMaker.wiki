@@ -467,6 +467,8 @@ The Maker will then systematically create title cards for each show we defined i
 
 > NOTE: If you get an error when executing `pipenv` commands, try prefacing the command with `python3 -m pipenv ...`
 
+If you get an error during this command that looks something like `UnicodeDecodeError: 'utf-8' codec can't decode byte...`, then make sure all your files are being saved in `UTF-8` encoding. This is necessary for any file with Unicode - so characters like `é`, or `絶` - and is especially important on Windows and Synology DSM (as their default encoding is _not_ UTF-8).
+
 ---
 
 </details>
