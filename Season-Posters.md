@@ -1,5 +1,5 @@
 # Background
-In addition to title cards, the Maker can also automatically create season posters.
+In addition to title cards, the Maker can also automatically create season posters. This behavior can be customized by adding info to a specified series (or template) in a series YAML file.
 
 The Maker looks for all files named like `season{number}.jpg` within the source directory - i.e. files like `season0.jpg`, `season1.jpg`, and `season2.jpg`. Any files present will have season posters made (unless posters are [disabled](#creation)). In addition to using these season files, the series' logo file (`logo.png`) is also used.
 
@@ -15,23 +15,25 @@ Examples of different variations of season posters are shown below:
 The following example showcases all possible options for customizing season poster creation:
 
 ```yaml
-season_posters:
-  create: true
-  placement: bottom
-  omit_gradient: true
-  titles:
-    0: Specials
-    1: season_1.0
-    2: season_2.0
-  font:
-    file: ./fonts/Mr. Robot.ttf
-    color: red
-    kerning: 105%
-    fize: 95%
+series:
+  Mr. Robot (2015):
+    season_posters:
+      create: true
+      placement: bottom
+      omit_gradient: true
+      titles:
+        0: Specials
+        1: season_1.0
+        2: season_2.0
+      font:
+        file: ./fonts/Mr. Robot.ttf
+        color: red
+        kerning: 105%
+        fize: 95%
 ```
 
 # Attributes
-Below is a table of all the current options/attributes for controlling whether/how season posters are created:
+Below is a table of all the current options/attributes for controlling whether/how season posters are created - all options are per-series:
 
 | Name | YAML Attribute | Allowed Values | Default Value | Required |
 | :---: | :---: | :---: | :---: | :---: |
