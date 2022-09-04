@@ -263,9 +263,6 @@ options:
   source: ./source/
   series: ./tv.yml
   card_type: standard
-
-archive:
-  path: ./archives/
   
 plex:
   url: YOUR_PLEX_URL
