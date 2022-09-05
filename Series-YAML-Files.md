@@ -80,7 +80,6 @@ series:
     sonarr_id: 100
     tmdb_id: 62560
     tvdb_id: 289590
-    archive_name: French Titles
     season_posters:
       create: true
       titles:
@@ -90,6 +89,8 @@ series:
         color: "#CE3F39"
         size: 95%
         kerning: 105%
+    archive_name: French Titles
+    archive_all_variations: true
     archive_variations:
     - card_type: anime
     - card_type: Beedman/GradientLogoTitleCard
@@ -234,6 +235,7 @@ Each series listed under the `series` key defines a new set of title cards to cr
 | [Database ID's](#database-ids) | `imdb_id` or `sonarr_id` or `tmdb_id` or `tvdb_id` | Any valid ID | - | ❌ |
 | [Archive Enable](#archive) | `archive` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Archive Name](#archive-name) | `archive_name` | Any string | Default [name](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#table-of-sub-directories) | ❌ |
+| [Archive All Variations](#archive-all-variations) | `archive_all_variations` | Boolean (`true` or `false`) | Global [all_variations](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#archive-all-variations) value | ❌ |
 | [Archive Variations](#archive-variations) | `archive_variations` | A list of modifications | - | ❌ |
 
 > <sup>1</sup> The year is not required if the series is listed under its _full name_ - i.e. `Breaking Bad (2008)` instead of just `Breaking Bad`.
@@ -849,6 +851,13 @@ series:
 ```
 
 </details>
+
+---
+</details>
+
+<details><summary><h3>Archive All Variations</h3></summary>
+
+Whether to archive all sub-variations of this series. This overrides the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#archive-all-variations).
 
 ---
 </details>
