@@ -7,7 +7,7 @@ The Mini Maker (a.k.a. the file `mini_maker.py`) is a command-line tool for "man
 | [Collection Poster](#collection-posters) | <img alt="Example Collection Poster" src="https://user-images.githubusercontent.com/17693271/180630284-57e6d14a-025b-439f-9a84-696749b92c8d.jpg" height="250"/> |
 | [Genre Card](#genre-cards) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/166091004-c8cf6afe-7cdf-4ba2-b16d-8a1c13236df8.jpg" height="250"/> |
 | [Movie Poster](#move-poster) | <img alt="Example Movie Poster" src="https://user-images.githubusercontent.com/17693271/188292228-c57b7415-63ee-4907-9886-dd94e7d94a6b.jpg" height="250"/> |
-| [Show Summary](#show-summaries) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/180630477-7f55ec11-a8b6-4744-9efe-18e53955763f.jpg" height="250"/> |
+| [Show Summary](#show-summaries) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/188784303-a80f0e1c-e1c3-43b0-8591-fa0eb3aafabc.jpg" height="250"/> |
 | [Season Poster](#season-posters) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/172294392-ecababbe-eeef-4e28-b08c-814b7e02f4c7.png" height="250"/> |
 
 # Runtime Options
@@ -362,7 +362,7 @@ The font size scalar to use for the title text. This must be specified as `SCALE
 <details><summary><h2>Show Summaries</h2></summary>
 
 ### `--show-summary`
-Create a [ShowSummary](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options) for an arbitrary directory. The first argument is the directory to make a summary of (the Maker will search recursively for images, so images can be in any sub-directories). The second argument is the logo file to use at the top of the summary.
+Create a [ShowSummary](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options) for an arbitrary directory. The first argument is the directory to make a summary of (the Maker will search recursively for images, so images can be in any sub-directories). The second argument is the logo file to use in the summary.
 
 An example of using this argument is below:
 
@@ -375,8 +375,18 @@ Color or path to an image to use for the background of the ShowSummary being cre
 
 <img src="https://user-images.githubusercontent.com/17693271/181836780-a0e92b55-3ffc-4e3a-b933-f43ca69a681e.jpg" width="600"/>
 
+If using the `stylized` summary type, then the background __cannot__ be changed to anything other thank black. 
+
 ### `--created-by`
 Custom text (name/username) to use for the created ShowSummary. This is documented in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#created-by).
+
+### `--summary-type`
+Type of summary to create. This must be either `standard` or `stylized`. The difference in the two is shown below:
+
+| Summary Type | Example |
+| :---: | :---: |
+| `standard` | <img src="https://user-images.githubusercontent.com/17693271/188986260-3bcff676-c68f-46f3-9d73-65e5ea5e9dee.jpg" height="250"/> |
+| `stylized` | <img src="https://user-images.githubusercontent.com/17693271/188784303-a80f0e1c-e1c3-43b0-8591-fa0eb3aafabc.jpg" height="250"/> |
 
 ---
 
