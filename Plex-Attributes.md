@@ -12,6 +12,7 @@ plex:
   watched_style: unique
   unwatched_style: blur
   integrate_with_pmm_overlays: true
+  filesize_limit: 4 MB
   sync:
     file: ./yaml/plex_sync.yml
     mode: append
@@ -36,9 +37,12 @@ plex:
 | [Watched Style](#watched-style) | `watched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
 | [Unwatched Style](#unwatched-style) | `unwatched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
 | [PMM Overlay Integration](#pmm-overlay-integration) | `integrate_with_pmm_overlays` | Boolean (`true` or `false`) | `false` | ❌ |
+| [Filesize Limit](#filesize-limit) | `filesize_limit` | Any valid filesize<sup>2</sup> | `10 MB` | ❌ |
 | [YAML Syncing](#yaml-sync) | `sync` | A [sync configuration](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync/) | - | ❌ |
 
-> <sup>1</sup> A Plex token is only not required if the device running the Maker is a _trusted device_.
+> <sup>1</sup>A Plex token is only not required if the device running the Maker is a _trusted device_.
+
+> <sup>2</sup>Any valid size is _technically_ allowed, but Plex will reject images larger than `10 MB`.
 
 <details><summary><h2>Plex URL</h2></summary>
 
@@ -105,6 +109,18 @@ The Maker will also check the _type_ of spoiler-free card that's been loaded, so
 If Plex Meta Manager (PMM) is being used to apply episode/title card overlays, it's important that TCM and PMM don't "compete" for who uploads a card. Enabling this setting ensures the Maker resets PMM's tracker after a new title card has been uploaded, making PMM re-apply the overlay _on top of_ the title card, instead of _in place of_ it.
 
 > NOTE: There's no downside to enabling this setting even if you aren't using PMM overlays for every series, all the Maker does is remove PMM's `Overlay` label from an episode after a card has been uploaded.
+
+---
+
+</details>
+
+<details><summary><h2>Filesize Limit</h2></summary>
+
+Limit on the filesize of assets uploaded to Plex. This applies to both title cards and season posters - and will presumably to reduce the size of your Plex metadata database. This should be specified as `{digit} {unit}` - e.g. `10 MB`, `5000 KiB`, etc. The acceptable units are: `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, and `TiB`.
+
+Plex enforces a hard limit of `10 MB` on all files, and attempting to upload an image larger than this will result in a warning/error within TCM.
+
+When specified, the card will be created and stored in the original quality - even if it exceeds this filesize limit. However, when the file is being uploaded to Plex, it will be incrementally compressed until below this limit. If a file cannot be compressed below the limit, it will be logged and skipped.
 
 ---
 
