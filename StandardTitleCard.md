@@ -65,6 +65,7 @@ replacements:
   ")": ]
   "―": "-" # Weird Unicode dash
   "…": "..."
+  "“": '"'
 ```
 
 </details>
