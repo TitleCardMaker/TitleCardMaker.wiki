@@ -6,6 +6,7 @@ The Mini Maker (a.k.a. the file `mini_maker.py`) is a command-line tool for "man
 | [Title Card](#title-cards) | <img alt="Example Title Card" src="https://user-images.githubusercontent.com/17693271/180630251-84bd8f9c-b718-475b-b101-8c5d53004065.jpg" height="250"/> |
 | [Collection Poster](#collection-posters) | <img alt="Example Collection Poster" src="https://user-images.githubusercontent.com/17693271/180630284-57e6d14a-025b-439f-9a84-696749b92c8d.jpg" height="250"/> |
 | [Genre Card](#genre-cards) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/166091004-c8cf6afe-7cdf-4ba2-b16d-8a1c13236df8.jpg" height="250"/> |
+| [Movie Poster](#move-poster) | <img alt="Example Movie Poster" src="https://user-images.githubusercontent.com/17693271/188292228-c57b7415-63ee-4907-9886-dd94e7d94a6b.jpg" height="250"/> |
 | [Show Summary](#show-summaries) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/180630477-7f55ec11-a8b6-4744-9efe-18e53955763f.jpg" height="250"/> |
 | [Season Poster](#season-posters) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/172294392-ecababbe-eeef-4e28-b08c-814b7e02f4c7.png" height="250"/> |
 
@@ -19,15 +20,18 @@ This file's `-h` or `--help` (help) menu is shown below:
 usage: mini_maker.py [-h] [-p FILE] [--borderless] [--no-gradient] [--title-card SOURCE DESTINATION]
                      [--card-type TYPE] [--blur] [--episode EPISODE_TEXT] [--season SEASON_TEXT]
                      [--title TITLE_LINE [TITLE_LINE ...]] [--font FONT_FILE] [--font-size SCALE%]
-                     [--font-color #HEX] [--vertical-shift PIXELS] [--interline-spacing PIXELS]                 
-                     [--kerning SCALE%] [--stroke-width SCALE%] [--collection-poster SOURCE DESTINATION]
+                     [--font-color #HEX] [--vertical-shift PIXELS] [--interline-spacing PIXELS]
+                     [--kerning SCALE%] [--stroke-width SCALE%] [--collection-poster SOURCE DESTINATION]        
                      [--collection-title TITLE_LINE [TITLE_LINE ...]] [--collection-font FONT]
-                     [--collection-font-color COLOR] [--collection-font-size SCALE%] [--omit-collection]
-                     [--genre-card SOURCE GENRE DESTINATION] [--genre-card-batch SOURCE_DIRECTORY]
-                     [--show-summary IMAGE_DIRECTORY LOGO] [--background COLOR_OR_IMAGE]
-                     [--created-by CREATOR] [--season-poster SOURCE LOGO DESTINATION]                           
-                     [--season-text SEASON_TEXT] [--season-font FONT_FILE] [--season-font-color COLOR]
-                     [--season-font-size SCALE%] [--season-font-kerning SCALE%] [--top-placement]
+                     [--collection-font-color COLOR] [--collection-font-size SCALE%] [--omit-collection]        
+                     [--movie-poster SOURCE DESTINATION] [--movie-title TITLE_LINE [TITLE_LINE ...]]
+                     [--movie-subtitle SUBTITLE] [--movie-font FONT] [--movie-font-color COLOR]
+                     [--movie-font-size SCALE%] [--genre-card SOURCE GENRE DESTINATION]
+                     [--genre-card-batch SOURCE_DIRECTORY] [--show-summary IMAGE_DIRECTORY LOGO]
+                     [--background COLOR_OR_IMAGE] [--created-by CREATOR] [--summary-type SUMMARY_TYPE]
+                     [--season-poster SOURCE LOGO DESTINATION] [--season-text SEASON_TEXT]                      
+                     [--season-font FONT_FILE] [--season-font-color COLOR] [--season-font-size SCALE%]
+                     [--season-font-kerning SCALE%] [--top-placement]
 
 Manually make cards
 
@@ -82,6 +86,21 @@ Collection Posters:
                         A font scale (as percentage) for this collection poster
   --omit-collection     Omit the "COLLECTION" text from this collection poster
 
+Movie Posters:
+  Manual movie poster creation
+
+  --movie-poster SOURCE DESTINATION
+                        Create a movie poster with the given files
+  --movie-title TITLE_LINE [TITLE_LINE ...]
+                        Movie title for the movie poster 
+  --movie-subtitle SUBTITLE
+                        Subtitle for the movie poster
+  --movie-font FONT     Custom font for the title text of the movie poster
+  --movie-font-color COLOR
+                        A custom font color for the movie poster
+  --movie-font-size SCALE%
+                        A font scale (as percentage) for the movie poster
+
 Genre Cards:
   Manual genre card creation 
 
@@ -97,10 +116,12 @@ Show Summaries:
                         Create a show summary for the given directory
   --background COLOR_OR_IMAGE
                         Specify background color or image for the created show summary
-  --created-by CREATOR  Specify a custom username for the "Created by .." text on the created show sumamry
+  --created-by CREATOR  Specify a custom username for the "Created by .." text on the created show summary
+  --summary-type SUMMARY_TYPE
+                        Summary type to create - must be "standard" or "sylized"
 
 Season Poster:
-  Manual SeasonPoster creation
+  Manual Season Poster creation
 
   --season-poster SOURCE LOGO DESTINATION
                         Create a season poster with the given assets
@@ -296,6 +317,48 @@ The font size scalar to use for genre text. This must be specified as `SCALE%` (
 
 </details>
 
+<details><summary><h2>Movie Posters</h2></summary>
+
+Below is a table of the different title layouts for movie poster creation:
+
+| `--movie-title "THOR" "RAGNAROK"` | `--movie-title "THOR RAGNAROK"` | `--movie-title THOR` `--movie-subtitle RAGNAROK` |
+| :---: | :---: | :---: |
+| <img src="https://user-images.githubusercontent.com/17693271/188967928-b189d661-8eaa-446f-8073-a3c21ae74486.jpg" height="200"/> | <img src="https://user-images.githubusercontent.com/17693271/188967944-1dc1bc73-15ec-4ea0-8f13-2d2b83e15d1f.jpg" height="200"/> | <img src="https://user-images.githubusercontent.com/17693271/188292228-c57b7415-63ee-4907-9886-dd94e7d94a6b.jpg" height="200"/> |
+
+### `--movie-poster`
+Create a movie poster for the given input file, and write it to the given output file. This argument takes two fields, the input file and the output file.
+
+An example of using this argument is below:
+
+```console
+pipenv run python mini_maker.py --movie_poster in_file.jpg out_file.jpg
+```
+
+### `--movie-title`
+Title lines for the created movie poster. Each field is a new line in the title, so for example:
+
+```console
+$ pipenv run python mini_maker.py --movie_poster in_file.jpg out_file.jpg --movie-title "THOR" "RAGNAROK" 
+```
+
+Will put "THOR" on one line, and "RAGNAROK" on the second. If specified as `--movie-title "THOR RAGNAROK"` then the title will be written in one line. See this section's table for an example.
+
+### `--movie-subtitle`
+Subtitle lines for the created movie poster. The subtitle is the small text beneath the standard title area, and must be one line (at most).
+
+### `--movie-font`
+Custom font file to use for the title (and subtitle) text on the created movie poster.
+
+### `--movie-font-color`
+Custom font color to use for the title (and subtitle) text on the created movie poster.
+
+### `--movie-font-size`
+The font size scalar to use for the title text. This must be specified as `SCALE%` (i.e. `105%`). If unspecified, no scaling (`100%`) is used.
+
+---
+
+</details>
+
 <details><summary><h2>Show Summaries</h2></summary>
 
 ### `--show-summary`
@@ -304,7 +367,7 @@ Create a [ShowSummary](https://github.com/CollinHeist/TitleCardMaker/wiki/Archiv
 An example of using this argument is below:
 
 ```console
-$ pipenv run python fixer.py --show-summary ./some_directory/ logo_file.png
+$ pipenv run python mini_maker.py --show-summary ./some_directory/ logo_file.png
 ```
 
 ### `--background`
