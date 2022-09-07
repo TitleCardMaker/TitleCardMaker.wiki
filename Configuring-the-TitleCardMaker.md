@@ -48,6 +48,7 @@ plex:
   watched_style: unique
   unwatched_style: blur
   integrate_with_pmm_overlays: false
+  filesize_limit: 4 MB
   sync:
     file: ./yaml/plex_sync.yml
     mode: append
