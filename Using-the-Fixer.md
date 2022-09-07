@@ -7,10 +7,11 @@ This file's `-h` or `--help` (help) menu is shown below:
 <details><summary>Click to Expand</summary>
 
 ```console
-$ pipenv run python3 fixer.py --help
+pipenv run python3 fixer.py --help
 usage: fixer.py [-h] [-p FILE] [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
                 [--print-log] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY]
-                [--import-series NAME [YEAR ...]] [--forget-cards PLEX_LIBRARY NAME YEAR] [--sonarr-list-ids]
+                [--import-series NAME [YEAR ...]] [--import-extension .EXT]
+                [--forget-cards PLEX_LIBRARY NAME YEAR] [--sonarr-list-ids]   
                 [--tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY] [--unblacklist TITLE YEAR]
                 [--delete-blacklist] [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
 
@@ -28,11 +29,13 @@ Miscellaneous:
                         Extension of images to delete with --delete-cards
   --print-log           Print the last log file
 
-Plex:
-  --import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY, --import-archive ARCHIVE_DIRECTORY PLEX_LIBRARY, --load-archive ARCHIVE_DIRECTORY PLEX_LIBRARY
-                        Import an archive of Title Cards into Plex
-  --import-series NAME [YEAR ...], --load-series NAME [YEAR ...]
-                        Override/set the name of the series imported with --import-archive
+Plex:                                                   
+  --import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY, --import-archive ARCHIVE_DIRECTORY PLEX_LIBRARY        
+                        Import an archive of Title Cards into Plex     
+  --import-series NAME [YEAR ...], --load-series NAME [YEAR ...]                               
+                        Override/set the name of the series imported with --import-archive                   
+  --import-extension .EXT, --import-ext .EXT                                                                    
+                        Extension of images to look for alongside --import-cards                                
   --forget-cards PLEX_LIBRARY NAME YEAR, --forget-loaded-cards PLEX_LIBRARY NAME YEAR
                         Remove records of the loaded cards for the given series/library
 
@@ -96,6 +99,11 @@ For example, to import cards specifically for One Piece, the following would be 
 ```
 
 > NOTE: It's important to use quotes (`""`) around titles with spaces in them.
+
+### `--import-extension`, `--import-ext`
+By default, the fixer will only import images with [--import-archive](#--import-archive---load-archive) whose extensions `.jpg`. If importing cards of a different extension, this argument must be provided.
+
+This extension must be given _with_ the leading dot. Currently this must be one of: `.jpg`, `.jpeg`, `.png`, `.tiff`, or `.gif`.
 
 ### `--forget-cards`, `--forget-loaded-cards`
 Remove the cards associated with the given library + series from the Maker's "loaded" database. This effectively forces the cards to be reloaded by TCM on the next run. 
