@@ -35,10 +35,10 @@ archive:
 | :---: | :---: | :---: | :---: | :---: |
 | [Archive Path](#archive-path) | `archive`, `path` | Any valid directory | - | :heavy_check_mark: |
 | [Archive All Variations](#archive-all-variations) | `archive`, `all_variations` | Boolean (`true` or `false`) | `true` | ❌ |
-| [Summary Enable](#enable) | `archive`, `summary`, `create` | Boolean (`true` or `false`) | `false` | ❌ |
+| [Summary Enable](#enable) | `archive`, `summary`, `create` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Summary Background Color](#background-color) | `archive`, `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
 | [Summary Created By](#created-by) | `archive`, `summary`, `created_by` | Any string | - | ❌ |
-| [Summary Minimum Episodes](#minimum-episodes) | `archive`, `summary`, `minimum_episodes` | Any number | `1` | ❌ |
+| [Summary Minimum Episodes](#minimum-episodes) | `archive`, `summary`, `minimum_episodes` | Any number | `3` | ❌ |
 
 ## Archive Path
 The location all archives of all series will be created and maintained under. If this option is omitted, no archive will be created.
@@ -46,7 +46,8 @@ The location all archives of all series will be created and maintained under. If
 ## Archive All Variations
 Whether to archive all variations/profiles. If disabled (`false`), then only the profile of each series will be created - i.e. custom font/season titles will _only_ make the custom variation. If enabled (`true`), then all sub-profiles of each series are created - so custom values also have their generic variations made. This is enabled by default.
 
-### Table of Sub-Directories
+<details><summary><h3>Table of Sub-Directories</h3></summary>
+
 Given a show's attributes (such as custom/generic font, or custom/generic season titles, etc.) the following directories will be produced in that show's archive **in addition to the `Generic Season Titles, Generic Font` archive**<sup>1</sup>:
 
 | Custom Font | Custom Season Titles | Hidden Season Titles | Archive Directories |
@@ -62,22 +63,26 @@ Given a show's attributes (such as custom/generic font, or custom/generic season
 
 > <sup>1</sup> Unless `all_variations` is disabled; in which case only the specified archive will be created.
 
+</details>
+
 ## Summary Options
 ### Enable
 Whether to create show summary images for each archived series. This is disabled by default.
 
 A show summary is a montage of title cards for a given profile, and its purpose is to give a quick visual indication of the look of cards. For example, below are two different summary images created for the same series:
 
-<img alt="Example Summary 1" src="https://user-images.githubusercontent.com/17693271/180631704-f445c764-19a0-44a2-920c-d4779c1435c9.jpeg" width="400"/> <img alt="Example Summary 2" src="https://user-images.githubusercontent.com/17693271/180631705-706468b1-5c26-4eb0-8b96-7994bcd40ac1.jpeg" width="400"/>
+<img alt="Example Summary 1" src="https://user-images.githubusercontent.com/17693271/188987178-ee90ed4d-4b7e-436f-aaf7-aa5370823231.jpg" width="400"/> <img alt="Example Summary 2" src="https://user-images.githubusercontent.com/17693271/188987182-d60c362d-def6-4cc3-9c9b-6b4825fe04a1.jpg" width="400"/>
 
+### Type
+The type of summary to create. Currently there are only two implemented summary types, `standard` and `stylized`. The default value is `stylized`, as it is much faster to create, creates smaller files, and is better looking.
 
 ### Background Color
-The background color to use for summary image creation. Default value is seen and listed above.
+The background color to use for summary image creation. This only adjusts the background color of the `standard` summary type.
 
 ### Created By
 Custom string (probably your name/username) to use as the footer of the summary. If omitted, a "generic" footer image of the project's GitHub is used; and if provided then it's used in a format like `Created by {created_by} with TitleCardMaker`. An example of this with the value of `CollinHeist` is shown below:
 
-<img alt="example show summary" src="https://user-images.githubusercontent.com/17693271/180124239-059a5f39-439f-4d6d-ae48-d7d4d713896a.jpg" height="400">
+<img alt="example show summary" src="https://user-images.githubusercontent.com/17693271/188987742-012835fa-43b1-4538-82f9-ce2272696201.jpg" height="400">
 
 ### Minimum Episodes
 The minimum number of episodes that must exist before creating a show summary. This is intended to prevent *odd* looking summaries containing one/two title cards, as the summary was created when the show was first airing. This value is inclusive, so if set to 5, and the associated archive directory has 5 title cards, a summary will be created.
