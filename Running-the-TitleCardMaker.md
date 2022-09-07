@@ -8,7 +8,7 @@ $ pipenv run python3 main.py -r
 
 The first command (`pipenv install`) installs all the required Python packages. The second command (`pipenv run python main.py -r`) runs the Maker.
 
-> NOTE: If using the Docker container, then just launching the container is sufficient to run the Maker. 
+> NOTE: If using the Docker container, then just launching the container with the default `entrypoint` will run the Maker.
 
 # Docker Options
 All the runtime options (except `--no-color`) can be specified/changed within the Docker container by specifying environment variables. The following table details which environment variables are used to specify each option:
@@ -46,28 +46,31 @@ Start the TitleCardMaker
 optional arguments:
   -h, --help            show this help message and exit
   -p FILE, --preferences FILE, --preference-file FILE
-                        File to read global preferences from. Environment variable TCM_PREFERENCES. Defaults to "./preferences.yml"
+                        File to read global preferences from. Environment variable TCM_PREFERENCES. Defaults
+                        to "/mnt/user/Media/TitleCardMaker/preferences.yml"
   -r, --run             Run the TitleCardMaker
   -s, --sync, --run-sync
                         Sync from Sonarr/Plex without running
   -t HH:MM, --runtime HH:MM, --time HH:MM
-                        When to first run the TitleCardMaker (in 24-hour time). Environment variable TCM_RUNTIME
+                        When to first run the TitleCardMaker (in 24-hour time). Environment variable
+                        TCM_RUNTIME
   -f FREQUENCY[unit], --frequency FREQUENCY[unit]
                         How often to run the TitleCardMaker. Units can be s/m/h/d/w for
-                        seconds/minutes/hours/days/weeks. Environment variable TCM_FREQUENCY. Defaults to "12h" 
+                        seconds/minutes/hours/days/weeks. Environment variable TCM_FREQUENCY. Defaults to
+                        "12h"
   -m FILE, --missing FILE, --missing-file FILE
-                        File to write the list of missing assets to. Environment variable TCM_MISSING. Defaults to
-                        "./missing.yml"
+                        File to write the list of missing assets to. Environment variable TCM_MISSING.
+                        Defaults to "/mnt/user/Media/TitleCardMaker/missing.yml"
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL}, --log {DEBUG,INFO,WARNING,ERROR,CRITICAL}
                         Level of logging verbosity to use. Environment variable TCM_LOG. Defaults to "INFO"
   -nc, --no-color       Omit color from all print messages
-  --tautulli-update-list FILE
-                        File to monitor for Tautulli-driven episode watch-status updates. Environment
-                        variable TCM_TAUTULLI_UPDATE_LIST.
-  --tautulli-update-frequency FREQUENCY
+  --tautulli-list FILE, --tautulli-update-list FILE
+                        File to monitor for Tautulli-driven episode watch-status updates. Environment variable
+                        TCM_TAUTULLI_UPDATE_LIST.
+  --tautulli-frequency FREQUENCY, --tautulli-update-frequency FREQUENCY
                         How often to check the Tautulli update list. Units can be s/m/h/d/w for
-                        seconds/minutes/hours/days/weeks. Environment variable
-                        TCM_TAUTULLI_UPDATE_FREQUENCY. Defaults to "2m"
+                        seconds/minutes/hours/days/weeks. Environment variable TCM_TAUTULLI_UPDATE_FREQUENCY.
+                        Defaults to "4m"
 ```
 
 </details>
@@ -162,12 +165,12 @@ This level logs all critical errors - i.e. those that prevent the Maker from ope
 ## `-nc`, `--no-color`
 Whether to disable color printing for messages output by the Maker. This should be enabled if your terminal / command prompt does not support color output, and the print outs have text like `[33;20m` before print statements. 
 
-## `--tautulli-update-list`
+## `--tautulli-list`, `--tautulli-update-list`
 Update file/list to monitor for immediate title card updating after an episode has been watched. The specific integration is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Tautulli-Integration), but this is the `update.txt` file, **not** the `.sh` file.
 
 If using a Docker container, this file must be available within the container - i.e. if the file is at `/mnt/user/appdata/tautulli/update.txt`, this can be mounted as a path in the TitleCardMaker container at `/tautulli/update.txt` and then this variable would be `--tautulli-update-list /tautulli/update.txt`
 
-## `--tautulli-update-frequency`
+## `--tautulli-frequency`, `--tautulli-update-frequency`
 On what interval the [tautulli update list](#--tautulli-update-list) should be read for cards to remake. This should be specified as `INTERVAL[unit]`, with the acceptable units being `s`, `m`, `h`, `d`, and `w` for seconds, minutes, hours, days, and weeks respectively. For example, providing `--tautulli-update-frequency 60s` would check the update file every 60 seconds.
 
 If the update file is empty (i.e. no episodes have been watched), the Maker exits immediately and does not use any processing resources. Because of this, I recommend setting this to execute pretty often - depending on how quickly you want cards to be remade.
