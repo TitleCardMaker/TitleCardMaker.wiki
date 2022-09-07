@@ -119,7 +119,7 @@ This optional section of the series YAML file is used to define media libraries 
 | [Library Name](#library-name) | `{library}` | Any string | - | ❌ |
 | [Library Path](#library-path) | `{library}`, `path` | Any valid directory | - | :heavy_check_mark: <sup>1</sup> |
 | [Plex Name](#plex-name) | `{library}`, `plex_name` | Any string | - | ❌ |
-| [Library Card Type](#library-card-type) | `{library}`, `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | - | ❌ |
+| [Default Data](#default-data) | `{library}`, any [series](#series) option | - | - | ❌ |
 
 > <sup>1</sup> This attribute is required for all listed libraries
 
@@ -145,9 +145,9 @@ Optional name of the library within Plex a given series will be found in.
 
 </details>
 
-<details><summary><h3>Library Card type</h3></summary>
+<details><summary><h3>Default Data</h3></summary>
 
-The default [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) to use for all series under this library.
+Any default attributes that will apply to _all_ series within this library. This data can be overwritten by each series, and can be anything adjustable [per-series](#series). See the example for details.
 
 </details>
 
@@ -156,29 +156,34 @@ The default [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custo
 The following example defines a few things:
  - Two libraries labelled `Anime` and `TV`
  - The `Anime` library is located at `/media/Anime`, and `TV` at `/media/TV Shows`
- - The `Anime` library is labelled `Anime` within Plex, while `TV` is labelled `Television`
- - The default card type for the `Anime` library is [anime](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) while the `TV` library defaults to the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-type).
- - Both libraries are used by a single series.
+ - The `Anime` library is labeled `Anime` within Plex, while `TV` is labeled `Television`
+ - All series that are a part of the `Anime` library have their seasons hidden by default
+ - Attack on Titan _overrides_ the default season-hiding behavior 
 
 ```yaml
 libraries:
   Anime:
     path: /media/Anime
     card_type: anime
+    seasons:
+      hide: true
   TV:
     path: /media/TV Shows
     plex_name: Television
 
 series:
-  Cowboy Bebop:
-    year: 1998
+  Attack on Titan (2013):
     library: Anime
-  Only Murders in the Building:
+    seasons:
+      hide: false
+  Cowboy Bebop (1998):
+    library: Anime
+  Only Murders in the Building (2021):
     year: 2021
     library: TV
 ```
 
-This will automatically create cards at `/media/Anime/Cowboy Bebop (1998)/` and `/media/TV Shows/Only Murders in the Building (2021)/`
+This will automatically create cards at `/media/Anime/Attack on Titan (2013)/`, `/media/Anime/Cowboy Bebop (1998)/`, and `/media/TV Shows/Only Murders in the Building (2021)/`
 
 </details>
 
