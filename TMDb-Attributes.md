@@ -22,6 +22,17 @@ If a translation is not available when a card is first created and then a transl
 
 > NOTE: These translations are user submitted, so there is no guarantee a given episode will have a given translation (or if it will be correct). [Blacklisting](#retry-count) is used to limit translation queries.
 
+## Multiple Translations
+If you want to add translations of multiple languages for a single series - such as wanting Spanish episode titles, but adding Kanji to the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard#adding-kanji), these translations can be specified as list, like so:
+
+```yaml
+translation:
+- language: es
+  key: preferred_title
+- language: ja
+  key: kanji
+```
+
 ## Generic Translations
 For some reason, many episode titles are "translated" as `Episode x` independent of the actual episode title. The Maker will attempt to recognize "translations" of this form and reject them. So for example, if TMDb has a French title as `Épisode {number}` or the Japanese title as `第{number}話`; that data will _not_ be added to the datafile.
 
