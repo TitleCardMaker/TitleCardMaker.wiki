@@ -36,6 +36,7 @@ archive:
 | [Archive Path](#archive-path) | `archive`, `path` | Any valid directory | - | :heavy_check_mark: |
 | [Archive All Variations](#archive-all-variations) | `archive`, `all_variations` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Summary Enable](#enable) | `archive`, `summary`, `create` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Summary Type](#type) | `archive`, `summary`, `type` | Either `standard` or `stylized` | `stylized` | ❌ |
 | [Summary Background Color](#background-color) | `archive`, `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
 | [Summary Created By](#created-by) | `archive`, `summary`, `created_by` | Any string | - | ❌ |
 | [Summary Minimum Episodes](#minimum-episodes) | `archive`, `summary`, `minimum_episodes` | Any number | `3` | ❌ |
@@ -74,7 +75,12 @@ A show summary is a montage of title cards for a given profile, and its purpose 
 <img alt="Example Summary 1" src="https://user-images.githubusercontent.com/17693271/188987178-ee90ed4d-4b7e-436f-aaf7-aa5370823231.jpg" width="400"/> <img alt="Example Summary 2" src="https://user-images.githubusercontent.com/17693271/188987182-d60c362d-def6-4cc3-9c9b-6b4825fe04a1.jpg" width="400"/>
 
 ### Type
-The type of summary to create. Currently there are only two implemented summary types, `standard` and `stylized`. The default value is `stylized`, as it is much faster to create, creates smaller files, and is better looking.
+The type of summary to create. Currently there are only two implemented summary types, `standard` and `stylized`. The default value is `stylized`, as it is much faster to create, creates smaller files, and is better looking. The difference between the two is shown below:
+
+| Summary Type | Example |
+| :---: | :---: |
+| `standard` | <img src="https://user-images.githubusercontent.com/17693271/188986260-3bcff676-c68f-46f3-9d73-65e5ea5e9dee.jpg" height="250"/> |
+| `stylized` | <img src="https://user-images.githubusercontent.com/17693271/188784303-a80f0e1c-e1c3-43b0-8591-fa0eb3aafabc.jpg" height="250"/> |
 
 ### Background Color
 The background color to use for summary image creation. This only adjusts the background color of the `standard` summary type.
