@@ -19,7 +19,7 @@
   * [Season Posters](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters)
 * [Data Files](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files)
 * [Custom Card Types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types)
-   <details>
+  * <details><summary>Available Types</summary>
 
   * [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard)
   * [LandscapeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/LandscapeTitleCard)
