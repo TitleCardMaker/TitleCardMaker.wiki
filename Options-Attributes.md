@@ -87,7 +87,7 @@ options:
 
 <details><summary><h2>Execution Mode</h2></summary>
 
-How TitleCardMaker executes its coremain "loop" - must be either `serial` or `batch`.
+How TitleCardMaker executes its core/main "loop" - must be either `serial` or `batch`.
 
 `serial` mode processes each show one-at-a-time - meaning that TCM will read the first show in your series YAML files, look for episodes, create cards, and update Plex (among other things), then repeat for the 2nd show, 3rd, etc. While `batch` mode does each step for __all shows__ in order. Although the two modes take (practically) the same amount of time, the default execution mode is `serial` as this gives immediate results for first-time users because cards are created and loaded into Plex right away.
 
