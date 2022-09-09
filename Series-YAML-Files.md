@@ -228,7 +228,7 @@ Every series has the following possible configurable attributes listed below. If
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ | ❌ |
-| [Localized Image Rejection](#tmdb_skip_localized_images) | `tmdb_skip_localized_images` | Boolean (`true` or `false`) | Global [skip_localized_images](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#localized-image-rejection) | ❌ | ❌ |
+| [Localized Image Rejection](#localized-image-rejection) | `tmdb_skip_localized_images` | Boolean (`true` or `false`) | Global [skip_localized_images](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#localized-image-rejection) | ❌ | ❌ |
 | [Watched Style](#styles) | `watched_style` | Either `ignore`, `art`, or `blur` | Global [watched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#watched-style) | :heavy_check_mark: | ❌ |
 | [Unwatched Style](#styles) | `unwatched_style` | Either `ignore`, `art`, or `blur` | Global [unwatched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-style) | ❌ | ❌ |
 | [Archive Style](#styles) | `archive_style` | Either `ignore`, `art, or `blur` | The series [unwatched style](#styles) | :heavy_check_mark: | ❌ |
@@ -470,7 +470,7 @@ series:
 ---
 </details>
 
-<details><summary><h3>TMDb Sync</h3></summary>
+<details><summary><h3>Localized Image Rejection</h3></summary>
 
 Whether this series should reject images from TMDb that have a set language. This overrides the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#localized-image-rejection). 
 
