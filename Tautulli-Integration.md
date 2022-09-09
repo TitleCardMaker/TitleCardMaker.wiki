@@ -32,45 +32,47 @@ We now need to tell Tautulli to execute the above script whenever an episode has
 
 1. Navigate to your Tautulli web UI (probably some URL like `http://196.168.x.xx:8181/home`). 
 2. In the top right corner, click the Gear icons and then enter the Settings menu.
-  
-   <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176352432-bd9c988b-e9e5-4004-925d-7dc70a5cb4e5.jpg" width="500"/></details>
+
+   <img width="505" alt="image" src="https://user-images.githubusercontent.com/17693271/189403250-342f678d-71d9-4af3-ab2d-68a7d49d4277.png">
 3. From the sidebar, select `Notification Agents`
-
-   <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176352740-854c8c9d-4a67-470b-bbf8-e27417143bc7.jpg" height="400"/></details>
 4. Select `Add a new Notification Agent`
-
-   <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176352841-481b1ca4-ddfd-4955-941f-0c330e1d6325.jpg" width="700"/></details>
+     
+   <img width="700" alt="image" src="https://user-images.githubusercontent.com/17693271/189404437-740a8d8b-ba1e-4081-bfbb-ed9789d9f68f.png">
 5. Scroll down to and click `Script`
 
-   <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176352943-834277b9-19a9-4939-a103-fe4817635f6b.jpg" width="400"/></details>
-6. On the `Configuration` tab, select the `Script Folder` from the dropdown menu and navigate to the folder where the file from [Step 1](#step-1-adding-the-script).
+   <img width="559" alt="image" src="https://user-images.githubusercontent.com/17693271/189404923-45899d28-9b18-4e77-af88-a34aa12a7545.png">
+6. On the `Configuration` tab, select the `Script Folder` from the dropdown menu and navigate to the folder where the file from [Step 1](#step-1-adding-the-script) is located
 7. Select the `Script File` as the file we created, `update_card.sh`
 8. Enter some script timeout - I'd recommend between 30-120 seconds
-9. Optionally enter some description like `Update TitleCardMaker`.
+9. Optionally enter some description like `Update TitleCardMaker`
 
-   <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176354761-0dde0993-df35-4d18-bcb4-1d369735a4cf.jpg" height="600"/></details>
+   <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189405408-ae48b3f0-5ad0-433f-b89c-d6fb3b8fc0ba.png">
+10. Go to the `Triggers` tab
+11. Toggle the `Watched` checkbox
+12. Toggle the `Recently Added` checkbox
 
-10. Go to the `Triggers` tab and toggle the `Watched` checkbox.
-
-    <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176355039-b2160214-a3f9-48d9-bc3e-6b26f61195c9.jpg" height="500"/></details>
-11. Go to the `Conditions` tab and add two conditions (replacing YOUR USERNAME with your actual username): 
+    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189406946-0cf4a49c-ef63-4d93-b76e-d98d6ccf4349.png">
+13. Go to the `Conditions` tab
+14. Add the following two conditions (replacing YOUR USERNAME with your actual username) - this ensures the script is only run when **you** watch an episode of TV: 
     | Condition | Operator | Value |
     | :---: | :---: | :---: |
     | `Username` | `is` | YOUR USERNAME |
     | `Media Type` | `is` | `episode` |
-
-    <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176355357-85cd1481-8856-417d-829d-e5bc458e1e6e.jpg" height="500"/></details>
-
-    This ensures the script is only run when **you** watch an episode of TV (not anyone watching anything).
-12. Go to the `Arguments` tab, expand `Watched` and in the text box enter the following:
+ 
+    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189408037-8bf4d39c-e357-4c1a-b584-105eb341a4b9.png">
+15. Go to the `Arguments` tab
+16. Expand `Watched` and in the text box enter the following:
     ```console
     {rating_key}
     ```
-    <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176356064-90ec4d56-2149-4901-9a45-b35e0bf46ad3.jpg" height="500"/></details>
-13. Select `Save` to exit the Notification Agent setup.
-14. Finally, Plex reports episodes as "watched" when 90% of their runtime has been viewed, so Tautulli needs to be configured to match this as well. Go to `General` on the sidebar, then `TV Episode Watched Percent` and enter `90` (the other settings don't matter).
+    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189408743-9c110026-12d1-4d54-8efb-75f9a239a594.png">
+17. Repeat for the `Recently Added` section
+18. Select `Save` to exit the Notification Agent setup.
+    
+    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189409626-00055ecf-aed8-4054-b995-1950ded0dcfd.png">
+19. Finally, Plex reports episodes as "watched" when 90% of their runtime has been viewed, so Tautulli needs to be configured to match this as well. Go to `General` on the sidebar, then `TV Episode Watched Percent` and enter `90` (the other settings don't matter).
 
-    <details><summary><b>Image</b></summary><img src="https://user-images.githubusercontent.com/17693271/176942307-adb77cfe-b63f-47eb-bd01-0e7513003d53.jpg" height="500"/></details>
+    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189409379-a4c09dbb-c6d1-4c11-b013-9dc9df125f89.png"/>
 
 ---
 
