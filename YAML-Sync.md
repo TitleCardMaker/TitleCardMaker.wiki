@@ -310,7 +310,7 @@ A list of exclusions to not sync to the specified file. This can be useful if th
 There are two _types_ of exclusions applicable to Plex, both are listed below:
 
 | Exclusion Name | Description | Example |
-| :---: | :---: | :---: |
+| :---: | :---: | :--- |
 | `series` | Full name of a series | `series: Breaking Bad (2008)` |
 | `tag` | Sonarr tag<sup>1</sup> | `tag: ignore_tag` |
 | `yaml` | [Series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to exclude _all_ entries of<sup>2</sup> | `yaml: ./path/to/yaml_file.yml` |
@@ -324,6 +324,22 @@ This _must_ be given as a list, like so:
 ```yaml
 exclusions:
 - series: ...
-- yaml: ...
+- tag: ...
 - yaml: ...
 ```
+
+<details><summary>Example of an excluded YAML file</summary>
+
+If there are a lot of series you want to exclude - the most efficient way to do this is to create an excluded YAML file, and add it to your sync. An example of how this file might looks is:
+
+```yaml
+series:
+  Beastars (2019): {}
+  Dark (2017): {}
+  The Lord of the Rings: The Rings of Power (2022): {}
+  # etc.
+```
+
+Each 'entry' in the file must be under the `series` key (like a normal series YAML file), but there is no need to specify any actual "content" (e.g. custom fonts, card types, etc.) as TCM will just look at the _name_ of the series.
+
+</details>
