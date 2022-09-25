@@ -25,6 +25,8 @@ The color of this box will always match the color of the title text, like so:
 
 <img src="https://user-images.githubusercontent.com/17693271/192156085-d06170ce-71a3-4794-94e2-b85f86830dff.jpg" width="400"/>
 
+---
+
 <details><summary><h1>Title Characteristics</h1></summary>
 
 ## Maximum Line Width
