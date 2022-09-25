@@ -11,6 +11,14 @@ This card type is used whenever `card_type` is specified as `standard`, or `gene
 <img src="https://user-images.githubusercontent.com/17693271/174455245-36f66b00-8b79-4e19-89d1-92ec4cf55faf.jpg" width="600">
 
 # Customization
+## Gradient Overlay
+By default, this title card overlays a gradient on top of the source image so that the text is more legible on the card. This can be disabled via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+
+```yaml
+extras:
+  omit_gradient: true
+```
+
 ## Separator Character
 
 The character between the season and episode text (a.k.a. the separator) can also be customized. By default, a `•` character is used. This can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
