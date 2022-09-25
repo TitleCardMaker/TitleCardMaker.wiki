@@ -100,7 +100,7 @@ The first item in the list defines `sync_mode` and `volumes`, but will not resul
 | Name | YAML Attribute | Allowed Values | Default Value | Applicable Interfaces | Required | 
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | [YAML File](#yaml-file) | `file` | Any valid filepath | - | `plex` and `sonarr` | ❌<sup>1</sup> |
-| [Sync Mode](#sync-mode) | `mode` | Either `sync` or `append` | `append` | `plex` and `sonarr` | ❌ |
+| [Sync Mode](#sync-mode) | `mode` | Either `append` or `match` | `append` | `plex` and `sonarr` | ❌ |
 | [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | `plex` and `sonarr` | ❌ |
 | [Template](#template) | `add_template` | Any template name (string) | - | `plex` and `sonarr` | ❌ |
 | [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | `sonarr` | ❌ |
@@ -121,9 +121,9 @@ The filepath that the Maker should create/modify with series YAML.
 Specifying a file here __does not__ mean that the Maker will create title cards for it - the file must also be listed as a YAML file in the [global options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#series-yaml-files).
 
 ## Sync Mode
-The mode in which the Maker should write/update the specified [YAML file](#yaml-file). `append` mode will look at the file and skip and not modify any series/libraries that are already defined; while `sync` mode will completely replace the file contents each time (meaning if a series is deleted from Plex, or filtered out, it will be deleted from the YAML file as well).
+The mode in which the Maker should write/update the specified [YAML file](#yaml-file). `append` mode will look at the file and skip and not modify any series/libraries that are already defined; while `match` mode will also remove series that are not present in the synced interface/filter (see below for details).
 
-A majority of users should use `append` mode so they can specify custom behavior (fonts, titles, card types, etc.) to their YAML. If you modify the specified YAML file and then run the Maker with `sync` mode, all your modifications will be replaced.
+For example, if syncing to Plex and `match` mode is indicated, if a series is _deleted_ from Plex, the entry in the synced file will also be removed. The same will happen if syncing to Sonarr, and a series is removed from Sonarr, untagged, or otherwise changed to no longer be in the sync.
 
 ## Compact Mode
 Whether the Maker should write the series YAML in "compact" mode or not. This is entirely an aesthetic option, but can make scrolling through very long files (if you have a lot of series being synced) much easier.
