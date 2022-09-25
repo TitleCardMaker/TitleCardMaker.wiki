@@ -4,7 +4,7 @@ The Maker allows for arbitrary season titles (instead of `Season 1`, `Season 2`,
 In addition to customizing the season titles, non-standard source images can also be specified, such as forcing a specific backdrop for all images of Season 2, or just unwatched episodes of episodes 10-20. This functionality is described below.
 
 # Seasons
-This attribute allows the specification of arbitrary season titles by season number, with 0 being utilized for all specials. These titles will be ignored if season hiding is enabled, and not all card types necessarily utilize custom season titles.
+This attribute allows the specification of arbitrary season titles (or source images) by season number, with 0 being utilized for all specials. These titles will be ignored if season hiding is enabled, and not all card types necessarily utilize custom season titles.
 
 It is not necessary to specify "default titles" for a series, i.e. 1: Season 1, 2: Season 2, etc. If unspecified, the Maker utilizes these automatically.
 
@@ -23,7 +23,7 @@ seasons:
 > NOTE: Just like titles can be changed without specifying a custom source; sources _can_ be specified without specifying a custom season title, and the `source_applies_to` field is optional. If omitted, the given source applies to all images in the season.
 
 # Episode Ranges
-This attributes allows the specification of arbitrary season titles by index or _absolute episode number_. If an episode has no absolute number, then the episode's episode number will be used. These titles will be ignored if season hiding is enabled, and not all card types necessarily utilize custom season titles. 
+This attribute allows the specification of arbitrary season titles (or source images) by index or _absolute episode number_. If an episode has no absolute number, then the episode's episode number will be used. These titles will be ignored if season hiding is enabled, and not all card types necessarily utilize custom season titles. 
 
 ## Examples
 ### Index
