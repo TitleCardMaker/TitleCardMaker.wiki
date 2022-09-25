@@ -38,8 +38,9 @@ archive:
   summary:
     create: true 
     created_by: CollinHeist
-    background: '#1A1A1A'
-    minimum_episodes: 5
+    background: black
+    minimum_episodes: 6
+    ignore_specials: true
   
 plex:
   url: http://192.168.0.1:32400/         # Your local plex IP address here
