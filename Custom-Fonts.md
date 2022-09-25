@@ -28,16 +28,16 @@ Below is a table of all the current options/attributes that can be set for a spe
 
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
-| [Font Validation](#validation) | `validate` | Boolean (`true` or `false`) | Top-level [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation) | ❌ |
-| [Font Color](#color) | `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
-| [Font Size](#size) | `size` | Any positive number, formatted as `value%` | `100%` | ❌ |
-| [Font File](#file) | `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
-| [Font Case](#case) | `case` | Either `source`, `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
-| [Font Replacements](#character-replacements) | `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
-| [Font Vertical Shift](#vertical-shift) | `vertical_shift` | Title text vertical offset | 0 | ❌ |
-| [Font Interline Spacing](#interline-spacing) | `interline_spacing` | Title text interline spacing offset | 0 | ❌ |
-| [Font Kerning](#kerning) | `kerning` | Any number, formatted as `value%` | `100%` | ❌ |
-| [Font Stroke Width](#stroke-width) | `stroke_width` | Any number, formatted as `value%` | `100%` | ❌ |
+| [Validation](#validation) | `validate` | Boolean (`true` or `false`) | Top-level [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation) | ❌ |
+| [Color](#color) | `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
+| [Size](#size) | `size` | Any positive number, formatted as `value%` | `100%` | ❌ |
+| [File](#file) | `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
+| [Title Case](#case) | `case` | Either `source`, `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
+| [Replacements](#character-replacements) | `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
+| [Vertical Shift](#vertical-shift) | `vertical_shift` | Title text vertical offset | 0 | ❌ |
+| [Interline Spacing](#interline-spacing) | `interline_spacing` | Title text interline spacing offset | 0 | ❌ |
+| [Kerning](#kerning) | `kerning` | Any number, formatted as `value%` | `100%` | ❌ |
+| [Stroke Width](#stroke-width) | `stroke_width` | Any number, formatted as `value%` | `100%` | ❌ |
 
 ## Validation
 Whether to validate that this font has all the necessary characters to create a title card for this series. This is described in detail [below](#font-validation).
