@@ -93,6 +93,8 @@ Movie Posters:
                         Create a movie poster with the given files
   --movie-title TITLE_LINE [TITLE_LINE ...]
                         Movie title for the movie poster 
+  --movie-top-subtitle TOP_SUBTITLE
+                        Top subtitle line for the movie poster
   --movie-subtitle SUBTITLE
                         Subtitle for the movie poster
   --movie-font FONT     Custom font for the title text of the movie poster
@@ -321,9 +323,12 @@ The font size scalar to use for genre text. This must be specified as `SCALE%` (
 
 Below is a table of the different title layouts for movie poster creation:
 
-| `--movie-title "THOR" "RAGNAROK"` | `--movie-title "THOR RAGNAROK"` | `--movie-title THOR` `--movie-subtitle RAGNAROK` |
-| :---: | :---: | :---: |
-| <img src="https://user-images.githubusercontent.com/17693271/188967928-b189d661-8eaa-446f-8073-a3c21ae74486.jpg" height="200"/> | <img src="https://user-images.githubusercontent.com/17693271/188967944-1dc1bc73-15ec-4ea0-8f13-2d2b83e15d1f.jpg" height="200"/> | <img src="https://user-images.githubusercontent.com/17693271/188292228-c57b7415-63ee-4907-9886-dd94e7d94a6b.jpg" height="200"/> |
+| Command | Example Card |
+| :---: | :---: |
+| `--movie-title "THOR" "RAGNAROK"` | <img src="https://user-images.githubusercontent.com/17693271/188967928-b189d661-8eaa-446f-8073-a3c21ae74486.jpg" height="200"/> | 
+| `--movie-title "THOR RAGNAROK"` | <img src="https://user-images.githubusercontent.com/17693271/188967944-1dc1bc73-15ec-4ea0-8f13-2d2b83e15d1f.jpg" height="200"/> |
+| `--movie-title THOR` `--movie-subtitle RAGNAROK` | <img src="https://user-images.githubusercontent.com/17693271/188292228-c57b7415-63ee-4907-9886-dd94e7d94a6b.jpg" height="200"/> |
+| `--movie-top-subtitle THOR` `--movie-title RAGNAROK` | <img src="https://user-images.githubusercontent.com/17693271/192154720-150ae35c-ba8b-41b5-9e0f-51fcecde4ac9.jpg" height="200"> |
 
 ### `--movie-poster`
 Create a movie poster for the given input file, and write it to the given output file. This argument takes two fields, the input file and the output file.
@@ -343,8 +348,11 @@ $ pipenv run python mini_maker.py --movie_poster in_file.jpg out_file.jpg --movi
 
 Will put "THOR" on one line, and "RAGNAROK" on the second. If specified as `--movie-title "THOR RAGNAROK"` then the title will be written in one line. See this section's table for an example.
 
+### `--movie-top-subtitle`
+Top subtitle line for the created movie poster. This subtitle will be placed _above_ the standard title provided via `--movie-title`, and must be at most one line.
+
 ### `--movie-subtitle`
-Subtitle lines for the created movie poster. The subtitle is the small text beneath the standard title area, and must be one line (at most).
+Subtitle lines for the created movie poster. The subtitle is the small text beneath the standard title area, and must be at most one line.
 
 ### `--movie-font`
 Custom font file to use for the title (and subtitle) text on the created movie poster.
