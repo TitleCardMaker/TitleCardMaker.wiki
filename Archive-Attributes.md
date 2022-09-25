@@ -27,7 +27,8 @@ archive:
     create: true
     background_color: "#51A5DB" # A nice blue background
     created_by: CollinHeist
-    minimum_episodes: 4
+    minimum_episodes: 6
+    ignore_specials: true
 ```
 
 # Attributes
@@ -40,6 +41,7 @@ archive:
 | [Summary Background Color](#background-color) | `archive`, `summary`, `background_color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | `#1A1A1A` | ❌ |
 | [Summary Created By](#created-by) | `archive`, `summary`, `created_by` | Any string | - | ❌ |
 | [Summary Minimum Episodes](#minimum-episodes) | `archive`, `summary`, `minimum_episodes` | Any number | `3` | ❌ |
+| [Summary Ignore Specials](#ignore-specials) | `archive`, `summary`, `ignore_specials` | Boolean (`true` or `false`) | `false` | ❌ |
 
 ## Archive Path
 The location all archives of all series will be created and maintained under. If this option is omitted, no archive will be created.
@@ -92,3 +94,6 @@ Custom string (probably your name/username) to use as the footer of the summary.
 
 ### Minimum Episodes
 The minimum number of episodes that must exist before creating a show summary. This is intended to prevent *odd* looking summaries containing one/two title cards, as the summary was created when the show was first airing. This value is inclusive, so if set to 5, and the associated archive directory has 5 title cards, a summary will be created.
+
+### Ignore Specials
+Whether to ignore specials (cards associated with season 0 of a series) in summary creation. This is disabled by default.
