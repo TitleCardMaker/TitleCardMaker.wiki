@@ -43,6 +43,7 @@ sonarr:
   sync:
   - mode: append
     compact_mode: true
+    downloaded_only: true
     monitored_only: true
     plex_libraries:
       /maker/media/tv: TV
@@ -102,6 +103,7 @@ The first item in the list defines `sync_mode` and `volumes`, but will not resul
 | [Sync Mode](#sync-mode) | `mode` | Either `sync` or `append` | `append` | `plex` and `sonarr` | ❌ |
 | [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | `plex` and `sonarr` | ❌ |
 | [Template](#template) | `add_template` | Any template name (string) | - | `plex` and `sonarr` | ❌ |
+| [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | `sonarr` | ❌ |
 | [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | `sonarr` | ❌ |
 | [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | `sonarr` | ❌ |
 | [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | `plex` | ❌ |
@@ -197,6 +199,11 @@ series:
 Where the definition of `my_template` was added manually by me.
 
 </details>
+
+## Filter Downloaded Only
+> NOTE: This is only applicable to `sonarr` syncs
+
+Whether to only sync series that have _any_ downloaded episodes within Sonarr. If enabled, series with no episodes will be rejected.
 
 ## Filter Monitored Only
 > NOTE: This is only applicable to `sonarr` syncs
