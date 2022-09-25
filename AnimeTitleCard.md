@@ -76,6 +76,19 @@ The Maker will then automatically look for kanji translations on TMDb, and skip 
 
 </details>
 
+<details><summary><h2>Vertically Shifting Kanji Text</h2></summary>
+
+If kanji text is added, and a custom font is used that has a drastically different height to it, the Kanji text might appear either too high or low. This can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+
+```yaml
+extras:
+  kanji_vertical_shift: 20
+```
+
+This acts identically to the base font [vertical shifting](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#vertical-shift), so positive values move the kanji up, while negative ones move it down.
+
+</details>
+
 <details><summary><h2>Separator Character</h2></summary>
 
 The character between the season and episode text (a.k.a. the separator) can also be customized. By default, a `·` character is used. This can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
