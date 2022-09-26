@@ -26,7 +26,7 @@ tautulli:
 | [Verify SSL](#verify-ssl) | `verify_ssl` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Username](#username) | `username` | Any string | - | ❌ |
 | [Agent Name](#agent-name) | `agent_name` | Any string | `Update TitleCardmaker` | ❌ |
-| [Script Timeout](#script-timeout) | `script_timeout` | Any integer | `120` | ❌ |
+| [Script Timeout](#script-timeout) | `script_timeout` | Any integer | `30` | ❌ |
 
 <details><summary><h2>Tautulli URL</h2></summary>
 
@@ -114,7 +114,7 @@ We now need to tell Tautulli to execute the above script whenever an episode has
    <img width="559" alt="image" src="https://user-images.githubusercontent.com/17693271/189404923-45899d28-9b18-4e77-af88-a34aa12a7545.png">
 6. On the `Configuration` tab, select the `Script Folder` from the dropdown menu and navigate to the folder where the file from [Step 1](#step-1-adding-the-script) is located
 7. Select the `Script File` as the file we created, `update_card.sh`
-8. Enter some script timeout - I'd recommend between 30-120 seconds
+8. Enter some script timeout - I'd recommend between 5-30 seconds. This is _just_ the timeout for Tautulli executing the above script, _not_ for TCM to create the cards.
 9. Optionally enter some description like `Update TitleCardMaker`
 
    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189405408-ae48b3f0-5ad0-433f-b89c-d6fb3b8fc0ba.png">
