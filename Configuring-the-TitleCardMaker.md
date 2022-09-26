@@ -38,14 +38,14 @@ archive:
   path: ./archives/
   summary:
     create: true 
-    created_by: CollinHeist
+    created_by: CollinHeist             # Your username
     background: black
     minimum_episodes: 6
     ignore_specials: true
   
 plex:
-  url: http://192.168.0.1:32400/         # Your local plex IP address here
-  token: pzdygxzJJdszc-t_Pw_zfZ          # Your Plex token here
+  url: http://192.168.0.1:32400/         # Your local plex IP address
+  token: pzdygxzJJdszc-t_Pw_zfZ          # Your Plex token
   verify_ssl: true
   watched_style: unique
   unwatched_style: blur
@@ -62,8 +62,8 @@ plex:
       /plex/media/: /maker/media/
 
 sonarr:
-  url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address here
-  api_key: d91238d71938581edfaccd        # Your Sonarr API key here
+  url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address
+  api_key: d91238d71938581edfaccd        # Your Sonarr API key
   verify_ssl: true
   sync:
     file: ./yaml/sonarr_sync.yml
@@ -85,13 +85,13 @@ tmdb:
   skip_localized_images: false
 
 tautulli:
-  url: http://192.168.0.1:8181/
-  api_key: abcdef0123456789
+  url: http://192.168.0.1:8181/          # Your Tautulli URL
+  api_key: abcdef0123456789              # Your API key
   update_script: /config/update_card.sh
   verify_ssl: true
   username: CollinHeist
-  agent_name: Update TitleCardMaker
-  script_timeout: 120
+  agent_name: Update TitleCardMaker      # Your Username
+  script_timeout: 120 
 
 imagemagick:
   container: ImageMagick                 # Could also use container ID, i.e. 9ab39821bdae
