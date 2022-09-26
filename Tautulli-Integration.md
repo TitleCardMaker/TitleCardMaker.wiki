@@ -137,8 +137,6 @@ We now need to tell Tautulli to execute the above script whenever an episode has
     ```
     <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189408743-9c110026-12d1-4d54-8efb-75f9a239a594.png">
 16. Select `Save` to exit the Notification Agent setup.
-    
-    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189409626-00055ecf-aed8-4054-b995-1950ded0dcfd.png">
 17. Repeat steps 4-16, with the following changes:
   - On Step 11, select the trigger of `Recently Added` instead of `Watched`
   - On Step 12, only enter the condition `Media Type` `is` `show` or `season` or `episode`
