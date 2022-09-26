@@ -139,7 +139,10 @@ We now need to tell Tautulli to execute the above script whenever an episode has
 16. Select `Save` to exit the Notification Agent setup.
     
     <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189409626-00055ecf-aed8-4054-b995-1950ded0dcfd.png">
-17. Repeat steps 4-16, but select the trigger of `Recently Added` instead of `Watched` on Step 11; and enter `{rating_key}` in the `Recently Added` text box instead of `Watched` on Step 15.
+17. Repeat steps 4-16, with the following changes:
+  - On Step 11, select the trigger of `Recently Added` instead of `Watched`
+  - On Step 12, only enter the condition `Media Type` `is` `show` or `season` or `episode`
+  - On Step 15, enter `{rating_key}` in the `Recently Added` text box instead of the `Watched` text box
 18. Finally, Plex reports episodes as "watched" when 90% of their runtime has been viewed, so Tautulli needs to be configured to match this as well. Go to `General` on the sidebar, then `TV Episode Watched Percent` and enter `90` (the other settings don't matter).
 
     <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189409379-a4c09dbb-c6d1-4c11-b013-9dc9df125f89.png"/>
