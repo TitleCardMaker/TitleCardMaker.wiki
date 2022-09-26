@@ -61,14 +61,14 @@ If provided, an additional condition will be configured within the Notification 
 </details>
 <details><summary><h2>Agent Name</h2></summary>
 
-"Friendly" name of the Notification Agent to configure (this will appear in the GUI). Defaults to `Update TitleCardMaker`.
+"Friendly" name of the Notification Agents to configure (this will appear in the GUI). Defaults to `Update TitleCardMaker`, which will create two agents called `Update TitleCardMaker - Watched` and `Update TitleCardMaker - Recently Added`.
 
-This name _must_ contain `TitleCardMaker` or `TCM` (capitalization does not matter), so that TCM can determine whether the agent has been configured afterwards.
+When first run, TCM searched for agents starting with this name in order to detect whether integration has already been set up.
 
 </details>
 <details><summary><h2>Script Timeout</h2></summary>
 
-The number of seconds to wait before Tautulli will terminate TitleCardMaker. Defaults to `120`, `0` will disable the timeout altogether.
+The number of seconds to wait before Tautulli will terminate TitleCardMaker. Defaults to `120`, `0` (or any negative number) will disable the timeout altogether.
 
 </details>
 
@@ -120,28 +120,27 @@ We now need to tell Tautulli to execute the above script whenever an episode has
    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189405408-ae48b3f0-5ad0-433f-b89c-d6fb3b8fc0ba.png">
 10. Go to the `Triggers` tab
 11. Toggle the `Watched` checkbox
-12. Toggle the `Recently Added` checkbox
 
-    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189406946-0cf4a49c-ef63-4d93-b76e-d98d6ccf4349.png">
-13. Go to the `Conditions` tab
-14. Add the following two conditions (replacing YOUR USERNAME with your actual username) - this ensures the script is only run when **you** watch an episode of TV: 
+    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/192339165-c4dedce6-8246-4ef0-b64a-ad8855009126.png">
+12. Go to the `Conditions` tab
+13. Add the following two conditions (replacing YOUR USERNAME with your actual username) - this ensures the script is only run when **you** watch an episode of TV: 
     | Condition | Operator | Value |
     | :---: | :---: | :---: |
     | `Username` | `is` | YOUR USERNAME |
     | `Media Type` | `is` | `episode` |
  
     <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189408037-8bf4d39c-e357-4c1a-b584-105eb341a4b9.png">
-15. Go to the `Arguments` tab
-16. Expand `Watched` and in the text box enter the following:
+14. Go to the `Arguments` tab
+15. Expand `Watched` and in the text box enter the following:
     ```console
     {rating_key}
     ```
     <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189408743-9c110026-12d1-4d54-8efb-75f9a239a594.png">
-17. Repeat for the `Recently Added` section
-18. Select `Save` to exit the Notification Agent setup.
+16. Select `Save` to exit the Notification Agent setup.
     
     <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189409626-00055ecf-aed8-4054-b995-1950ded0dcfd.png">
-19. Finally, Plex reports episodes as "watched" when 90% of their runtime has been viewed, so Tautulli needs to be configured to match this as well. Go to `General` on the sidebar, then `TV Episode Watched Percent` and enter `90` (the other settings don't matter).
+17. Repeat steps 4-16, but select the trigger of `Recently Added` instead of `Watched` on Step 11; and enter `{rating_key}` in the `Recently Added` text box instead of `Watched` on Step 15.
+18. Finally, Plex reports episodes as "watched" when 90% of their runtime has been viewed, so Tautulli needs to be configured to match this as well. Go to `General` on the sidebar, then `TV Episode Watched Percent` and enter `90` (the other settings don't matter).
 
     <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189409379-a4c09dbb-c6d1-4c11-b013-9dc9df125f89.png"/>
 
