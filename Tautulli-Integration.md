@@ -1,10 +1,79 @@
 # Background
-If Plex is [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes), the Maker can monitor an episode's watched status (i.e. watched/unwatched) and modify its card accordingly (such as blurring/un-blurring). Enabling this functionality is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles). Normally, the process of replacing a card only happens every time the Maker is run, which most users will not schedule very frequently (on the order of hours).
+This is an optional YAML section for outlining how the Maker should set up [Tautulli](https://tautulli.com/) integration for you. This does not actually activate Tautulli integration, which needs to be done by specifying the [--tautulli-list](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#--tautulli-list---tautulli-update-list) and [--tautulli-frequency](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#--tautulli-frequency---tautulli-update-frequency) arguments (or their [docker equivalents](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#docker-options)). The specifics of this integration is described below.
 
-To address this, the Maker can integrate with [Tautulli](https://tautulli.com/) and bypass the normal (long) run process to specifically remake cards almost immediately after an episode has been watched (usually within 20 seconds). This is done by using Tautulli's ability to execute a custom script after an episode has been watched.
+If Plex is [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes), TCM can monitor an episode's watched status (i.e. watched/unwatched) and modify its card accordingly (such as blurring/un-blurring). Enabling this functionality is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles). Normally, the process of replacing a card only happens every time the Maker is run, which most users will not schedule very frequently (on the order of hours).
+
+To address this, the Maker can integrate with Tautulli and bypass the normal (long) run process to specifically remake cards almost immediately after an episode has been watched. This is done by using Tautulli's ability to execute a custom script after custom conditions are met.
+
+# Complete Example
+```yaml
+tautulli:
+  url: http://192.168.0.1:8181/          # Your Tautulli URL
+  api_key: abcdef0123456789              # Your API key
+  update_script: /config/update_card.sh
+  verify_ssl: true
+  username: CollinHeist
+  agent_name: Update TitleCardMaker      # Your Username
+  script_timeout: 120 
+```
+
+# Attributes
+| Name | YAML Attribute | Allowed Values | Default Value | Required | 
+| :---: | :---: | :---: | :---: | :---: | 
+| [Tautulli URL](#tautulli-url) | `url` | A valid Tautulli API URL | - | ✅ |
+| [Tautulli API Key](#tautulli-api-key) | `api_key` | A valid Tautulli API key | - | ✅ |
+| [Update Script](#update-script) | `update_script` | _Tautulli_ path to the [update script](#step-1-adding-the-script) | - | ✅ |
+| [Verify SSL](#verify-ssl) | `verify_ssl` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Username](#username) | `username` | Any string | - | ❌ |
+| [Agent Name](#agent-name) | `agent_name` | Any string | `Update TitleCardmaker` | ❌ |
+| [Script Timeout](#script-timeout) | `script_timeout` | Any integer | `120` | ❌ |
+
+<details><summary><h2>Tautulli URL</h2></summary>
+
+URL to communicate with Tautulli. 
+
+</details>
+<details><summary><h2>Tautulli API Key</h2></summary>
+
+Tautulli requires an API key to validate external requests. This can be accessed via _Gears_ > Settings > Web Interface > API Key (at the very bottom).
+
+</details>
+<details><summary><h2>Update Script</h2></summary>
+
+Path to the script update script created in [Step 1](#step-1-adding-the-script) of the setup process. You can specify either the full path to the script - e.g. `/config/update_card.sh`; or, if the file is named `update_card.sh`, the directory containing the script - e.g. `/config/`.
+
+If Tautulli is in a Docker container, this must be the path _within the Tautulli container_. 
+
+</details>
+<details><summary><h2>Verify SSL</h2></summary>
+
+By default, TCM will attempt to verify the security of the API requests made to Tautulli. However, for some users running TCM or Tautulli on machines without valid SSL certificates, this can result in Tautulli communication failures. Disabling this setting can prevent those errors.
+
+Disabling SSL verification does have marginal security risks, but given that TCM will likely be communicating with Tautulli internally (local to your network), the real risk is quite low.
+
+</details>
+<details><summary><h2>Username</h2></summary>
+
+Optional username to add as a condition in the script's execution. If you are the only one using your Plex server, you can omit this option. Otherwise, it's best to set your Plex/Tautulli username here. 
+
+If provided, an additional condition will be configured within the Notification Agent that only triggers the script when you are watching TV.
+
+</details>
+<details><summary><h2>Agent Name</h2></summary>
+
+"Friendly" name of the Notification Agent to configure (this will appear in the GUI). Defaults to `Update TitleCardMaker`.
+
+This name _must_ contain `TitleCardMaker` or `TCM` (capitalization does not matter), so that TCM can determine whether the agent has been configured afterwards.
+
+</details>
+<details><summary><h2>Script Timeout</h2></summary>
+
+The number of seconds to wait before Tautulli will terminate TitleCardMaker. Defaults to `120`, `0` will disable the timeout altogether.
+
+</details>
 
 # Setup
-The Maker cannot set up this Tautulli integration for you, as setting up the custom notification agent must be done within the web interface. The process is quite simple, and detailed below.
+The Maker can set up this integration for you, but setting up the custom notification agent can also be done within the web interface. However, even if setting up automatically, you __must__ complete [Step 1](#step-1-adding-the-script). The manual process is quite simple, and detailed below.
 
 > NOTE: The process of installing and setting up Tautulli is not covered here. But it is fairly easily, especially compared to some other Plex-integration apps.
 
@@ -25,6 +94,8 @@ Because most users have Tautulli (and TitleCardMaker) running in Docker containe
 ---
 
 </details>
+
+> NOTE: Step 1 is the __only__ required step if you are having TitleCardMaker set up Tautulli for you.
 
 <details><summary><h2>Step 2. Setting up Tautulli</h2></summary>
 
