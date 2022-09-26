@@ -8,6 +8,7 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 | [Plex](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes) | `plex` | ❌ | 
 | [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) | `sonarr` | ❌ | 
 | [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) | `tmdb` | ❌ | 
+| [Tautulli](https://github.com/CollinHeist/TitleCardMaker/wiki/Tautulli-Integration) | `tautulli` | ❌ | 
 | [ImageMagick](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes) | `imagemagick` | ❌<sup>1</sup> | 
 
 > <sup>1</sup> Not required *only if* your host OS supports ImageMagick; some OS's do not (i.e. Unraid)
@@ -15,7 +16,7 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 # Complete Example
 Below is a complete example of a valid (except for the URL/API keys) preference file. Feel free to copy this and modify if to match your own configuration.
 
-> NOTE: I __really__ recommend you modify this. A majority of these options are not relevant to most users (especially the `archive` section), and can cause undesired slow execution.
+> NOTE: I __really__ recommend you modify this. A majority of these options are not relevant to most users (especially the `archive` section), and can cause undesired execution.
 
 ```yaml
 options:
@@ -82,6 +83,15 @@ tmdb:
   retry_count: 5
   minimum_resolution: 600x300
   skip_localized_images: false
+
+tautulli:
+  url: http://192.168.0.1:8181/
+  api_key: abcdef0123456789
+  update_script: /config/update_card.sh
+  verify_ssl: true
+  username: CollinHeist
+  agent_name: Update TitleCardMaker
+  script_timeout: 120
 
 imagemagick:
   container: ImageMagick                 # Could also use container ID, i.e. 9ab39821bdae
