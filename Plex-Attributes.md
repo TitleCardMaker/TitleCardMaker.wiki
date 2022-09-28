@@ -19,8 +19,8 @@ plex:
     compact_mode: true
     add_template: my_template
     libraries:
-      - TV Shows
-      - Anime
+    - TV Shows
+    - Anime
     volumes: 
       /plex/media/: /maker/media/
     exclusions:
