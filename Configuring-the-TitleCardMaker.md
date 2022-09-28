@@ -13,8 +13,40 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 
 > <sup>1</sup> Not required *only if* your host OS supports ImageMagick; some OS's do not (i.e. Unraid)
 
+# Simple Example
+Below is a simple example of the most common options needed by most users. This can be copied and used as a good starting place for your `preferences.yml` file.
+
 # Complete Example
-Below is a complete example of a valid (except for the URL/API keys) preference file. Feel free to copy this and modify if to match your own configuration.
+Below is a complete example of a valid (except for the URL/API keys) preference file. Feel free to copy this and modify if to match your own configuration, but you __will__ need to add your URL and API keys (at a minimum).
+
+```yaml
+options:
+  source: ./source/
+  series:
+  - ./yaml/plex_sync.yml
+  - ./yaml/sonarr_sync.yml
+  filename_format: "{full_name} - S{season:02}E{episode:02}"
+  season_folder_format: "Season {season:02}"
+  sync_specials: false
+  
+plex:
+  url: http://192.168.0.1:32400/         # Your local plex IP address
+  token: pzdygxzJJdszc-t_Pw_zfZ          # Your Plex token
+  watched_style: unique
+
+sonarr:
+  url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address
+  api_key: d91238d71938581edfaccd        # Your Sonarr API key
+  sync:
+  - file: ./yaml/sonarr_sync.yml
+    monitored_only: true
+    plex_libraries:
+      /media/tv: TV
+      /media/anime: Anime
+
+tmdb:
+  api_key: d91238d71938581edfaccd        # Your TMDb API key here
+```
 
 > NOTE: I __really__ recommend you modify this. A majority of these options are not relevant to most users (especially the `archive` section), and can cause undesired execution.
 
@@ -32,7 +64,7 @@ options:
   episode_data_source: tmdb
   season_folder_format: "Season {season:02}"
   validate_fonts: true
-  sync_specials: False
+  sync_specials: false
 
 archive:
   path: ./archives/
