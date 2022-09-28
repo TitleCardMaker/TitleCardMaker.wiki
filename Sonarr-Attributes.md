@@ -1,5 +1,5 @@
 # Background
-This is an optional YAML section for outlining how the Maker should interact with an instance of [Sonarr](https://sonarr.tv/). Sonarr is used as the only automated source of episode information (to be stored in data files). The most important information pulled from Sonarr are episode titles (which are pulled from [thetvdb](https://thetvdb.com/)), however Sonarr is also queried for information used to improve the [source image gathering process](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#image-selection-methodology).
+This is an optional YAML section of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`) for outlining how the Maker should interact with an instance of [Sonarr](https://sonarr.tv/). Sonarr is used as the only automated source of episode information (to be stored in data files). The most important information pulled from Sonarr are episode titles (which are pulled from [thetvdb](https://thetvdb.com/)), however Sonarr is also queried for information used to improve the [source image gathering process](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#image-selection-methodology).
 
 # Complete Example
 ```yaml
