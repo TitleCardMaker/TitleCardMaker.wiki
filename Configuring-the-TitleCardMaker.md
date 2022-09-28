@@ -14,7 +14,7 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 > <sup>1</sup> Not required *only if* your host OS supports ImageMagick; some OS's do not (i.e. Unraid)
 
 # Simple Example
-Below is a simple example of the most common options needed by most users. This can be copied and used as a good starting place for your `preferences.yml` file.
+Below is a simple example of the most common options needed by most users. This can be copied and used as a good starting place for your `preferences.yml` file. See the [links above](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker#configuring-the-titlecardmaker-preferencesyml) for more information about each section.
 
 ```yaml
 options:
@@ -46,7 +46,7 @@ tmdb:
 ```
 
 # Complete Example
-Below is a complete example of a valid (except for the URL/API keys) preference file. You will need to modify this to match your own configuration. For more information about each section, refer to the Wiki's sidebar under `Configuring the TitleCardMaker`.
+Below is a complete example of a valid (except for the URL/API keys) preference file. You will need to modify this to match your own configuration. See the [links above](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker#configuring-the-titlecardmaker-preferencesyml) for more information about each section.
 
 > NOTE: I __really__ recommend you modify this. A majority of these options are not relevant to most users (especially the `archive` section), and can cause undesired execution.
 
