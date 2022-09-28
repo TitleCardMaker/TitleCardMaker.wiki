@@ -46,7 +46,7 @@ tmdb:
 ```
 
 # Complete Example
-Below is a complete example of a valid (except for the URL/API keys) preference file. Feel free to copy this and modify if to match your own configuration, but you __will__ need to add your URL and API keys (at a minimum).
+Below is a complete example of a valid (except for the URL/API keys) preference file. You will need to modify this to match your own configuration. For more information about each section, refer to the Wiki's sidebar under `Configuring the TitleCardMaker`.
 
 > NOTE: I __really__ recommend you modify this. A majority of these options are not relevant to most users (especially the `archive` section), and can cause undesired execution.
 
