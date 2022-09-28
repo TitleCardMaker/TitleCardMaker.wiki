@@ -1,13 +1,14 @@
 # Background
 A custom font can be specified for any series in the [series YAML file](#https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files/). These customization options are not necessarily applied by all [card types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) - i.e. Star Wars cards don't permit customizing the font at all.
 
+For some fonts, finding the right customizations can be quite tedious - especially for options like the `stroke_width`, `kerning`, and `interline_spacing`. Rather than re-running TCM and recreating all the cards each time, the quickest way to determine the best value for your font/setup is to manually create the cards with the [mini maker](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Mini-Maker#title-cards). For example, adjusting the stroke width with `--stroke-width` until you find a value that looks good.
+
 # Example
 It is _very unlikely_ that a given font will require all customization options, but an example specification of all options is below:
 
 ```yaml
 series:
-  Breaking Bad:
-    year: 2008
+  Breaking Bad (2008):
     font:
       validate: true
       color: "#ABCD00"
@@ -91,7 +92,7 @@ How many pixels to offset the interline spacing between lines of title text. A p
 
 This shouldn't be necessary if using a card's default font. However, some fonts are poorly formatted and have text that extends below their bounding box. For example, the South Park font is poorly formatted - see:
 
-![out](https://user-images.githubusercontent.com/17693271/159151608-45934f12-fb17-4984-8ce3-7864f360299f.jpg)
+<img src="https://user-images.githubusercontent.com/17693271/159151608-45934f12-fb17-4984-8ce3-7864f360299f.jpg" width="350"/>
 
 Because this font has text that extends beyond it's bounding box, multi-line title text can overlap both itself and the card itself.
 
@@ -114,4 +115,4 @@ The Maker utilizes the [fonttools](https://github.com/fonttools/fonttools/) libr
 
 All invalid characters for a given title card are [logged](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-l---log) under the `log` level, with the idea that any invalid characters are given a suitable [font replacement](#character-replacements). For example, if a given font does not have the `ü` character, then a replacement of `ü` -> `u` might be specified and applied.
 
-> NOTE: Only episode titles are validated, so if you use some really wacky characters in you custom season titles or episode format text, then it's possible the Maker will create cards despite these characters being missing.
+> NOTE: Only episode titles are validated, so if you use some really wacky characters in you custom season titles or episode format text, then it's possible the Maker will create cards despite these missing characters.
