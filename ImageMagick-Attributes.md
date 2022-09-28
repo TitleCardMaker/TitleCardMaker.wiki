@@ -1,5 +1,5 @@
 # Background
-This is an optional YAML section for outlining how the Maker should interact with [ImageMagick](https://imagemagick.org/). ImageMagick is the image creation/manipulation tool used by the Maker to create the title cards, and is **required** by the Maker.
+This is an optional YAML section of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`) for outlining how the Maker should interact with [ImageMagick](https://imagemagick.org/). ImageMagick is the image creation/manipulation tool used by the Maker to create the title cards, and is **required** by the Maker.
 
 If ImageMagick is running in a Docker container, then this section should be utilized to specify the Docker ID of the container. If ImageMagick is installed on the host machine (not in a container), then this section is not necessary unless you want to override the command timeout.
 
