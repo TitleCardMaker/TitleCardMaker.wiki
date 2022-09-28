@@ -1,5 +1,5 @@
 # Background
-This is an optional YAML section for outlining how the Maker should interact with an instance of Plex. Cards are created and placed alongside video files inside a Plex library, but setting up these options allows the Maker to directly set the title cards within Plex.
+This is an optional YAML section of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`) for outlining how the Maker should interact with an instance of Plex. Cards are created and placed alongside video files inside a Plex library, but setting up these options allows the Maker to directly set the title cards within Plex.
 
 Plex can also be used to determine an episode's watched status and modify a title card based on it.
 
