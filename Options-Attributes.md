@@ -1,4 +1,6 @@
 # Background
+> NOTE: This describes the `options` section of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`).
+
 This is the only required YAML section for setting up the TitleCardMaker, and lists the primary source directory to use, any number of series YAML files to create cards for, as well as some optional global values that apply to all created cards.
 
 # Complete Example
@@ -19,6 +21,14 @@ options:
   validate_fonts: true
   season_folder_format: "Season {season:02}"
   sync_specials: False
+
+archive:     # Archive options 
+plex:        # Plex options ...
+sonarr:      # Sonarr options ...
+tautulli:    # Tautulli options ...
+tmdb:        # TMDb options ...
+imagemagick: # Imagemagick options ...
+
 ```
 
 # Attributes
