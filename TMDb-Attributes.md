@@ -1,5 +1,5 @@
 # Background <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" width="30">
-This is an optional YAML section for outlining how the Maker should interact with the public database service [TMDb](https://www.themoviedb.org/). TMDb is used for many things by the Maker, but notably the following: 
+This is an optional YAML section of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`) for outlining how the Maker should interact with the public database service [TMDb](https://www.themoviedb.org/). TMDb is used for many things by the Maker, but notably the following: 
 
 - Automatically downloading source image files for use in the title cards 
 - Automatically downloading series logos for creating Show Summaries
