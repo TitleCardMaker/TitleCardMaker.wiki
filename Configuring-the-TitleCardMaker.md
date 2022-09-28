@@ -1,4 +1,4 @@
-# Configuring the TitleCardMaker (Your `preferences.yml` File)
+# Configuring the TitleCardMaker (`preferences.yml`)
 Controlling *how* the TitleCardMaker interfaces with your system is done via a single preferences YAML file, whose options are detailed below. By default, the Maker looks for a file called `preferences.yml` alongside `main.py`.
 
 | Name | YAML Attribute | Required | 
