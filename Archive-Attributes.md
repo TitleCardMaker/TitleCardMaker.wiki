@@ -3,7 +3,7 @@
 
 This is an optional YAML section of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`) for creating and maintaining an archive of title cards, separate from the title cards directly linked to your Plex/media library. This was designed with the intention of making it easier to share completed sets of title cards to places like [/r/PlexTitleCards](https://www.reddit.com/r/PlexTitleCards/). 
 
-When an archive is in use (which is not the default behavior), all sub-variations (or _profiles_ as they're referred to in the Maker) of a set are created in the archive directory. For example, if I am using the standard card type and specify a custom font to use for a series (`Show (Year)`) and have archiving enabled (globally and for this series), the following directories will be created:
+When an archive is in use (which is not the default behavior), all sub-variations of a set of cards are created in the archive directory. For example, if I am using the standard card type and specify a custom font to use for a series (`Show (Year)`) and have archiving enabled (globally and for this series), the following directories will be created:
 
 ```
 archive
