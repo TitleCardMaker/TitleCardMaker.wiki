@@ -20,7 +20,7 @@ plex:
       /plex/media/: /maker/media/
     exclusions:
     - series: Pokémon (1997)
-    - yam: ./yaml/ignore.yml
+    - yaml: ./yaml/ignore.yml
 
   - file: ./yaml/plex_sync_anime.yml
     add_template: anime_template
