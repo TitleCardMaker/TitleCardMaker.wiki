@@ -2,8 +2,8 @@
 The Maker is run by executing `main.py` using Python. The most basic command for this is:
 
 ```console
-$ pipenv install
-$ pipenv run python3 main.py -r
+pipenv install
+pipenv run python3 main.py -r
 ```
 
 The first command (`pipenv install`) installs all the required Python packages. The second command (`pipenv run python main.py -r`) runs the Maker.
@@ -37,7 +37,7 @@ This file's `-h` or `--help` (help) menu is shown below:
 <details><summary>Click to Expand</summary>
 
 ```console
-$ pipenv run python3 main.py --help
+pipenv run python3 main.py --help
 usage: main.py [-h] [-p FILE] [-r] [-t HH:MM] [-f FREQUENCY[unit]] [-m FILE] [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL}]
                [-nc]
 
