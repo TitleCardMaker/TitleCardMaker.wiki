@@ -336,14 +336,14 @@ Create a movie poster for the given input file, and write it to the given output
 An example of using this argument is below:
 
 ```console
-pipenv run python mini_maker.py --movie_poster in_file.jpg out_file.jpg
+pipenv run python mini_maker.py --movie-poster in_file.jpg out_file.jpg
 ```
 
 ### `--movie-title`
 Title lines for the created movie poster. Each field is a new line in the title, so for example:
 
 ```console
-$ pipenv run python mini_maker.py --movie_poster in_file.jpg out_file.jpg --movie-title "THOR" "RAGNAROK" 
+$ pipenv run python mini_maker.py --movie-poster in_file.jpg out_file.jpg --movie-title "THOR" "RAGNAROK" 
 ```
 
 Will put "THOR" on one line, and "RAGNAROK" on the second. If specified as `--movie-title "THOR RAGNAROK"` then the title will be written in one line. See this section's table for an example.
