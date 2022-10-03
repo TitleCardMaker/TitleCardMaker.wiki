@@ -1,5 +1,5 @@
 # Background
-The Maker is run by executing `main.py` using Python. The most basic command for this is:
+The Maker is run by executing `main.py` using Python. The most basic commands for this are:
 
 ```console
 pipenv install
