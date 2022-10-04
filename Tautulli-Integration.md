@@ -35,7 +35,11 @@ URL to communicate with Tautulli.
 </details>
 <details><summary><h2>Tautulli API Key</h2></summary>
 
-Tautulli requires an API key to validate external requests. This can be accessed via _Gears_ > Settings > Web Interface > API Key (at the very bottom).
+Tautulli requires an API key to validate external requests. This can be accessed via `Settings` > `Web Interface` > `API Key` (at the very bottom).
+
+While you're here, ensure you have enabled the Tautulli API. This __must__ be checked.
+
+<img src="https://user-images.githubusercontent.com/17693271/193735481-5d4293a0-0faa-4d2a-90d0-5a73677ee6a3.jpg" height="200"/>
 
 </details>
 <details><summary><h2>Update Script</h2></summary>
@@ -95,7 +99,7 @@ Because most users have Tautulli (and TitleCardMaker) running in Docker containe
 
 </details>
 
-> NOTE: Step 1 is the __only__ required step if you are having TitleCardMaker set up Tautulli for you.
+> NOTE: Step 1 is the __only__ required step if you are having TitleCardMaker set up Tautulli for you. See [here](#tautulli-api-key) for ensuring Tautulli's API is enabled.
 
 <details><summary><h2>Step 2. Setting up Tautulli</h2></summary>
 
