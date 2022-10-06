@@ -221,6 +221,7 @@ Every series has the following possible configurable attributes listed below. If
 | [Series Year](#series-year) | `year` | Any 4-digit integer | - | ❌ | :heavy_check_mark:<sup>1</sup> |
 | [Series Name](#series-name) | `name` | Any string | - | ❌ | ❌ |
 | [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `sonarr`, `plex`, or `tmdb` | Global [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) | ❌ | ❌ |
+| [Refresh Titles](#refresh-titles) | `refresh_titles` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Library](#library) | `library` | Any listed [library](#library-name) | - | ❌ | ❌ |
 | [Filename Format](#filename-format) | `filename_format` | A valid card [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | ❌ | ❌ |
 | [Card Type](#card-type) | `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | `standard`, this series' library card type | :heavy_check_mark: | ❌ |
@@ -324,6 +325,21 @@ series:
     library: TV Shows
     episode_data_source: plex
 ```
+
+</details>
+
+---
+</details>
+
+<details><summary><h3>Refresh Titles</h3></summary>
+
+Whether to refresh titles in this series' [data file](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files) to match the titles present on this series' [episode data source](#episode-data-source). When new titles are detected, the old title is replaced, and that episode's associated card is deleted and remade. This is enabled by default.
+
+If you are entering manually adjusted/custom episode titles in the data file, and would like those custom titles to be utilized instead of the "correct" ones, this should be disabled.
+
+<details><summary>Example</summary>
+
+If the "official" title for the movie of Demon Slayer is `Demon Slayer Movie: Mugen Train` on Sonarr/TVDb, but I'd like to instead create the card with the title `Mugen Train`, then this setting should be _disabled_ so that TCM doesn't automatically replace my "custom" title with the "official" one.
 
 </details>
 
