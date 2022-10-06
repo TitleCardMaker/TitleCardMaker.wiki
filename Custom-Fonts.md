@@ -18,6 +18,7 @@ series:
       replacements:
         á: a
         é: e
+        "(1)": Part 1
       vertical_shift: -10
       interline_spacing: 25
       kerning: 90%
@@ -34,7 +35,7 @@ Below is a table of all the current options/attributes that can be set for a spe
 | [Size](#size) | `size` | Any positive number, formatted as `value%` | `100%` | ❌ |
 | [File](#file) | `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
 | [Title Case](#case) | `case` | Either `source`, `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
-| [Replacements](#character-replacements) | `replacements` | A mapping of character(s) to text | This series' card type's `FONT_REPLACEMENTS` | ❌ |
+| [Replacements](#character-replacements) | `replacements` | Any strings to replace and substitute | This series' card type's `FONT_REPLACEMENTS` | ❌ |
 | [Vertical Shift](#vertical-shift) | `vertical_shift` | Title text vertical offset | 0 | ❌ |
 | [Interline Spacing](#interline-spacing) | `interline_spacing` | Title text interline spacing offset | 0 | ❌ |
 | [Kerning](#kerning) | `kerning` | Any number, formatted as `value%` | `100%` | ❌ |
@@ -68,7 +69,7 @@ What 'case' to apply to the _episode title text_ - i.e. uppercase, lowercase, et
 | `blank` | Empty | ` ` |
 
 ## Character Replacements
-Not all fonts are created equal, and in the wide-range of episode titles that exist, there are some characters that are not supported by a given font. If left un-replaced, passing an unsupported character to the Maker will result in a blank space (` `), which is not always desirable.
+Not all fonts are created equal, and in the wide-range of episode titles that exist, there are some characters that are not supported by a given font. If left un-replaced, passing an unsupported character to the Maker will result in a blank space (` `), which is not always desirable (if font validation is disabled).
 
 This attribute can be used to specify any number of characters to replace in the series' episode titles. For example, if a given font does not have the characters of `é`, `ü`, or `…`, a reasonable replacement could be:
 
@@ -78,9 +79,9 @@ font:
     é: e
     ü: u
     …: ...
+   (1): Part 1
+   (2): Part 2
 ```
-
-All characters _being replaced_ need to be singular, but they can be replaced with anything (see `…` in the above example).
 
 ## Vertical Shift
 How many pixels to vertically offset the title text by. A positive value moves the text up, negative down.
