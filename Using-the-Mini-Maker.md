@@ -4,6 +4,7 @@ The Mini Maker (a.k.a. the file `mini_maker.py`) is a command-line tool for "man
 | Image Type | Example |
 | :--------: | :-----: |
 | [Title Card](#title-cards) | <img alt="Example Title Card" src="https://user-images.githubusercontent.com/17693271/180630251-84bd8f9c-b718-475b-b101-8c5d53004065.jpg" height="250"/> |
+| [Aspect Ratio Correction](#aspect-ratio-correction) | <img alt="Example Aspect Ratio Correction" src="https://user-images.githubusercontent.com/17693271/194601029-fb811e14-215b-4b8b-985e-ab527c946f6b.jpg" height="250"/>
 | [Collection Poster](#collection-posters) | <img alt="Example Collection Poster" src="https://user-images.githubusercontent.com/17693271/180630284-57e6d14a-025b-439f-9a84-696749b92c8d.jpg" height="250"/> |
 | [Genre Card](#genre-cards) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/166091004-c8cf6afe-7cdf-4ba2-b16d-8a1c13236df8.jpg" height="250"/> |
 | [Movie Poster](#move-poster) | <img alt="Example Movie Poster" src="https://user-images.githubusercontent.com/17693271/188292228-c57b7415-63ee-4907-9886-dd94e7d94a6b.jpg" height="250"/> |
@@ -70,6 +71,16 @@ Title Cards:
   --kerning SCALE%      Specify the font kerning scale (as percentage)
   --stroke-width SCALE%, --stroke SCALE%
                         Specify the font black stroke scale (as percentage)
+
+Aspect Ratio Correction:                                                                                        
+  Fit images into a 16:9 aspect ratio                                                                           
+                                                        
+  --ratio SOURCE DESTINATION, --aspect-ratio SOURCE DESTINATION
+                        Correct the aspect ratio of the given image, write to destination                       
+  --ratio-batch DIRECTORY, --aspect-ratio-batch DIRECTORY
+                        Correct the aspect ratios of all images in the given directory
+  --ratio-style {copy,stretch}, --aspect-ratio-style {copy,stretch}
+                        Style of the aspect-ratio correction to utilize
 
 Collection Posters:
   Manual collection poster creation
@@ -222,6 +233,34 @@ How much to scale the kerning for letters of title text. If unspecified, no scal
 
 ### `--stroke-width`
 How much to scale the stroke width for title text. If unspecified, no scaling (`100%`) is used.
+
+---
+
+</details>
+
+<details><summary><h2>Aspect Ratio Correction</h2></summary>
+
+A lot of older shows were aired in 4:3 (or some other) aspect ratio, while Plex (and therefore the TitleCardMaker) utilize the "modern" aspect ratio of 16:9. This component of the mini maker can be utilized to "correct" images that are in a non-16:9 aspect ratio.
+
+If a non-16:9 aspect ratio image is utilized as a source image of a title card, then TCM will center-crop into the image, effectively removing the left and right sides of the image.
+
+### `--ratio`, `--aspect-ratio`
+Specify the input (source) image, and destination image filename. Paths with spaces need to be surrounded in quotes (`" "`). An example of this option:
+
+```console
+--ratio "in image.jpg" "out image.jpg"
+```
+
+### `--ratio-batch`, `--aspect-ratio-batch`
+Specify an entire directory of images to correct the aspect ratios of. This is an alternative to [--ratio](#--ratio---aspect-ratio), but applies the correction to every image in the given directory. The corrected files are named identically with `-corrected` added to their filename.
+
+### `--ratio-style`, `--aspect-ratio-style`
+Style of correction to utilize. Currently there are only two styles, `copy`, and `stretch`. If unspecified, `copy` style is utilized. Broadly speaking, `copy` style copies parts of the image and "adds" them to the side; while `stretch` style cuts parts of the image and stretches them to the sides. An example of both is shown below:
+
+| Command | Example Image |
+| :---: | :---: |
+| `--ratio-style copy` | <img src="https://user-images.githubusercontent.com/17693271/194601029-fb811e14-215b-4b8b-985e-ab527c946f6b.jpg" height="200"/> | 
+| `--ratio-style stretch` | <img src="https://user-images.githubusercontent.com/17693271/194602262-a7e6194b-c264-43e8-840d-6a4affd88f24.jpg" height="200"/> | 
 
 ---
 
