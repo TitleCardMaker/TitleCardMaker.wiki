@@ -172,7 +172,7 @@ The following example creates a standard title card at `card.jpg` using the sour
 > NOTE: The following command has been spaced into multiple lines (the `\` characters) to improve readability; this is not required.
 
 ```console
-$ pipenv run python \
+pipenv run python \
 --title-card "./source/Breaking Bad (2005)/s1e1.jpg" "card.jpg" \
 --title "Pilot" \
 --season "SEASON 1" \
@@ -277,7 +277,7 @@ Create a collection psoter for the given source image. The first argument is the
 Specify the collection title for the created collection poster. If unspecified, no title will be added. To specify multiple lines, separate the title with spaces - for example:
 
 ```console
-$ pipenv run python mini_maker.py --collection-poster in_file.jpg out_poster.jpg --collection-title "Batman" "& ROBIN"
+pipenv run python mini_maker.py --collection-poster in_file.jpg out_poster.jpg --collection-title "Batman" "& ROBIN"
 ```
 
 Will create a file `out_poster.jpg` with the collection title being "`BATMAN`" (top line) and "`& ROBIN`" (bottom line).
@@ -318,7 +318,7 @@ Genre cards are images that can (currently) only be created by the Mini Maker, a
 Specify the input (source) image, and destination genre card filenames, as well as the genre text to use. This is specified as:
 
 ```console
-$ --genre-card in_image.jpg GENRE_TEXT out_card.jpg
+pipenv run python mini_maker.py --genre-card in_image.jpg GENRE_TEXT out_card.jpg
 ```
 
 ### `--borderless`
@@ -348,7 +348,7 @@ genre_cards
 Using the following command:
 
 ```console
-$ --genre-card-batch ./genre_cards/
+pipenv run python mini_maker.py --genre-card-batch ./genre_cards/
 ```
 
 Will create three genre cards with text `ACTION`, `ADVENTURE`, and `NEWS` as text. These cards have `-GenreCard` added to their filenames (i.e. `Action-GenreCard.jpg`).
@@ -384,7 +384,7 @@ pipenv run python mini_maker.py --movie-poster in_file.jpg out_file.jpg
 Title lines for the created movie poster. Each field is a new line in the title, so for example:
 
 ```console
-$ pipenv run python mini_maker.py --movie-poster in_file.jpg out_file.jpg --movie-title "THOR" "RAGNAROK" 
+pipenv run python mini_maker.py --movie-poster in_file.jpg out_file.jpg --movie-title "THOR" "RAGNAROK" 
 ```
 
 Will put "THOR" on one line, and "RAGNAROK" on the second. If specified as `--movie-title "THOR RAGNAROK"` then the title will be written in one line. See this section's table for an example.
@@ -423,7 +423,7 @@ Create a [ShowSummary](https://github.com/CollinHeist/TitleCardMaker/wiki/Archiv
 An example of using this argument is below:
 
 ```console
-$ pipenv run python mini_maker.py --show-summary ./some_directory/ logo_file.png
+pipenv run python mini_maker.py --show-summary ./some_directory/ logo_file.png
 ```
 
 ### `--background`
