@@ -64,10 +64,10 @@ optional arguments:
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL}, --log {DEBUG,INFO,WARNING,ERROR,CRITICAL}
                         Level of logging verbosity to use. Environment variable TCM_LOG. Defaults to "INFO"
   -nc, --no-color       Omit color from all print messages
-  --tautulli-list FILE, --tautulli-update-list FILE
+  -tl FILE, --tautulli-list FILE, --tautulli-update-list FILE
                         File to monitor for Tautulli-driven episode watch-status updates. Environment variable
                         TCM_TAUTULLI_UPDATE_LIST.
-  --tautulli-frequency FREQUENCY, --tautulli-update-frequency FREQUENCY
+  -tf FREQUENCY, --tautulli-frequency FREQUENCY, --tautulli-update-frequency FREQUENCY
                         How often to check the Tautulli update list. Units can be s/m/h/d/w for
                         seconds/minutes/hours/days/weeks. Environment variable TCM_TAUTULLI_UPDATE_FREQUENCY.
                         Defaults to "4m"
@@ -165,13 +165,13 @@ This level logs all critical errors - i.e. those that prevent the Maker from ope
 ## `-nc`, `--no-color`
 Whether to disable color printing for messages output by the Maker. This should be enabled if your terminal / command prompt does not support color output, and the print outs have text like `[33;20m` before print statements. 
 
-## `--tautulli-list`, `--tautulli-update-list`
+## `-tl`, `--tautulli-list`, `--tautulli-update-list`
 Update file/list to monitor for immediate title card updating after an episode has been watched. The specific integration is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Tautulli-Integration), but this is the `update.txt` file, **not** the `.sh` file.
 
 If using a Docker container, this file must be available within the container - i.e. if the file is at `/mnt/user/appdata/tautulli/update.txt`, this can be mounted as a path in the TitleCardMaker container at `/tautulli/update.txt` and then this variable would be `--tautulli-update-list /tautulli/update.txt`
 
-## `--tautulli-frequency`, `--tautulli-update-frequency`
-On what interval the [tautulli update list](#--tautulli-update-list) should be read for cards to remake. This should be specified as `INTERVAL[unit]`, with the acceptable units being `s`, `m`, `h`, `d`, and `w` for seconds, minutes, hours, days, and weeks respectively. For example, providing `--tautulli-update-frequency 60s` would check the update file every 60 seconds.
+## `-tf`, `--tautulli-frequency`, `--tautulli-update-frequency`
+On what interval the [tautulli update list](#-tl---tautulli-list---tautulli-update-list) should be read for cards to remake. This should be specified as `INTERVAL[unit]`, with the acceptable units being `s`, `m`, `h`, `d`, and `w` for seconds, minutes, hours, days, and weeks respectively. For example, providing `--tautulli-update-frequency 60s` would check the update file every 60 seconds.
 
 If the update file is empty (i.e. no episodes have been watched), the Maker exits immediately and does not use any processing resources. Because of this, I recommend setting this to execute pretty often - depending on how quickly you want cards to be remade.
 
