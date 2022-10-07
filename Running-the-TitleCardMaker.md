@@ -20,8 +20,8 @@ All the runtime options (except `--no-color`) can be specified/changed within th
 | `TCM_FREQUENCY` | [--frequency](#-f---frequency) |
 | `TCM_MISSING` | [--missing](#-m---missing---missing-file) |
 | `TCM_LOG` | [--log](#-l---log) |
-| `TCM_TAUTULLI_UPDATE_LIST` | [--tautulli-update-list](#--tautulli-update-list) | 
-| `TCM_TAUTULLI_UPDATE_FREQUENCY` | [--tautulli-update-frequency](#--tautulli-update-frequency) |
+| `TCM_TAUTULLI_UPDATE_LIST` | [--tautulli-update-list](#-tl---tautulli-list---tautulli-update-list) | 
+| `TCM_TAUTULLI_UPDATE_FREQUENCY` | [--tautulli-update-frequency](#-tf---tautulli-frequency---tautulli-update-frequency) |
 | `PGID` | Group ID to use for all Maker-made files |
 | `PUID` | User ID to use for all Maker-made files |
 
