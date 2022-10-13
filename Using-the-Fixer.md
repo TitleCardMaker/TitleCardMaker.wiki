@@ -84,7 +84,7 @@ Import an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-A
 For example, rather than recreate all 1,000 cards of One Piece (which can take hours), the following command will import my cards directly to the series within the "Anime" library:
 
 ```console
-$ pipenv run python fixer.py --import-archive "./cards/One Piece (1999)/Custom Season Titles, Custom Font - Anime Style/" "Anime"
+pipenv run python fixer.py --import-archive "./cards/One Piece (1999)/Custom Season Titles, Custom Font - Anime Style/" "Anime"
 ```
 
 This argument is very useful to import entire sets of title cards without having to recreate them yourself. The exact season and episode indices of the cards is determined from the filename (i.e. variations of `S{season}E{episode}`). If the series name isn't interpretable from the folder name, then the [--import-series](#--import-series---load-series) argument can be used to manually specify this.
@@ -115,7 +115,7 @@ This can be useful if you changed the cards manually or with Plex Meta Manager a
 The following example deletes all the loaded card details for Breaking Bad within the library `TV Shows` on Plex. This means the next time the Maker is run, these cards will be reloaded into Plex.
 
 ```console
-$ pipenv run python fixer.py --forget-cards "TV Shows" "Breaking Bad" 2008
+pipenv run python fixer.py --forget-cards "TV Shows" "Breaking Bad" 2008
 ```
 
 </details>
@@ -127,7 +127,7 @@ Prints an output of all ID's and associated series used by [Sonarr](https://gith
 <details><summary>Example Printout</summary>
 
 ```console
-$ pipenv run python fixer.py --sonarr-list-ids
+pipenv run python fixer.py --sonarr-list-ids
 2 : Attack on Titan                                                                                                     
     Shingeki no Kyojin                                                                                                  
     Shingeki no Kyojin S2                                                                                               
@@ -164,7 +164,7 @@ $ pipenv run python fixer.py --sonarr-list-ids
 Download the source images for the given season of the given series into the specified directory. For example:
 
 ```console
-$ pipenv run python fixer.py --tmdb-download-images "Breaking Bad" 2008 1 2-10 ./breaking_bad/
+pipenv run python fixer.py --tmdb-download-images "Breaking Bad" 2008 1 2-10 ./breaking_bad/
 ```
 
 Would download images source images for Season 1 episodes 2 through 10 of Breaking Bad into `./breaking_bad/`; named like `s1e2.jpg`, `s1e3.jpg`, etc.
@@ -173,7 +173,7 @@ Would download images source images for Season 1 episodes 2 through 10 of Breaki
 Remove all blacklist entries for the given series. The first argument is the series title, the second is the year. For example:
 
 ```console
-$ pipenv run python fixer.py --unblacklist "Breaking Bad" 2008
+pipenv run python fixer.py --unblacklist "Breaking Bad" 2008
 ```
 
 This removes all blacklisted queries for Breaking Bad.
