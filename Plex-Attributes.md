@@ -3,6 +3,8 @@ This is an optional YAML section of your [global preferences file](https://githu
 
 Plex can also be used to determine an episode's watched status and modify a title card based on it.
 
+> NOTE: The watch status of an episode is determine by the __server owner__, and cannot be tied to a specific user. This means if __you__ (as the server owner) haven't watched an episode, and have enabled a specific style of card based on this, then __all__ users will see the unwatched style - even if they personally have marked the episode as seen.
+
 # Complete Example
 ```yaml
 plex:
