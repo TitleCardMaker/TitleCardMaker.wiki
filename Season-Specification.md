@@ -64,39 +64,39 @@ If you _really_ care about the exact situations under which a series backdrop, b
 
 `source_applies_to` | `unwatched_style` | `watched_style` | Episode Watched? | Blur? | Source (If Manually Specified) | Source (No Manual Specification)
 :---: | :---: | :---: | :---: | :---: | :---: | :---:
-`all` | `unique` | `unique` | :heavy_check_mark: | ❌ | Specification | Normal Source
+`all` | `unique` | `unique` | ✅ | ❌ | Specification | Normal Source
 `all` | `unique` | `unique` | ❌ | ❌ | Specification | Normal Source
-`all` | `unique` | `art` | :heavy_check_mark: | ❌ | Specification | Series Backdrop
+`all` | `unique` | `art` | ✅ | ❌ | Specification | Series Backdrop
 `all` | `unique` | `art` | ❌ | ❌ | Specification | Normal Source
-`all` | `unique` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Specification | Normal Source
-`all` | `unique` | `blur` | ❌ | :heavy_check_mark: | Specification | Normal Source
-`all` | `art` | `unique` | :heavy_check_mark: | ❌ | Specification | Normal Source
+`all` | `unique` | `blur` | ✅ | ✅ | Specification | Normal Source
+`all` | `unique` | `blur` | ❌ | ❌ | Specification | Normal Source
+`all` | `art` | `unique` | ✅ | ❌ | Specification | Normal Source
 `all` | `art` | `unique` | ❌ | ❌ | Specification | Series Backdrop
-`all` | `art` | `art` | :heavy_check_mark: | ❌ | Specification | Series Backdrop
+`all` | `art` | `art` | ✅ | ❌ | Specification | Series Backdrop
 `all` | `art` | `art` | ❌ | ❌ | Specification | Series Backdrop
-`all` | `art` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Specification | Normal Source
+`all` | `art` | `blur` | ✅ | ✅ | Specification | Normal Source
 `all` | `art` | `blur` | ❌ | ❌ | Specification | Series Backdrop
-`all` | `blur` | `unique` | :heavy_check_mark: | ❌ | Specification | Normal Source
-`all` | `blur` | `unique` | ❌ | :heavy_check_mark: | Specification | Normal Source
-`all` | `blur` | `art` | :heavy_check_mark: | ❌ | Specification | Series Backdrop
-`all` | `blur` | `art` | ❌ | :heavy_check_mark: | Specification | Normal Source
-`all` | `blur` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Specification | Normal Source
-`all` | `blur` | `blur` | ❌ | :heavy_check_mark: | Specification | Normal Source
-`unwatched` | `unique` | `unique` | :heavy_check_mark: | ❌ | Normal Source | Normal Source
+`all` | `blur` | `unique` | ✅ | ❌ | Specification | Normal Source
+`all` | `blur` | `unique` | ❌ | ✅ | Specification | Normal Source
+`all` | `blur` | `art` | ✅ | ❌ | Specification | Series Backdrop
+`all` | `blur` | `art` | ❌ | ✅ | Specification | Normal Source
+`all` | `blur` | `blur` | ✅ | ✅ | Specification | Normal Source
+`all` | `blur` | `blur` | ❌ | ✅ | Specification | Normal Source
+`unwatched` | `unique` | `unique` | ✅ | ❌ | Normal Source | Normal Source
 `unwatched` | `unique` | `unique` | ❌ | ❌ | Specification | Normal Source
-`unwatched` | `unique` | `art` | :heavy_check_mark: | ❌ | Series Backdrop | Series Backdrop
+`unwatched` | `unique` | `art` | ✅ | ❌ | Series Backdrop | Series Backdrop
 `unwatched` | `unique` | `art` | ❌ | ❌ | Specification | Normal Source
-`unwatched` | `unique` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Normal Source | Normal Source
+`unwatched` | `unique` | `blur` | ✅ | ✅ | Normal Source | Normal Source
 `unwatched` | `unique` | `blur` | ❌ | ❌ | Specification | Normal Source
-`unwatched` | `art` | `unique` | :heavy_check_mark: | ❌ | Normal Source | Normal Source
+`unwatched` | `art` | `unique` | ✅ | ❌ | Normal Source | Normal Source
 `unwatched` | `art` | `unique` | ❌ | ❌ | Specification | Series Backdrop
-`unwatched` | `art` | `art` | :heavy_check_mark: | ❌ | Series Backdrop | Series Backdrop
+`unwatched` | `art` | `art` | ✅ | ❌ | Series Backdrop | Series Backdrop
 `unwatched` | `art` | `art` | ❌ | ❌ | Specification | Series Backdrop
-`unwatched` | `art` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Normal Source | Normal Source
+`unwatched` | `art` | `blur` | ✅ | ✅ | Normal Source | Normal Source
 `unwatched` | `art` | `blur` | ❌ | ❌ | Specification | Series Backdrop
-`unwatched` | `blur` | `unique` | :heavy_check_mark: | ❌ | Normal Source | Normal Source
-`unwatched` | `blur` | `unique` | ❌ | :heavy_check_mark: | Specification | Normal Source
-`unwatched` | `blur` | `art` | :heavy_check_mark: | ❌ | Series Backdrop | Series Backdrop
-`unwatched` | `blur` | `art` | ❌ | :heavy_check_mark: | Specification | Normal Source
-`unwatched` | `blur` | `blur` | :heavy_check_mark: | :heavy_check_mark: | Normal Source | Normal Source
-`unwatched` | `blur` | `blur` | ❌ | :heavy_check_mark: | Specification | Normal Source
+`unwatched` | `blur` | `unique` | ✅ | ❌ | Normal Source | Normal Source
+`unwatched` | `blur` | `unique` | ❌ | ✅ | Specification | Normal Source
+`unwatched` | `blur` | `art` | ✅ | ❌ | Series Backdrop | Series Backdrop
+`unwatched` | `blur` | `art` | ❌ | ✅ | Specification | Normal Source
+`unwatched` | `blur` | `blur` | ✅ | ✅ | Normal Source | Normal Source
+`unwatched` | `blur` | `blur` | ❌ | ✅ | Specification | Normal Source
