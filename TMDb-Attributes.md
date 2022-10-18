@@ -5,6 +5,22 @@ This is an optional YAML section of your [global preferences file](https://githu
 - Automatically downloading series logos for creating Show Summaries
 - Automatically adding episode title translations to data files 
 
+# Complete Example
+```yaml
+tmdb:
+  api_key: abcdef0123456789
+  retry_count: 5
+  mimimum_resolution: 800x400
+  skip_localized_images: false
+
+options:     # Global options ....
+archive:     # Archive options ...
+plex:        # Plex options ...
+sonarr:      # Sonarr options ...
+tautulli:    # Tautulli options ...
+imagemagick: # Imagemagick options ...
+```
+
 # Title Translation
 When a given series uses the Maker's [title translation](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#title-translation) functionality, such as the [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard#adding-kanji), the Maker queries TMDb for a translated title of a given episode to add to the series' datafile.
 
@@ -49,15 +65,6 @@ When summary creation is [enabled](https://github.com/CollinHeist/TitleCardMaker
 4. If multiple images have the same pixel count, select the first image in this list (as returned by TMDb)
 
 > NOTE: `.svg` images require ImageMagick conversion to `.png`
-
-# Complete Example
-```yaml
-tmdb:
-  api_key: abcdef0123456789
-  retry_count: 5
-  mimimum_resolution: 800x400
-  skip_localized_images: false
-```
 
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
