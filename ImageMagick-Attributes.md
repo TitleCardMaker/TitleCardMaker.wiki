@@ -8,7 +8,7 @@ If ImageMagick is running in a Docker container, then this section should be uti
 # Complete Example
 ```yaml
 imagemagick:
-  container: ImageMagick   # cContainer name, could be container ID abcdef0123456678
+  container: ImageMagick   # Container name, could be container ID abcdef0123456678
   timeout: 100
 
 options:     # Global options ....
