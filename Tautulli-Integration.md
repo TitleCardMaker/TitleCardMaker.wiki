@@ -48,6 +48,13 @@ Path to the script update script created in [Step 1](#step-1-adding-the-script) 
 
 If Tautulli is in a Docker container, this must be the path _within the Tautulli container_. 
 
+This script file should look like this:
+
+```shell
+#!/bin/sh
+echo "$@" >> update.txt
+```
+
 </details>
 <details><summary><h2>Verify SSL</h2></summary>
 
