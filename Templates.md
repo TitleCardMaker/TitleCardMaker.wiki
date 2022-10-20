@@ -80,6 +80,20 @@ series:
 
 This would effectively assign the media directory of Breaking Bad to `./media/Breaking Bad (2008) [81189]/`.
 
+# Default Values
+You can specify default values, which will apply to any _unspecified_ variables, by providing a `default` section of your template. For example:
+
+```yaml
+templates:
+  standard-anime:
+    card_type: <<ctype>>
+    library: Anime
+    defaults: # DEFAULT VALUES
+      ctype: anime
+```
+
+This means that if the template is specified and a value for `<<ctype>>` is _not_ provided, then the default value of `anime` will be used.
+
 # Overwriting a Template
 All template values are viewed as "lower priority" than those within the series specification itself. This means that anything within a template _can_ be overwritten by re-specifying that value. Take the following example:
 
@@ -99,7 +113,7 @@ series:
 Although the template that has a fixed value of `tmdb_sync` that is `false`, by repeating that value within the series itself, a value of `true` can be used instead.
 
 # Example
-The following two examples are identical, and are designed to showcase the benefits of using templates when "repeating" a lot of structure.
+The following two examples are identical and are designed to showcase the benefits of using templates when "repeating" a lot of structure.
 
 This first example showcases a "typical" structure of a series YAML file without templating.
 
@@ -113,7 +127,7 @@ series:
   Cowboy Bebop (1998):
     library: Anime
     translation:
-      language: ja
+    - language: ja
       key: kanji
     seasons:
       hide: true
@@ -121,13 +135,13 @@ series:
   "Demon Slayer: Kimetsu no Yaiba (2019)":
     library: Anime
     translation:
-      language: ja
+    - language: ja
       key: kanji
 
   "Fullmetal Alchemist: Brotherhood (2009)":
     library: Anime
     translation:
-      language: ja
+    - language: ja
       key: kanji
     seasons:
       hide: true
@@ -150,10 +164,12 @@ templates:
       key: kanji
     seasons:
       hide: <<seasonless>>
+    defaults:
+      seasonless: true
 
 series:
   Cowboy Bebop (1998):
-    template: {name: anime_with_kanji, seasonless: true}
+    template: anime_with_kanji
 
   "Demon Slayer: Kimetsu no Yaiba (2019)":
     template: {name: anime_with_kanji, seasonless: false}
@@ -161,3 +177,5 @@ series:
   "Fullmetal Alchemist: Brotherhood (2009)":
     template: {name: anime_with_kanji, seasonless: true}
 ```
+
+Notice how the _default_ value of `true` for the `<<seasonless>>` variable is utilized for Cowboy Bebop. It could have been used for FMAB, but for demonstrative purposes both ways are shown.
