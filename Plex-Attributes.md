@@ -84,23 +84,49 @@ Disabling SSL verification does have marginal security risks, but given that TCM
 
 <details><summary><h2>Styles</h2></summary>
 
-The Maker can use the watched status of an episode within Plex to determine whether to modify the source image of the card or not. The default behavior of `unique` is to use a unique image for each episode. These settings can each be changed globally (here), or [per-series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles).
-
-Below is a summary of the available options:
-
-| Value | Description | Example |
-| :---: | :---: | :---: |
-| `unique` | Create unique, _normal_, cards for all episodes | <img src="https://user-images.githubusercontent.com/17693271/167311512-f9ca7cf2-4160-4c0d-adba-8c3828c48106.jpg" width="250"/> |
-| `art` | Use generic series backdrop art<sup>1</sup> for episodes | <img src="https://user-images.githubusercontent.com/17693271/165416492-53f01b01-10e7-4f2d-85e4-f17887e165c4.jpg" width="250"/> |
-| `blur` | Apply a blurring effect to the source images of episodes | <img src="https://user-images.githubusercontent.com/17693271/165417494-5b5d06c7-e0b4-49d3-abd7-8cb13756ca70.jpg" width="250"/> |
-
-> <sup>1</sup> Backdrop art will attempt to be downloaded from [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes), but any file located at `backdrop.jpg` in the local [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory) can be used.
-
 ### Watched Style
 Style of cards to create for all _watched_ episodes. Defaults to `unique`.
 
 ### Unwatched Style
 Style of cards to create for all _unwatched_ episodes. If an episode's watch status cannot be determined, then the episode is assumed to be unwatched, and this style is used. Defaults to `unique`.
+
+### Background
+The Maker can use the watched status of an episode within Plex to determine whether to modify the source image of the card (by applying a "style" to it) or not. The default style of `unique` is to use a unique, unmodified, image for each episode. These settings can each be changed globally (here), or [per-series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles).
+
+The style can be any combination of the _modifiers_ `unique`, `art`, `blur`, and `grayscale` - except `unique` and `art` cannot be combined. The order of the style does not matter (i.e. `art blur` is identical to `blur art`). A brief description of each possible modifier is listed below:
+
+| Style | Description | Example |
+| :---: | :---: | :---: |
+| `art` | Use generic series backdrop art<sup>1</sup> for all episodes | <img src="https://user-images.githubusercontent.com/17693271/165416492-53f01b01-10e7-4f2d-85e4-f17887e165c4.jpg" width="250"/> |
+| `blur` | Apply a blurred effect to each image | <img src="https://user-images.githubusercontent.com/17693271/165417494-5b5d06c7-e0b4-49d3-abd7-8cb13756ca70.jpg" width="250"/> |
+| `grayscale` | Apply a grayscale (black & white) effect to each image | |
+| `unique` | Use an unmodified unique image for each episode | <img src="https://user-images.githubusercontent.com/17693271/167311512-f9ca7cf2-4160-4c0d-adba-8c3828c48106.jpg" width="250"/> | 
+
+> <sup>1</sup> Backdrop art will attempt to be downloaded from [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes), but any file located at `backdrop.jpg` in the local [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory) can be used.
+
+These styles can be combined to compound their effects. For example, specifying a style of `blur grayscale` will apply a blurring _and_ greyscale effect to the source image. A showcase of all valid styles is shown below:
+
+<details><summary>All Valid Styles</summary>
+
+| Style | Example |
+| :---: | :---: |
+| `art` | |
+| `art blur` | |
+| `art grayscale` | |
+| `art blur grayscale` | |
+| `blur` | |
+| `blur grayscale` | |
+| `blur unique` | _Same as `blur`_ |
+| `blur greyscale unique` | _Same as `blur greyscale`_ |
+| `greyscale` | |
+| `greyscale unique` | _Same as `greyscale`_ |
+| `unique` | |
+
+</details>
+
+---
+
+
 
 ### Changing the Watched Status
 Every time the Maker is run, it checks the "spoil status" of the last-loaded card to see if it needs to be updated. This means that if a spoiler-free card was loaded and then the episode was watched within Plex, the next time the Maker runs it will delete and remake the title card in a spoiler variant (unless `art_all` or `blur_all` is the specified unwatched action).
