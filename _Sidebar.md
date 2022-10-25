@@ -16,6 +16,7 @@
   * [Templates](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates)
   * [Custom Fonts](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)
   * [Season Specification](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification)
+  * [Custom Source Files](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Source-Files)
   * [Season Posters](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters)
 * [Data Files](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files)
 * [Custom Card Types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types)
