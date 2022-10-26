@@ -19,18 +19,21 @@ This file's `-h` or `--help` (help) menu is shown below:
 ```console
 # pipenv run python3 mini_maker.py --help
 usage: mini_maker.py [-h] [-p FILE] [--borderless] [--no-gradient] [--title-card SOURCE DESTINATION]
-                     [--card-type TYPE] [--blur] [--episode EPISODE_TEXT] [--season SEASON_TEXT]
+                     [--card-type TYPE] [--blur] [--grayscale] [--episode EPISODE_TEXT] [--season SEASON_TEXT]  
                      [--title TITLE_LINE [TITLE_LINE ...]] [--font FONT_FILE] [--font-size SCALE%]
                      [--font-color #HEX] [--vertical-shift PIXELS] [--interline-spacing PIXELS]
-                     [--kerning SCALE%] [--stroke-width SCALE%] [--collection-poster SOURCE DESTINATION]        
-                     [--collection-title TITLE_LINE [TITLE_LINE ...]] [--collection-font FONT]
-                     [--collection-font-color COLOR] [--collection-font-size SCALE%] [--omit-collection]        
-                     [--movie-poster SOURCE DESTINATION] [--movie-title TITLE_LINE [TITLE_LINE ...]]
-                     [--movie-subtitle SUBTITLE] [--movie-font FONT] [--movie-font-color COLOR]
-                     [--movie-font-size SCALE%] [--genre-card SOURCE GENRE DESTINATION]
-                     [--genre-card-batch SOURCE_DIRECTORY] [--show-summary IMAGE_DIRECTORY LOGO]
-                     [--background COLOR_OR_IMAGE] [--created-by CREATOR] [--summary-type SUMMARY_TYPE]
-                     [--season-poster SOURCE LOGO DESTINATION] [--season-text SEASON_TEXT]                      
+                     [--kerning SCALE%] [--stroke-width SCALE%] [--ratio SOURCE DESTINATION]
+                     [--ratio-batch DIRECTORY] [--ratio-style {copy,stretch}]
+                     [--collection-poster SOURCE DESTINATION] [--collection-title TITLE_LINE [TITLE_LINE ...]]
+                     [--collection-font FONT] [--collection-font-color COLOR] [--collection-font-size SCALE%]
+                     [--omit-collection] [--movie-poster SOURCE DESTINATION]
+                     [--movie-title TITLE_LINE [TITLE_LINE ...]] [--movie-top-subtitle TOP_SUBTITLE]            
+                     [--movie-subtitle SUBTITLE] [--movie-index INDEX] [--movie-logo LOGO_FILE]
+                     [--movie-font FONT] [--movie-font-color COLOR] [--movie-font-size SCALE%]
+                     [--genre-card SOURCE GENRE DESTINATION] [--genre-card-batch SOURCE_DIRECTORY]              
+                     [--show-summary IMAGE_DIRECTORY LOGO] [--background COLOR_OR_IMAGE]                        
+                     [--created-by CREATOR] [--summary-type SUMMARY_TYPE]  
+                     [--season-poster SOURCE LOGO DESTINATION] [--season-text SEASON_TEXT]
                      [--season-font FONT_FILE] [--season-font-color COLOR] [--season-font-size SCALE%]
                      [--season-font-kerning SCALE%] [--top-placement]
 
@@ -46,32 +49,33 @@ optional arguments:
   --no-gradient, --omit-gradient
                         Omit the gradient from the created Collection/Genre/Season image
 
-Title Cards:
-  Manual TitleCardMaker interaction
-
-  --title-card SOURCE DESTINATION
-                        Create a title card with the given source image, written to the given destination
-  --card-type TYPE      Create a title card of a specific type
-  --blur                Blur the source image for this card
-  --episode EPISODE_TEXT
-                        The episode text for this card
-  --season SEASON_TEXT  The season text for this card
-  --title TITLE_LINE [TITLE_LINE ...]
-                        The title text for this card
-  --font FONT_FILE, --font-file FONT_FILE
-                        A custom font file for this card 
-  --font-size SCALE%, --size SCALE%
-                        A font scale (as percentage) for this card
-  --font-color #HEX, --color #HEX
-                        A custom font color for this card
-  --vertical-shift PIXELS, --shift PIXELS
-                        How many pixels to vertically shift the title text
-  --interline-spacing PIXELS, --spacing PIXELS
-                        How many pixels to increase the interline spacing of the title text
-  --kerning SCALE%      Specify the font kerning scale (as percentage)
-  --stroke-width SCALE%, --stroke SCALE%
+Title Cards:                                                                                                    
+  Manual TitleCardMaker interaction                                                                             
+                                                        
+  --title-card SOURCE DESTINATION                                                                               
+                        Create a title card with the given source image, written to the given destination       
+  --card-type TYPE      Create a title card of a specific type        
+  --blur                Blur the source image for this card                                                     
+  --grayscale           Convert the source image to grayscale for this card                                     
+  --episode EPISODE_TEXT                                                                                        
+                        The episode text for this card  
+  --season SEASON_TEXT  The season text for this card                                                           
+  --title TITLE_LINE [TITLE_LINE ...]                                                                           
+                        The title text for this card                                                            
+  --font FONT_FILE, --font-file FONT_FILE                                                                       
+                        A custom font file for this card                                       
+  --font-size SCALE%, --size SCALE%                                                                             
+                        A font scale (as percentage) for this card           
+  --font-color #HEX, --color #HEX                                                                               
+                        A custom font color for this card                                                    
+  --vertical-shift PIXELS, --shift PIXELS                                                                       
+                        How many pixels to vertically shift the title text                                      
+  --interline-spacing PIXELS, --spacing PIXELS                                                                  
+                        How many pixels to increase the interline spacing of the title text   
+  --kerning SCALE%      Specify the font kerning scale (as percentage)                                          
+  --stroke-width SCALE%, --stroke SCALE%                                                                        
                         Specify the font black stroke scale (as percentage)
-
+ 
 Aspect Ratio Correction:                                                                                        
   Fit images into a 16:9 aspect ratio                                                                           
                                                         
@@ -190,7 +194,10 @@ Specify the input (source) image, and destination card filename. Paths with spac
 ```
 
 ### `--blur`
-Whether to blur the provided source image. See [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-action) for an example/motivaton for this effect.
+Apply a blur modifier to the provided source image. See [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) for more details on this effect.
+
+### `--grayscale`
+Apply a grayscale modifier to the provided source image. See [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) for more details on this effect.
 
 ### `--episode`
 The episode text to use for manual title card creation. Episode text with spaces need to be surrounded in quotes (`" "`). If unspecified, `EPISODE` is used. An example of this option:
