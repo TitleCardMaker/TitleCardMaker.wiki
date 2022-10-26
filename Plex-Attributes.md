@@ -43,8 +43,8 @@ imagemagick: # Imagemagick options ...
 | [Plex URL](#plex-url) | `url` | A valid Plex URL | - | :heavy_check_mark: |
 | [Plex Token](#plex-token) | `token` | An X-Plex-Token | `N/A` | ❌<sup>1</sup> |
 | [Verify SSL](#verify-ssl) | `verify_ssl` | Boolean (`true` or `false`) | `true` | ❌ |
-| [Watched Style](#watched-style) | `watched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
-| [Unwatched Style](#unwatched-style) | `unwatched_style` | Either `unique`, `art`, or `blur` | `unique` | ❌ |
+| [Watched Style](#watched-style) | `watched_style` | A valid style | `unique` | ❌ |
+| [Unwatched Style](#unwatched-style) | `unwatched_style` | A valid style | `unique` | ❌ |
 | [PMM Overlay Integration](#pmm-overlay-integration) | `integrate_with_pmm_overlays` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Filesize Limit](#filesize-limit) | `filesize_limit` | Any valid filesize<sup>2</sup> | `10 MB` | ❌ |
 | [YAML Syncing](#yaml-sync) | `sync` | A [sync configuration](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync/) | - | ❌ |
