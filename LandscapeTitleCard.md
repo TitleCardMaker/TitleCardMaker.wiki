@@ -46,10 +46,20 @@ series:
 This will move the top of the box 20 pixels in (towards the title), the right side 10 pixels out (away from the title), the bottom side in 5 pixels (towards the title), and does not adjust the left side.
 
 ## Darkening the Image or Bounding Box
-TCM can darken cards of this type (with the intention of making the title text more clear) via the `darken` series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras).
+TCM can darken cards of this type (with the intention of making the title text more clear) via the `darken` series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). For example:
 
-By default, this is _disabled_ (i.e. `darken: false`), but this can be enabled by specifying `all` or `box`. `box` darken mode can only be used if the [add_bounding_box](#adding-a-bounding-box) extra is enabled. Examples of both are shown below:
+```yaml
+series:
+  Planet Earth (2006):
+    card_type: landscape
+    extras:
+      add_bounding_box: true
+      darken: box  # Can also be all
+```
 
+By default, this is _disabled_ (i.e. `darken: false`), but this can be enabled by specifying `all` or `box`. `box` darken mode can only be used if the [add_bounding_box](#adding-a-bounding-box) extra is enabled. Examples of `darken: all` and `darken: box` are shown below:
+
+<img src="https://user-images.githubusercontent.com/17693271/197930933-6dae05a7-c32f-4ef2-ada3-09d06e91fc20.jpg" height="200"/> <img src="https://user-images.githubusercontent.com/17693271/197930831-da084e41-0f1e-44ea-8566-684c5bcfe1b1.jpg" height="200"/>
 
 <details><summary><h1>Title Characteristics</h1></summary>
 
