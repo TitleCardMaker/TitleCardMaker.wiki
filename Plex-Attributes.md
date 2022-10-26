@@ -97,10 +97,10 @@ The style can be any combination of the _modifiers_ `unique`, `art`, `blur`, and
 
 | Style | Description | Example |
 | :---: | :---: | :---: |
-| `art` | Use generic series backdrop art<sup>1</sup> for all episodes | <img src="https://user-images.githubusercontent.com/17693271/165416492-53f01b01-10e7-4f2d-85e4-f17887e165c4.jpg" width="250"/> |
-| `blur` | Apply a blurred effect to each image | <img src="https://user-images.githubusercontent.com/17693271/165417494-5b5d06c7-e0b4-49d3-abd7-8cb13756ca70.jpg" width="250"/> |
+| `art` | Use generic series backdrop art<sup>1</sup> for all episodes | <img src="https://user-images.githubusercontent.com/17693271/197928552-69ce171d-be36-410f-a235-5de965c2b0b2.jpg" width="250"> |
+| `blur` | Apply a blurred effect to each image | <img src="https://user-images.githubusercontent.com/17693271/197928985-6520341d-69ca-4654-9d22-19a0c55b71b3.jpg" width="250"> |
 | `grayscale` | Apply a grayscale (black & white) effect to each image | |
-| `unique` | Use an unmodified unique image for each episode | <img src="https://user-images.githubusercontent.com/17693271/167311512-f9ca7cf2-4160-4c0d-adba-8c3828c48106.jpg" width="250"/> | 
+| `unique` | Use an unmodified unique image for each episode | <img src="https://user-images.githubusercontent.com/17693271/197929227-27acdfbf-880d-4b3d-aa85-6b1fe9fc294e.jpg" width="250"> | 
 
 > <sup>1</sup> Backdrop art will attempt to be downloaded from [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes), but any file located at `backdrop.jpg` in the local [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory) can be used.
 
@@ -110,17 +110,17 @@ These styles can be combined to compound their effects. For example, specifying 
 
 | Style | Example |
 | :---: | :---: |
-| `art` | |
-| `art blur` | |
-| `art grayscale` | |
-| `art blur grayscale` | |
-| `blur` | |
-| `blur grayscale` | |
+| `art` | <img src="https://user-images.githubusercontent.com/17693271/197928552-69ce171d-be36-410f-a235-5de965c2b0b2.jpg" width="250"> |
+| `art blur` | <img src="https://user-images.githubusercontent.com/17693271/197928618-0a3fbda4-418b-4bd7-9a0f-f502a2021fbd.jpg" width="250"> |
+| `art grayscale` | <img src="https://user-images.githubusercontent.com/17693271/197928750-adbd22cc-7f38-4e5a-ad3a-b097193c784c.jpg" width="250"> |
+| `art blur grayscale` | <img src="https://user-images.githubusercontent.com/17693271/197928921-87d8e348-d976-4642-bdd1-9bfeeb017e95.jpg" width="250"> |
+| `blur` | <img src="https://user-images.githubusercontent.com/17693271/197928985-6520341d-69ca-4654-9d22-19a0c55b71b3.jpg" width="250"> |
+| `blur grayscale` | <img src="https://user-images.githubusercontent.com/17693271/197929071-26058604-6ec9-4553-ac67-fe733a1ce753.jpg" width="250"> |
 | `blur unique` | _Same as `blur`_ |
-| `blur greyscale unique` | _Same as `blur greyscale`_ |
-| `greyscale` | |
-| `greyscale unique` | _Same as `greyscale`_ |
-| `unique` | |
+| `blur grayscale unique` | _Same as `blur grayscale`_ |
+| `grayscale` | <img src="https://user-images.githubusercontent.com/17693271/197929161-19313223-8520-4e96-ab4f-dc94daac211f.jpg" width="250"> |
+| `grayscale unique` | _Same as `grayscale`_ |
+| `unique` | <img src="https://user-images.githubusercontent.com/17693271/197929227-27acdfbf-880d-4b3d-aa85-6b1fe9fc294e.jpg" width="250"> |
 
 </details>
 
