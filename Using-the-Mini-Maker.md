@@ -102,18 +102,20 @@ Collection Posters:
   --omit-collection     Omit the "COLLECTION" text from this collection poster
 
 Movie Posters:                                                                                                  
-  Manual movie poster creation                          
+  Manual movie poster creation                                                                                  
                                                                                                                 
-  --movie-poster SOURCE DESTINATION                     
-                        Create a movie poster with the given files
-  --movie-title TITLE_LINE [TITLE_LINE ...]             
-                        Movie title for the movie poster          
-  --movie-top-subtitle TOP_SUBTITLE                     
-                        Top subtitle line for the movie poster             
-  --movie-subtitle SUBTITLE                             
+  --movie-poster SOURCE DESTINATION                                                                             
+                        Create a movie poster with the given files                                              
+  --movie-title TITLE_LINE [TITLE_LINE ...]                                                                     
+                        Movie title for the movie poster                                      
+  --movie-top-subtitle TOP_SUBTITLE                                                                             
+                        Top subtitle line for the movie poster                                                  
+  --movie-subtitle SUBTITLE                                                                                     
                         Subtitle for the movie poster                                                           
   --movie-index INDEX, --movie-number INDEX                                                                     
                         Index number/text to place behind the title text on the movie poster                    
+  --movie-logo LOGO_FILE                                                                                        
+                        Logo file to overlay on top of movie poster                                             
   --movie-font FONT     Custom font for the title text of the movie poster
   --movie-font-color COLOR
                         A custom font color for the movie poster
@@ -408,6 +410,13 @@ Optional "index" number to place _behind_ the title text. This is not very commo
 For example, Die Hard 3, with the command `--movie-title "DIE HARD" --movie-subtitle "WITH A VENGEANCE" --movie-index 3` will produce the following poster:
 
 <img src="https://user-images.githubusercontent.com/17693271/192935088-379842fd-89c8-4850-99bd-316836a1d4e0.jpg" height="300"/>
+
+### `--movie-logo`
+Optional logo file to overlay on _top_ of the movie poster. 
+
+For example, for movies produced by Marvel Studios, a Marvel Studios logo can provided to produce posters like so:
+
+<img src="https://cdn.discordapp.com/attachments/1024872553220677714/1024892273596583986/She-Hulk-_Attorney_at_Law_2022.jpg" height="300"/>
 
 ### `--movie-font`
 Custom font file to use for the title (and subtitle) text on the created movie poster.
