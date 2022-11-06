@@ -293,7 +293,7 @@ If you _are_ using Plex, replace `YOUR_PLEX_URL` with the URL of your Plex serve
 
 <details><summary>Sonarr</summary>
 
-Adding your Sonarr configuration details allows the Maker to automatically get episode titles, and improves the accuracy and speed of the automated image gathering process. This can also be used to automatically create cards for _all_ series in Sonarr, but that behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#yaml-sync).
+Adding your Sonarr configuration details allows the Maker to automatically get episode titles (these can also come from Plex or TMDb), and improves the accuracy and speed of the automated image gathering process. This can also be used to automatically create cards for _all_ series in Sonarr, but that behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#yaml-sync).
 
 If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll need to manually create your own [datafiles](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files), which is covered in [Step 10](#step-10-creating-data-files).
 
@@ -307,9 +307,9 @@ If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr
 
 <details><summary>TMDb</summary>
 
-Adding an API key for TMDb allows the Maker to automatically download source images for title cards, logos for [summaries](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options), and [translated episode titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation).
+Adding an API key for TMDb allows the Maker to automatically download source images for title cards (these can also come directly from Plex), logos for [summaries](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options), and [translated episode titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation).
 
-If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images, which is covered in [Step 11](#step-11-adding-source-images).
+If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images (or , which is covered in [Step 11](#step-11-adding-source-images).
 
 If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key from TMDb. To get the API key, follow [TMDb's instructions](https://developers.themoviedb.org/3/getting-started/introduction).
 
@@ -317,7 +317,7 @@ If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key 
 
 <details><summary>ImageMagick</summary>
 
-If you _are_ using ImageMagick within a docker container, then this section is required. You can leave it as-is if you named your container `ImageMagick` (as shown [here](#docker-container)).
+If you _are_ using ImageMagick within a standalone docker container, then this section is required. You can leave it as-is if you named your container `ImageMagick` (as shown [here](#docker-container)).
 
 If are are _not_ using ImageMagick within a docker container, then you can delete the entire `imagemagick` section.
 
@@ -389,7 +389,7 @@ There is a lot of detail here. All aspects are explained in greater detail [here
 
 <details><Summary><h1>Step 10. Creating Data Files</h1></Summary>
 
-Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). If you enable Sonarr, the Maker will automatically create and update these for you. 
+Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). Depending in your [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source), the Maker will automatically create and update these for you. 
 
 For this example, we'll be creating them manually to create the three cards shown at the beginning. Start by creating a folder called `source` underneath your TitleCardMaker installation directory.
 
