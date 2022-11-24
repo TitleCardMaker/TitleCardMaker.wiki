@@ -230,9 +230,9 @@ Every series has the following possible configurable attributes listed below. If
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Localized Image Rejection](#localized-image-rejection) | `tmdb_skip_localized_images` | Boolean (`true` or `false`) | Global [skip_localized_images](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#localized-image-rejection) | ❌ | ❌ |
-| [Watched Style](#styles) | `watched_style` | Either `ignore`, `art`, or `blur` | Global [watched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#watched-style) | :heavy_check_mark: | ❌ |
-| [Unwatched Style](#styles) | `unwatched_style` | Either `ignore`, `art`, or `blur` | Global [unwatched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#unwatched-style) | ❌ | ❌ |
-| [Archive Style](#styles) | `archive_style` | Either `ignore`, `art, or `blur` | The series [unwatched style](#styles) | :heavy_check_mark: | ❌ |
+| [Watched Style](#styles) | `watched_style` | Any valid style | Global [watched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) | :heavy_check_mark: | ❌ |
+| [Unwatched Style](#styles) | `unwatched_style` | Any valid style | Global [unwatched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) | ❌ | ❌ |
+| [Archive Style](#styles) | `archive_style` | Any valid style | The series [unwatched style](#styles) | :heavy_check_mark: | ❌ |
 | [Media Directory](#media-directory) | `media_directory` | Any valid path | [Library](#library) path | ❌ | ❌ |
 | [Font](#font) | `font` | A font identifier, or font customization options | - | :heavy_check_mark: | ❌ |
 | [Season Posters](#season-posters) | `season_posters` | A [season poster specification](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters) | - | ❌ | ❌ |
