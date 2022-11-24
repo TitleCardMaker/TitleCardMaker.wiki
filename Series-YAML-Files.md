@@ -21,7 +21,7 @@ libraries:
 
 fonts:
   font_1:
-    color: "#abcdef"
+    color: "rgb(100, 0, 255)"
     size: 110%
 
 templates:
@@ -46,16 +46,7 @@ series:
     unwatched_style: blur
     archive_style: unique
     media_directory: /Media_2/TV Shows/Mr. Robot/
-    font:
-      validate: false
-      color: "#CE3F39"
-      size: 95%
-      file: ./fonts/MR ROBOT.ttf
-      case: upper
-      replacements:
-        é: e
-      vertical_shift: 10
-      interline_spacing: 5
+    font: font_1
     translation:
     - language: fr
       key: preferred_title
