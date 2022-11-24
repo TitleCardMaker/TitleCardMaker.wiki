@@ -16,6 +16,7 @@ series:
       file: ./fonts/BreakingBad.ttf
       case: lower
       replacements:
+        delete_missing: true
         á: a
         é: e
         "(1)": Part 1
@@ -31,11 +32,13 @@ Below is a table of all the current options/attributes that can be set for a spe
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
 | [Validation](#validation) | `validate` | Boolean (`true` or `false`) | Top-level [font validation](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#font-validation) | ❌ |
+
 | [Color](#color) | `color` | A valid [ImageMagick color](https://imagemagick.org/script/color.php) | This series' card type's `TITLE_COLOR` |  ❌ |
 | [Size](#size) | `size` | Any positive number, formatted as `value%` | `100%` | ❌ |
 | [File](#file) | `file` | A font file | This series' card type's `TITLE_FONT` | ❌ |
 | [Title Case](#case) | `case` | Either `source`, `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
 | [Replacements](#character-replacements) | `replacements` | Any strings to replace and substitute | This series' card type's `FONT_REPLACEMENTS` | ❌ |
+| [Delete Missing](#delete-missing) | `replacements`, `delete_missing` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Vertical Shift](#vertical-shift) | `vertical_shift` | Title text vertical offset | 0 | ❌ |
 | [Interline Spacing](#interline-spacing) | `interline_spacing` | Title text interline spacing offset | 0 | ❌ |
 | [Kerning](#kerning) | `kerning` | Any number, formatted as `value%` | `100%` | ❌ |
@@ -69,8 +72,14 @@ What 'case' to apply to the _episode title text_ - i.e. uppercase, lowercase, et
 | `blank` | Empty | ` ` |
 
 ## Character Replacements
-Not all fonts are created equal, and in the wide-range of episode titles that exist, there are some characters that are not supported by a given font. If left un-replaced, passing an unsupported character to the Maker will result in a blank space (` `), which is not always desirable (if font validation is disabled).
+Not all fonts are created equal, and in the wide-range of episode titles that exist, there are some characters that are not supported by a given font. If left un-replaced, passing an unsupported character to the Maker will result in a blank space (` `).
 
+### Delete Missing
+Whether to delete any missing characters from a title before creating a card. If enabled, this will take effect _after_ any specified font [replacements](#substitutions), and is identical to doing a replacement of the missing character with `""`.
+
+If disabled (`delete_missing: false`), then missing characters will be logged, if font [validation](#validation) is enabled, cards with missing characters are skipped; if validation is _disabled_, then missing characters will be replaced with a space.
+
+### Substitutions
 This attribute can be used to specify any number of characters to replace in the series' episode titles. For example, if a given font does not have the characters of `é`, `ü`, or `…`, a reasonable replacement could be:
 
 ```yaml
