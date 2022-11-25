@@ -1,7 +1,7 @@
 # Background
 The default title card style based off Reddit user [/u/UniversalPolymath](https://www.reddit.com/user/UniversalPolymath)'s style. This is the most customizable card type, allowing modification to almost every aspect of the card.
 
-This card type is used whenever `card_type` is specified as `standard`, or `generic`.
+This card type is used whenever `card_type` is specified as `standard`, `generic`, or `polymath`.
 
 # Example
 ## Spoiler
