@@ -405,16 +405,20 @@ series:
 
 <details><summary><h3>Episode Text Format</h3></summary>
 
-Format string for how to format all episode text for this series. The following format options are available:
+Format string for how to format all episode text for this series. The following format options are available - with examples being for Season 2, episode 10 (absolute episode number 20) of a series.
 
-| Option | Description |
-| :---: | :---: |
-| `{season_number}` | Season number of the formatted episode |
-| `{episode_number}` | Episode number of the formatted episode |
-| `{abs_number}` | Absolute episode number of the formatted episode |
-| Extra Characteristics | Any [extra characteristics](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#arbitrary-data) in the datafile for this episode | 
-
-For example, the format string of `EPISODE {episode_number} ({abs_number})` would produce `EPISODE 1 (10)` for an episode that is episode number 1 of its season, but episode 10 of the series.
+| Option | Description | Example | 
+| :---: | :---: | :---: |
+| `{season_number}` | Season number of the episode | `2` |
+| `{season_number_cardinal}` | Cardinal season number of the episode | `two` |
+| `{season_number_ordinal}` | Ordinal season number of the episode | `second` |
+| `{episode_number}` | Episode number of the episode | `10` |
+| `{episode_number_cardinal}` | Cardinal episode number of the episode | `ten` |
+| `{episode_number_ordinal}` | Ordinal episode number of the episode | `tenth` |
+| `{abs_number}` | Absolute episode number of the episode | `20` |
+| `{abs_number_cardinal}` | Cardinal absolute episode number of the episode | `twenty` |
+| `{abs_number_ordinal}` | Ordinal asolute episode number of the episode | `twentieth` |
+| Extra Characteristics | Any [extra characteristics](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#arbitrary-data) in the datafile for this episode | - |
 
 <details><summary>Example</summary>
 
@@ -422,8 +426,7 @@ The following example formats the episode text like `ep2.1` for Season 2 episode
 
 ```yaml
 series:
-  Mr. Robot:
-    year: 2015
+  Mr. Robot (2015):
     episode_text_format: "ep{season_number}.{episode_number}"
 ```
 
