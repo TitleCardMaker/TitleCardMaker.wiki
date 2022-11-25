@@ -10,11 +10,6 @@ This card type is used whenever `card_type` is specified as `anime`.
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/174454693-cbb22253-0fb2-4fdb-9729-29c73560baa0.jpg" width="600"/>
 
-## Annotation
-Below is an example of a title card with each "part" labeled. For this card, `[separator]` and `[kanji]` are both series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras).
-
-<img src="https://user-images.githubusercontent.com/17693271/193649529-44879d7e-dd8e-44be-810d-8c096abe5069.png" width="600"/>
-
 # Customization
 
 <details><summary><h2>Adding Kanji</h2></summary>
