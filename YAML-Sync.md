@@ -312,7 +312,7 @@ This means that Sonarr reports a path like `/sonarr/media/TV/Breaking Bad (2008)
 </details>
 
 ## Exclusions
-A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't want cards for, or have custom cards specified in another file.
+A list of exclusions to not sync to the specified file. This can be useful if there are series you either don't want cards for, or have custom cards specified in another file. All series titles are excluded case _insensitively_.
 
 There are two _types_ of exclusions applicable to Plex, both are listed below:
 
