@@ -33,6 +33,22 @@ tmdb:        # TMDb options ...
 imagemagick: # Imagemagick options ...
 ```
 
+# Multiple Instances of Sonarr
+TCM can communicate with multiple instances of Sonarr. This can be easily accomplished by specifying the servers as a _list_ of entries, like so:
+
+```yaml
+sonarr:
+- url: http://192.168.0.1:8989/
+  api_key: abcdef
+  # Any options
+- url: http://192.168.0.2:8989/
+  api_key: fedcba
+  # Any options
+# Any number of Sonarr instances
+```
+
+If a series is present on more than one instance of Sonarr, the first server (as listed sequentially in your preferences file) with the series will be utilized. To override this, specifying `sonarr_server_id` within a [series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) will override the search. This is the index in the list, starting at 0 - so `sonarr_server_id: 0` is the _first_ element of the list, `1` the second, etc.
+
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
