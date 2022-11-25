@@ -42,8 +42,3 @@ episode_ranges:
   11-20:
     title: Part 2
 ```
-
-# How Manual Sources Interact with Series Card Styles
-It might not be obvious how a series' [card style](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles) interacts with manually specified sources.
-
-If an image is specified manually (via either `seasons` or `episode_ranges`), then that image is assumed to match the style of the episodes. In other words, if the style for a series is `art`, and a specified source applies to all episodes, then the image is assumed to be art. If it's `blur`, then the image is assumed to be some image that needs to be blurred. And if it's `unique`, then it's assumed to be a spoiler image.
