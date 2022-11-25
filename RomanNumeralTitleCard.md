@@ -1,5 +1,7 @@
 # Background
-This style of title card is based off the official Devilman Crybaby title cards (see [here](https://preview.redd.it/octvcr6xo0n81.jpg?width=3282&format=pjpg&auto=webp&s=8b3a2921a913e9ea8fa4a9e3be138e9f068da91e)). It features large roman numerals indicating the episode number just behind the title. All season titles and episode text is omitted.
+This style of title card is based off the official Devilman Crybaby title cards (see [here](https://preview.redd.it/octvcr6xo0n81.jpg?width=3282&format=pjpg&auto=webp&s=8b3a2921a913e9ea8fa4a9e3be138e9f068da91e)). It features large roman numerals indicating the episode number just behind the title.
+
+If enabled, season titles are 'randomly' place around the roman numerals. The logic for this is very complicated, and described in greater detail [here](#season-titles).
 
 This card type is used whenever `card_type` is specified as `roman` or `roman numeral`.
 
@@ -47,6 +49,27 @@ An example of scaling the size and spacing of the roman numerals is shown below:
 
 <img src="https://user-images.githubusercontent.com/17693271/203912133-b1e16721-2e64-425f-a6ee-d2ef4559b393.jpg" width="400"/>
 <img src="https://user-images.githubusercontent.com/17693271/203911956-0ce11c02-9061-4f59-9be7-338bf37fafda.jpg" width="400"/>
+
+# Season Titles
+This card's implementation of season titles is quite a bit different than other cards, as the season titles are randomly placed for each card. This means that if you created the "same" title card twice, odds are the season text would be placed differently between them.
+
+Each time the card is created, TCM randomly selects a roman numeral, and then randomly selects a position _around_ that roman numeral. These positions are hard-coded relative to each letter, and examples of all possible positions are shown below. This random position is then checked to make sure it does not overlap the title text, or extend beyond the bounds of the image - if it does, a new position is chosen (this is repeated up to 10 times).
+
+<details><summary><h2>Possible Season Title Positions</h2></summary>
+
+<img alt="I" width="400" src="https://user-images.githubusercontent.com/17693271/204031083-51dee588-e4c7-47bc-9c13-67c9429bbabe.jpg"/>
+<img alt="V" width="400" src="https://user-images.githubusercontent.com/17693271/204031107-d148aff0-c9ce-4060-a41f-1201c6bac2dd.jpg"/>
+<img alt="X" width="400" src="https://user-images.githubusercontent.com/17693271/204031461-cf2054fd-5cb2-4752-bd63-44c66b349c5f.jpg"/>
+<img alt="L" width="400" src="https://user-images.githubusercontent.com/17693271/204031632-39ef269a-46b6-43da-98dd-85eaf718508e.jpg"/>
+<img alt="C" width="400" src="https://user-images.githubusercontent.com/17693271/204031710-ac8c4db4-1030-4103-b260-cd69ef105a7a.jpg"/>
+<img alt="D" width="400" src="https://user-images.githubusercontent.com/17693271/204031797-b7a3bbe2-f7a3-4cc0-82b0-94096d97ad63.jpg"/>
+<img alt="M" width="400" src="https://user-images.githubusercontent.com/17693271/204031980-1a9ab40d-f73c-4219-8e84-d42f2fdec722.jpg"/>
+
+</details>
+
+This algorithm works even for very long roman numerals that span multiple lines - for example:
+
+<img alt="long roman numeral" width="400" src="https://user-images.githubusercontent.com/17693271/204032729-abfb4364-4e55-4eaa-bc10-d41eaa898bdd.jpg"/>
 
 ---
 
