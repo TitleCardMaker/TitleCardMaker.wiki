@@ -10,6 +10,16 @@ This card type is used whenever `card_type` is specified as `anime`.
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/174454693-cbb22253-0fb2-4fdb-9729-29c73560baa0.jpg" width="600"/>
 
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `kanji` | - | Optional kanji (Japanese) text to place above the title - should be a [translation](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation) |
+| `require_kanji` | `false` | Whether to require `kanji` to be provided before a card is created |
+| `kanji_vertical_shift` | `0` | Additional vertical offset to apply to the kanji text |
+| `separator` | `·` | Character to separate season and episode text | 
+
 # Customization
 
 <details><summary><h2>Adding Kanji</h2></summary>
