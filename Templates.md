@@ -72,7 +72,7 @@ templates:
     media_directory: ./media/<<title>> (<<year>>) [<<tvdb_id>>]/
 
 series:
-  Breaking Bad (2008)
+  Breaking Bad (2008):
     template:
       name: tvdb-folder-naming
       tvdb_id: 81189
