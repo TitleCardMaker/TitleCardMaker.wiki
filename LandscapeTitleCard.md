@@ -11,6 +11,15 @@ This card type is used whenever `card_type` is specified as `landscape`.
 <img src="https://user-images.githubusercontent.com/17693271/185983200-cc0561c1-ae11-477a-8297-55e6e7e778d7.jpg" width="400"/>
 <img src="https://user-images.githubusercontent.com/17693271/192155961-9f5f1e9f-dbed-49ba-b970-57ec6b784059.jpg" width="400"/>
 
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `add_bounding_box` | `false` | Whether to add a bounding box around the title |
+| `darken` | `false` | Whether and how to darken the image for increased legibility |
+| `box_adjustments` | `0 0 0 0` | Pixel spacing adjustments to apply to the bounds of the bounding box |
+
 # Customization
 ## Adding a Bounding Box
 By default, title cards of this style will not have the box around their titles. This can be enabled by using the `add_bounding_box` series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) like so:
