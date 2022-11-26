@@ -10,6 +10,13 @@ This card type is used whenever `card_type` is specified as `olivier` or `ishali
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/185722018-a9b50b29-6cc8-4f2c-bbcc-69d034791eac.jpg" width="600">
 
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `episode_text_color` | `white` | Color to utilize for the episode text |
+
 # How to use
 ## Specification
 This card uses the [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) data within a series YAML file. It is optional to adjust the color of the episode text (the `EPISODE ONE` text) to something other than `white`.
