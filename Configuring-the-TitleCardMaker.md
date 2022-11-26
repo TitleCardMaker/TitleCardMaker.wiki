@@ -29,7 +29,6 @@ options:
 plex:
   url: http://192.168.0.1:32400/         # Your local plex IP address
   token: pzdygxzJJdszc-t_Pw_zfZ          # Your Plex token
-  watched_style: unique
 
 sonarr:
   url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address
