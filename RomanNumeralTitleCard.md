@@ -12,6 +12,14 @@ This card type is used whenever `card_type` is specified as `roman` or `roman nu
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/203911019-f4643784-8d79-4bc2-be6b-e2601bb0315b.jpg" width="600"/>
 
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#how-to-use).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `background` | `black` | Background color to utilize for the card |
+| `roman_numeral_color` | `#AE2317` | Color to utilize for the roman numerals |
+
 # How to Use
 ## Specification
 This card uses [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) data within a series YAML file. It is optional to adjust the color of the roman numerals to something other than the default red (`#AE2317`), or to change the background color. The title font color can be set via the typical [font color specification](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#color). An example of this is shown below.
