@@ -10,6 +10,14 @@ This card type is used whenever `card_type` is specified as `frame` or `photo`.
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/204053922-b43c5cad-e5ed-42b2-aec9-4746fdc54672.jpg" width="600"/>
 
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `episode_text_color` | `rgb(100, 100, 100)` | Color to use for the season and episode text |
+| `episode_text_position` | `surround` | How to place the season and episode text, relative to the title |
+
 # Customization
 ## Positioning the Season and Episode Text
 The positions of the season and episode text can be adjusted via the series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) `episode_text_position`. This can be either `left`, `surround`, or `right` - the default value is `surround`. Each is shown below:
