@@ -10,6 +10,14 @@ This card type is used whenever `card_type` is specified as `standard`, `generic
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/174455245-36f66b00-8b79-4e19-89d1-92ec4cf55faf.jpg" width="600">
 
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `omit_gradient` | `false` | Whether to omit the gradient overlay from the card |
+| `separator` | `•` | Character to separate season and episode text | 
+
 # Customization
 ## Gradient Overlay
 By default, this title card overlays a gradient on top of the source image so that the text is more legible on the card. This can be disabled via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
