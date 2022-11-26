@@ -10,6 +10,13 @@ This card type is used whenever `card_type` is specified as `poster`, or `gundam
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/180633550-03aad1b8-8b13-4487-8840-01842dc346b0.jpg" width="600">
 
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#how-to-use).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `logo` | - | Path to a logo file to place on the card |
+
 # How to use
 ## Specification
 This card is designed for _poster_ source images (hence the name). So manual source specification _should_ be used to prevent the card from using the normal 4:3 source images (which will look very weird on this card). This is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification), and whose general format is shown below:
