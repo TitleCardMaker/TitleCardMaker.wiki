@@ -20,7 +20,6 @@ Below is a simple example of the most common options needed by most users. This 
 options:
   source: ./source/
   series:
-  - ./yaml/plex_sync.yml
   - ./yaml/sonarr_sync.yml
   filename_format: "{full_name} - S{season:02}E{episode:02}"
   season_folder_format: "Season {season:02}"
@@ -36,7 +35,7 @@ sonarr:
   sync:
   - file: ./yaml/sonarr_sync.yml
     monitored_only: true
-    plex_libraries:
+    plex_libraries:                      # Your library paths and names
       /media/tv: TV
       /media/anime: Anime
 
