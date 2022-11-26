@@ -16,6 +16,15 @@ This card is inherently "spoiler-free" (beyond title spoilers), but still suppor
 
 <img src="https://user-images.githubusercontent.com/17693271/174454935-25ac2ec5-b20a-4b84-91fc-75153ae91afe.jpg" width="600"/>
 
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `logo` | - | (Required) Path to a logo file to utilize for the card |
+| `separator` | `•` | Character to separate season and episode text |
+| `background` | `#000000` | Background color to utilize for the card |
+
 # How to Use
 ## Specification
 This card uses the [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) data within a series YAML file. It is _required_ that a logo be provided, and optional to adjust the background to something other than black (the default).
