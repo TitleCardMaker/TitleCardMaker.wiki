@@ -1,5 +1,5 @@
 # Background
-This "style" of title card isn't really a card at all, as it completely omits all text. It takes the given source image, and uses that as the card. The intent of this is to allow for the Maker to "manage" non-Maker-made cards, as well as allow for blurring/un-blurring of cards as watched.
+This "style" of title card isn't really a card at all, as it completely omits all text. It takes the given source image, and uses that as the card. The intent of this is to allow for the Maker to "manage" non-Maker-made cards, as well as allow for application of the [style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) modifiers to those cards based on watch status.
 
 This card is used whenever `card_type` is specified as `textless`.
 
