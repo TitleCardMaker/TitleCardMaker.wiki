@@ -85,7 +85,7 @@ How many times a request can fail before permanently being 'blacklisted' and imm
 
 - The requested episode not existing in TMDb
 - The requested episode might exist in TMDb, but cannot be matched/found
-- All source images for a given episode aren't of the [minimum resolution](#tmdb-minimum-resolution)
+- All source images for a given episode aren't of the [minimum resolution](#minimum-resolution)
 - There are no source images for a given episode
 
 In order to limit unnecessary API queries to TMDb caused by repeatedly asking for a resource that does not exist, a specific episode is "blacklisted" after this specified number of operations. All failed operations are temporarily blacklisted for 24 hours before being tried again; however, if the same operation has failed `retry_count` many times, it is permanently skipped.
