@@ -126,7 +126,7 @@ options:
 
 The default source to pull episode data from. In this context, episode data refers to episode titles/numbers for a given series. The default value is `sonarr`.
 
-If `sonarr` is specified, Sonarr must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes), and the series must be present in Sonarr (not necessarily downloaded, just added to Sonarr). If `plex` is specified, Plex must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes), and only episodes that exist in the given series' library will be downloaded. If `tmdb` is specified, TMDb must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes).
+If `sonarr` is specified, Sonarr must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes), and the series must be present in Sonarr (not necessarily downloaded, just added to Sonarr). If `plex` is specified, Plex must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes), and only episodes that exist for that series in Plex will be pulled. If `tmdb` is specified, TMDb must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes).
 
 This can be overwritten on a per-series basis, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-data-source).
 
