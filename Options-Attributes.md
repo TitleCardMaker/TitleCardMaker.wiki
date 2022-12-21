@@ -18,7 +18,7 @@ options:
   card_extension: jpg
   validate_fonts: true
   season_folder_format: "Season {season:02}"
-  sync_specials: False
+  sync_specials: false
 
 archive:     # Archive options ...
 plex:        # Plex options ...
