@@ -95,6 +95,9 @@ options:
   season_folder_format: "Season {season:02}"
   validate_fonts: true
   sync_specials: false
+  language_codes:
+  - es
+  - fr
 
 archive:
   path: ./archives/
