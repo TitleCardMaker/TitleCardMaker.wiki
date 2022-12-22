@@ -19,6 +19,9 @@ options:
   validate_fonts: true
   season_folder_format: "Season {season:02}"
   sync_specials: false
+  language_codes:
+  - es
+  - fr
 
 archive:     # Archive options ...
 plex:        # Plex options ...
@@ -43,6 +46,7 @@ imagemagick: # Imagemagick options ...
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Season Folder Format](#season-folder-format) | `season_folder_format` | A valid format string | `Season {season}` | ❌ |
 | [Sync Specials](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Language Codes](#language-codes) | `language_codes` | A list of any language codes | - | ❌ |
 
 <details><summary><h2>Source Directory</h2></summary>
 
@@ -313,6 +317,86 @@ options:
   episode_data_source: sonarr
   sync_specials: true
 ```
+
+</details>
+
+---
+
+</details>
+
+<details><summary><h2>Language Codes</h2></summary>
+
+TCM can translate spelled versions of an episode's season and episode numbers for custom [episode text format](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format) and [season titles](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification) - for example `tres` instead of `three`. If any non-English translations are desired, then the language code of the translation must be added to this option. This is done so that TCM doesn't waste time translating every number for every language when 99.9% of users won't use them.
+
+There are some limitations on the supported language codes - i.e. not all languages support ordinal and cardinal versions - but each supported language code is listed below. Any number of languages can be listed.
+
+<details><summary>All Supported Language Codes</summary>
+
+- cz
+- en
+- en_IN
+- fr
+- fr_CH
+- fr_BE
+- fr_DZ
+- de
+- fi
+- es
+- es_CO
+- es_NI
+- es_VE
+- id
+- ja
+- kn
+- ko
+- kz
+- lt
+- lv
+- pl
+- ro
+- ru
+- sl
+- sr
+- sv
+- no
+- dk
+- pt
+- pt_BR
+- he
+- it
+- vi
+- th
+- tr
+- nl
+- uk
+- te
+- hu
+
+</details>
+
+<details><summary><b>Example</b></summary>
+
+The following example makes the Spanish (`es`) and Japanese (`ja`) translations of each episode's ordinal and cardinal season, episode, and absolute number available.
+
+```yaml
+options:
+  # other options
+  language_codes:
+  - es
+  - ja
+```
+
+These could be used in a [series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format) like so:
+
+```yaml
+series:
+  Mr. Robot (2015):
+    episode_text_format: "{episode_number_ordinal_es} Épisodio"
+    # OR
+    episode_text_format: "{episode_number_ordinal_ja}"
+```
+
+Which would produce text like `Cuarto Épisodio` or `四番目` - translated versions of "fourth episode".
 
 </details>
 
