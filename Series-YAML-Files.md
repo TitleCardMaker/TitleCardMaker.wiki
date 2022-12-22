@@ -342,7 +342,7 @@ In order to automatically create title cards for a library within Plex, this att
 
 <details><summary>Example</summary>
 
-The following example specifies a library labelled `TV`, and adds Breaking Bad to it - meaning the Maker will attempt to create title cards for Breaking Bad and load them into Plex under the library name `TV Shows`.
+The following example specifies a library labeled `TV`, and adds Breaking Bad to it - meaning the Maker will attempt to create title cards for Breaking Bad and load them into Plex under the library name `TV Shows`.
 
 ```yaml
 libraries:
@@ -405,7 +405,9 @@ series:
 
 <details><summary><h3>Episode Text Format</h3></summary>
 
-Format string for how to format all episode text for this series. The following format options are available - with examples being for Season 2, episode 10 (absolute episode number 20) of a series.
+Format string for how to format all episode text for this series. The translated spelled versions of each number can also be utilized if the desired language's code is added to your [preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#language-codes).
+
+The following format options are available - with examples being for Season 2, episode 10 (absolute episode number 20) of a series.
 
 | Option | Description | Example | 
 | :---: | :---: | :---: |
@@ -417,7 +419,8 @@ Format string for how to format all episode text for this series. The following 
 | `{episode_number_ordinal}` | Ordinal episode number of the episode | `tenth` |
 | `{abs_number}` | Absolute episode number of the episode | `20` |
 | `{abs_number_cardinal}` | Cardinal absolute episode number of the episode | `twenty` |
-| `{abs_number_ordinal}` | Ordinal asolute episode number of the episode | `twentieth` |
+| `{abs_number_ordinal}` | Ordinal absolute episode number of the episode | `twentieth` |
+| Translations | Any [translated version](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#language-codes) of the above numbers | `dixième` |
 | Extra Characteristics | Any [extra characteristics](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#arbitrary-data) in the datafile for this episode | - |
 
 <details><summary>Example</summary>
