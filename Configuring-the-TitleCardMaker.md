@@ -34,10 +34,11 @@ sonarr:
   api_key: d91238d71938581edfaccd        # Your Sonarr API key
   sync:
   - file: ./yaml/sonarr_sync.yml
+    card_directory: ./cards/
     monitored_only: true
     plex_libraries:                      # Your library paths and names
-      /media/tv: TV
-      /media/anime: Anime
+      /media/tv/: TV
+      /media/anime/: Anime
 
 tmdb:
   api_key: d91238d71938581edfaccd        # Your TMDb API key here
@@ -64,12 +65,11 @@ sonarr:
   api_key: d91238d71938581edfaccd        # Your Sonarr API key
   sync:
   - file: /config/yaml/sonarr_sync.yml
+    card_directory: /config/cards/
     monitored_only: true
-    volumes:
-      /media/: /config/cards/            # Your desired folder structure
     plex_libraries:                      # Your library paths and names
-      /config/cards/tv: TV
-      /config/cards/anime: Anime
+      /media/tv: TV
+      /media/anime: Anime
 
 tmdb:
   api_key: d91238d71938581edfaccd        # Your TMDb API key here
