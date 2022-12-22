@@ -115,6 +115,7 @@ plex:
   filesize_limit: 4 MB
   sync:
     file: ./yaml/plex_sync.yml
+    card_directory: ./cards/
     mode: append
     compact_mode: true 
     libraries:
@@ -129,6 +130,7 @@ sonarr:
   verify_ssl: true
   sync:
     file: ./yaml/sonarr_sync.yml
+    card_directory: ./cards/
     mode: append
     compact_mode: true
     monitored_only: true
