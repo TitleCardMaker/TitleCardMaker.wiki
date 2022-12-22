@@ -16,6 +16,7 @@ plex:
   sync:
   - mode: append
     compact_mode: true
+    card_directory: ./cards/
     volumes: 
       /plex/media/: /maker/media/
     exclusions:
@@ -43,6 +44,7 @@ sonarr:
   sync:
   - mode: append
     compact_mode: true
+    card_directory: ./cards/
     downloaded_only: true
     monitored_only: true
     plex_libraries:
@@ -99,9 +101,10 @@ The first item in the list defines `sync_mode` and `volumes`, but will not resul
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Applicable Interfaces | Required | 
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| [YAML File](#yaml-file) | `file` | Any valid filepath | - | `plex` and `sonarr` | ❌<sup>1</sup> |
+| [YAML File](#yaml-file) | `file` | Any valid file | - | `plex` and `sonarr` | ❌<sup>1</sup> |
 | [Sync Mode](#sync-mode) | `mode` | Either `append` or `match` | `append` | `plex` and `sonarr` | ❌ |
 | [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | `plex` and `sonarr` | ❌ |
+| [Card Directory](#card-directory) | `card_directory` | Any valid path | - | `plex` and `sonarr` | ❌ |
 | [Template](#template) | `add_template` | Any template name (string) | - | `plex` and `sonarr` | ❌ |
 | [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | `sonarr` | ❌ |
 | [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | `sonarr` | ❌ |
@@ -162,6 +165,11 @@ series:
 ```
 
 </details>
+
+## Card Directory
+Directory to put all title cards inside. This overrides any paths returned by Plex or Sonarr, and is _much_ easier if your folder structure is somewhat complicated.
+
+TCM can still load the cards into Plex as long as you have set up your library detection/assignment set up correctly. Storing the cards alongside the media is not required.
 
 ## Template
 Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced files. This does not define or pass any arguments to the template, just specifies its name for the series. See the example for more details.
