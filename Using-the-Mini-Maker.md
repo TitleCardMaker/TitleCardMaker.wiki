@@ -178,7 +178,7 @@ The following example creates a standard title card at `card.jpg` using the sour
 > NOTE: The following command has been spaced into multiple lines (the `\` characters) to improve readability; this is not required.
 
 ```console
-pipenv run python \
+pipenv run python mini_maker.py \
 --title-card "./source/Breaking Bad (2005)/s1e1.jpg" "card.jpg" \
 --title "Pilot" \
 --season "SEASON 1" \
