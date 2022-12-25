@@ -213,7 +213,7 @@ series:
     library: TV
     font:
       color: "#CE3F39"
-      file: /fonts/MR ROBOT.ttf
+      file: /config/fonts/MR ROBOT.ttf
     seasons:
       0: "specials_0.0"
       1: "season_1.0"
