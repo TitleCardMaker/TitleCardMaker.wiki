@@ -8,6 +8,14 @@ This attribute allows the specification of arbitrary season titles (or source im
 
 It is not necessary to specify "default titles" for a series, i.e. 1: Season 1, 2: Season 2, etc. If unspecified, the Maker utilizes these automatically.
 
+## Hiding Season Titles
+Season titles can also be hidden/disabled by specifying `hide` as `true` - like so:
+
+```yaml
+seasons:
+  hide: true
+```
+
 ## Example
 The following example sets the season title for season 1 to `Part 1`, and season 2 to `Part 2`; it also uses a file `backdrop-season2.jpg` within the series' source directory for all episodes of Season 2.
 
