@@ -7,6 +7,7 @@ Plex can also be used to determine an episode's watched status and modify a titl
 
 # Complete Example
 ```yaml
+# preferences.yml
 plex:
   url: http://192.168.0.1:32400/
   token: pz_fZwxW-ygxaac-t_Pw
