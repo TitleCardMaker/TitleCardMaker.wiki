@@ -3,6 +3,7 @@ This is the only required YAML section of your [global preferences file](https:/
 
 # Complete Example
 ```yaml
+# preferences.yml
 options:
   source: /source/
   series:
