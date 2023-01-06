@@ -7,6 +7,7 @@ To address this, the Maker can integrate with Tautulli and bypass the normal (lo
 
 # Complete Example
 ```yaml
+# preferences.yml
 tautulli:
   url: http://192.168.0.1:8181/          # Your Tautulli URL
   api_key: abcdef0123456789              # Your API key
