@@ -22,6 +22,7 @@ If a non-standard card type/class is being used, then the associated archive dir
 
 # Complete Example
 ```yaml
+# preferences.yml
 archive:
   path: ./archive/
   all_variations: true
