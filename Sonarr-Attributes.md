@@ -3,6 +3,7 @@ This is an optional YAML section of your [global preferences file](https://githu
 
 # Complete Example
 ```yaml
+# preferences.yml
 sonarr:
   url: http://192.168.0.1:8989/
   api_key: abcdef01234567890
