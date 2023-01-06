@@ -99,7 +99,7 @@ The Maker can set up this integration for you, but setting up the custom notific
 Because most users have Tautulli (and TitleCardMaker) running in Docker containers, it is not feasible to have the Maker and Tautulli directly communicate with eachother. To circumvent this, the two containers "communicate" only through a shared file. Adding this is step 1.
 
 1. Navigate to the configuration directory for your instance of Tautulli. This might be `/Documents/Tautulli/config`, or `/mnt/user/appdata/tautulli/` on Unraid. The specific directory isn't important, but it must be accessible within both your Tautulli docker container, and your host computer (if it is running in Docker).
-2. Within the configuration directory from 1.1, create a file called `update_card.sh` and put the following text:
+2. If you are on Windows, skip to step 4. For Docker/Linux/Mac users: within the configuration directory from 1.1, create a file called `update_card.sh` and put the following text:
 
    ```bash
    #!/bin/sh
@@ -107,6 +107,13 @@ Because most users have Tautulli (and TitleCardMaker) running in Docker containe
    ```
    The technical details of this file aren't relevant, but it basically writes whatever text we send to the file from Tautulli to a local file `update.txt`.
 3. If you're on Linux/MacOS, make sure the created file is executable by executing `chmod +x ./update_card.sh` from the command line/terminal.
+4. __For Windows users only__: Within the configuration directory from 1.1, create a file called `update_card.cmd` and put the following text:
+
+
+   ```bash
+   echo "$@" >> update.txt
+   ```
+   The technical details of this file aren't relevant, but it basically writes whatever text we send to the file from Tautulli to a local file `update.txt`.
 
 ---
 
@@ -130,8 +137,8 @@ We now need to tell Tautulli to execute the above script whenever an episode has
 
    <img width="559" alt="image" src="https://user-images.githubusercontent.com/17693271/189404923-45899d28-9b18-4e77-af88-a34aa12a7545.png">
 6. On the `Configuration` tab, select the `Script Folder` from the dropdown menu and navigate to the folder where the file from [Step 1](#step-1-adding-the-script) is located
-7. Select the `Script File` as the file we created, `update_card.sh`
-8. Enter some script timeout - I'd recommend between 5-30 seconds. This is _just_ the timeout for Tautulli executing the above script, _not_ for TCM to create the cards.
+7. Select the `Script File` as the file we created, `update_card.sh` (`update_card.cmd` for Windows users)
+8. Enter some script timeout - I'd recommend between 2-10 seconds. This is _just_ the timeout for Tautulli executing the above script, _not_ for TCM to create the cards.
 9. Optionally enter some description like `Update TitleCardMaker`
 
    <img width="600" alt="image" src="https://user-images.githubusercontent.com/17693271/189405408-ae48b3f0-5ad0-433f-b89c-d6fb3b8fc0ba.png">
