@@ -7,6 +7,7 @@ This is an optional YAML section of your [global preferences file](https://githu
 
 # Complete Example
 ```yaml
+# preferences.yml
 tmdb:
   api_key: abcdef0123456789
   retry_count: 5
