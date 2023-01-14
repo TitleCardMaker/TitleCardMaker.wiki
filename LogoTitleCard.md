@@ -24,6 +24,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `logo` | - | (Required) Path to a logo file to utilize for the card |
 | `background` | `#000000` | Background color to utilize for the card |
 | `stroke_color` | `black` | Custom color to use for the stroke on the title and kanji text |
+| `omit_gradient` | `true` | Whether to omit the gradient overlay from the card |
 | `separator` | `•` | Character to separate season and episode text |
 
 # How to Use
@@ -106,6 +107,17 @@ The color of the stroke to use for the title and kanji text. This defaults to `b
 ```yaml
 extras:
   stroke_color: red
+```
+
+</details>
+
+<details><summary><h2>Removing the Gradient Overlay</h2></summary>
+
+By default, this title card does not overlay a gradient on top of the source image, as the uniform background color is typically quite legible. However, this can be enabled via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+
+```yaml
+extras:
+  omit_gradient: false
 ```
 
 </details>
