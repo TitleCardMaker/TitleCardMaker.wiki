@@ -18,6 +18,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `kanji` | - | Optional kanji (Japanese) text to place above the title - should be a [translation](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation) |
 | `require_kanji` | `false` | Whether to require `kanji` to be provided before a card is created |
 | `kanji_vertical_shift` | `0` | Additional vertical offset to apply to the kanji text |
+| `stroke_color` | `black` | Custom color to use for the stroke on the title and kanji text |
 | `separator` | `·` | Character to separate season and episode text | 
 
 # Customization
@@ -97,6 +98,33 @@ extras:
 
 This acts identically to the base font [vertical shifting](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts#vertical-shift), so positive values move the kanji up, while negative ones move it down.
 
+</details>
+
+<details><summary><h2>Custom Stroke Color</h2></summary>
+
+The color of the stroke to use for the title and kanji text. This defaults to `black`, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). See the example below.
+
+<details><summary>Example</summary>
+
+```yaml
+Pokémon (1997):
+  card_type: anime
+  font:
+    case: source
+    color: rgb(247,205,70)
+    file: ./fonts/Pokemon Solid.ttf
+    kerning: 50%
+    size: 110%
+    stroke_width: 500%
+  extras:
+    stroke_color: rgb(64,107,175)
+```
+
+Will use a custom blue stroke color, producing cards like this:
+
+<img src="https://user-images.githubusercontent.com/17693271/212496381-8d712807-2a07-43fc-a0e8-21d9b52bdd85.jpg" width="600"/>
+
+</details>
 </details>
 
 <details><summary><h2>Separator Character</h2></summary>
