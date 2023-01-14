@@ -102,7 +102,7 @@ extras:
 
 <details><summary><h2>Custom Stroke Color</h2></summary>
 
-The color of the stroke to use for the title and kanji text. This defaults to `black`, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+The color of the stroke to use for the title text. This defaults to `black`, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
 
 ```yaml
 extras:
