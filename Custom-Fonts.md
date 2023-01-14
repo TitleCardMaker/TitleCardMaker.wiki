@@ -113,7 +113,7 @@ Below is a visual example of kerning:
 <img src="https://blog.typekit.com/wp-content/uploads/2014/02/kerning.png" width="350"/>
 
 ## Stroke Width
-How much to scale the stroke width (see example of what stroke refers to) for title text. In order to allow for title text to appear legible even on nearly white source images, all currently implemented card types implement a black stroke effect. However, some thin custom fonts can appear distorted if the default stroke width is used. A value greater than `100%` will _increase_ the stroke width, while a value less than `100%` will decrease it.
+How much to scale the stroke width (see example of what stroke refers to) for title text. In order to allow for title text to appear legible even on nearly white source images, all currently implemented card types implement a black stroke effect. However, some thin custom fonts can appear distorted if the default stroke width is used. A value greater than `100%` will _increase_ the stroke width, while a value less than `100%` will decrease it. Specifying a stroke width of `0%` will completely remove the back stroke (for cards that support this).
 
 Below is an example of the range/effect of adjusting the stroke width:
 
