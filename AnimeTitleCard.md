@@ -19,6 +19,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `require_kanji` | `false` | Whether to require `kanji` to be provided before a card is created |
 | `kanji_vertical_shift` | `0` | Additional vertical offset to apply to the kanji text |
 | `stroke_color` | `black` | Custom color to use for the stroke on the title and kanji text |
+| `omit_gradient` | `false` | Whether to omit the gradient overlay from the card |
 | `separator` | `·` | Character to separate season and episode text | 
 
 # Customization
@@ -125,6 +126,17 @@ Will use a custom blue stroke color, producing cards like this:
 <img src="https://user-images.githubusercontent.com/17693271/212496381-8d712807-2a07-43fc-a0e8-21d9b52bdd85.jpg" width="600"/>
 
 </details>
+</details>
+
+<details><summary><h2>Removing the Gradient Overlay</h2></summary>
+
+By default, this title card overlays a gradient on top of the source image so that the text is more legible on the card. This can be disabled via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+
+```yaml
+extras:
+  omit_gradient: true
+```
+
 </details>
 
 <details><summary><h2>Separator Character</h2></summary>
