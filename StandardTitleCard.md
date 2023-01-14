@@ -15,7 +15,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
-| `stroke_color` | `black` | Custom color to use for the stroke on the title and kanji text |
+| `stroke_color` | `black` | Custom color to use for the stroke on the title text |
 | `omit_gradient` | `false` | Whether to omit the gradient overlay from the card |
 | `separator` | `•` | Character to separate season and episode text | 
 
