@@ -15,11 +15,37 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
+| `stroke_color` | `black` | Custom color to use for the stroke on the title and kanji text |
 | `omit_gradient` | `false` | Whether to omit the gradient overlay from the card |
 | `separator` | `•` | Character to separate season and episode text | 
 
 # Customization
-## Gradient Overlay
+## Custom Stroke Color
+The color of the stroke to use for the title and kanji text. This defaults to `black`, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). See the example below.
+
+<details><summary>Example</summary>
+
+```yaml
+Pokémon (1997):
+  card_type: standard
+  font:
+    case: source
+    color: rgb(247,205,70)
+    file: ./fonts/Pokemon Solid.ttf
+    kerning: 50%
+    size: 110%
+    stroke_width: 250%
+  extras:
+    stroke_color: rgb(64,107,175)
+```
+
+Will use a custom blue stroke color, producing cards like this:
+
+<img src="https://user-images.githubusercontent.com/17693271/212496897-96e4e4c3-7f13-4163-90c1-f1eac3e61858.jpg" width="600"/>
+
+</details>
+
+## Removing the Gradient Overlay
 By default, this title card overlays a gradient on top of the source image so that the text is more legible on the card. This can be disabled via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
 
 ```yaml
