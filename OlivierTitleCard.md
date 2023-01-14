@@ -5,10 +5,10 @@ This card type is used whenever `card_type` is specified as `olivier` or `ishali
 
 # Example
 ## Spoiler
-<img src="https://user-images.githubusercontent.com/17693271/185722017-4ddeda3c-a2c5-4099-a29f-ff15e3819683.jpg" width="600"/>
+<img src="https://user-images.githubusercontent.com/17693271/212500009-067f14ff-4f48-4f75-bacd-7311a9aba716.jpg" width="600"/>
 
 ## Blurred
-<img src="https://user-images.githubusercontent.com/17693271/185722018-a9b50b29-6cc8-4f2c-bbcc-69d034791eac.jpg" width="600">
+<img src="https://user-images.githubusercontent.com/17693271/212500025-904bb504-c07d-4ec3-8e5e-6b5cdfc694c6.jpg" width="600">
 
 # Valid `extras`
 Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
@@ -16,13 +16,11 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
 | `episode_text_color` | `white` | Color to utilize for the episode text |
+| `stroke_color` | `black` | Custom color to use for the stroke on the title text |
 
-# How to use
-## Specification
-This card uses the [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) data within a series YAML file. It is optional to adjust the color of the episode text (the `EPISODE ONE` text) to something other than `white`.
-
-### Example 
-The following example showcases how to change the episode text color to match the font color:
+# Customization
+## Custom Episode Text Color
+The color of the episode text (e.g. `EPISODE ONE`) defaults to `white`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), for example the following changes the episode text color to match the title color of the example cards:
 
 ```yaml
 series:
@@ -33,6 +31,30 @@ series:
     extras:
       episode_text_color: rgb(115, 207, 62)
 ```
+
+## Custom Stroke Color
+The color of the stroke to use for the title text. This defaults to black, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). See the example below:
+
+<details><summary>Example</summary>
+
+```yaml
+Pokémon (1997):
+  card_type: olivier
+  font:
+    case: source
+    color: rgb(247,205,70)
+    file: ./fonts/Pokemon Solid.ttf
+    stroke_width: 250%
+  extras:
+    stroke_color: rgb(64,107,175)
+```
+
+
+Will use a custom blue stroke color, producing cards like this:
+
+<img src="https://user-images.githubusercontent.com/17693271/212499968-2880ce51-6607-48c7-898e-8544741e41ac.jpg" width="600"/>
+
+</details>
 
 ---
 
