@@ -20,7 +20,9 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 # Customization
 ## Custom Episode Text Color
-The color of the episode text (e.g. `EPISODE ONE`) defaults to `white`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), for example the following changes the episode text color to match the title color of the example cards:
+The color of the episode text (e.g. `EPISODE ONE`) defaults to `white`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). 
+
+<details><summary>Example</summary>
 
 ```yaml
 series:
@@ -28,9 +30,16 @@ series:
     card_type: olivier
     font:
       color: rgb(115, 207, 62)
+      file: ./fonts/P22 Koch W00 Neuland.ttf
     extras:
       episode_text_color: rgb(115, 207, 62)
 ```
+
+This example will produce cards like this:
+
+<img src="https://user-images.githubusercontent.com/17693271/212500148-9b1c9b41-bec4-4365-acbb-191768a5c7e4.jpg" width="600"/>
+
+</details>
 
 ## Custom Stroke Color
 The color of the stroke to use for the title text. This defaults to black, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). See the example below:
@@ -50,7 +59,7 @@ Pokémon (1997):
 ```
 
 
-Will use a custom blue stroke color, producing cards like this:
+This example will use a custom blue stroke color, producing cards like this:
 
 <img src="https://user-images.githubusercontent.com/17693271/212499968-2880ce51-6607-48c7-898e-8544741e41ac.jpg" width="600"/>
 
