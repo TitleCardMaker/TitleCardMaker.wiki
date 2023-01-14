@@ -22,8 +22,9 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
 | `logo` | - | (Required) Path to a logo file to utilize for the card |
-| `separator` | `•` | Character to separate season and episode text |
 | `background` | `#000000` | Background color to utilize for the card |
+| `stroke_color` | `black` | Custom color to use for the stroke on the title and kanji text |
+| `separator` | `•` | Character to separate season and episode text |
 
 # How to Use
 ## Specification
@@ -86,6 +87,29 @@ series:
 ```
 
 # Customization
+
+<details><summary><h2>Changing the Background Color</h2></summary>
+
+The background color to use for the title cards. This defaults to `black`, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+
+```yaml
+extras:
+  background_color: skyblue
+```
+
+</details>
+
+<details><summary><h2>Custom Stroke Color</h2></summary>
+
+The color of the stroke to use for the title and kanji text. This defaults to `black`, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+
+```yaml
+extras:
+  stroke_color: red
+```
+
+</details>
+
 <details><summary><h2>Separator Character</h2></summary>
 
 The character between the season and episode text (a.k.a. the separator) can also be customized. By default, a `•` character is used. This can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
