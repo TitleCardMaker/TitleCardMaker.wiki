@@ -65,7 +65,7 @@ Produces a card like so:
 <details><summary><h1>Title Characteristics</h1></summary>
 
 ## Maximum Line Width
-This card begins splitting titles at `32` characters. This was selected using the default font, and leaves enough margin for average length season titles and episode text.
+This card begins splitting titles at `31` characters. This was selected using the default font, and leaves enough margin for average length season titles and episode text.
 
 ## Maximum Line Count
 This card will split titles into *at most* `2` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)). With the standard font, this takes up over half the image and looks quite messy, but is enough space for pretty long titles.
