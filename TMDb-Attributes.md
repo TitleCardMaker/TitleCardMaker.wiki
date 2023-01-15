@@ -108,9 +108,10 @@ Although TMDb has resolution and aspect-ratio restrictions on images users can c
 Beyond filtering out images below the specified minimum resolution, the Maker does implement some logic when choosing *which* image to download for a given entry (if there is more than one option). Source images are selected in the following manner:
 
 1. Filter out all images with widths less than the minimum width, or heights less than the minimum height
-2. Select the image(s) with the largest pixel count
-3. If multiple images have the same pixel count, select the image(s) with the highest user rating score
-4. If multiple images have the same pixel count *and* user rating, select the first image in this list (as returned by TMDb)
+2. If [localized image rejection](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#localized-image-rejection) is enabled, filter out images with a language set
+3. Select the image(s) with the largest pixel count
+4. If multiple images have the same pixel count, select the image(s) with the highest user rating score
+5. If multiple images have the same pixel count *and* user rating, select the first image in this list (as returned by TMDb)
 
 ## Localized Image Rejection
 Whether to reject images with langauge codes from TMDb. This option can also be overwritten [per-series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#localized-image-rejection)
