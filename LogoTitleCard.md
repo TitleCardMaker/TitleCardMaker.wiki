@@ -52,7 +52,7 @@ series:
       background: red  # Could also be a hex code like #FF0000
 ```
 
-This card can also use a "variable" logo - i.e. one that is different for a given season/episode - if the logo filepath is specified as a "format", like so:
+This card can also use a "variable" logo - i.e. one that is different for a given season/episode - if the logo filepath is specified as a "format", for example:
 
 ```yaml
 series:
@@ -63,7 +63,7 @@ series:
       logo: "./source/Survivor (2000)/logo_season{season_number}.png"
 ```
 
-This will use `logo_season1.png`, `logo_season2.png`, etc. depending on the episode's given season. You can also use `{episode_number}`.
+This will use `logo_season1.png`, `logo_season2.png`, etc. depending on the episode's given season. You can also use `{episode_number}`. This is just an example - the exact naming of the file is completely up to you, and can use an episode's season or episode number.
 
 ## Recommended Template
 To save yourself some typing, it's recommended to use a [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) for all series of this style. Below is an example:
