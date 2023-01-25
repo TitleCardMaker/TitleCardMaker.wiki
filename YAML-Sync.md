@@ -48,8 +48,8 @@ sonarr:
     downloaded_only: true
     monitored_only: true
     plex_libraries:
-      /maker/media/tv: TV
-      /maker/media/anime: anime
+      /sonarr/media/tv: TV
+      /sonarr/media/anime: Anime
     volumes:
       /sonarr/media/tv: /maker/media/tv
     exclusions:
@@ -275,9 +275,9 @@ sonarr:
 ## Plex Libraries
 > NOTE: This is only applicable to `sonarr` syncs
 
-If you've grouped your libraries by subfolder, this section can define what paths within TCM should be assigned to which libraries. This needs to be specified as `{path}: {library name}`. This setting can be confusing if both Sonarr and TitleCardMaker are in Docker containers, see the example 2 for details.
+If you've grouped your libraries by sub-folder, this section can define what paths within TCM should be assigned to which libraries. This needs to be specified as `{path}: {library name}`. This setting can be confusing if both Sonarr and TitleCardMaker are in Docker containers, see the example 2 for details.
 
-These paths should be specified _after_ any replacements done by specifying any [docker volumes](#docker-volumes).
+These paths should be specified _before_ any replacements done by specifying any [docker volumes](#docker-volumes).
 
 <details><summary>Example 1</summary>
 
@@ -311,11 +311,11 @@ sonarr:
     volumes:
       /sonarr/media/: /maker/media/
     plex_libraries:
-      /maker/media/TV/: TV
+      /sonarr/media/TV/: TV
       /maker/media/Anime/: Anime
 ```
 
-This means that Sonarr reports a path like `/sonarr/media/TV/Breaking Bad (2008)/` to TCM. TCM then converts the `/sonarr/media/` portion of that path to with `/maker/media/`, becoming `/maker/media/TV/Breaking Bad (2008)/`. Finally, TCM looks at the specified libraries and matches `/maker/media/TV/` to the `TV` library, meaning this series will be assigned to the `TV` library.
+This means that Sonarr reports a path like `/sonarr/media/TV/Breaking Bad (2008)/` to TCM. TCM then converts the `/sonarr/media/` portion of that path to with `/maker/media/`, becoming `/maker/media/TV/Breaking Bad (2008)/`. Finally, TCM looks at the specified libraries and matches `/sonarr/media/TV/` to the `TV` library, meaning this series will be assigned to the `TV` library. It then writes the _converted_ path into the sync file.
 
 </details>
 
