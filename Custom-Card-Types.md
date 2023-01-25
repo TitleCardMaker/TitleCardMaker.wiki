@@ -19,6 +19,7 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 | :---: | :---: | :---: |
 | [AnimeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) | `anime` | <img src="https://user-images.githubusercontent.com/17693271/185820454-4e3dca1c-c0df-4fa0-a7a7-81e070aa9e69.jpg" height="175"/> |
 | [CutoutTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/CutoutTitleCard) | `cutout` or `phendrena` | <img src="https://user-images.githubusercontent.com/17693271/212500535-e88daff6-ecc0-4cc8-8627-82069114c7e0.jpg" height="175"/> |
+| [FadeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/FadeTitleCard) | `fade` or `4x3` | <img src="https://user-images.githubusercontent.com/17693271/214648223-b4f68553-e982-4efa-a16b-9662018b5d40.jpg" height="175"/> |
 | [FrameTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/FrameTitleCard) | `frame` or `photo` | <img src="https://user-images.githubusercontent.com/17693271/202352614-155a176a-fdb0-4476-9f11-6a3a20533a54.jpg" height="175"/> |
 | [LandscapeTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/LandscapeTitleCard) | `landscape` | <img src="https://user-images.githubusercontent.com/17693271/192155942-1eadbe22-9a99-4a5b-bd85-9a290cd34ffe.jpg" height="175"/> | 
 | [LogoTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard) | `logo` or `reality tv` | <img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" height="175"/> |
@@ -28,6 +29,7 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 | [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `standard`, `generic`, or `polymath` | <img src="https://user-images.githubusercontent.com/17693271/212500240-ae946f2c-a5c8-4881-85f2-83ccb45bf46e.jpg" height="175"> |
 | [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) | `star wars` | <img src="https://user-images.githubusercontent.com/17693271/170836059-136fa6eb-40ef-4cd7-9aca-8ad8e0537239.jpg" height="175"/> |
 | [TextlessTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/TextlessTitleCard) | `textless` | <img src="https://user-images.githubusercontent.com/17693271/170836149-423f9a95-1269-4738-9f41-8cf296cd2ab7.jpg" height="175"/> |
+| [TintedGlassTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/TintedGlassTitleCard) | `tinted glass` or `sherlock` | <img src="https://user-images.githubusercontent.com/17693271/213939482-6018b2be-28c5-42dd-988d-d7b9733fe0e8.jpg" height="175"/> | 
 
 ## User-Submitted Custom Card Types
 There is a companion repository for user-submitted custom `CardType`s, located [here](https://github.com/CollinHeist/TitleCardMaker-CardTypes). The Maker allows for these types to be specified anywhere, and then downloaded and used at runtime.
