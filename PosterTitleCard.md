@@ -5,10 +5,10 @@ This card type is used whenever `card_type` is specified as `poster`, or `gundam
 
 # Example
 ## Spoiler
-<img src="https://user-images.githubusercontent.com/17693271/180633561-08670e38-f829-4771-a434-7cc5af0ba40e.jpg" width="600"/>
+<img src="https://user-images.githubusercontent.com/17693271/180633561-08670e38-f829-4771-a434-7cc5af0ba40e.jpg" width="50%"/>
 
 ## Blurred
-<img src="https://user-images.githubusercontent.com/17693271/180633550-03aad1b8-8b13-4487-8840-01842dc346b0.jpg" width="600">
+<img src="https://user-images.githubusercontent.com/17693271/180633550-03aad1b8-8b13-4487-8840-01842dc346b0.jpg" width="50%">
 
 # Valid `extras`
 Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#how-to-use).
