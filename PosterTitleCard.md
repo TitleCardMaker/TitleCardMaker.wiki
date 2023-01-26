@@ -19,7 +19,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 # How to use
 ## Specification
-This card is designed for _poster_ source images (hence the name). So manual source specification _should_ be used to prevent the card from using the normal 4:3 source images (which will look very weird on this card). This is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification), and whose general format is shown below:
+This card is designed for _poster_ source images (hence the name). So manual source specification _must_ be used to prevent the card from using the normal 4:3 source images (which will look very weird on this card). This is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Specification), and whose general format is shown below:
 
 ```yaml
 seasons:
