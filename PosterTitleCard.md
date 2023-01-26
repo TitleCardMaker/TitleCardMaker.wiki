@@ -1,5 +1,7 @@
 # Background
-The default title card style based off Reddit user [/u/battleoflight](https://www.reddit.com/user/battleoflight)'s style. This is not a very customizable card. 
+The default title card style based off Reddit user [/u/battleoflight](https://www.reddit.com/user/battleoflight)'s style. This is not a very customizable card. Since this card is not designed for 16:9 source images, source images _should_ be manually specified - these can be for the entire series, individual seasons, or episodes - this is described [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Source-Files). TMDb typically has good selections of posters for a series.
+
+> NOTE: If custom source images are _not_ manually gathered and specified, you _will_ get an error about source images not existing.
 
 This card type is used whenever `card_type` is specified as `poster`, or `gundam`.
 
