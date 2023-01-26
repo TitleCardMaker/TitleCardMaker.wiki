@@ -405,35 +405,7 @@ series:
 
 <details><summary><h3>Episode Text Format</h3></summary>
 
-Format string for how to format all episode text for this series. The translated spelled versions of each number can also be utilized if the desired language's code is added to your [preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#language-codes).
-
-The following format options are available - with examples being for Season 2, episode 10 (absolute episode number 20) of a series.
-
-| Option | Description | Example | 
-| :---: | :---: | :---: |
-| `{season_number}` | Season number of the episode | `2` |
-| `{season_number_cardinal}` | Cardinal season number of the episode | `two` |
-| `{season_number_ordinal}` | Ordinal season number of the episode | `second` |
-| `{episode_number}` | Episode number of the episode | `10` |
-| `{episode_number_cardinal}` | Cardinal episode number of the episode | `ten` |
-| `{episode_number_ordinal}` | Ordinal episode number of the episode | `tenth` |
-| `{abs_number}` | Absolute episode number of the episode | `20` |
-| `{abs_number_cardinal}` | Cardinal absolute episode number of the episode | `twenty` |
-| `{abs_number_ordinal}` | Ordinal absolute episode number of the episode | `twentieth` |
-| Translations | Any [translated version](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#language-codes) of the above numbers | `dixième` |
-| Extra Characteristics | Any [extra characteristics](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#arbitrary-data) in the datafile for this episode | - |
-
-<details><summary>Example</summary>
-
-The following example formats the episode text like `ep2.1` for Season 2 episode 1 of Mr. Robot:
-
-```yaml
-series:
-  Mr. Robot (2015):
-    episode_text_format: "ep{season_number}.{episode_number}"
-```
-
-</details>
+Format string for how to format all episode text for this series. This is described in much greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Episode-Text).
 
 ---
 </details>
