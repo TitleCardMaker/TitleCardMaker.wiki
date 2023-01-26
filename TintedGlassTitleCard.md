@@ -1,0 +1,76 @@
+# Background
+This style of title card is based off Reddit user [/u/RaceDebriefF1](https://www.reddit.com/user/RaceDebriefF1)'s style of title cards created for [Lucky! (2022)](https://www.reddit.com/r/PlexTitleCards/comments/zyfi8u/). Cards in this style have a darkened and blurred rounded rectangle in the area behind the title and episode text.
+
+This card type is used whenever `card_type` is specified as `tinted glass`, or `sherlock`.
+
+# Example
+## Spoiler
+<img src="https://user-images.githubusercontent.com/17693271/213939060-eb1296d4-740f-43b8-8c6c-ca6fee49b9c0.png" width="50%"/>
+
+## Blurred
+<img src="https://user-images.githubusercontent.com/17693271/214733729-b21e70c6-d47c-4580-ac20-e1a19f79051c.jpg" width="50%">
+
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `episode_text_color` | `rgb(163,163,163)` | Color to utilize for the episode text |
+| `episode_text_position` | `center` | Alignment for the episode text |
+
+# Customization
+## Episode Text Color
+The color of the episode text (e.g. `SEASON 1 • EPISODE 1`) defaults to `rgb(247, 209, 148)`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+
+```yaml
+extras:
+  episode_text_color: skyblue
+```
+
+## Episode Text Position
+The position of the episode text (e.g. `WHITE COLLAR | S5 E1`) defaults to being centered in the middle of the image, but this position can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) - the valid options are `left`, `center`, and `right. These alignments are relative to the bounds of the _title textbox_, see the examples below.
+
+<details><summary>Example Episode Text Positions</summary>
+
+<img src="https://user-images.githubusercontent.com/17693271/214649165-e1196189-7709-488f-bb2d-dc375ebbf034.jpg" width="33%"/> <img src="https://user-images.githubusercontent.com/17693271/213939060-eb1296d4-740f-43b8-8c6c-ca6fee49b9c0.png" width="33%"/> <img src="https://user-images.githubusercontent.com/17693271/214649307-87e1ce89-3533-4c7f-8179-b71cc3104542.jpg" width="33%"/>
+
+</details>
+
+---
+
+<details><summary><h1>Title Characteristics</h1></summary>
+
+## Maximum Line Width
+This card begins splitting titles at `24` characters. This was selected using the default font, and leaves a small side margin.
+
+## Maximum Line Count
+This card will split titles into *at most* `3` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)). With the standard font, this takes up over half the image and looks quite messy, but is enough space for pretty long titles.
+
+## Title Style
+This card will split titles `bottom heavy`, meaning titles will be split such that they're longer at the bottom than the top. For example:
+
+```
+The One Where
+Rachel's Sister Babysits
+```
+
+</details>
+<details><summary><h1>Default Font</h1></summary>
+
+## Font
+The default font used for titles is `HelveticaNeue-Bold`, seen below:
+
+<img src="https://user-images.githubusercontent.com/17693271/214732429-211534a8-f0bb-4145-b96c-f399c1d0b8a6.jpg" width="400"/>
+
+> NOTE: This font's upper and lowercase characters are identical.
+
+## Case
+The default font case is `upper`.
+
+## Color
+The default font color is `white`.
+
+## Replacements
+The default font does not use any font replacements.
+
+</details>
