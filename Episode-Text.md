@@ -18,7 +18,7 @@ As shown in the example, many options are available for the format string - all 
 > NOTE: The examples below are shown for Season 2, Episode 10 (absolute episode number 20) of Mr. Robot (2015)
 
 | Format Option | Description | Example | 
-| :---:         | :---:       | :---:   |
+| :---: | :---: | :---: |
 | `{season_number}` | Season number of the episode | `2` |
 | `{season_number_cardinal}` | Cardinal season number of the episode | `two` |
 | `{season_number_ordinal}` | Ordinal season number of the episode | `second` |
@@ -30,14 +30,29 @@ As shown in the example, many options are available for the format string - all 
 | `{abs_number_ordinal}` | Ordinal absolute episode number of the episode | `twentieth` |
 | `{series_name}` | Name of the series | `Mr. Robot` |
 | `{series_year}` | Year of the series | `2015` |
-| Translations<sup>1</sup> | Any [translated versions](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#language-codes) of the above cardinal/ordinal numbers | `dixième` |
+| `{airdate}`<sup>1</sup> | Airdate (and time) of the episode | `2016-09-07 15:00:00` |
+| Translations<sup>2</sup> | Any [translated versions](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#language-codes) of the above cardinal/ordinal numbers | `dixième` |
 | Extra Characteristics | Any [extra characteristics](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#arbitrary-data) in the datafile for this episode | - |
 
-> <sup>1</sup>The details of this are described [below](#translations)
+> <sup>1</sup>This is a fairly complicated option, and is described [below](#airdate)
+
+> <sup>2</sup>The details of this are described [below](#translations)
 
 Here is how I remember the difference between _cardinal_ and _ordinal_:
 - _Ordinal_ numbers indicate the _order_ of the number (e.g. `first`, `second`, `third`, etc.)
 - _Cardinal_ are how you _count_ the numbers (e.g. `one`, `two`, `three`, etc.)
+
+# Airdate
+TCM can add the original airdate/time of the episode to the episode text. This will only be available if the episode data is actively being sourced from Sonarr, Plex, or TMDb (in other words this data cannot come from the datafile alone).
+
+This datetime can be formatted in any way - a complete list/table of these options is available [here](https://strftime.org/), but a few examples are listed below:
+
+| Example `episode_text_format` | Output | 
+| :---: | :---: |
+| `"Aired {airdate:%b %d %Y}"` | `Aired Sep 07 2016` |
+| `Day {airdate:%j} of 365` | `Day 251 of 365` |
+| `Week {airdate:%W}/52` | `Week 36/52` |
+| `{airdate:%A at %-H %p}` | `Wednesday at 3 PM` |
 
 # Translations
 TCM can also translate the spelled versions of the cardinal and ordinal season, episode, and absolute numbers. This is _disabled_ by default, because translating every number in every language would unnecessarily slow down TCM for _most_ users.
