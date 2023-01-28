@@ -49,7 +49,7 @@ This datetime can be formatted in any way - a complete list/table of these optio
 
 | Example `episode_text_format` | Output | 
 | :---: | :---: |
-| `"Aired {airdate:%b %d %Y}"` | `Aired Sep 07 2016` |
+| `Aired {airdate:%b %d %Y}` | `Aired Sep 07 2016` |
 | `Day {airdate:%j} of 365` | `Day 251 of 365` |
 | `Week {airdate:%W}/52` | `Week 36/52` |
 | `{airdate:%A at %-H %p}` | `Wednesday at 3 PM` |
