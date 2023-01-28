@@ -1,5 +1,5 @@
 # Background
-The TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Sonarr or Plex _automatically_, without the need to add all your series manually. This behavior is disabled by default.
+ This is an optional subsection of the `sonarr` and `plex` sections of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`). The TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Sonarr or Plex _automatically_, without the need to add all your series manually. This behavior is disabled by default.
 
 > NOTE: It can be useful to just run the sync functionality of TCM while you first set it up. To do this without starting the main TCM loop, use `--sync` in your `main.py` command - this is described [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-s---sync---run-sync).
 
