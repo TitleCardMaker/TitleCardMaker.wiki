@@ -20,7 +20,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 # Customization
 ## Episode Text Color
-The color of the episode text (e.g. `SEASON 1 • EPISODE 1`) defaults to `SlateGray1`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+The color of the episode text (e.g. `WHITE COLLAR | S5 E1`) defaults to `SlateGray1`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
 
 ```yaml
 extras:
