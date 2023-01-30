@@ -15,12 +15,12 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
-| `episode_text_color` | `rgb(247, 209, 148)` | Color to utilize for the episode text |
+| `episode_text_color` | `SlateGray1` | Color to utilize for the episode text |
 | `episode_text_position` | `center` | Alignment for the episode text |
 
 # Customization
 ## Episode Text Color
-The color of the episode text (e.g. `SEASON 1 • EPISODE 1`) defaults to `rgb(247, 209, 148)`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+The color of the episode text (e.g. `SEASON 1 • EPISODE 1`) defaults to `SlateGray1`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
 
 ```yaml
 extras:
