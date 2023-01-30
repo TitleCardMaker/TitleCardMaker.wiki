@@ -5,10 +5,10 @@ This card type is used whenever `card_type` is specified as `tinted glass`, or `
 
 # Example
 ## Spoiler
-<img src="https://user-images.githubusercontent.com/17693271/213939060-eb1296d4-740f-43b8-8c6c-ca6fee49b9c0.png" width="50%"/>
+<img src="https://user-images.githubusercontent.com/17693271/215373586-c47a9c4f-c0fb-4324-9ba3-38eba64c3b8a.jpg" width="50%"/>
 
 ## Blurred
-<img src="https://user-images.githubusercontent.com/17693271/214733729-b21e70c6-d47c-4580-ac20-e1a19f79051c.jpg" width="50%">
+<img src="https://user-images.githubusercontent.com/17693271/215373677-576d0798-064e-4075-895d-cae77a41affa.jpg" width="50%">
 
 # Valid `extras`
 Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
