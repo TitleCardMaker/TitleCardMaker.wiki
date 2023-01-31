@@ -4,6 +4,8 @@
    2. [Do I need to know Python to use this?](#do-i-need-to-know-python-to-use-this)
    3. [How do I get the latest version of TitleCardMaker?](#how-do-i-get-the-latest-version-of-titlecardmaker)
    4. [Do I need to know how to use ImageMagick to use this?](#do-i-need-to-know-how-to-use-imagemagick-to-use-this)
+   5. [Does this have to run on the same computer as Plex/Sonarr/my media?](#does-this-have-to-run-on-the-same-computer-as-plexsonarrmy-media)
+   6. [How do I get images from Plex instead of TMDB?](#how-do-i-get-images-from-plex-instead-of-tmdb)
 2. [Terminology](#terminology)
 
 # Frequently Asked Questions
