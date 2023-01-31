@@ -8,6 +8,7 @@
    6. [How do I get images from Plex instead of TMDB?](#how-do-i-get-images-from-plex-instead-of-tmdb)
    7. [How do I change the filenames of the title cards?](#how-do-i-change-the-filenames-of-the-title-cards)
    8. [What is YAML?](#what-is-yaml)
+   9. [What's the difference between `.yml` and `.yaml` files?](#whats-the-difference-between-yml-and-yaml-files)
 2. [Terminology](#terminology)
 
 # Frequently Asked Questions
