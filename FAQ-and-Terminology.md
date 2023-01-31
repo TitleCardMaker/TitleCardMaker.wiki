@@ -1,9 +1,12 @@
-# Frequently Asked Questions
-## Table of Contents
-1. [Does this work on Windows?](#does-this-work-on-windows).
-2. [Do I need to know Python to use this?](#do-i-need-to-know-python-to-use-this)
+# Table of Contents
+1. [Frequently Asked Questions](#frequently-asked-questions)
+   1. [Does this work on Windows?](#does-this-work-on-windows).
+   2. [Do I need to know Python to use this?](#do-i-need-to-know-python-to-use-this)
+   3. [How do I get the latest version of TitleCardMaker?](#how-do-i-get-the-latest-version-of-titlecardmaker)
+   4. [Do I need to know how to use ImageMagick to use this?](#do-i-need-to-know-how-to-use-imagemagick-to-use-this)
+2. [Terminology](#terminology)
 
----
+# Frequently Asked Questions
 
 <details><summary><h3>Does this work on Windows?</h3></summary>
 
