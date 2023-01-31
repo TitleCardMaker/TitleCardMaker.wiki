@@ -6,6 +6,8 @@
    4. [Do I need to know how to use ImageMagick to use this?](#do-i-need-to-know-how-to-use-imagemagick-to-use-this)
    5. [Does this have to run on the same computer as Plex/Sonarr/my media?](#does-this-have-to-run-on-the-same-computer-as-plexsonarrmy-media)
    6. [How do I get images from Plex instead of TMDB?](#how-do-i-get-images-from-plex-instead-of-tmdb)
+   7. [How do I change the filenames of the title cards?](#how-do-i-change-the-filenames-of-the-title-cards)
+   8. [What is YAML?](#what-is-yaml)
 2. [Terminology](#terminology)
 
 # Frequently Asked Questions
