@@ -22,6 +22,9 @@ No, it does not.
 
 Although I have not tested the Media being on another drive or network location, so it's possible there are untested issues.
 
+## How do I get images from Plex instead of TMDB?
+By default TCM tries to get images from TMDb _and then_ Plex, this is adjustable via the global [image source priority](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#image-source-priority) option. To get images from Plex _only_, set this to `plex`; to make this happen _faster_ (instead of after the default 5-days) change the TMDb [retry count](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count) option.
+
 ## How do I change the filenames of the title cards?
 In your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (likely called `preferences.yml`), under `options`, there is an option called `filename_format` which can be set to change the format of all cards created by the Maker. You can read about this [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format)
 
