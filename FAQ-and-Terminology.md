@@ -1,11 +1,23 @@
 # Frequently Asked Questions
-## Does this work on Windows?
+## Table of Contents
+1. [Does this work on Windows?](#does-this-work-on-windows).
+2. [Do I need to know Python to use this?](#do-i-need-to-know-python-to-use-this)
+
+---
+
+<details><summary><h3>Does this work on Windows?</h3></summary>
+
 Yes, it should work on Windows, Linux, and MacOS. [Submit an issue](https://github.com/CollinHeist/TitleCardMaker/issues/new?assignees=&labels=&template=bug_report.md&title=) if you have any problems!
 
-## Do I need to know Python to use this?
+</details>
+
+<details><summary><h3>Do I need to know Python to use this?</h3></summary>
+
 Not at all. The only Python you'll need is typing `python ...` to run the Maker.
 
-## How do I get the latest version of TitleCardMaker?
+</details>
+<details><summary><h3>How do I get the latest version of TitleCardMaker?</h3></summary>
+
 If you've installed via `git`, navigate to your installation folder (where `main.py` lives), and execute:
 
 ```console
@@ -14,16 +26,24 @@ git pull origin
 
 If you installed via Docker, you can execute `docker pull collinheist/titlecardmaker:{tag}` (where `{tag}` is `master` or `develop`), or just recreate the container.
 
-## Do I need to know how to use ImageMagick to use this?
+</details>
+<details><summary><h3>Do I need to know how to use ImageMagick to use this?</h3></summary>
+
 Not at all. ImageMagick is the behind-the-scenes tool used by the Maker to create images, but after you've installed it you can never touch it again as far as the Maker is concerned.
 
-## Does this have to run on the same computer as Plex/Sonarr/my media?
+</details>
+<details><summary><h3>Does this have to run on the same computer as Plex/Sonarr/my media?</h3></summary>
+
 No, it does not.
 
 Although I have not tested the Media being on another drive or network location, so it's possible there are untested issues.
 
-## How do I get images from Plex instead of TMDB?
+</details>
+<details><summary><h3>How do I get images from Plex instead of TMDB?</h3></summary>
+
 By default TCM tries to get images from TMDb _and then_ Plex, this is adjustable via the global [image source priority](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#image-source-priority) option. To get images from Plex _only_, set this to `plex`; to make this happen _faster_ (instead of after the default 5-days) change the TMDb [retry count](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count) option.
+
+</details>
 
 ## How do I change the filenames of the title cards?
 In your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (likely called `preferences.yml`), under `options`, there is an option called `filename_format` which can be set to change the format of all cards created by the Maker. You can read about this [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format)
