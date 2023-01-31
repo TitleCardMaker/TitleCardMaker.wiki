@@ -262,7 +262,6 @@ Copy the below text and save it as `preferences.yml` in the TitleCardMaker folde
 options:
   source: ./source/
   series: ./tv.yml
-  card_type: standard
   
 plex:
   url: YOUR_PLEX_URL
@@ -358,7 +357,7 @@ series:
   "Demon Slayer: Kimetsu no Yaiba (2019)":
     library: Anime
     translation:
-      language: ja
+    - language: ja
       key: kanji
     seasons:
       1: Finding my Life's Purpose
@@ -388,6 +387,8 @@ There is a lot of detail here. All aspects are explained in greater detail [here
 </details>
 
 <details><Summary><h1>Step 10. Creating Data Files</h1></Summary>
+
+> NOTE: If you enabled Sonarr or Plex, you can skip this step as TCM will create data files for you. This is the case for 99.9% of users.
 
 Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). Depending in your [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source), the Maker will automatically create and update these for you. 
 
@@ -440,7 +441,9 @@ data:
 
 <details><Summary><h1>Step 11. Adding Source Images</h1></Summary>
 
-If you've enabled TMDb, then the Maker will (attempt to) download the images for each episode automatically. For this example, download the following images manually:
+> NOTE: If you enabled TMDb, you can skip this step as TCM will download source images for you. This is the case for 99.9% of users.
+
+Generally, TCM will download source images automatically. For this example, download the following images manually:
 
 - Download [Mr. Robot S01E02](https://www.themoviedb.org/t/p/original/rjM4hZGeTSG1ckxWa91DBUIWD5S.jpg) and save it at `source/Mr. Robot (2015)/s1e2.jpg`
 - Download [Demon Slayer - Kimetsu no Yaiba S03E10](https://www.themoviedb.org/t/p/original/9vq4YJdsQ53D4CqQQumRHg6gLgg.jpg) and save it at `source/Demon Slayer - Kimetsu no Yaiba (2019)/s3e10.jpg`
