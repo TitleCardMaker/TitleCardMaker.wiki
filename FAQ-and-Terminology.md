@@ -44,11 +44,13 @@ Although I have not tested the Media being on another drive or network location,
 By default TCM tries to get images from TMDb _and then_ Plex, this is adjustable via the global [image source priority](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#image-source-priority) option. To get images from Plex _only_, set this to `plex`; to make this happen _faster_ (instead of after the default 5-days) change the TMDb [retry count](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count) option.
 
 </details>
+<details><summary><h3>How do I change the filenames of the title cards?</h3></summary>
 
-## How do I change the filenames of the title cards?
 In your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (likely called `preferences.yml`), under `options`, there is an option called `filename_format` which can be set to change the format of all cards created by the Maker. You can read about this [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format)
 
-## What is YAML?
+</details>
+<details><summary><h3>What is YAML?</h3></summary>
+
 YAML (sometimes referred to as YML) stands for `yet another markup language` or `YAML ain’t markup language` and is a human-readable data-serialization language. In simpler terms, its a file format for writing and storing information. Files written in this format are used by the Maker for internal processes, as well as external configurations such as the [preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) or [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
 YAML is written frequently throughout the Wiki, and looks like:
@@ -60,10 +62,14 @@ something:
 another thing: 234
 ```
 
-## What's the difference between `.yml` and `.yaml` files?
+</details>
+<details><summary><h3>What's the difference between `.yml` and `.yaml` files?</h3></summary>
+
 The original YAML file extension is `.yaml`, however some old OS's did not support extensions longer than three characters, so this was shorted to `.yml`. These two are now used interchangeably.
 
-## What is a datafile?
+</details>
+<details><summary><h3>What is a datafile?</h3></summary>
+
 A datafile is YAML File used by the Maker to read and write information about an episode for use in title card creation. These files are stored in the top-level [source directory](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#source-directory), created and updated automatically by the Maker, but are human-readable and can be edited manually if desired.
 
 An example of a datafile is:
@@ -81,6 +87,8 @@ data:
       title: Second Episode
       abs_number: 2
 ```
+
+</details>
 
 # Terminology
 | Term | Definition |
