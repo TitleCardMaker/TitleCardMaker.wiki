@@ -255,6 +255,8 @@ There is a lot of detail here. All aspects are explained in greater detail [here
 
 <details><Summary><h1>Step 7. Creating Data Files</h1></Summary>
 
+> NOTE: If you have properly assigned your [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source), you can skip this step as TCM will create data files for you. This is the case for 99.9% of users.
+
 Data files are where episode data is stored for creating title cards. These are described in detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files). If you enable Sonarr, the Maker will automatically create and update these for you. 
 
 For this example, we'll be creating them manually to create the three cards shown at the beginning. Start by creating a folder called `source` underneath your TitleCardMaker installation directory.
