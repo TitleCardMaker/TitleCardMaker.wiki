@@ -145,6 +145,7 @@ Copy the below text and save it at `TitleCardMaker/config/preferences.yml` in yo
 options:
   source: /config/source/
   series: /config/tv.yml
+  episode_data_source: sonarr
   
 plex:
   url: YOUR_PLEX_URL
@@ -172,7 +173,7 @@ If you _are_ using Plex, replace `YOUR_PLEX_URL` with the URL of your Plex serve
 
 Adding your Sonarr configuration details allows the Maker to automatically get episode titles, and improves the accuracy and speed of the automated image gathering process.
 
-If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll need to manually create your own [datafiles](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files), which is covered in [Step 9](#step-9-creating-data-files).
+If you are _not_ using Sonarr, delete the entire `sonarr` section. In this case, you'll also need to change the `episode_data_source` setting under `options` to either `tmdb` or `plex` (see more [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source)).
 
 If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr URL; and `YOUR_SONARR_API_KEY` with your Sonarr's API key. This API key can be accessed via Settings > General > Security > API Key (see below). For each series you want to get episodes from, you need to make sure to add it within Sonarr.
 
