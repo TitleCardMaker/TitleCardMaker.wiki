@@ -317,7 +317,7 @@ If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key 
 
 <details><summary>ImageMagick</summary>
 
-If you _are_ using ImageMagick within a standalone docker container, then this section is required. You can leave it as-is if you named your container `ImageMagick` (as shown [here](#docker-container)).
+If you _are_ using ImageMagick within a standalone docker container, then this section is required. You can leave it as-is if you named your container `ImageMagick` (as shown [here](#https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes#docker-container)).
 
 If are are _not_ using ImageMagick within a docker container, then you can delete the entire `imagemagick` section.
 
