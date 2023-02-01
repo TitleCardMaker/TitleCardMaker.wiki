@@ -326,7 +326,7 @@ sonarr:
       /sonarr/media/: /maker/media/
     plex_libraries:
       /sonarr/media/TV/: TV
-      /maker/media/Anime/: Anime
+      /sonarr/media/Anime/: Anime
 ```
 
 This means that Sonarr reports a path like `/sonarr/media/TV/Breaking Bad (2008)/` to TCM. TCM then converts the `/sonarr/media/` portion of that path to with `/maker/media/`, becoming `/maker/media/TV/Breaking Bad (2008)/`. Finally, TCM looks at the specified libraries and matches `/sonarr/media/TV/` to the `TV` library, meaning this series will be assigned to the `TV` library. It then writes the _converted_ path into the sync file.
