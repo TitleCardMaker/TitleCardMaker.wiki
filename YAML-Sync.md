@@ -289,7 +289,7 @@ sonarr:
 ## Plex Libraries
 > NOTE: This is only applicable to `sonarr` syncs
 
-If you've grouped your libraries by sub-folder, this section can define what paths within TCM should be assigned to which libraries. This needs to be specified as `{path}: {library name}`. This setting can be confusing if both Sonarr and TitleCardMaker are in Docker containers, see the example 2 for details.
+If you've grouped your libraries by sub-folder, this section can define what paths within TCM should be assigned to which libraries. This needs to be specified as `{path}: {library name}`. This setting can be confusing if both Sonarr and TitleCardMaker are in Docker containers, see Example 2 for details.
 
 These paths should be specified _before_ any replacements done by specifying any [docker volumes](#docker-volumes).
 
