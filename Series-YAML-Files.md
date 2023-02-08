@@ -108,7 +108,7 @@ This optional section of the series YAML file is used to define media libraries 
 | :---: | :---: | :---: | :---: | :---: |
 | [Library Name](#library-name) | `{library}` | Any string | - | ❌ |
 | [Library Path](#library-path) | `{library}`, `path` | Any valid directory | - | :heavy_check_mark: <sup>1</sup> |
-| [Plex Name](#plex-name) | `{library}`, `plex_name` | Any string | - | ❌ |
+| [Override Name](#override-name) | `{library}`, `library_name` | Any string | - | ❌ |
 | [Default Data](#default-data) | `{library}`, any [series](#series) option | - | - | ❌ |
 
 > <sup>1</sup> This attribute is required for all listed libraries
@@ -129,7 +129,7 @@ Required for each listed library, this path indicates the top-level media direct
 
 </details>
 
-<details><summary><h3>Plex Name</h3></summary>
+<details><summary><h3>Override Name</h3></summary>
 
 Optional name of the library within Plex a given series will be found in.
 
