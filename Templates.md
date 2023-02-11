@@ -11,7 +11,7 @@ templates:
     # etc.
 ```
 
-All templates are automatically passed the series' `title`, and `year` (but these can also be manually overwritten/specified); as well as `template_name` which is the name of the template (duh).
+All templates are automatically passed the series' `title`, `year`, and `clean_title` (but these can also be manually overwritten/specified); as well as `template_name` which is the name of the template.
 
 # Specification
 There are two ways to specify what template to use for a series, the "name only" method, and the "normal" method. 
@@ -51,6 +51,8 @@ template: {
 ```
 
 # Variables
+> NOTE: Every template is _automatically_ provided the `<<title>>`, `<<year>>`, `<<template_name>>`, and `<<clean_title>>` keys. 
+
 Templates support variable data, so that series-specific data can be passed _into_ a template without creating a new template for each use-case. These variables must be entered into the template as `<<key>>`, and then the value is provided under that key. For example, take the following template specification and use:
 
 ```yaml
