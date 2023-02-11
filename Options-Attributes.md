@@ -26,6 +26,7 @@ options:
 
 archive:     # Archive options ...
 plex:        # Plex options ...
+emby:        # Emby options ...
 sonarr:      # Sonarr options ...
 tautulli:    # Tautulli options ...
 tmdb:        # TMDb options ...
@@ -38,12 +39,12 @@ imagemagick: # Imagemagick options ...
 | :---: | :---: | :---: | :---: | :---: |
 | [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | :heavy_check_mark: |
-| [Execution Mode](#execution-mode) | `execution_mode` | Either `batch` or `serial` | `serial` | ❌ |
+| [Execution Mode](#execution-mode) | `execution_mode` | Either `batch`, or `serial` | `serial` | ❌ |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
-| [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `sonarr`, `plex`, or `tmdb` | `sonarr` | ❌ |
-| [Image Source Priority](#image-source-priority) | `image_source_priority` | Any order/combination of `tmdb` and `plex` | `tmdb, plex` | ❌ |
+| [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `emby`, `sonarr`, `plex`, or `tmdb` | `sonarr` | ❌ |
+| [Image Source Priority](#image-source-priority) | `image_source_priority` | Any order/combination of `emby`, `tmdb`, or `plex` | `tmdb, plex` | ❌ |
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
-| [Card Extension](#card-extension) | `card_extension` | One of `jpg`, `jpeg`, `png`, `tiff`, or `gif` | `jpg` | ❌ |
+| [Card Extension](#card-extension) | `card_extension` | Either `jpg`, `jpeg`, `png`, `tiff`, or `gif` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Season Folder Format](#season-folder-format) | `season_folder_format` | A valid format string | `Season {season}` | ❌ |
 | [Sync Specials](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | `true` | ❌ |
@@ -131,7 +132,7 @@ options:
 
 The default source to pull episode data from. In this context, episode data refers to episode titles/numbers for a given series. The default value is `sonarr`.
 
-If `sonarr` is specified, Sonarr must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes), and the series must be present in Sonarr (not necessarily downloaded, just added to Sonarr). If `plex` is specified, Plex must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes), and only episodes that exist for that series in Plex will be pulled. If `tmdb` is specified, TMDb must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes).
+If `sonarr` is specified, Sonarr must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes), and the series must be present in Sonarr (not necessarily downloaded, just added to Sonarr). If `emby` or `plex` is specified, Emby or Plex must be globally enabled, and only episodes that exist for that series in Emby/Plex will be pulled. If `tmdb` is specified, TMDb must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes).
 
 This can be overwritten on a per-series basis, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-data-source).
 
@@ -152,22 +153,13 @@ options:
 
 <details><summary><h2>Image Source Priority</h2></summary>
 
-The Maker will attempt to automatically gather source images (the images used in the title cards) from a variety of sources. This option can be used to specify which sources to look for images from, as well as their relative priority.
+The Maker will attempt to automatically gather source images (the images used in the title cards) from a variety of sources. This option can be used to specify which sources to look for images from, as well as their relative priority. The first listed source is the highest priority, second is second highest, etc. These must be comma-separated, like `tmdb, plex`.
 
-Currently there are only two "interfaces" for source images, `tmdb`, and `plex` - these can be combined in the following configurations:
+Currently there are three "interfaces" for source images, `emby`, `tmdb`, and `plex` - these can be combined in any order. For example, `tmdb` (for TMDb _only_), `tmdb, plex` (for TMDb and then Plex), `emby, plex, tmdb`, etc.
 
-| `image_source_priority` | Description |
-| :---: | :---: |
-| `plex` | Only get sources images from Plex |
-| `tmdb` | Only get source images from TMDb |
-| `plex, tmdb` | Get source images from Plex first, then TMDb |
-| `tmdb, plex` | Get source images from TMDb first, then Plex<sup>1</sup> |
+If `tmdb` is a higher priority than Emby/Plex, then Emby/Plex will only be queried for source images _after_ that episode has been "permanently blacklisted" by TMDb - i.e. has failed more than the specified [retry count](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count). 
 
-> <sup>1</sup> Plex will only be queried for source images _after_ that episode has been "permanently blacklisted" - i.e. has failed more than the [specified retry count](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count). 
-
-For obvious reasons, `tmdb` is only a valid image source if TMDb is [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes), and `plex` is only valid if Plex is [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes).
-
-If `plex` is specified as an image source, the currently selected episode thumbnail will be pulled.
+If `emby` or `plex` is specified as an image source, the currently selected episode thumbnail will be pulled.
 
 <details><summary><b>Example</b></summary>
 
