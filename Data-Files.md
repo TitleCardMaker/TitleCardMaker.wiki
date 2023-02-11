@@ -96,7 +96,7 @@ data:
       imdb_id: tt7748418
       tmdb_id: 1905049
       tvdb_id: 7337251
-      # tvrage_id: 123 TVRage is an archived database, and only series pre-2016
+      # tvrage_id: 123 TVRage is an archived database, and only has series pre-2016
 ```
 
 </details>
