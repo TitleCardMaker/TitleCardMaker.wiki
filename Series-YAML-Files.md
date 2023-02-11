@@ -8,7 +8,7 @@ Creating and populating these files is the only way to 'tell' TitleCardMaker wha
 # Complete Example
 In this example, there is an instance of Plex with (at least) one library called `TV` located under the `/Media/TV Shows/` directory. The Maker will automatically create cards for the "Mr. Robot" series.
 
-> NOTE: This example lists _every_ possible customization of a series, and because of that is very messy and not indicative of a realistic use-case of the Maker. It is more intended to showcase the possibilities/format of each option.
+> NOTE: This example lists _every_ possible customization of a series, and because of that is very messy and not indicative of a realistic use-case of the Maker. It is intended to showcase the possibilities/format of each option.
 
 <details><summary>Click to Expand</summary>
 
@@ -17,6 +17,7 @@ libraries:
   TV:
     path: /Media/TV Shows/
     plex_name: TV Shows
+    media_server: plex
 
 fonts:
   font_1:
@@ -107,11 +108,16 @@ This optional section of the series YAML file is used to define media libraries 
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
 | [Library Name](#library-name) | `{library}` | Any string | - | ❌ |
-| [Library Path](#library-path) | `{library}`, `path` | Any valid directory | - | :heavy_check_mark: <sup>1</sup> |
+| [Library Path](#library-path) | `{library}`, `path` | Any valid directory | - | ✅ <sup>1</sup> |
 | [Override Name](#override-name) | `{library}`, `library_name` | Any string | - | ❌ |
+| [Media Server](#media-server) | `{library}`, `media_server` | Either `emby` or `plex` | Depends<sup>2</sup> | ✅ <sup>3</sup> |
 | [Default Data](#default-data) | `{library}`, any [series](#series) option | - | - | ❌ |
 
-> <sup>1</sup> This attribute is required for all listed libraries
+> <sup>1</sup>This attribute is required for all listed libraries
+
+> <sup>2</sup>If only a Plex/Emby server is listed in your preferences file, that will be used _by default_.
+
+> <sup>3</sup>Only required if both Plex and Emby are listed in your preferences file.
 
 <details><summary><h3>Library Name</h3></summary>
 
@@ -131,7 +137,15 @@ Required for each listed library, this path indicates the top-level media direct
 
 <details><summary><h3>Override Name</h3></summary>
 
-Optional name of the library within Plex a given series will be found in.
+Optional name of the library within Emby/Plex a given series will be found in. If not provided, the actual name of the library in YAML will be used.
+
+</details>
+
+<details><summary><h3>Media Server</h3></summary>
+
+Media server the given library will be found in. This is only required if you are using both Emby _and_ Plex. If using only one of these, then that server is used automatically.
+
+This is necessary because you can hypothetically have two libraries of the same name within both Emby and Plex, and then TCM would have no way to determine which server the cards should be loaded into. 
 
 </details>
 
