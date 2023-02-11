@@ -79,27 +79,41 @@ series:
 
 <details><summary><h3>Database ID's</h3></summary>
 
-In order to better find episodes for title translation or source image gathering, the Maker can use the the ID of the episode to make matching more accurate/faster. These are not required, as typically the Maker is able to find an episode at runtime, or get them from Sonarr or Plex, but specifying them is permitted.
+In order to better find episodes for title translation or source image gathering, the Maker can use the the ID of the episode to make matching more accurate/faster. These are not required, as typically the Maker is able to find an episode at runtime - or get them from Emby, Plex, Sonarr, or TMDb - but manually specifying them is permitted.
 
-An episode can have its `imdb_id`, and `tvdb_id` specified.
+An episode can have its `emby_id`, `imdb_id`, `tmdb_id`, `tvdb_id`, and `tvrage_id` specified.
 
-<details><summary>IMDb</summary>
+<details><summary>Example</summary>
 
-An episode's IMDb ID can be found in the URL of the episode's IMDb webpage, for example:
-
-<img src="https://user-images.githubusercontent.com/17693271/176349207-2caa0d63-56af-44c2-9b7a-1c883f9ae8d8.jpg" width="450"/>
-
-The IMDb ID of this episode is `tt7748418`
+```yaml
+data:
+  # Other episodes ..
+  Season 4:
+    1:
+      title: 401 Unauthorized
+      abs_number: 33
+      emby_id: 75       # This number is unique to each Emby server
+      imdb_id: tt7748418
+      tmdb_id: 1905049
+      tvdb_id: 7337251
+      # tvrage_id: 123 TVRage is an archived database, and only series pre-2016
+```
 
 </details>
 
-<details><summary>TVDb</summary>
+<details><summary>Finding Database ID's</summary>
 
-An episode's TVDb ID can be found in the URL of the episode's TVDb webpage, for example:
+An episode's IMDb ID can be found in the URL of the episode's IMDb webpage, like so:
+
+<img src="https://user-images.githubusercontent.com/17693271/176349207-2caa0d63-56af-44c2-9b7a-1c883f9ae8d8.jpg" width="450"/>
+
+An episode's TVDb ID can be found in the URL of the episode's TVDb webpage, like so:
 
 <img src="https://user-images.githubusercontent.com/17693271/176350020-f9376683-bd92-47a3-8053-daf0e6103c0f.jpg" width="450"/>
 
-The TVDb ID of this episode is `7337251`.
+An episode's TMDb ID is only accessible via the TMDb API, under `id`:
+
+<img src="https://user-images.githubusercontent.com/17693271/218278346-0f2f6302-5e64-4ae6-9891-343e413ded9a.jpg" width="450"/>
 
 </details>
 
@@ -109,7 +123,7 @@ The TVDb ID of this episode is `7337251`.
 
 > NOTE: This section mostly ties into the creation of [custom card types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types), and is not applicable to most users
 
-Because the Maker is designed to support any style of title card, datafiles are generalized to permit arbitrary data within each episode that is then passed to the series' respective card type class during initialization, as well as the given [episode text format string](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format).
+Because the Maker is designed to support any style of title card, datafiles are generalized to permit arbitrary data within each episode that is then passed to the series' respective card type class during initialization, as well as the given [episode text format string](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-text-format). This can be used to override attributes per-episode, such as changing font file/color/other characteristic, episode text, etc.
 
 For example, the `AnimeCard` style uses an argument called `kanji`. If this data is listed for a given entry, then the Maker will pass it (and any other unrecognized/non-standard attributes) to the `AnimeCard` during initialization. See the [title translation section](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#title-translation-language) for more details on customizing this.
 
