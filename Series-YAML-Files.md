@@ -222,30 +222,30 @@ Every series has the following possible configurable attributes listed below. If
 
 | Name | YAML Attribute | Allowed Values | Default Value | Monitored | Required | 
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| [Series Year](#series-year) | `year` | Any 4-digit integer | - | ❌ | :heavy_check_mark:<sup>1</sup> |
+| [Series Year](#series-year) | `year` | Any 4-digit integer | - | ❌ | ✅<sup>1</sup> |
 | [Series Name](#series-name) | `name` | Any string | - | ❌ | ❌ |
 | [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `emby`, `sonarr`, `plex`, or `tmdb` | Global [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) | ❌ | ❌ |
 | [Refresh Titles](#refresh-titles) | `refresh_titles` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Library](#library) | `library` | Any listed [library](#library-name) | - | ❌ | ❌ |
 | [Filename Format](#filename-format) | `filename_format` | A valid card [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | ❌ | ❌ |
-| [Card Type](#card-type) | `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | `standard`, this series' library card type | :heavy_check_mark: | ❌ |
-| [Episode Text Format](#episode-text-format) | `episode_text_format` | Python format string | This series' card type's default | :heavy_check_mark: | ❌ |
+| [Card Type](#card-type) | `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | `standard`, this series' library card type | ✅ | ❌ |
+| [Episode Text Format](#episode-text-format) | `episode_text_format` | Python format string | This series' card type's default | ✅ | ❌ |
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Localized Image Rejection](#localized-image-rejection) | `tmdb_skip_localized_images` | Boolean (`true` or `false`) | Global [skip_localized_images](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#localized-image-rejection) | ❌ | ❌ |
-| [Watched Style](#styles) | `watched_style` | Any valid style | Global [watched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) | :heavy_check_mark: | ❌ |
+| [Watched Style](#styles) | `watched_style` | Any valid style | Global [watched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) | ✅ | ❌ |
 | [Unwatched Style](#styles) | `unwatched_style` | Any valid style | Global [unwatched style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) | ❌ | ❌ |
-| [Archive Style](#styles) | `archive_style` | Any valid style | The series [unwatched style](#styles) | :heavy_check_mark: | ❌ |
+| [Archive Style](#styles) | `archive_style` | Any valid style | The series [unwatched style](#styles) | ✅ | ❌ |
 | [Media Directory](#media-directory) | `media_directory` | Any valid path | [Library](#library) path | ❌ | ❌ |
-| [Font](#font) | `font` | A font identifier, or font customization options | - | :heavy_check_mark: | ❌ |
+| [Font](#font) | `font` | A font identifier, or font customization options | - | ✅ | ❌ |
 | [Season Posters](#season-posters) | `season_posters` | A [season poster specification](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters) | - | ❌ | ❌ |
-| [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | :heavy_check_mark: | ❌ |
-| [Season Titles](#season-titles) | `season`, `{integer}` | Season number to text (and/or source) | Default season titles<sup>2</sup> | :heavy_check_mark: | ❌ |
-| [Episode Ranges](#season-titles) | `episode_ranges`, `{start}-{end}` | Absolute episode number to text (and/or source) | - | :heavy_check_mark: | ❌ |
-| [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) | - | :heavy_check_mark: | ❌ |
-| [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | :heavy_check_mark: | ❌ |
-| [Extras](#extras) | `extras`, `{anything}` | Anything | - | :heavy_check_mark: | ❌ |
+| [Season Hiding](#season-hiding) | `season`, `hide` | Boolean (`true` or `false`) | `false` | ✅ | ❌ |
+| [Season Titles](#season-titles) | `season`, `{integer}` | Season number to text (and/or source) | Default season titles<sup>2</sup> | ✅ | ❌ |
+| [Episode Ranges](#season-titles) | `episode_ranges`, `{start}-{end}` | Absolute episode number to text (and/or source) | - | ✅ | ❌ |
+| [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) | - | ✅ | ❌ |
+| [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ✅ | ❌ |
+| [Extras](#extras) | `extras`, `{anything}` | Anything | - | ✅ | ❌ |
 | [Database ID's](#database-ids) | `emby_id`, `imdb_id`, `sonarr_id`, `tmdb_id`, `tvdb_id`, or `tvrage_id` | Any valid ID | - | ❌ | ❌ |
 | [Archive Enable](#archive) | `archive` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Archive Name](#archive-name) | `archive_name` | Any string | Default [name](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#table-of-sub-directories) | ❌ | ❌ |
