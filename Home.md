@@ -281,7 +281,9 @@ imagemagick:
 
 </details>
 
-<details><summary>Plex Settings</summary>
+> NOTE: Although not explicitly covered in this tutorial, Emby can be used instead of (or alongside) Plex. The setup is practically the same, but an example of the Emby settings can be found [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Emby)
+
+<details><summary>Plex</summary>
 
 Adding your Plex configuration details allows the Maker to automatically refresh the metadata of a show after it's created title cards. This can also be used to automatically create cards for _all_ series in your Plex library, but that behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#yaml-sync).
 
