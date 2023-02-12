@@ -80,7 +80,7 @@ Emby requires an API key in order to validate requests from external services. T
 
 </details>
 
-<details>
+<details><summary><h2>Emby Username</h2></summary>
 
 A valid username is _required_ for TCM to query Emby for a user's watch history, even if a non-default [style](#styles) is not being used. This username is only used to query an episode's watch status - loaded assets apply for _all_ users (i.e. title cards are visible to all users).
 
