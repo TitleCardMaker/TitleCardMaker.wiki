@@ -9,6 +9,7 @@ Emby can also be used to determine an episode's watched status and modify a titl
 emby:
   url: http://192.168.0.1:32400/
   api_key: e25b06a1aee34fc0949c35d74f379d03
+  username: CollinHeist
   verify_ssl: true
   watched_style: unique
   unwatched_style: blur
@@ -39,6 +40,7 @@ imagemagick: # Imagemagick options ...
 | :---: | :---: | :---: | :---: | :---: |
 | [Emby URL](#emby-url) | `url` | A valid Emby URL | - | ✅ |
 | [Emby API Key](#emby-api-key) | `api_key` | A valid Emby API Key | - | ✅ |
+| [Emby Username](#emby-username) | `username` | Username | - | ✅ |
 | [Verify SSL](#verify-ssl) | `verify_ssl` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Watched Style](#watched-style) | `watched_style` | A valid style | `unique` | ❌ |
 | [Unwatched Style](#unwatched-style) | `unwatched_style` | A valid style | `unique` | ❌ |
@@ -77,6 +79,15 @@ Emby requires an API key in order to validate requests from external services. T
 ---
 
 </details>
+
+<details>
+
+A valid username is _required_ for TCM to query Emby for a user's watch history, even if a non-default [style](#styles) is not being used. This username is only used to query an episode's watch status - loaded assets apply for _all_ users (i.e. title cards are visible to all users).
+
+---
+
+</details>
+
 <details><summary><h2>Verify SSL</h2></summary>
 
 By default, TCM will attempt to verify the security of the API requests made to Emby. However, for some users running TCM or Emby on machines without valid SSL certificates, this can result in communication failures. Disabling this setting can prevent those errors.
