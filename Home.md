@@ -20,7 +20,7 @@ The following steps will walk you through a fresh installation, and creation of 
 11. [Adding Source Images](#step-11-adding-source-images)
 12. [Running the Maker](#step-12-running-the-maker)
 13. [Running the Maker on a Schedule](#step-13-running-the-maker-on-a-schedule)
-14. [Syncing with Sonarr or Plex](#step-14-syncing-with-sonarr-or-plex)
+14. [Syncing with Sonarr, Plex, or Emby](#step-14-syncing-with-sonarr-plex-or-emby)
 15. [Patting Yourself on the Back](#step-15-patting-yourself-on-the-back)
 
 > NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
@@ -281,7 +281,7 @@ imagemagick:
 
 </details>
 
-> NOTE: Although not explicitly covered in this tutorial, Emby can be used instead of (or alongside) Plex. The setup is practically the same, but an example of the Emby settings can be found [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Emby)
+> NOTE: Although not explicitly covered in this tutorial, Emby can be used instead of (or alongside) Plex. The setup is practically the same, but an example of the Emby settings can be found [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Emby).
 
 <details><summary>Plex</summary>
 
@@ -490,11 +490,11 @@ This runs the Maker every 12 hours, starting at 22:00 (10:00 PM local time). The
 
 </details>
 
-<details><Summary><h1>Step 14. Syncing with Sonarr or Plex</h1></Summary>
+<details><Summary><h1>Step 14. Syncing with Sonarr, Plex, or Emby</h1></Summary>
 
-The manual creation of series YAML files (the files that list which series to create title cards for), detailed in [step 9](#step-9-creating-the-series-yaml-file), can be quite tedious if you have hundreds of series you want to create cards for. To make this easier, TCM can "sync" to either Sonarr or Plex and create a generic series YAML file for you.
+The manual creation of series YAML files (the files that list which series to create title cards for), detailed in [step 9](#step-9-creating-the-series-yaml-file), can be quite tedious if you have hundreds of series you want to create cards for. To make this easier, TCM can "sync" to either Sonarr, Plex, or Emby and create a generic series YAML file for you.
 
-If you're using Sonarr, I'd personally recommend that over Plex, as the Plex API is very slow and Sonarr's tags can be utilized to create more customized behavior. Setting up this sync behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync).
+If you're using Sonarr, I'd personally recommend that over Plex/Emby, as their API's are relatively slow and Sonarr's tags can be utilized to create more customized behavior. Setting up this sync behavior is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync).
 
 ---
 
