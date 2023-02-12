@@ -90,15 +90,16 @@ How many times a request can fail before permanently being 'blacklisted' and imm
 - All source images for a given episode aren't of the [minimum resolution](#minimum-resolution)
 - There are no source images for a given episode
 
-In order to limit unnecessary API queries to TMDb caused by repeatedly asking for a resource that does not exist, a specific episode is "blacklisted" after this specified number of operations. All failed operations are temporarily blacklisted for 24 hours before being tried again; however, if the same operation has failed `retry_count` many times, it is permanently skipped.
+In order to limit unnecessary API queries to TMDb caused by repeatedly asking for a resource that does not exist, a specific episode is "blacklisted" after this specified number of operations. All failed operations are temporarily blacklisted for 12 hours before being tried again; however, if the same operation has failed `retry_count` many times, it is permanently skipped.
 
 If some query is blacklisted that shouldn't be, you have a few options:
 
 1. Increase the global retry count value
-2. Delete the blacklist file manually (under `modules/.objects/db_blacklist.yml`)
-3. Use the [fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer#--delete-blacklist) to delete the blacklist
+2. Delete the blacklist file manually (under `modules/.objects/tmdb_blacklist.yml` or `/maker/modules/.objects/tmdb_blacklist.json` on Docker)
+3. User the [fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer#--unblacklist) to un-blacklist a series
+4. Use the [fixer](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Fixer#--delete-blacklist) to delete the blacklist file
 
-> NOTE: Despite offering a reliable and useful service, TMDb is free to all users (even through the API). As such, please be mindful in not abusing this service, and of course [contribute to TMDb](https://www.themoviedb.org/bible) if possible.
+> NOTE: Despite offering a very reliable and useful service, TMDb is free to all users (even through the API). As such, please be mindful in not abusing this service, and of course [contribute to TMDb](https://www.themoviedb.org/bible) if possible.
 
 ## Minimum Resolution
 Although TMDb has resolution and aspect-ratio restrictions on images users can contribute, the Maker permits enforcing specific resolution restrictions on images that are downloaded from TMDb if you choose to ignore 'low quality' images outright. This value should be specified as `WIDTHxHEIGHT`.
