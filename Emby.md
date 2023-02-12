@@ -151,6 +151,8 @@ The Maker will also check the _type_ of spoiler-free card that's been loaded, so
 
 <details><summary><h2>Filesize Limit</h2></summary>
 
+> NOTE: Unlike Plex, Emby does not enforce any hard limit on the file size of a single asset, and so this setting is disabled by default.
+
 Limit on the file size of assets uploaded to Emby. This applies to both title cards and season posters - and will presumably to reduce the size of your Emby metadata. This should be specified as `{digit} {unit}` - e.g. `10 MB`, `5000 KiB`, etc. The acceptable units are: `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, and `TiB`.
 
 When specified, the card will be created and stored in the original quality - even if it exceeds this file size limit. However, when the file is being uploaded to Emby, it will be incrementally compressed until below this limit. If a file cannot be compressed below the limit, it will be logged and skipped.
