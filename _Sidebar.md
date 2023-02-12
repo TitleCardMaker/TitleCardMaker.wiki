@@ -8,6 +8,7 @@
   * [Options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes)
   * [Archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes)
   * [Plex](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes)
+  * [Emby](https://github.com/CollinHeist/TitleCardMaker/wiki/Emby)
   * [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes)
   * [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes)
   * [ImageMagick](https://github.com/CollinHeist/TitleCardMaker/wiki/ImageMagick-Attributes)
