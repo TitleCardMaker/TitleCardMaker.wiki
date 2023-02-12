@@ -1,13 +1,50 @@
 # Background
- This is an optional subsection of the `sonarr` and `plex` sections of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`). The TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Sonarr or Plex _automatically_, without the need to add all your series manually. This behavior is disabled by default.
+ This is an optional subsection of the `emby`, `plex`, and `sonarr` sections of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`). The TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Emby, Plex, or Sonarr _automatically_, without the need to add all your series manually. This behavior is disabled by default.
 
 > NOTE: It can be useful to just run the sync functionality of TCM while you first set it up. To do this without starting the main TCM loop, use `--sync` in your `main.py` command - this is described [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-s---sync---run-sync).
 
 # Complete Example
-Syncing can be specified for both Plex and Sonarr, with the only differences being speed (Plex being much slower than Sonarr), and that Sonarr has more flexibility for syncing/excluding by _tag_. The basic functionality is otherwise identical, and both can even be set up at once.
+Syncing can be specified for Emby, Plex, and/or Sonarr, with the only differences being speed (Emby and Plex being much slower than Sonarr), and that Sonarr has more flexibility for syncing/excluding by _tag_. The basic functionality is otherwise identical, and all of them can even be set up at once.
 
 > NOTE: This is an __example__ and __will__ need to be changed to work with your setup. Please read about each option, below.
 
+<details><summary><h2>Emby</h2></summary>
+
+```yaml
+emby:
+  url:      # YOUR URL
+  api_key:  # YOUR API KEY
+  username: # YOUR USERNAME
+  sync:
+  - mode: append
+    compact_mode: true
+    card_directory: ./cards/
+    volumes: 
+      /emby/media/: /maker/media/
+    exclusions:
+    - series: Pokémon (1997)
+    - yaml: ./yaml/ignore.yml
+
+  - file: ./yaml/emby_sync_anime.yml
+    add_template: anime_template
+    libraries:
+    - Anime
+    
+  - file: ./yaml/emby_sync_tv.yml
+    add_template: tv_template
+    libraries:
+    - TV
+
+options:     # Global options ...
+archive:     # Archive options ...
+plex:        # Plex options ...
+sonarr:      # Sonarr options ...
+tautulli:    # Tautulli options ...
+tmdb:        # TMDb options ...
+imagemagick: # Imagemagick options ...
+```
+
+</details>
 <details><summary><h2>Plex</h2></summary>
 
 ```yaml
@@ -35,6 +72,7 @@ plex:
 
 options:     # Global options ...
 archive:     # Archive options ...
+emby:        # Emby options ...
 sonarr:      # Sonarr options ...
 tautulli:    # Tautulli options ...
 tmdb:        # TMDb options ...
@@ -78,6 +116,7 @@ sonarr:
 
 options:     # Global options ...
 archive:     # Archive options ...
+emby:        # Emby options ...
 plex:        # Plex options ...
 tautulli:    # Tautulli options ...
 tmdb:        # TMDb options ...
@@ -113,22 +152,22 @@ The first item in the list defines `sync_mode` and `volumes`, but will not resul
 </details>
 
 # Attributes
-| Name | YAML Attribute | Allowed Values | Default Value | Applicable Interfaces | Required | 
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| [YAML File](#yaml-file) | `file` | Any valid file | - | `plex` and `sonarr` | ❌<sup>1</sup> |
-| [Sync Mode](#sync-mode) | `mode` | Either `append` or `match` | `append` | `plex` and `sonarr` | ❌ |
-| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | `plex` and `sonarr` | ❌ |
-| [Card Directory](#card-directory) | `card_directory` | Any valid path | - | `plex` and `sonarr` | ❌ |
-| [Template](#template) | `add_template` | Any template name (string) | - | `plex` and `sonarr` | ❌ |
-| [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | `sonarr` | ❌ |
-| [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | `sonarr` | ❌ |
-| [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | `sonarr` | ❌ |
-| [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | `plex` | ❌ |
-| [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | `plex` and `sonarr` | ❌ |
-| [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | `sonarr` | ❌ |
-| [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | `plex` and `sonarr` | ❌ |
+> NOTE: The Emby, Plex, and Sonarr columns indicate whether that option _can_ be specified for that interface. No options are required.
 
-> <sup>1</sup>A file must be specified in order to actually make TCM sync anything, but if omitted no error will be thrown.
+| Name | YAML Attribute | Allowed Values | Default Value | Emby | Plex | Sonarr |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [YAML File](#yaml-file) | `file` | Any valid file | - | ✅ | ✅ | ✅ |
+| [Sync Mode](#sync-mode) | `mode` | Either `append` or `match` | `append` | ✅ | ✅ | ✅ |
+| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ✅ | ✅ | ✅ |
+| [Card Directory](#card-directory) | `card_directory` | Any valid path | - | ✅ | ✅ | ✅ |
+| [Template](#template) | `add_template` | Any template name (string) | - | ✅ | ✅ | ✅ |
+| [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ✅ | 
+| [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ✅ | 
+| [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | ❌ | ❌ | ✅ | 
+| [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | ✅ | ✅ | ❌ |
+| [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ✅ | ✅ | ✅ |
+| [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | ❌ | ❌ | ✅ | 
+| [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | ✅ | ✅ | ✅ |
 
 Each of these options is explained in greater detail below.
 
