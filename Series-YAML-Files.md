@@ -224,7 +224,7 @@ Every series has the following possible configurable attributes listed below. If
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | [Series Year](#series-year) | `year` | Any 4-digit integer | - | ❌ | :heavy_check_mark:<sup>1</sup> |
 | [Series Name](#series-name) | `name` | Any string | - | ❌ | ❌ |
-| [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `sonarr`, `plex`, or `tmdb` | Global [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) | ❌ | ❌ |
+| [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `emby`, `sonarr`, `plex`, or `tmdb` | Global [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) | ❌ | ❌ |
 | [Refresh Titles](#refresh-titles) | `refresh_titles` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Library](#library) | `library` | Any listed [library](#library-name) | - | ❌ | ❌ |
 | [Filename Format](#filename-format) | `filename_format` | A valid card [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | ❌ | ❌ |
@@ -308,11 +308,11 @@ series:
 
 Where to source episode data - i.e. episode titles and numbers - for this series. If unspecified, the [global setting](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) is used by default.
 
-Setting this to `plex` for series like "Firefly", "Star Wars: The Clone Wars" or some Anime that are stored in "arc" order (as opposed to the aired seasons you'd find on Sonarr or TMDb) can save you the effort of manually adjusting your datafiles to these custom orders. This also has the added bonus of only creating cards for episodes that you personally have on your server.
+Setting this to your media server (e.g. `emby` or `plex`) for series like "Firefly", "Star Wars: The Clone Wars" or some Anime that are stored in "arc" order (as opposed to the aired seasons you'd find on Sonarr or TMDb) can save you the effort of manually adjusting your data files to these custom orders. This also has the added bonus of only creating cards for episodes that you personally have on your server.
 
-This can be `sonarr`, `plex`, or `tmdb` (each requiring the associated settings to be enabled, and the associated `sonarr_sync` or `tmdb_sync` as `true`). There is more detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source).
+This can be `emby`, `sonarr`, `plex`, or `tmdb` (each requiring the associated settings to be enabled, and the associated `sonarr_sync` or `tmdb_sync` as `true`). There is more detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source).
 
-> NOTE: If a series' source is `plex`, then that series _must_ have an associated [library](#library) so the Maker can find the series on Plex in order to pull data from.
+> NOTE: If a series' source is `emby` or `plex`, then that series _must_ have an associated [library](#library) so the Maker can find the series in order to pull data from.
 
 <details><summary>Example</summary>
 
@@ -322,10 +322,10 @@ The following example sources episode titles/info for Firefly from Plex.
 libraries:
   TV Shows:
     path: /media/TV
+    media_server: plex
 
 series:
-  Firefly:
-    year: 2002
+  Firefly (2002):
     library: TV Shows
     episode_data_source: plex
 ```
