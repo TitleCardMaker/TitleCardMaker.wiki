@@ -37,8 +37,8 @@ imagemagick: # Imagemagick options ...
 # Attributes
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
-| [Source Directory](#source-directory) | `source` | Any valid directory | - | :heavy_check_mark: |
-| [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | :heavy_check_mark: |
+| [Source Directory](#source-directory) | `source` | Any valid directory | - | ✅ |
+| [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ✅ |
 | [Execution Mode](#execution-mode) | `execution_mode` | Either `batch`, or `serial` | `serial` | ❌ |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
 | [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `emby`, `sonarr`, `plex`, or `tmdb` | `sonarr` | ❌ |
