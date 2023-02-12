@@ -246,7 +246,7 @@ Every series has the following possible configurable attributes listed below. If
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) | - | :heavy_check_mark: | ❌ |
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | :heavy_check_mark: | ❌ |
 | [Extras](#extras) | `extras`, `{anything}` | Anything | - | :heavy_check_mark: | ❌ |
-| [Database ID's](#database-ids) | `imdb_id` or `sonarr_id` or `tmdb_id` or `tvdb_id` | Any valid ID | - | ❌ | ❌ |
+| [Database ID's](#database-ids) | `emby_id`, `imdb_id`, `sonarr_id`, `tmdb_id`, `tvdb_id`, or `tvrage_id` | Any valid ID | - | ❌ | ❌ |
 | [Archive Enable](#archive) | `archive` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Archive Name](#archive-name) | `archive_name` | Any string | Default [name](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#table-of-sub-directories) | ❌ | ❌ |
 | [Archive All Variations](#archive-all-variations) | `archive_all_variations` | Boolean (`true` or `false`) | Global [all_variations](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#archive-all-variations) value | ❌ | ❌ |
@@ -736,11 +736,17 @@ series:
 
 In order to better find episodes for title translation or source image gathering, the Maker can use the the ID of that series to make matching more accurate/faster. These are not required, as typically the Maker is able to determine them at runtime and/or find the series on TMDb/Plex/Sonarr by the name and year, but specifying them is permitted.
 
-A series can have its `sonarr_id`, `tvdb_id`, and `tmdb_id` specified.
+A series can have its `emby_id`, `imdb_id`, `sonarr_id`, `tmdb_id`, `tvdb_id`, and `tvrage_id` specified.
+
+<details><summary>Emby</summary>
+
+A series' Emby ID can be viewed via the API, or looking at the web URL of the series when viewing the show. For example, a URL of `http://192.168.0.11:8096/emby/web/index.html#!/item?id=75&context=home&serverId=...` indicates the ID of the series to be `75`.
+
+</details>
 
 <details><summary>IMDb</summary>
 
-Specifying the IMDb ID of a series can improve matching within TMDb and Plex.
+Specifying the IMDb ID of a series can improve matching within Emby, TMDb, and Plex.
 
 This can be found on a series' IMDb page getting the `tt...` string from the main URL. For example:
 
@@ -777,18 +783,6 @@ For example, if I have my YAML generating cards for `Agents of SHIELD`, but the 
 
 </details>
 
-<details><summary>TVDb</summary>
-
-Specifying the TVDb ID can help the Maker find a series on TMDb and within Plex.
-
-This can be found on a series' main landing page on TVDb. For example:
-
-<img src="https://user-images.githubusercontent.com/17693271/176329086-a01e9c13-3616-46a8-8c3e-bb52ef8e0715.jpg" height="300"/>
-
-The TVDb ID of Mr. Robot is `289590`.
-
-</details>
-
 <details><summary>TMDb</summary>
 
 Specifying the TMDb ID can help the Maker find a series on TMDb it otherwise cannot.
@@ -801,18 +795,39 @@ The TMDb ID of Mr. Robot is 62560.
 
 </details>
 
+<details><summary>TVDb</summary>
+
+Specifying the TVDb ID can help the Maker find a series on Emby, TMDb, and Plex.
+
+This can be found on a series' main landing page on TVDb. For example:
+
+<img src="https://user-images.githubusercontent.com/17693271/176329086-a01e9c13-3616-46a8-8c3e-bb52ef8e0715.jpg" height="300"/>
+
+The TVDb ID of Mr. Robot is `289590`.
+
+</details>
+
+<details><summary>TVRage</summary>
+
+TVRage is a now archived database service that can help the Maker find a series on TMDb.
+
+This can be found on a series' main landing page on tvrage.com. However, only series pre-2016 are available.
+
+</details>
+
 <details><summary>Example</summary>
 
-The following example specifies all three ID's for Mr. Robot.
+The following example specifies all ID's for Mr. Robot.
 
 ```yaml
 series:
-  Mr. Robot:
-    year: 2015
+  Mr. Robot (2015):
     imdb_id: tt4158110
-    sonarr_id: 100
-    tvdb_id: 289590
+    emby_id: 75
+    sonarr_id: 100 # Unique to each Sonarr instance
     tmdb_id: 62560
+    tvdb_id: 289590
+    # tvrage_id: # Mr. Robot is not on TVRage
 ```
 
 </details>
