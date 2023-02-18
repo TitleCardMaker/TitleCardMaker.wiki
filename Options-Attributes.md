@@ -44,7 +44,7 @@ imagemagick: # Imagemagick options ...
 | [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `emby`, `sonarr`, `plex`, or `tmdb` | `sonarr` | ❌ |
 | [Image Source Priority](#image-source-priority) | `image_source_priority` | Any order/combination of `emby`, `tmdb`, or `plex` | `tmdb, plex` | ❌ |
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
-| [Card Extension](#card-extension) | `card_extension` | Either `jpg`, `jpeg`, `png`, `tiff`, `gif`, or `.webp` | `jpg` | ❌ |
+| [Card Extension](#card-extension) | `card_extension` | Either `jpg`, `jpeg`, `png`, `tiff`, `gif`, or `webp` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Season Folder Format](#season-folder-format) | `season_folder_format` | A valid format string | `Season {season}` | ❌ |
 | [Sync Specials](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | `true` | ❌ |
