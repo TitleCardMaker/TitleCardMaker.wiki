@@ -277,8 +277,6 @@ Whether to only sync series that have _any_ downloaded episodes within Sonarr. I
 Whether to only sync series that are Monitored within Sonarr. If enabled, unmonitored series will be rejected.
 
 ## Required Tags
-> NOTE: This is only applicable to `sonarr` syncs
-
 List of tags to filter the synced series by. If specified, only series that have _all_ of the provided tags will be synced. This must be specified as a _list_, like so:
 
 ```yaml
@@ -286,6 +284,8 @@ required_tags:
 - tag1
 - tag2
 ```
+
+These are the Emby and Sonarr tags, and the Sharing labels within Plex.
 
 <details><summary>Example</summary>
 
