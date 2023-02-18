@@ -29,6 +29,8 @@ emby:
     add_template: anime_template
     libraries:
     - Anime
+    required_tags:
+    - tcm-anime
     
   - file: ./yaml/emby_sync_tv.yml
     add_template: tv_template
@@ -64,6 +66,8 @@ plex:
     add_template: anime_template
     libraries:
     - Anime
+    required_tags:
+    - tcm-anime
     
   - file: ./yaml/plex_sync_tv.yml
     add_template: tv_template
@@ -104,9 +108,9 @@ sonarr:
   
   - file: ./yaml/sonarr_sync_anime.yml
     required_tags:
-    - anime
     - ongoing
     add_template: anime_template
+    series_type: anime
 
   - file: ./yaml/sonarr_sync_tv.yml
     required_tags:
@@ -163,8 +167,9 @@ The first item in the list defines `sync_mode` and `volumes`, but will not resul
 | [Template](#template) | `add_template` | Any template name (string) | - | ✅ | ✅ | ✅ |
 | [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ✅ | 
 | [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ✅ | 
-| [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | ❌ | ❌ | ✅ | 
+| [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | ✅ | ✅ | ✅ | 
 | [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | ✅ | ✅ | ❌ |
+| [Series Type](#series-type) | `series_type` | Either `anime`, `daily`, or `standard` | - | ❌ | ❌ | ✅ | 
 | [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ✅ | ✅ | ✅ |
 | [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | ❌ | ❌ | ✅ | 
 | [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | ✅ | ✅ | ✅ |
@@ -300,9 +305,18 @@ sonarr:
 </details>
 
 ## Filter Libraries
-> NOTE: This is only applicable to `plex` syncs
+> NOTE: This is only applicable to `emby` and `plex` syncs
 
 Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
+
+## Series Type
+> NOTE: This is only applicable to `sonarr` syncs
+
+The series type to filter the sync by. If specified, only series that match this type will be synced. Otherwise, all series types will be synced. These are the same types assigned to a series within Sonarr, as shown below:
+
+<img width="30%" src="https://user-images.githubusercontent.com/17693271/219841121-148367ea-5e05-4e51-9a57-ea78633459cc.png">
+
+The only accepted values are `anime`, `daily`, and `standard`.
 
 ## Docker Volumes
 If your instances of Plex/Sonarr are running in a Docker container, the reported media paths might not match TitleCardMaker. To accommodate this, you can define the volumes you've mounted to the containers and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `plex_path: tcm_path` or `sonarr_path: tcm_path`, see the example for details.
