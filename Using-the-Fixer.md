@@ -126,12 +126,12 @@ The following example deletes all the loaded card details for Breaking Bad withi
 pipenv run python fixer.py --forget-cards "TV Shows" "Breaking Bad" 2008
 ```
 
+</details>
+
 ### `--revert-series`
 "Remove" the cards from the given library and series from Emby/Plex directly. This effectively removes any loaded titles cards from the series.
 
 However, because neither Emby nor Plex allow uploaded Metadata to be deleted via the API, this doesn't actually delete the cards, it only uploads the textless source images from the provided series' source directory.
-
-</details>
 
 ## Sonarr Functionality
 ### `--sonarr-list-ids`
