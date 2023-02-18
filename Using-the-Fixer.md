@@ -8,10 +8,10 @@ This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
 pipenv run python3 fixer.py --help
-usage: fixer.py [-h] [-p FILE] [--delete-cards DIRECTORY [DIRECTORY ...]] [--delete-extension EXTENSION]
-                [--print-log] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY]
-                [--import-series NAME [YEAR ...]] [--import-extension .EXT]
-                [--forget-cards PLEX_LIBRARY NAME YEAR] [--sonarr-list-ids]   
+usage: fixer.py [-h] [-p FILE] [-ms SERVER] [--delete-cards DIRECTORY [DIRECTORY ...]]
+                [--delete-extension EXTENSION] [--print-log] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY]
+                [--import-series NAME [YEAR ...]] [--import-extension .EXT] [--forget-cards PLEX_LIBRARY NAME YEAR]
+                [--revert-series PLEX_LIBRARY NAME YEAR] [--sonarr-list-ids]  
                 [--tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY] [--unblacklist TITLE YEAR]
                 [--delete-blacklist] [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
 
@@ -19,8 +19,11 @@ Manual fixes for the TitleCardMaker
 
 optional arguments:
   -h, --help            show this help message and exit
-  -p PREFERENCE_FILE, --preference-file PREFERENCE_FILE
-                        Preference YAML file for parsing ImageMagick/Sonarr/TMDb options
+  -p FILE, --preferences FILE, --preference-file FILE
+                        File to read global preferences from. Environment variable TCM_PREFERENCES. Defaults to
+                        "/mnt/user/Media/TitleCardMaker/preferences.yml"
+  -ms SERVER, --media-server SERVER
+                        Which media server (emby/plex) to perform Media Server arguments on
 
 Miscellaneous:
   --delete-cards DIRECTORY [DIRECTORY ...]
@@ -29,15 +32,17 @@ Miscellaneous:
                         Extension of images to delete with --delete-cards
   --print-log           Print the last log file
 
-Plex:                                                   
-  --import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY, --import-archive ARCHIVE_DIRECTORY PLEX_LIBRARY        
-                        Import an archive of Title Cards into Plex     
-  --import-series NAME [YEAR ...], --load-series NAME [YEAR ...]                               
-                        Override/set the name of the series imported with --import-archive                   
-  --import-extension .EXT, --import-ext .EXT                                                                    
-                        Extension of images to look for alongside --import-cards                                
-  --forget-cards PLEX_LIBRARY NAME YEAR, --forget-loaded-cards PLEX_LIBRARY NAME YEAR
+Media Server:
+  --import-cards ARCHIVE_DIRECTORY LIBRARY, --import-archive ARCHIVE_DIRECTORY LIBRARY, --load-archive ARCHIVE_DIRECTORY LIBRARY
+                        Import an archive of Title Cards into Emby/Plex
+  --import-series NAME [YEAR ...], --load-series NAME [YEAR ...]
+                        Override/set the name of the series imported with --import-archive
+  --import-extension .EXT, --import-ext .EXT
+                        Extension of images to look for alongside --import-cards
+  --forget-cards LIBRARY NAME YEAR, --forget-loaded-cards LIBRARY NAME YEAR
                         Remove records of the loaded cards for the given series/library
+  --revert-series LIBRARY NAME YEAR
+                        Remove the cards for the given series within Emby/Plex
 
 Sonarr:
   --sonarr-list-ids     List all the ID's for all shows within Sonarr
@@ -50,7 +55,7 @@ TheMovieDatabase:
   --unblacklist TITLE YEAR
                         Unblacklist all requests for the given series
   --delete-blacklist    Delete the existing TMDb blacklist file
-  --add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL
+  --add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL 
                         Add title translations from TMDb to the given datafile
 ```
 
@@ -58,6 +63,9 @@ TheMovieDatabase:
 
 ## `--preference-file`, `-p`
 Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) to read for any related fix commands.
+
+## `--media-server`, `-ms`
+Which media server to perform operations on. This is only required if using _only_ Emby, or both Emby _and_ Plex. This is specified like `--media-server plex` or `--media-server emby`.
 
 ## Miscellaneous Arguments
 ### `--delete-cards`
@@ -77,9 +85,9 @@ Extension of image files to delete with `--delete-cards`. If unspecified, `.jpg`
 ### `--print-log`
 Print the most recent log file to the console. This can be useful for Docker users who did not mount `/maker/logs/` to a directory outside their container.
 
-## Plex Arguments
+## Emby/Plex Arguments
 ### `--import-cards`, `--import-archive`, `--load-archive`
-Import an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards directly into Plex. This argument takes two arguments, the folder to the archive to import, and the library within Plex the series exists under.
+Import an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards directly into Emby/Plex. This argument takes two arguments, the folder to the archive to import, and the library within Emby/Plex the series exists under.
 
 For example, rather than recreate all 1,000 cards of One Piece (which can take hours), the following command will import my cards directly to the series within the "Anime" library:
 
@@ -112,11 +120,16 @@ This can be useful if you changed the cards manually or with Plex Meta Manager a
 
 <details><summary>Example</summary>
 
-The following example deletes all the loaded card details for Breaking Bad within the library `TV Shows` on Plex. This means the next time the Maker is run, these cards will be reloaded into Plex.
+The following example deletes all the loaded card details for Breaking Bad within the library `TV Shows` on Emby/Plex. This means the next time the Maker is run, these cards will be reloaded into Emby/Plex.
 
 ```console
 pipenv run python fixer.py --forget-cards "TV Shows" "Breaking Bad" 2008
 ```
+
+### `--revert-series`
+"Remove" the cards from the given library and series from Emby/Plex directly. This effectively removes any loaded titles cards from the series.
+
+However, because neither Emby nor Plex allow uploaded Metadata to be deleted via the API, this doesn't actually delete the cards, it only uploads the textless source images from the provided series' source directory.
 
 </details>
 
