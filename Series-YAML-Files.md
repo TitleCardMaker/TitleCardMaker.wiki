@@ -33,8 +33,7 @@ templates:
     sync_specials: false
 
 series:
-  Mr Robot:
-    year: 2015
+  Mr Robot (2015):
     name: Mr. Robot
     episode_data_source: plex
     library: TV
@@ -108,16 +107,14 @@ This optional section of the series YAML file is used to define media libraries 
 | Name | YAML Attribute | Allowed Values | Default Value | Required | 
 | :---: | :---: | :---: | :---: | :---: |
 | [Library Name](#library-name) | `{library}` | Any string | - | ❌ |
-| [Library Path](#library-path) | `{library}`, `path` | Any valid directory | - | ✅ <sup>1</sup> |
+| [Library Path](#library-path) | `{library}`, `path` | Any valid directory | - | ✅ |
 | [Override Name](#override-name) | `{library}`, `library_name` | Any string | - | ❌ |
-| [Media Server](#media-server) | `{library}`, `media_server` | Either `emby` or `plex` | Depends<sup>2</sup> | ✅ <sup>3</sup> |
+| [Media Server](#media-server) | `{library}`, `media_server` | Either `emby` or `plex` | Depends<sup>1</sup> | ✅ <sup>2</sup> |
 | [Default Data](#default-data) | `{library}`, any [series](#series) option | - | - | ❌ |
 
-> <sup>1</sup>This attribute is required for all listed libraries
+> <sup>1</sup>If only a Plex/Emby server is listed in your preferences file, that will be used _by default_.
 
-> <sup>2</sup>If only a Plex/Emby server is listed in your preferences file, that will be used _by default_.
-
-> <sup>3</sup>Only required if both Plex and Emby are listed in your preferences file.
+> <sup>2</sup>Only required if both Plex and Emby are listed in your preferences file.
 
 <details><summary><h3>Library Name</h3></summary>
 
