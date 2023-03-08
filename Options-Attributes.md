@@ -16,7 +16,6 @@ options:
   episode_data_source: sonarr
   image_source_priority: tmdb, plex
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
-  card_extension: jpg
   validate_fonts: true
   season_folder_format: "Season {season:02}"
   sync_specials: false
