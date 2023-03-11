@@ -7,7 +7,7 @@ Emby can also be used to determine an episode's watched status and modify a titl
 ```yaml
 # preferences.yml
 emby:
-  url: http://192.168.0.1:32400/
+  url: http://192.168.0.1:8096/
   api_key: e25b06a1aee34fc0949c35d74f379d03
   username: CollinHeist
   verify_ssl: true
