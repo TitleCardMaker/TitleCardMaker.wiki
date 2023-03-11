@@ -24,7 +24,7 @@ emby:
     - Anime
     exclusions:
     - series: Pokémon (1997)
-    - yam: ./yaml/ignore.yml
+    - yaml: ./yaml/ignore.yml
 
 options:     # Global options ...
 archive:     # Archive options ...
