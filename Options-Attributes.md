@@ -41,8 +41,8 @@ imagemagick: # Imagemagick options ...
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ✅ |
 | [Execution Mode](#execution-mode) | `execution_mode` | Either `batch`, or `serial` | `serial` | ❌ |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
-| [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `emby`, `sonarr`, `plex`, or `tmdb` | `sonarr` | ❌ |
-| [Image Source Priority](#image-source-priority) | `image_source_priority` | Any order/combination of `emby`, `tmdb`, or `plex` | `tmdb, plex` | ❌ |
+| [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `emby`, `jellyfin`, `plex`, `sonarr`, or `tmdb` | `sonarr` | ❌ |
+| [Image Source Priority](#image-source-priority) | `image_source_priority` | Any order/combination of `emby`, `jellyfin`, `tmdb`, or `plex` | `tmdb, plex` | ❌ |
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
 | [Card Extension](#card-extension) | `card_extension` | Either `jpg`, `jpeg`, `png`, `tiff`, `gif`, or `webp` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
