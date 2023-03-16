@@ -15,7 +15,7 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 > <sup>1</sup> Not required *only if* your host OS supports ImageMagick; some OS's do not (i.e. Unraid)
 
 # Simple Example
-Below is a simple example of the most common options needed by most users. This can be copied and used as a good starting place for your `preferences.yml` file. See the [links above](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker#configuring-the-titlecardmaker-preferencesyml) for more information about each section.
+Below is a simple example of the most common options needed by most (Plex) users. This can be copied and used as a good starting place for your `preferences.yml` file. See the [links above](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker#configuring-the-titlecardmaker-preferencesyml) for more information about each section.
 
 ```yaml
 options:
@@ -29,11 +29,6 @@ options:
 plex:
   url: http://192.168.0.1:32400/         # Your local Plex IP address
   token: pzdygxzJJdszc-t_Pw_zfZ          # Your Plex token
-
-emby:
-  url: http://192.168.0.1:8096/          # Your local Emby IP address
-  api_key: abcdef123456789               # Your Emby API key
-  username: CollinHeist                  # Your Emby username
 
 sonarr:
   url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address
@@ -65,11 +60,6 @@ options:
 plex:
   url: http://192.168.0.1:32400/         # Your local plex IP address
   token: pzdygxzJJdszc-t_Pw_zfZ          # Your Plex token
-
-emby:
-  url: http://192.168.0.1:8096/          # Your local Emby IP address
-  api_key: abcdef123456789               # Your Emby API key
-  username: CollinHeist                  # Your Emby username
 
 sonarr:
   url: http://192.168.0.1:8989/api/v3/   # Your Sonarr IP address
