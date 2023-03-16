@@ -109,12 +109,12 @@ This optional section of the series YAML file is used to define media libraries 
 | [Library Name](#library-name) | `{library}` | Any string | - | ❌ |
 | [Library Path](#library-path) | `{library}`, `path` | Any valid directory | - | ✅ |
 | [Override Name](#override-name) | `{library}`, `library_name` | Any string | - | ❌ |
-| [Media Server](#media-server) | `{library}`, `media_server` | Either `emby` or `plex` | Depends<sup>1</sup> | ✅ <sup>2</sup> |
+| [Media Server](#media-server) | `{library}`, `media_server` | `emby`, `jellyfin`, or `plex` | Depends<sup>1</sup> | ✅ <sup>2</sup> |
 | [Default Data](#default-data) | `{library}`, any [series](#series) option | - | - | ❌ |
 
-> <sup>1</sup>If only a Plex/Emby server is listed in your preferences file, that will be used _by default_.
+> <sup>1</sup>If only one server type is listed in your preferences file, that will be used _by default_.
 
-> <sup>2</sup>Only required if both Plex and Emby are listed in your preferences file.
+> <sup>2</sup>Only required if multiple media server types are listed in your preferences file.
 
 <details><summary><h3>Library Name</h3></summary>
 
@@ -140,9 +140,9 @@ Optional name of the library within Emby/Plex a given series will be found in. I
 
 <details><summary><h3>Media Server</h3></summary>
 
-Media server the given library will be found in. This is only required if you are using both Emby _and_ Plex. If using only one of these, then that server is used automatically.
+Media server the given library will be found in. This is only required if you are using more than one of Emby, Jellyfin, and Plex. If using only one of these, then that server is used automatically.
 
-This is necessary because you can hypothetically have two libraries of the same name within both Emby and Plex, and then TCM would have no way to determine which server the cards should be loaded into. 
+This is necessary because you can hypothetically have two libraries of the same name within these servers, and then TCM would have no way to determine which server the cards should be loaded into.
 
 </details>
 
@@ -221,12 +221,12 @@ Every series has the following possible configurable attributes listed below. If
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | [Series Year](#series-year) | `year` | Any 4-digit integer | - | ❌ | ✅<sup>1</sup> |
 | [Series Name](#series-name) | `name` | Any string | - | ❌ | ❌ |
-| [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `emby`, `sonarr`, `plex`, or `tmdb` | Global [episode data source](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) | ❌ | ❌ |
+| [Episode Data Source](#episode-data-source) | `episode_data_source` | See [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) | Global episode data source | ❌ | ❌ |
 | [Refresh Titles](#refresh-titles) | `refresh_titles` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Library](#library) | `library` | Any listed [library](#library-name) | - | ❌ | ❌ |
-| [Filename Format](#filename-format) | `filename_format` | A valid card [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global [filename format](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | ❌ | ❌ |
-| [Card Type](#card-type) | `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | `standard`, this series' library card type | ✅ | ❌ |
-| [Episode Text Format](#episode-text-format) | `episode_text_format` | Python format string | This series' card type's default | ✅ | ❌ |
+| [Filename Format](#filename-format) | `filename_format` | See [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global filename format | ❌ | ❌ |
+| [Card Type](#card-type) | `card_type` | Any valid [card type](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types#existing-card-types) | Global or Library card type | ✅ | ❌ |
+| [Episode Text Format](#episode-text-format) | `episode_text_format` | Format string | This series' card type's default | ✅ | ❌ |
 | [Sonarr Syncing](#sonarr-sync) | `sonarr_sync` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Special Syncing](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | Global [sync_specials](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes#special-syncing) value | ❌ | ❌ |
 | [TMDb Syncing](#tmdb-sync) | `tmdb_sync` |  Boolean (`true` or `false`) | `true` | ❌ | ❌ |
@@ -263,15 +263,15 @@ The following example showcases the most basic requirements for an entry. It als
 
 ```yaml
 series:
-  # Normal method, year required
+  # Long method, year required
   Mr. Robot:
     year: 2015
 
-  # Full name method, year optional
+  # Full name method, year optional - the preferred method
   Mr. Robot (2015): {}
 ```
 
-In the full name method, because there are no customizations given to Mr. Robot, it can be given as "blank" with `{}`. In general this is not necessary, as you'll specify a library or some other attribute.
+In the full name method, because there are no customizations given to Mr. Robot, it can be given as "blank" with `{}`. In general this is not necessary, as you'll specify a library, template, or something else.
 
 </details>
 
@@ -282,23 +282,6 @@ In the full name method, because there are no customizations given to Mr. Robot,
 
 This optional attribute can be used to override a series' name. Really only necessary if there are two series of the same name as YAML does not permit duplicate attributes.
 
-<details><summary>Example</summary>
-
-The following example showcases a typical use-case for this option, in which two different series have the same name. One name _must_ be different so there are no duplicate entries in the YAML.
-
-```yaml
-series:
-  Doctor Who:
-    year: 1963
-
-  Doctor Who (2015):
-    year: 2015
-    name: Doctor Who
-```
-
-</details>
-
----
 </details>
 
 <details><summary><h3>Episode Data Source</h3></summary>
@@ -307,9 +290,9 @@ Where to source episode data - i.e. episode titles and numbers - for this series
 
 Setting this to your media server (e.g. `emby` or `plex`) for series like "Firefly", "Star Wars: The Clone Wars" or some Anime that are stored in "arc" order (as opposed to the aired seasons you'd find on Sonarr or TMDb) can save you the effort of manually adjusting your data files to these custom orders. This also has the added bonus of only creating cards for episodes that you personally have on your server.
 
-This can be `emby`, `sonarr`, `plex`, or `tmdb` (each requiring the associated settings to be enabled, and the associated `sonarr_sync` or `tmdb_sync` as `true`). There is more detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source).
+This can be `emby`, `jellyfin`, `plex`, `sonarr`, or `tmdb` (each requiring the associated settings to be enabled. There is more detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source).
 
-> NOTE: If a series' source is `emby` or `plex`, then that series _must_ have an associated [library](#library) so the Maker can find the series in order to pull data from.
+> NOTE: If a series' source is `emby`, `jellyfin`, or `plex`, then that series _must_ have an associated [library](#library) so the Maker can find the series in order to pull data from.
 
 <details><summary>Example</summary>
 
@@ -349,7 +332,7 @@ If the "official" title for the movie of Demon Slayer is `Demon Slayer Movie: Mu
 
 <details><summary><h3>Library</h3></summary>
 
-In order to automatically create title cards for a library within Plex, this attribute must be specified and match a [library name](#library-name). If unspecified, cards will only be created within an archive.
+In order to automatically create title cards for a library within Emby/Jellyfin/Plex, this attribute must be specified and match a [library name](#library-name). If unspecified, cards will only be created within an archive.
 
 <details><summary>Example</summary>
 
@@ -359,7 +342,7 @@ The following example specifies a library labeled `TV`, and adds Breaking Bad to
 libraries:
   TV:
     path: /media/TV
-    plex_name: TV Shows
+    library_name: TV Shows
 
 series:
   Breaking Bad:
@@ -384,8 +367,7 @@ The following example names files like `Breaking Bad [tt0903747] - S01E01 - Pilo
 
 ```yaml
 series:
-  Breaking Bad:
-    year: 2008
+  Breaking Bad (2008):
     filename_format: "Breaking Bad [tt0903747] - S{season:02}E{episode:02} - {title}"
 ```
 
@@ -480,20 +462,6 @@ Whether to sync all specials from this series episode source to this series' dat
 
 If disabled, you can still manually add specials to the datafile of this series, the Maker will just not add them for you.
 
-<details><summary>Example</summary>
-
-The following example disables syncing specials for Mr. Robot:
-
-```yaml
-series:
-  Mr. Robot:
-    year: 2015
-    sync_specials: false
-```
-
-</details>
-
----
 </details>
 
 <details><summary><h3>Styles</h3></summary>
@@ -514,8 +482,7 @@ libraries:
     path: /media/TV/
 
 series:
-  Better Call Saul:
-    year: 2015
+  Better Call Saul (2015):
     library: TV
     watched_style: unique
     unwatched_style: blur
@@ -543,8 +510,7 @@ libraries:
     path: /media/TV/
 
 series:
-  Money Heist:
-    year: 2017
+  Money Heist (2017):
     library: TV
     media_directory: "/media/TV/La casa de papel (2017)/"
 ```
@@ -571,8 +537,7 @@ fonts:
     size: 110%
 
 series:
-  The Mandalorian:
-    year: 2019
+  The Mandalorian (2019):
     font: Star Wars Font    # This must match the fonts label
 ```
 
@@ -580,8 +545,7 @@ The above is identical to:
 
 ```yaml
 series:
-  The Mandalorian:
-    year: 2019
+  The Mandalorian (2019):
     font:
       case: lower
       color: "#AB8630"
@@ -608,8 +572,7 @@ libraries:
     path: /media/TV/
 
 series:
-  Mr. Robot:
-    year: 2015
+  Mr. Robot (2015):
     library: TV
     season_posters:
       titles:
@@ -634,8 +597,7 @@ The following example will create cards that have no season titles.
 
 ```yaml
 series:
-  Abbot Elementary:
-    year: 2021
+  Abbot Elementary (2021):
     seasons:
       hide: true
 ```
@@ -657,8 +619,7 @@ The following example will create the title cards for One Piece with their arc t
 
 ```yaml
 series:
-  One Piece:
-    year: 1999
+  One Piece (1999):
     episode_ranges:
       1-3: Romance Dawn
       4-8: Orange Town
@@ -691,8 +652,7 @@ The following example will create the title cards for Attack on Titan with their
 
 ```yaml
 series:
-  Attack on Titan:
-    year: 2013
+  Attack on Titan (2013):
     card_type: anime
     translation:
     - language: fr
@@ -731,9 +691,9 @@ series:
 
 <details><summary><h3>Database ID's</h3></summary>
 
-In order to better find episodes for title translation or source image gathering, the Maker can use the the ID of that series to make matching more accurate/faster. These are not required, as typically the Maker is able to determine them at runtime and/or find the series on TMDb/Plex/Sonarr by the name and year, but specifying them is permitted.
+In order to better find episodes for title translation or source image gathering, the Maker can use the the ID of that series to make matching more accurate/faster. These are not required, as typically the Maker is able to determine them at runtime and/or find the series by the name and year, but specifying them is permitted.
 
-A series can have its `emby_id`, `imdb_id`, `sonarr_id`, `tmdb_id`, `tvdb_id`, and `tvrage_id` specified.
+A series can have its `emby_id`, `imdb_id`, `jellyfin_id`, `sonarr_id`, `tmdb_id`, `tvdb_id`, and `tvrage_id` specified.
 
 <details><summary>Emby</summary>
 
@@ -820,7 +780,8 @@ The following example specifies all ID's for Mr. Robot.
 series:
   Mr. Robot (2015):
     imdb_id: tt4158110
-    emby_id: 75
+    jellyfin_id: abcdef123456678 # Unique to each Jellyfin server
+    emby_id: 75 # Unique to each Emby server
     sonarr_id: 100 # Unique to each Sonarr instance
     tmdb_id: 62560
     tvdb_id: 289590
@@ -842,8 +803,7 @@ The following example prevents Mr. Robot from being archived:
 
 ```yaml
 series:
-  Mr. Robot:
-    year: 2015
+  Mr. Robot (2015):
     archive: false
 ```
 
@@ -862,8 +822,7 @@ The following example will name the [archive](https://github.com/CollinHeist/Tit
 
 ```yaml
 series:
-  Mr. Robot:
-    year: 2015
+  Mr. Robot (2015):
     seasons:
       hide: true
     archive_name: Seasonless Variation
@@ -897,8 +856,7 @@ libraries:
     path: /media/TV/
 
 series:
-  The Mandalorian:
-    year: 2019
+  The Mandalorian (2019):
     library: TV
     card_type: star wars
     episode_text_format: "Chapter {abs_number}"
