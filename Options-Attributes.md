@@ -132,13 +132,13 @@ options:
 
 The default source to pull episode data from. In this context, episode data refers to episode titles/numbers for a given series. The default value is `sonarr`.
 
-If `sonarr` is specified, Sonarr must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes), and the series must be present in Sonarr (not necessarily downloaded, just added to Sonarr). If `emby` or `plex` is specified, Emby or Plex must be globally enabled, and only episodes that exist for that series in Emby/Plex will be pulled. If `tmdb` is specified, TMDb must be [globally enabled](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes).
+Whatever is specified here _must_ be globally enabled (has an API key, URL if applicable, etc.).
 
 This can be overwritten on a per-series basis, see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#episode-data-source).
 
 <details><summary><b>Example</b></summary>
 
-The following example sets the global default episode data source to `plex`, effectively only creating cards for episodes that you "own".
+The following example sets the global default episode data source to `plex`, effectively only creating cards for episodes that are on the Plex server.
 
 ```yaml
 options:
@@ -155,15 +155,15 @@ options:
 
 The Maker will attempt to automatically gather source images (the images used in the title cards) from a variety of sources. This option can be used to specify which sources to look for images from, as well as their relative priority. The first listed source is the highest priority, second is second highest, etc. These must be comma-separated, like `tmdb, plex`.
 
-Currently there are three "interfaces" for source images, `emby`, `tmdb`, and `plex` - these can be combined in any order. For example, `tmdb` (for TMDb _only_), `tmdb, plex` (for TMDb and then Plex), `emby, plex, tmdb`, etc.
+Currently there are four "interfaces" for source images, `emby`, `jellyfin`, `tmdb`, and `plex` - these can be combined in any order. For example, `tmdb` (for TMDb _only_), `tmdb, plex` (for TMDb and then Plex), etc.
 
-If `tmdb` is a higher priority than Emby/Plex, then Emby/Plex will only be queried for source images _after_ that episode has been "permanently blacklisted" by TMDb - i.e. has failed more than the specified [retry count](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count). 
+If `tmdb` is a higher priority than Emby/Jellyfin/Plex, then Emby/Jellyfin/Plex will only be queried for source images _after_ that episode has been "permanently blacklisted" by TMDb - i.e. has failed more than the specified [retry count](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count). 
 
-If `emby` or `plex` is specified as an image source, the currently selected episode thumbnail will be pulled.
+If `emby`, `jellyfin`, or `plex` is specified as an image source, the currently selected episode thumbnail will be pulled.
 
 <details><summary><b>Example</b></summary>
 
-The following example will source images from Plex, and for any episodes either not present in Plex, or that doesn't have a thumbnail, TMDb will be queried instead.
+The following example will source images from Plex, and for any episodes either not present in Plex, or that doesn't have a thumbnail, TMDb will be queried instead (this is uncommon).
 
 ```yaml
 options:
