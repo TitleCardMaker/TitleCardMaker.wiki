@@ -222,6 +222,7 @@ Every series has the following possible configurable attributes listed below. If
 | [Series Year](#series-year) | `year` | Any 4-digit integer | - | ❌ | ✅<sup>1</sup> |
 | [Series Name](#series-name) | `name` | Any string | - | ❌ | ❌ |
 | [Episode Data Source](#episode-data-source) | `episode_data_source` | See [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#episode-data-source) | Global episode data source | ❌ | ❌ |
+| [Image Source Priority](#image-source-priority) | `image_source_priority` | See [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#image-source-priority) | Global priority | ❌ | ❌ |
 | [Refresh Titles](#refresh-titles) | `refresh_titles` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
 | [Library](#library) | `library` | Any listed [library](#library-name) | - | ❌ | ❌ |
 | [Filename Format](#filename-format) | `filename_format` | See [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#card-filename-format) | Global filename format | ❌ | ❌ |
@@ -313,6 +314,12 @@ series:
 </details>
 
 ---
+</details>
+
+<details><summary><h3>Image Source Priority</h3></summary>
+
+The priority of sources to gather images from. This is described in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes#image-source-priority), and overrides the global value.
+
 </details>
 
 <details><summary><h3>Refresh Titles</h3></summary>
