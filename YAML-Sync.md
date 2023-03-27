@@ -1,10 +1,10 @@
 # Background
- This is an optional subsection of the `emby`, `plex`, and `sonarr` sections of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`). The TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Emby, Plex, or Sonarr _automatically_, without the need to add all your series manually. This behavior is disabled by default.
+ This is an optional subsection of the `emby`, `jellyfin`, `plex`, or `sonarr` sections of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`). The TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Emby, Jellyfin, Plex, or Sonarr _automatically_, without the need to add all your series manually. This behavior is disabled by default.
 
 > NOTE: It can be useful to just run the sync functionality of TCM while you first set it up. To do this without starting the main TCM loop, use `--sync` in your `main.py` command - this is described [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-s---sync---run-sync).
 
 # Complete Example
-Syncing can be specified for Emby, Plex, and/or Sonarr, with the only differences being speed (Emby and Plex being much slower than Sonarr), and that Sonarr has more flexibility for syncing/excluding by _tag_. The basic functionality is otherwise identical, and all of them can even be set up at once.
+Syncing can be specified for Emby, Jellyfin, Plex, and/or Sonarr, with the only differences being speed (Emby, Jellyfin, and Plex being much slower than Sonarr), and that Sonarr has more flexibility for syncing/excluding series type. The basic functionality is otherwise identical, and all of them can even be set up at once.
 
 > NOTE: This is an __example__ and __will__ need to be changed to work with your setup. Please read about each option, below.
 
@@ -156,23 +156,23 @@ The first item in the list defines `sync_mode` and `volumes`, but will not resul
 </details>
 
 # Attributes
-> NOTE: The Emby, Plex, and Sonarr columns indicate whether that option _can_ be specified for that interface. No options are required.
+> NOTE: The Emby, Jellyfin, Plex, and Sonarr columns indicate whether that option _can_ be specified for that interface. No options are required.
 
-| Name | YAML Attribute | Allowed Values | Default Value | Emby | Plex | Sonarr |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [YAML File](#yaml-file) | `file` | Any valid file | - | ✅ | ✅ | ✅ |
-| [Sync Mode](#sync-mode) | `mode` | Either `append` or `match` | `append` | ✅ | ✅ | ✅ |
-| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ✅ | ✅ | ✅ |
-| [Card Directory](#card-directory) | `card_directory` | Any valid path | - | ✅ | ✅ | ✅ |
-| [Template](#template) | `add_template` | Any template name (string) | - | ✅ | ✅ | ✅ |
-| [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ✅ | 
-| [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ✅ | 
-| [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | ✅ | ✅ | ✅ | 
-| [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | ✅ | ✅ | ❌ |
-| [Series Type](#series-type) | `series_type` | Either `anime`, `daily`, or `standard` | - | ❌ | ❌ | ✅ | 
-| [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ✅ | ✅ | ✅ |
-| [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | ❌ | ❌ | ✅ | 
-| [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | ✅ | ✅ | ✅ |
+| Name | YAML Attribute | Allowed Values | Default Value | Emby | Jellyfin | Plex | Sonarr |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [YAML File](#yaml-file) | `file` | Any valid file | - | ✅ | ✅ | ✅ | ✅ |
+| [Sync Mode](#sync-mode) | `mode` | Either `append` or `match` | `append` | ✅ | ✅ | ✅ | ✅ |
+| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ✅ | ✅ | ✅ | ✅ |
+| [Card Directory](#card-directory) | `card_directory` | Any valid path | - | ✅ | ✅ | ✅ | ✅ |
+| [Template](#template) | `add_template` | Any template name (string) | - | ✅ | ✅ | ✅ | ✅ |
+| [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ❌ | ✅ | 
+| [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ❌ | ✅ | 
+| [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | ✅ | ✅ | ✅ | ✅ | 
+| [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | ✅ | ✅ | ✅ | ❌ |
+| [Series Type](#series-type) | `series_type` | Either `anime`, `daily`, or `standard` | - | ❌ | ❌ | ❌ | ✅ | 
+| [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ✅ | ✅ | ✅ | ✅ |
+| [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | ❌ | ❌ | ❌ | ✅ | 
+| [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | ✅ | ✅ | ✅ | ✅ |
 
 Each of these options is explained in greater detail below.
 
@@ -225,9 +225,9 @@ series:
 </details>
 
 ## Card Directory
-Directory to put all title cards inside. This overrides any paths returned by Plex or Sonarr, and is _much_ easier if your folder structure is somewhat complicated.
+Directory to put all title cards inside. This overrides any paths returned by the source, and is _much_ easier if your folder structure is somewhat complicated.
 
-TCM can still load the cards into Plex as long as you have set up your library detection/assignment set up correctly. Storing the cards alongside the media is not required.
+TCM can still load the cards into your server as long as you have set up your library detection/assignment set up correctly. Storing the cards alongside the media is not required.
 
 ## Template
 Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced files. This does not define or pass any arguments to the template, just specifies its name for the series. See the example for more details.
@@ -285,7 +285,7 @@ required_tags:
 - tag2
 ```
 
-These are the Emby and Sonarr tags, and the Sharing labels within Plex.
+These are the Emby, Jellyfin, or Sonarr tags, and the Sharing labels within Plex.
 
 <details><summary>Example</summary>
 
@@ -305,9 +305,9 @@ sonarr:
 </details>
 
 ## Filter Libraries
-> NOTE: This is only applicable to `emby` and `plex` syncs
+> NOTE: This is only applicable to `emby`, `jellyfin`, and `plex` syncs
 
-Libraries within Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
+Libraries within Emby/Jellyfin/Plex to filter the synced series by. If specified, only series that are within any of the listed libraries will be synced. Otherwise, all series from all TV libraries will be synced.
 
 ## Series Type
 > NOTE: This is only applicable to `sonarr` syncs
@@ -319,7 +319,7 @@ The series type to filter the sync by. If specified, only series that match this
 The only accepted values are `anime`, `daily`, and `standard`.
 
 ## Docker Volumes
-If your instances of Plex/Sonarr are running in a Docker container, the reported media paths might not match TitleCardMaker. To accommodate this, you can define the volumes you've mounted to the containers and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `plex_path: tcm_path` or `sonarr_path: tcm_path`, see the example for details.
+If your instances of Emby/Jellyfin/Plex/Sonarr are running in a Docker container, the reported media paths might not match TitleCardMaker. To accommodate this, you can define the volumes you've mounted to the containers and the Maker will substitute these paths to their Maker-equivalents. These should be specified as `server_path: tcm_path`, see the example for details.
 
 Windows users should specify their filepaths with forward-slashes, e.g. `C:\\Users\Documents\` should be written as `C:/Users/Documents`.
 
