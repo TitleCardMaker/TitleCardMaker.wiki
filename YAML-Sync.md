@@ -158,21 +158,21 @@ The first item in the list defines `sync_mode` and `volumes`, but will not resul
 # Attributes
 > NOTE: The Emby, Jellyfin, Plex, and Sonarr columns indicate whether that option _can_ be specified for that interface. No options are required.
 
-| Name | YAML Attribute | Allowed Values | Default Value | Emby | Jellyfin | Plex | Sonarr |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [YAML File](#yaml-file) | `file` | Any valid file | - | ✅ | ✅ | ✅ | ✅ |
-| [Sync Mode](#sync-mode) | `mode` | Either `append` or `match` | `append` | ✅ | ✅ | ✅ | ✅ |
-| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ✅ | ✅ | ✅ | ✅ |
-| [Card Directory](#card-directory) | `card_directory` | Any valid path | - | ✅ | ✅ | ✅ | ✅ |
-| [Template](#template) | `add_template` | Any template name (string) | - | ✅ | ✅ | ✅ | ✅ |
-| [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ❌ | ✅ | 
-| [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ | ❌ | ❌ | ✅ | 
-| [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | ✅ | ✅ | ✅ | ✅ | 
-| [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | ✅ | ✅ | ✅ | ❌ |
-| [Series Type](#series-type) | `series_type` | Either `anime`, `daily`, or `standard` | - | ❌ | ❌ | ❌ | ✅ | 
-| [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ✅ | ✅ | ✅ | ✅ |
-| [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | ❌ | ❌ | ❌ | ✅ | 
-| [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | ✅ | ✅ | ✅ | ✅ |
+| Name | YAML Attribute | Allowed Values | Default Value | Emby, Jellyfin, Plex | Sonarr |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| [YAML File](#yaml-file) | `file` | Any valid file | - | ✅ | ✅ |
+| [Sync Mode](#sync-mode) | `mode` | Either `append` or `match` | `append` | ✅ | ✅ |
+| [Compact Mode](#compact-mode) | `compact_mode` | Boolean (`true` or `false`) | `true` | ✅ | ✅ |
+| [Card Directory](#card-directory) | `card_directory` | Any valid path | - | ✅ | ✅ |
+| [Template](#template) | `add_template` | Any template name (string) | - | ✅ | ✅ |
+| [Filter Downloaded Only](#filter-downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | ❌ | ✅ | 
+| [Filter Monitored Only](#filter-monitored-only) | `monitored_only` | Boolean (`true` or `false`) | `false` | ❌ | ✅ | 
+| [Required Tags](#required-tags) | `required_tags` | A list of any tags | - | ✅ | ✅ |
+| [Filter Libraries](#filter-libraries) | `libraries` | A list of any library names | - | ✅ | ❌ |
+| [Series Type](#series-type) | `series_type` | Either `anime`, `daily`, or `standard` | - | ❌ | ✅ | 
+| [Docker Volumes](#docker-volumes) | `volumes` | Any Plex directories corresponding to TitleCardMaker directories | - | ✅ | ✅ |
+| [Plex Libraries](#plex-libraries) | `plex_libraries` | Any directories corresponding to library names | - | ❌ | ✅ | 
+| [Exclusions](#exclusions) | `exclusions` | A list of any excluded entries | - | ✅ | ✅ |
 
 Each of these options is explained in greater detail below.
 
