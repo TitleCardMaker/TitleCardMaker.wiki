@@ -23,7 +23,7 @@ optional arguments:
                         File to read global preferences from. Environment variable TCM_PREFERENCES. Defaults to
                         "/mnt/user/Media/TitleCardMaker/preferences.yml"
   -ms SERVER, --media-server SERVER
-                        Which media server (emby/plex) to perform Media Server arguments on
+                        Which media server to perform Media Server arguments on
 
 Miscellaneous:
   --delete-cards DIRECTORY [DIRECTORY ...]
@@ -65,7 +65,7 @@ TheMovieDatabase:
 Specify the [preference file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) to read for any related fix commands.
 
 ## `--media-server`, `-ms`
-Which media server to perform operations on. This is only required if using _only_ Emby, or both Emby _and_ Plex. This is specified like `--media-server plex` or `--media-server emby`.
+Which media server to perform operations on. This is only required if not using Plex (or Plex _and_ another server) This is specified like `--media-server plex`, or `--media-server emby`, or `--media-server jellyfin`.
 
 ## Miscellaneous Arguments
 ### `--delete-cards`
