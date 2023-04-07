@@ -86,7 +86,7 @@ When first run, TCM searched for agents starting with this name in order to dete
 </details>
 <details><summary><h2>Script Timeout</h2></summary>
 
-The number of seconds to wait before Tautulli will terminate TitleCardMaker. Defaults to `120`, `0` (or any negative number) will disable the timeout altogether.
+The number of seconds to wait before Tautulli will terminate TitleCardMaker. Defaults to `30`, `0` (or any negative number) will disable the timeout altogether.
 
 </details>
 
