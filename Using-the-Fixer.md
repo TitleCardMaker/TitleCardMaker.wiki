@@ -8,10 +8,10 @@ This file's `-h` or `--help` (help) menu is shown below:
 
 ```console
 pipenv run python3 fixer.py --help
-usage: fixer.py [-h] [-p FILE] [-ms SERVER] [--delete-cards DIRECTORY [DIRECTORY ...]]
-                [--delete-extension EXTENSION] [--print-log] [--import-cards ARCHIVE_DIRECTORY PLEX_LIBRARY]
-                [--import-series NAME [YEAR ...]] [--import-extension .EXT] [--forget-cards PLEX_LIBRARY NAME YEAR]
-                [--revert-series PLEX_LIBRARY NAME YEAR] [--sonarr-list-ids]  
+usage: fixer.py [-h] [-p FILE] [-ms SERVER] [--delete-cards DIRECTORY [DIRECTORY ...]]                
+                [--delete-extension EXTENSION] [--print-log] [--import-cards ARCHIVE_DIRECTORY LIBRARY]
+                [--import-series NAME [YEAR ...]] [--import-extension .EXT] [--forget-cards LIBRARY NAME YEAR]
+                [--revert-series LIBRARY NAME YEAR] [--id ID_TYPE ID] [--sonarr-list-ids]
                 [--tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY] [--unblacklist TITLE YEAR]
                 [--delete-blacklist] [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
 
@@ -34,7 +34,7 @@ Miscellaneous:
 
 Media Server:
   --import-cards ARCHIVE_DIRECTORY LIBRARY, --import-archive ARCHIVE_DIRECTORY LIBRARY, --load-archive ARCHIVE_DIRECTORY LIBRARY
-                        Import an archive of Title Cards into Emby/Plex
+                        Import an archive of Title Cards into Emby/Jellyfin/Plex
   --import-series NAME [YEAR ...], --load-series NAME [YEAR ...]
                         Override/set the name of the series imported with --import-archive
   --import-extension .EXT, --import-ext .EXT
@@ -42,7 +42,9 @@ Media Server:
   --forget-cards LIBRARY NAME YEAR, --forget-loaded-cards LIBRARY NAME YEAR
                         Remove records of the loaded cards for the given series/library
   --revert-series LIBRARY NAME YEAR
-                        Remove the cards for the given series within Emby/Plex
+                        Remove the cards for the given series within Emby/Jellyfin/Plex
+  --id ID_TYPE ID, --series-id ID_TYPE ID
+                        Specify database IDs of a series for importing/reloading cards
 
 Sonarr:
   --sonarr-list-ids     List all the ID's for all shows within Sonarr
@@ -85,9 +87,9 @@ Extension of image files to delete with `--delete-cards`. If unspecified, `.jpg`
 ### `--print-log`
 Print the most recent log file to the console. This can be useful for Docker users who did not mount `/maker/logs/` to a directory outside their container.
 
-## Emby/Plex Arguments
+## Emby/Jellyfin/Plex Arguments
 ### `--import-cards`, `--import-archive`, `--load-archive`
-Import an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards directly into Emby/Plex. This argument takes two arguments, the folder to the archive to import, and the library within Emby/Plex the series exists under.
+Import an [archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) of title cards directly into Emby/Jellyfin/Plex. This argument takes two arguments, the folder to the archive to import, and the library within Emby/Jellyfin/Plex the series exists under.
 
 For example, rather than recreate all 1,000 cards of One Piece (which can take hours), the following command will import my cards directly to the series within the "Anime" library:
 
@@ -95,7 +97,7 @@ For example, rather than recreate all 1,000 cards of One Piece (which can take h
 pipenv run python fixer.py --import-archive "./cards/One Piece (1999)/Custom Season Titles, Custom Font - Anime Style/" "Anime"
 ```
 
-This argument is very useful to import entire sets of title cards without having to recreate them yourself. The exact season and episode indices of the cards is determined from the filename (i.e. variations of `S{season}E{episode}`). If the series name isn't interpretable from the folder name, then the [--import-series](#--import-series---load-series) argument can be used to manually specify this.
+This argument is very useful to import entire sets of title cards without having to recreate them yourself. The exact season and episode indices of the cards is determined from the filename (i.e. variations of `S{season}E{episode}`). If the series name isn't interpret-able from the folder name, then the [--import-series](#--import-series---load-series) argument can be used to manually specify this.
 
 ### `--import-series`, `--load-series`
 Manually specify the name and year of the series being imported with the [--import-archive](#--import-archive---load-archive) argument. This argument takes two values, the name of the series and the year.
@@ -132,6 +134,17 @@ pipenv run python fixer.py --forget-cards "TV Shows" "Breaking Bad" 2008
 "Remove" the cards from the given library and series from Emby/Plex directly. This effectively removes any loaded titles cards from the series.
 
 However, because neither Emby nor Plex allow uploaded Metadata to be deleted via the API, this doesn't actually delete the cards, it only uploads the textless source images from the provided series' source directory.
+
+### `--id`, `--series-id`
+Specify a database ID for the series being imported/reloaded. This is _required_ for Emby and Jellyfin servers, as those servers match content by series ID (not library + name, like in Plex).
+
+This command is structured as `ID_TYPE` `ID`. The recognized ID types are `emby`, `jellyfin`, `imdb`, `tmdb`, `tvdb`, and `tvrage`. This command can be specified any number of times, for example:
+
+```
+--id imdb tt1234 --id tmdb 09876 --id emby abcdef
+```
+
+The above specifies the IMDb, TMDb, and Emby ID's for whatever series is being imported.
 
 ## Sonarr Functionality
 ### `--sonarr-list-ids`
