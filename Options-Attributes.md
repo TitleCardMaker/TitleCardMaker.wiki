@@ -149,7 +149,7 @@ options:
 
 </details>
 
-<details><summary><h2>Card Extension</h2></summary>
+<details><summary><h2>Card Dimensions</h2></summary>
 
 The image dimensions for all output title cards created by TCM. This is formatted as `WIDTHxHEIGHT`, e.g. `3200x1800`. Reducing this can speed up card creation, reduce output file sizes, and (of course) affects the image quality; increasing this has the opposite effect.
 
