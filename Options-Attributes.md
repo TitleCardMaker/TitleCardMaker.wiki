@@ -13,6 +13,7 @@ options:
   execution_mode: serial
   card_type: standard
   card_extension: jpg
+  card_dimensions: 3200x1800
   episode_data_source: sonarr
   image_source_priority: tmdb, plex
   filename_format: "{full_name} - S{season:02}E{episode:02} - {title}"
@@ -41,10 +42,11 @@ imagemagick: # Imagemagick options ...
 | [Series YAML Files](#series-yaml-files) | `series` | Any YAML file, or a list of YAML file(s) | - | ✅ |
 | [Execution Mode](#execution-mode) | `execution_mode` | Either `batch`, or `serial` | `serial` | ❌ |
 | [Card Type](#card-type) | `card_type` | Any **known** TitleCard identifier - see [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types) | `standard` | ❌ |
+| [Card Extension](#card-extension) | `card_extension` | Either `jpg`, `jpeg`, `png`, `tiff`, `gif`, or `webp` | `jpg` | ❌ |
+| [Card Dimensions](#card-dimensions) | `card_dimensions` | Dimensions like `WIDTHxHEIGHT` | `3200x1800` | ❌ |
 | [Episode Data Source](#episode-data-source) | `episode_data_source` | Either `emby`, `jellyfin`, `plex`, `sonarr`, or `tmdb` | `sonarr` | ❌ |
 | [Image Source Priority](#image-source-priority) | `image_source_priority` | Any order/combination of `emby`, `jellyfin`, `tmdb`, or `plex` | `tmdb, plex` | ❌ |
 | [Card Filename Format](#card-filename-format) | `filename_format` | A valid Python [formatting string](https://www.freecodecamp.org/news/python-f-strings-tutorial-how-to-use-f-strings-for-string-formatting/) | `{full_name} - S{season:02}E{episode:02}` | ❌ |
-| [Card Extension](#card-extension) | `card_extension` | Either `jpg`, `jpeg`, `png`, `tiff`, `gif`, or `webp` | `jpg` | ❌ |
 | [Font Validation](#font-validation) | `validate_fonts` | Boolean (`true` or `false`) | `true` | ❌ |
 | [Season Folder Format](#season-folder-format) | `season_folder_format` | A valid format string | `Season {season}` | ❌ |
 | [Sync Specials](#special-syncing) | `sync_specials` | Boolean (`true` or `false`) | `true` | ❌ |
@@ -128,6 +130,31 @@ options:
 
 </details>
 
+<details><summary><h2>Card Extension</h2></summary>
+
+The image extension to use for all cards created by the TitleCardMaker. The benefits to changing this are minor performance differences (compressed types like `jpg` are faster to create), transparency (all card types support transparent images), and file size.
+
+<details><summary><b>Example</b></summary>
+
+The following example sets the global image extension for all title cards to `.png` (which, due to it's uncompressed nature, will slow down card creation):
+
+```yaml
+options:
+  card_extension: png
+```
+
+</details>
+
+---
+
+</details>
+
+<details><summary><h2>Card Extension</h2></summary>
+
+The image dimensions for all output title cards created by TCM. This is formatted as `WIDTHxHEIGHT`, e.g. `3200x1800`. Reducing this can speed up card creation, reduce output file sizes, and (of course) affects the image quality; increasing this has the opposite effect.
+
+</details>
+
 <details><summary><h2>Episode Data Source</h2></summary>
 
 The default source to pull episode data from. In this context, episode data refers to episode titles/numbers for a given series. The default value is `sonarr`.
@@ -206,27 +233,6 @@ options:
 ```
 
 For the above example, producing a file like `Mr. Robot (2015) - S04E01 - 401 Unauthorized.jpg`.
-
-</details>
-
----
-
-</details>
-
-<details><summary><h2>Card Extension</h2></summary>
-
-The image extension to use for all cards created by the TitleCardMaker. I have never tested anything except `jpg`, `jpeg`, and `png`, but theoretically Plex can take any image format when loading these.
-
-There is no real reason, beyond minor performance differences and filesize, to select one extension over another.
-
-<details><summary><b>Example</b></summary>
-
-The following example sets the global image extension for all title cards to `.png` (which, due to it's uncompressed nature, will slow down card creation):
-
-```yaml
-options:
-  card_extension: png
-```
 
 </details>
 
