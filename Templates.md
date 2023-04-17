@@ -28,7 +28,7 @@ This is _identical_ to specifying `template: {name: TEMPLATE_NAME}` (see below).
 ## Normal
 If the template being used has variables, then you must specify the template as a "dictionary" in one of the following ways
 
-> NOTE: Each way is completely identical, and which you use is just preference
+> NOTE: Each way is completely identical, and which you use is just a personal preference
 
 ```yaml
 # Option 1
@@ -40,14 +40,6 @@ template:
   variable_1: value_1
   variable_2: value_2
   # ...
-  
-# Option 3
-template: {
-  name: TEMPLATE_NAME
-  variable_1: value_1
-  variable_2: value_2
-  # ...
-  }
 ```
 
 # Variables
