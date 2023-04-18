@@ -3,130 +3,127 @@
 
 > NOTE: It can be useful to just run the sync functionality of TCM while you first set it up. To do this without starting the main TCM loop, use `--sync` in your `main.py` command - this is described [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Running-the-TitleCardMaker#-s---sync---run-sync).
 
-# Complete Example
+# Recommended Setup
 Syncing can be specified for Emby, Jellyfin, Plex, and/or Sonarr, with the only differences being speed (Emby, Jellyfin, and Plex being much slower than Sonarr), and that Sonarr has more flexibility for syncing/excluding series type. The basic functionality is otherwise identical, and all of them can even be set up at once.
 
-> NOTE: This is an __example__ and __will__ need to be changed to work with your setup. Please read about each option, below.
+Below are recommended setups that work for 99% of users if you change the paths and library names to match your setup.
 
-<details><summary><h2>Emby</h2></summary>
+<details><summary><h2>Docker</h2></summary>
+
+<details><summary><h3>Emby/Jellyfin</h3></summary>
 
 ```yaml
-emby:
+emby:       # or jellyfin
   url:      # YOUR URL
   api_key:  # YOUR API KEY
   username: # YOUR USERNAME
   sync:
-  - mode: append
-    compact_mode: true
-    card_directory: ./cards/
-    volumes: 
-      /emby/media/: /maker/media/
-    exclusions:
-    - series: Pokémon (1997)
-    - yaml: ./yaml/ignore.yml
-
-  - file: ./yaml/emby_sync_anime.yml
-    add_template: anime_template
+  - card_directory: /config/cards
+  - file: /config/sync_anime.yml
     libraries:
     - Anime
-    required_tags:
-    - tcm-anime
-    
-  - file: ./yaml/emby_sync_tv.yml
-    add_template: tv_template
+  - file: /config/sync_tv.yml
     libraries:
     - TV
-
-options:     # Global options ...
-archive:     # Archive options ...
-plex:        # Plex options ...
-sonarr:      # Sonarr options ...
-tautulli:    # Tautulli options ...
-tmdb:        # TMDb options ...
-imagemagick: # Imagemagick options ...
 ```
 
 </details>
-<details><summary><h2>Plex</h2></summary>
+<details><summary><h3>Plex</h3></summary>
 
 ```yaml
 plex:
-  url: # YOUR URL
+  url:   # YOUR URL
+  token: # YOUR TOKEN
   sync:
-  - mode: append
-    compact_mode: true
-    card_directory: ./cards/
-    volumes: 
-      /plex/media/: /maker/media/
-    exclusions:
-    - series: Pokémon (1997)
-    - yaml: ./yaml/ignore.yml
-
-  - file: ./yaml/plex_sync_anime.yml
-    add_template: anime_template
+  - card_directory: /config/cards
+  - file: /config/sync_anime.yml
     libraries:
     - Anime
-    required_tags:
-    - tcm-anime
-    
-  - file: ./yaml/plex_sync_tv.yml
-    add_template: tv_template
+  - file: /config/sync_tv.yml
     libraries:
     - TV
-
-options:     # Global options ...
-archive:     # Archive options ...
-emby:        # Emby options ...
-sonarr:      # Sonarr options ...
-tautulli:    # Tautulli options ...
-tmdb:        # TMDb options ...
-imagemagick: # Imagemagick options ...
 ```
 
 </details>
-<details><summary><h2>Sonarr</h2></summary>
+<details><summary><h3>Sonarr</h3></summary>
 
 ```yaml
 sonarr:
-  url: http://192.168.0.1:8989/
-  api_key: abcdef01234567890
+  url:     # YOUR URL
+  api_key: # YOUR API KEY
   sync:
-  - mode: append
-    compact_mode: true
-    card_directory: ./cards/
+  - card_directory: /config/cards/
     downloaded_only: true
     monitored_only: true
-    plex_libraries:
-      /sonarr/media/tv: TV
-      /sonarr/media/anime: Anime
-    volumes:
-      /sonarr/media/tv: /maker/media/tv
-    exclusions:
-    - series: Pokémon (1997)
-    - tag: widescreen-shows
-    - yaml: ./yaml/ignore.yml
-  
-  - file: ./yaml/sonarr_sync_anime.yml
-    required_tags:
-    - ongoing
-    add_template: anime_template
+    plex_libraries: # YOUR LIBRARY PATHS
+      /media/tv: TV
+      /media/anime: Anime
+  - file: /config/sonarr_sync_anime.yml
     series_type: anime
-
-  - file: ./yaml/sonarr_sync_tv.yml
-    required_tags:
-    - tv
-    - ongoing
-    add_template: tv_template
-
-options:     # Global options ...
-archive:     # Archive options ...
-emby:        # Emby options ...
-plex:        # Plex options ...
-tautulli:    # Tautulli options ...
-tmdb:        # TMDb options ...
-imagemagick: # Imagemagick options ...
+  - file: /config/sonarr_sync_tv.yml
+    series_type: tv
 ```
 
+</details>
+</details>
+
+<details><summary><h2>Non-Docker</h2></summary>
+
+<details><summary><h3>Emby/Jellyfin</h3></summary>
+
+```yaml
+emby:       # or jellyfin
+  url:      # YOUR URL
+  api_key:  # YOUR API KEY
+  username: # YOUR USERNAME
+  sync:
+  - card_directory: ./config/cards
+  - file: ./config/sync_anime.yml
+    libraries:
+    - Anime
+  - file: ./config/sync_tv.yml
+    libraries:
+    - TV
+```
+
+</details>
+<details><summary><h3>Plex</h3></summary>
+
+```yaml
+plex:
+  url:   # YOUR URL
+  token: # YOUR TOKEN
+  sync:
+  - card_directory: ./config/cards
+  - file: ./config/sync_anime.yml
+    libraries:
+    - Anime
+  - file: ./config/sync_tv.yml
+    libraries:
+    - TV
+```
+
+</details>
+<details><summary><h3>Sonarr</h3></summary>
+
+```yaml
+sonarr:
+  url:     # YOUR URL
+  api_key: # YOUR API KEY
+  sync:
+  - card_directory: ./config/cards/
+    downloaded_only: true
+    monitored_only: true
+    plex_libraries: # YOUR LIBRARY PATHS
+      /media/tv: TV
+      /media/anime: Anime
+  - file: ./config/sonarr_sync_anime.yml
+    series_type: anime
+  - file: ./config/sonarr_sync_tv.yml
+    series_type: tv
+```
+
+</details>
 </details>
 
 # Syncing Multiple Files
