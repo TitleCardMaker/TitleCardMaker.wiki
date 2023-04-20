@@ -17,6 +17,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | :---: | :---: | :--- |
 | `episode_text_color` | `SlateGray1` | Color to utilize for the episode text |
 | `episode_text_position` | `center` | Alignment for the episode text |
+| `box_adjustments` | `0 0 0 0` | Pixel spacing adjustments to apply to the bounds of the bounding box |
 
 # Customization
 ## Episode Text Color
@@ -35,6 +36,21 @@ The position of the episode text (e.g. `WHITE COLLAR | S5 E1`) defaults to being
 <img src="https://user-images.githubusercontent.com/17693271/214649165-e1196189-7709-488f-bb2d-dc375ebbf034.jpg" width="33%"/> <img src="https://user-images.githubusercontent.com/17693271/213939060-eb1296d4-740f-43b8-8c6c-ca6fee49b9c0.png" width="33%"/> <img src="https://user-images.githubusercontent.com/17693271/214649307-87e1ce89-3533-4c7f-8179-b71cc3104542.jpg" width="33%"/>
 
 </details>
+
+## Box Adjustments
+If you'd like to adjust the dimensions of the bounding box to either appear further/closer to your title text (especially when using a [custom font](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)), then the `box_adjustments` series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) can be used to individually adjust the boundaries of each of the box's faces.
+
+This is specified in clockwise order, like so `{top} {right} {bottom} {left}`, with positive values meaning a larger face, and negative ones being smaller - for example:
+
+```yaml
+series:
+  White Collar (2008):
+    card_type: tinted glass
+    extras:
+      box_adjustments: -20 10 -5 0
+```
+
+This will move the top of the box 20 pixels in (towards the title), the right side 10 pixels out (away from the title), the bottom side in 5 pixels (towards the title), and does not adjust the left side.
 
 ---
 
