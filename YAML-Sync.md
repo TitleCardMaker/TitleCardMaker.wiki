@@ -391,12 +391,10 @@ There are three _types_ of exclusions, all are listed below:
 | Exclusion Name | Description | Example |
 | :---: | :---: | :--- |
 | `series` | Full name of a series | `series: Breaking Bad (2008)` |
-| `tag` | Sonarr tag<sup>1</sup> | `tag: ignore_tag` |
-| `yaml` | [Series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to exclude _all_ entries of<sup>2</sup> | `yaml: ./path/to/yaml_file.yml` |
+| `tag` | Tag | `tag: ignore_tag` |
+| `yaml` | [Series YAML file](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) to exclude _all_ entries of<sup>1</sup> | `yaml: ./path/to/yaml_file.yml` |
 
-> <sup>1</sup>This is only applicable when specified for within a `sonarr` sync.
-
-> <sup>2</sup>This can be useful if you have many series to exclude, or you have a YAML file of customized cards that you don't want the sync to override. All entries in the given file's `series` will be ignored.
+> <sup>1</sup>This can be useful if you have many series to exclude, or you have a YAML file of customized cards that you don't want the sync to override. All entries in the given file's `series` will be ignored.
 
 This _must_ be given as a list, like so:
 
