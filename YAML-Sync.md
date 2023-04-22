@@ -69,6 +69,8 @@ sonarr:
 
 <details><summary><h2>Non-Docker</h2></summary>
 
+> NOTE: All paths shown below use the Unix-type pathing (e.g. forward slashes `/`) - this _should_ work on Windows machines, but I strongly recommend Windows users use the Windows-type pathing (e.g. backslashes `\`).
+
 <details><summary><h3>Emby/Jellyfin</h3></summary>
 
 ```yaml
