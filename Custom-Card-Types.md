@@ -28,7 +28,7 @@ Below is the table of card types mapping `card_type` descriptors to `CardType` o
 | [RomanNumeralTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/RomanNumeralTitleCard) | `roman` or `roman numeral` | <img src="https://user-images.githubusercontent.com/17693271/203910966-4dde1466-6c7e-4422-923b-1f9222ad49e9.jpg" height="175"> |
 | [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `standard`, `generic`, or `polymath` | <img src="https://user-images.githubusercontent.com/17693271/212500240-ae946f2c-a5c8-4881-85f2-83ccb45bf46e.jpg" height="175"> |
 | [StarWarsTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StarWarsTitleCard) | `star wars` | <img src="https://user-images.githubusercontent.com/17693271/170836059-136fa6eb-40ef-4cd7-9aca-8ad8e0537239.jpg" height="175"/> |
-| [TextlessTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/TextlessTitleCard) | `textless` | <img src="https://user-images.githubusercontent.com/17693271/170836149-423f9a95-1269-4738-9f41-8cf296cd2ab7.jpg" height="175"/> |
+| [TextlessTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/TextlessTitleCard) | `textless` or `import` | <img src="https://user-images.githubusercontent.com/17693271/170836149-423f9a95-1269-4738-9f41-8cf296cd2ab7.jpg" height="175"/> |
 | [TintedGlassTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/TintedGlassTitleCard) | `tinted glass` or `sherlock` | <img src="https://user-images.githubusercontent.com/17693271/215373586-c47a9c4f-c0fb-4324-9ba3-38eba64c3b8a.jpg" height="175"/> | 
 
 ## User-Submitted Custom Card Types
