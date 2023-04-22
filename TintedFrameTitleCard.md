@@ -27,7 +27,7 @@ The element at the bottom of the frame can be adjusted as well. By default, this
 
 An example of `bottom_element: text`, `bottom_element: logo`, and `bottom_element: omit` is shown below (in order):
 
-<img src="https://user-images.githubusercontent.com/17693271/233257029-8b17ce2e-01ea-4ae3-bc73-54e152be4d31.jpg" width="30%"/> <img src="https://user-images.githubusercontent.com/17693271/233810882-cb9bdff7-ce36-48fa-8225-6b6e06555bf5.jpg" width="30%"/><img src="https://user-images.githubusercontent.com/17693271/233810908-b53ffaac-fb42-4c45-a775-5339d234c8ee.jpg" width="30%"/>
+<img src="https://user-images.githubusercontent.com/17693271/233257029-8b17ce2e-01ea-4ae3-bc73-54e152be4d31.jpg" width="33%"/> <img src="https://user-images.githubusercontent.com/17693271/233810882-cb9bdff7-ce36-48fa-8225-6b6e06555bf5.jpg" width="33%"/><img src="https://user-images.githubusercontent.com/17693271/233810908-b53ffaac-fb42-4c45-a775-5339d234c8ee.jpg" width="33%"/>
 
 ## Episode Text Color
 The color of the episode text defaults to `white`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
