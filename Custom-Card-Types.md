@@ -18,10 +18,11 @@ Below is the table of the `card_type` identifiers and their corresponding types/
 | Card Type | `card_type` Identifier | Example |
 | :---: | :---: | :---: |
 | [Anime](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) | `anime` | <img src="https://user-images.githubusercontent.com/17693271/185820454-4e3dca1c-c0df-4fa0-a7a7-81e070aa9e69.jpg" height="175"/> |
-| [Cutout](https://github.com/CollinHeist/TitleCardMaker/wiki/CutoutTitleCard) | `cutout` or `phendrena` | <img src="https://user-images.githubusercontent.com/17693271/212500535-e88daff6-ecc0-4cc8-8627-82069114c7e0.jpg" height="175"/> |
-| [Fade](https://github.com/CollinHeist/TitleCardMaker/wiki/FadeTitleCard) | `fade` or `4x3` | <img src="https://user-images.githubusercontent.com/17693271/214648223-b4f68553-e982-4efa-a16b-9662018b5d40.jpg" height="175"/> |
-| [Frame](https://github.com/CollinHeist/TitleCardMaker/wiki/FrameTitleCard) | `frame` or `photo` | <img src="https://user-images.githubusercontent.com/17693271/202352614-155a176a-fdb0-4476-9f11-6a3a20533a54.jpg" height="175"/> |
-| [Landscape](https://github.com/CollinHeist/TitleCardMaker/wiki/LandscapeTitleCard) | `landscape` | <img src="https://user-images.githubusercontent.com/17693271/192155942-1eadbe22-9a99-4a5b-bd85-9a290cd34ffe.jpg" height="175"/> | 
+| [Cutout](https://github.com/CollinHeist/TitleCardMaker/wiki/CutoutTitleCard) | `cutout` or `phendrena` | <img src="https://user-images.githubusercontent.com/17693271/212500535-e88daff6-ecc0-4cc8-8627-82069114c7e0.jpg" height="175"> |
+| [Divider](https://github.com/CollinHeist/TitleCardMaker/wiki/DividerTitleCard) | `divider` | <img src="https://user-images.githubusercontent.com/17693271/232378485-a9a737dc-9faf-47c2-b639-7df3d3ffb194.jpg" height="175"> |
+| [Fade](https://github.com/CollinHeist/TitleCardMaker/wiki/FadeTitleCard) | `fade` or `4x3` | <img src="https://user-images.githubusercontent.com/17693271/214648223-b4f68553-e982-4efa-a16b-9662018b5d40.jpg" height="175"> |
+| [Frame](https://github.com/CollinHeist/TitleCardMaker/wiki/FrameTitleCard) | `frame` or `photo` | <img src="https://user-images.githubusercontent.com/17693271/202352614-155a176a-fdb0-4476-9f11-6a3a20533a54.jpg" height="175"> |
+| [Landscape](https://github.com/CollinHeist/TitleCardMaker/wiki/LandscapeTitleCard) | `landscape` | <img src="https://user-images.githubusercontent.com/17693271/192155942-1eadbe22-9a99-4a5b-bd85-9a290cd34ffe.jpg" height="175"> | 
 | [Logo](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard) | `logo` or `reality tv` | <img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" height="175"/> |
 | [Olivier](https://github.com/CollinHeist/TitleCardMaker/wiki/OlivierTitleCard) | `olivier` or `ishalioh` | <img src="https://user-images.githubusercontent.com/17693271/212500009-067f14ff-4f48-4f75-bacd-7311a9aba716.jpg" height="175"/> | 
 | [Poster](https://github.com/CollinHeist/TitleCardMaker/wiki/PosterTitleCard) | `poster` or `gundam` | <img src="https://user-images.githubusercontent.com/17693271/180627387-f72bb58e-e001-4608-b4be-82a26263c628.jpg" height="175"/> |
