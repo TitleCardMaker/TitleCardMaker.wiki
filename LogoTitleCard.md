@@ -2,7 +2,7 @@
 This card is practically identical to the [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard), with a few major differences:
 
 - It does not use unique images for each card - instead using a logo to make all cards spoiler-free
-  - This _can_ be changed - see [here]().
+  - This _can_ be changed - see [here](#adding-a-background-image).
 - Supports customizing the background color
 - Requires specific "extras" to work (see [details](#how-to-use)/[recommendation](#recommended-template) below)
 
