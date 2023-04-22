@@ -2,6 +2,7 @@
 This card is practically identical to the [StandardTitleCard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard), with a few major differences:
 
 - It does not use unique images for each card - instead using a logo to make all cards spoiler-free
+  - This _can_ be changed - see [here]().
 - Supports customizing the background color
 - Requires specific "extras" to work (see [details](#how-to-use)/[recommendation](#recommended-template) below)
 
@@ -26,6 +27,8 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `stroke_color` | `black` | Custom color to use for the stroke on the title text |
 | `omit_gradient` | `true` | Whether to omit the gradient overlay from the card |
 | `separator` | `•` | Character to separate season and episode text |
+| `use_background_image` | `false` | Whether to use a background image instead of solid color |
+| `blur_only_image` | `false` | Whether to only blur the image (and not logo) if blurring |
 
 # How to Use
 ## Specification
@@ -44,8 +47,7 @@ The following example showcases _how_ to specify some logo file and a red backgr
 
 ```yaml
 series:
-  Survivor:
-    year: 2000
+  Survivor (2000):
     card_type: reality tv
     extras:
       logo: ./source/Survivor (2000)/logo.png
@@ -56,8 +58,7 @@ This card can also use a "variable" logo - i.e. one that is different for a give
 
 ```yaml
 series:
-  Survivor:
-    year: 2000
+  Survivor (2000):
     card_type: reality tv
     extras:
       logo: "./source/Survivor (2000)/logo_season{season_number}.png"
@@ -65,26 +66,61 @@ series:
 
 This will use `logo_season1.png`, `logo_season2.png`, etc. depending on the episode's given season. You can also use `{episode_number}`. This is just an example - the exact naming of the file is completely up to you, and can use an episode's season or episode number.
 
-## Recommended Template
-To save yourself some typing, it's recommended to use a [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) for all series of this style. Below is an example:
+## Adding a Background Image
+If you'd like to use a background image _instead_ of a solid background color, then the `use_background_image` extra must be `true`. In addition, it is recommended to use some [art style](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes#styles) so that TCM uses a series-wide `backdrop.jpg` backdrop art file _instead_ of the per-episode art.
 
-```yaml
-templates:
-  reality-tv:
-    year: <<year>>
-    library: <<library>>
-    card_type: reality tv
-    extras:
-      logo: ./source/<<title>> (<<year>>)/logo.png
-      background: <<background>> 
-```
-
-Which could then be used/specified like so:
+For example, the following config uses a background image for all episodes, but for unwatched episodes only the image is blurred (not the logo):
 
 ```yaml
 series:
-  Survivor:
-    template: {name: reality-tv, year: 2000, library: TV, title: Survivor, background: black}
+  Survivor (2000):
+    card_type: logo
+    watched_style: art
+    unwatched_style: art blur
+    extras:
+      logo: ./source/Survivor (2000)/logo.png
+      use_background_image: true
+      blur_only_image: true
+```
+
+This can be simplified with a Template - see below.
+
+## Recommended Template
+To save yourself some typing, it's recommended to use a [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) for all series of this style. 
+
+### Background Color
+```yaml
+templates:
+  reality-tv:
+    library: <<library>>
+    card_type: reality tv
+    extras:
+      logo: ./source/<<clean_title>> (<<year>>)/logo.png
+      background: <<background>> 
+    defaults:
+      background: black
+```
+
+Which could then be specified like so:
+
+```yaml
+series:
+  Survivor (2000):
+    template: {name: reality-tv, library: TV}
+```
+
+### Background Image
+```yaml
+templates:
+  reality-tv:
+    library: <<library>>
+    card_type: reality tv
+    watched_style: art
+    unwatched_style: art blur
+    extras:
+      logo: ./source/<<clean_title>> (<<year>>)/logo.png
+      use_background_image: true
+      blur_only_image: true
 ```
 
 # Customization
@@ -130,6 +166,14 @@ The character between the season and episode text (a.k.a. the separator) can als
 extras:
   separator: "-"
 ```
+
+</details>
+
+<details><summary><h2>Using a Background Image</h2></summary>
+
+The use of a background image instead of a solid color can be enabled via the `use_background_image` series extra.
+
+If blurring is enabled via a watched/unwatched style, by default, TCM will blur the background image _and_ logo - to change this so _only_ the image is blurred, set `blur_only_image` to `true`.
 
 </details>
 
