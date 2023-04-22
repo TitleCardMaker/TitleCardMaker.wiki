@@ -42,7 +42,7 @@ This option is only applicable if the `bottom_element` extra is `text` (which is
 ## Separator Character
 The character between the season and episode text (a.k.a. the separator) can also be customized. By default, a `-` character is used. This can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
 
-```
+```yaml
 extras:
   separator: "•"
 ```
