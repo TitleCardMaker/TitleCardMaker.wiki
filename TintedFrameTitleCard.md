@@ -17,8 +17,8 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | :---: | :---: | :--- |
 | `bottom_element` | `text` | Whether to show a logo, text, or nothing on the bottom of the frame |
 | `episode_text_color` | `white` | Color to utilize for the episode text |
-| `separator` | `-` | Character to separate the season and episode text |
 | `frame_color` | `white` | Color of the frame |
+| `separator` | `-` | Character to separate the season and episode text (if enabled) |
 | `logo` | - | Logo file to show on the bottom of the frame (if enabled) |
 
 # Customization
