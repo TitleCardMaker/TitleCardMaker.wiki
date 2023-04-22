@@ -427,6 +427,9 @@ Custom font color to use for the title (and subtitle) text on the created movie 
 ### `--movie-font-size`
 The font size scalar to use for the title text. This must be specified as `SCALE%` (i.e. `105%`). If unspecified, no scaling (`100%`) is used.
 
+### `--borderless`
+Remove the white border and gradient from the created movie poster.
+
 ---
 
 </details>
