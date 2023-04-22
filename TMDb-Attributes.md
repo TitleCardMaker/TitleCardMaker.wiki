@@ -13,6 +13,7 @@ tmdb:
   retry_count: 5
   mimimum_resolution: 800x400
   skip_localized_images: false
+  logo_language_priority: en
 
 options:     # Global options ....
 archive:     # Archive options ...
@@ -76,6 +77,7 @@ When summary creation is [enabled](https://github.com/CollinHeist/TitleCardMaker
 | [Retry Count](#retry-count) | `retry_count` | A number | `5` | ❌ |
 | [Minimum Resolution](#minimum-resolution) | `minimum_resolution` | A resolution, specified as `WIDTHxHEIGHT` | `0x0` | ❌ |
 | [Localized Image Rejection](#localized-image-rejection) | `skip_localized_images` | Boolean (`true` or `false`) | `false` | ❌ |
+| [Logo Language Priority](#logo-language-priority) | `logo_language_priority` | Any number of comma-separated languages | `en` | ❌ |
 
 ## API Key
 TMDb requires an API key to validate all API queries. Follow the procedure below to obtain your own unique key.
@@ -120,3 +122,17 @@ Beyond filtering out images below the specified minimum resolution, the Maker do
 Whether to reject images with langauge codes from TMDb. This option can also be overwritten [per-series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#localized-image-rejection)
 
 When images are uploaded to TMDb, users have the ability to select a language. This can be used to categorize images with subtitles in them, in-universe text (such as signs), or, in rare cases, title cards uploaded directly to TMDb - such as [Fringe S01E01](https://www.themoviedb.org/tv/1705-fringe/season/1/episode/1/images/backdrops?image_language=en). This option allows for rejection of those images.
+
+## Logo Language Priority
+TCM will automatically look for series logos on TMDb. By default, TCM will only look for and download English logos, but if you would like to download other languages if they are available, then this option can be used to specify those.
+
+This option takes a _sorted_ comma-separated list of language codes and uses that to identify which logo to select. Any number of languages can be specified. The first language listed is the highest priority.
+
+For example, if I wanted to download English logos, and the Japanese logo only if no English ones are available, then I'd specify the following:
+```yaml
+tmdb:
+  # other options
+  logo_language_priority: en, ja
+```
+
+Any of the following language codes are supported: `ar`, `cs`, `de`, `en`, `es`, `fr`, `he`, `hu`, `id`, `it`, `ja`, `ko`, `pl`, `pt`, `ro`, `ru`, `sk`, `th`, `tr`, `uk`, `vi`, or `zh`.
