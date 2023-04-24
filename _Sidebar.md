@@ -25,6 +25,7 @@
 * [Custom Card Types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types)
   * [Anime](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard)
   * [Cutout](https://github.com/CollinHeist/TitleCardMaker/wiki/CutoutTitleCard)
+  * [Divider](https://github.com/CollinHeist/TitleCardMaker/wiki/DividerTitleCard)
   * [Fade](https://github.com/CollinHeist/TitleCardMaker/wiki/FadeTitleCard)
   * [Frame](https://github.com/CollinHeist/TitleCardMaker/wiki/FrameTitleCard)
   * [Landscape](https://github.com/CollinHeist/TitleCardMaker/wiki/LandscapeTitleCard)
