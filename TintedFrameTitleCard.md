@@ -28,7 +28,7 @@ The element at the top and bottom of the frame can be adjusted. By default, `top
 
 > NOTE: The `top_element` and `bottom_element` cannot be the same (unless both are `omit`).
 
-Examples of all possible combinations of these options are shown below:
+Examples of all possible combinations of these options are shown below (zoom in for detail):
 
 | `top_element` (top) `bottom_element` (left) | `index` | `logo` | `omit` | `title` |
 | ---: | :---: | :---: | :---: | :---: |
