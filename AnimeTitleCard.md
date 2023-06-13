@@ -19,6 +19,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `require_kanji` | `false` | Whether to require `kanji` to be provided before a card is created |
 | `kanji_vertical_shift` | `0` | Additional vertical offset to apply to the kanji text |
 | `stroke_color` | `black` | Custom color to use for the stroke on the title and kanji text |
+| `episode_text_color` | `#CFCFCF` | Color to utilize for the episode text |
 | `omit_gradient` | `false` | Whether to omit the gradient overlay from the card |
 | `separator` | `·` | Character to separate season and episode text | 
 
@@ -124,6 +125,27 @@ Pokémon (1997):
 Will use a custom blue stroke color, producing cards like this:
 
 <img src="https://user-images.githubusercontent.com/17693271/212496381-8d712807-2a07-43fc-a0e8-21d9b52bdd85.jpg" width="600"/>
+
+</details>
+</details>
+
+
+<details><summary><h2>Custom Stroke Color</h2></summary>
+
+The color of the episode text. This defaults to `#CFCFCF`, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). See the example below.
+
+<details><summary>Example</summary>
+
+```yaml
+"Mushoku Tensei: Jobless Reincarnation (2021)":
+  card_type: anime
+  extras:
+    episode_text_color: crimson
+```
+
+Will use a crimson episode text color, producing cards like this:
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/d072e48c-22c1-4c80-a825-44f0a0a07826" width="600"/>
 
 </details>
 </details>
