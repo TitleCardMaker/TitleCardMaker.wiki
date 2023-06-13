@@ -16,17 +16,20 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
 | `top_element` | `title` | What to show at the top of the frame |
+| `middle_element` | `omit` | Whether to show the logo or nothing in the middle of the frame |
 | `bottom_element` | `index` | Whether to show at the bottom of the frame |
-| `episode_text_color` | `white` | Color to utilize for the episode text |
+| `episode_text_color` | _Matches font color_ | Color to utilize for the episode text |
 | `frame_color` | `white` | Color of the frame |
 | `separator` | `-` | Character to separate the season and episode text (if enabled) |
 | `logo` | - | Logo file to show on the bottom of the frame (if enabled) |
+| `logo_size` | 1.0 | Scalar of the size of the logo (if enabled) |
+| `blur_edges` | true | Whether to blue the edges beyond the Frame |
 
 # Customization
 ## Top and Bottom Element
 The element at the top and bottom of the frame can be adjusted. By default, `top_element` is `title` - meaning the title text will be written; while `bottom_element` is `index` - meaning the season/episode text will be written. These can be `title` to place the title text, `index` to place the season/episode text, `logo` (if a logo is also provided) to place a logo, or `omit` to place nothing.
 
-> NOTE: The `top_element` and `bottom_element` cannot be the same (unless both are `omit`).
+> NOTE: The `top_element`, `middle_element`, and `bottom_element` cannot be the same (unless all are `omit`).
 
 Examples of all possible combinations of these options are shown below (zoom in for detail):
 
@@ -37,15 +40,20 @@ Examples of all possible combinations of these options are shown below (zoom in 
 | `omit` | <img src="https://user-images.githubusercontent.com/17693271/233873748-894b52b1-69ef-430d-8e10-599afba7d61a.jpg"> | <img src="https://user-images.githubusercontent.com/17693271/233873242-41f3adc2-8445-4ab1-923d-998ec582fe7c.jpg"> | <img src="https://user-images.githubusercontent.com/17693271/233873767-f58538d2-d4f1-492b-947d-fade8d242c5b.jpg"> | <img src="https://user-images.githubusercontent.com/17693271/233873794-a849ea67-55ed-4981-a929-830c986058c8.jpg"> |
 | `title` | <img src="https://user-images.githubusercontent.com/17693271/233873199-3c427023-9916-4c66-910d-8cee7fb62481.jpg"> | <img src="https://user-images.githubusercontent.com/17693271/233873841-aba1a9a0-2fd7-40fd-a594-1d2d207583af.jpg"> | <img src="https://user-images.githubusercontent.com/17693271/233873851-c29bef71-5d8e-4415-9e6a-d902761549bc.jpg"> | N/A |
 
+## Middle Element
+The element in the middle of the frame can be adjusted to display an enlarged logo. This can be given as `logo` (if a logo is also provided) to place a logo, or `omit` to place nothing. This works particularly well with blurred cards, for example:
+
+<img src="https://user-images.githubusercontent.com/17693271/243234027-6f1045d0-6b15-49cc-aceb-ace5e8d69db4.jpg" width="400"/>
+
 ## Episode Text Color
-The color of the episode text defaults to `white`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+The color of the episode text defaults to always match the title font color, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
 
 ```yaml
 extras:
   episode_text_color: skyblue
 ```
 
-This option is only applicable if the `bottom_element` extra is `text` (which is the default behavior).
+This option is only applicable if the `top_element` or `bottom_element` extra is `index` (which is the default behavior).
 
 ## Separator Character
 The character between the season and episode text (a.k.a. the separator) can also be customized. By default, a `-` character is used. This can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
@@ -64,4 +72,47 @@ extras:
 ```
 
 ## Logo File
-The path to the logo file to place at the bottom of the frame, if `bottom_element` is `logo`.
+The path to the logo file to place at the bottom of the frame, if the top, middle, or bottom element is `logo`. This can be specified as a variable logo that depends on the season and episode number. 
+
+<details><summary>Examples</summary>
+
+The following example adds a logo to the top element of the image:
+
+```yaml
+extras
+  top_element: logo
+  logo: ./source/What We Do in the Shadows (2019)/logo.png
+```
+
+The following example adds a logo unique to each season in the center of the image:
+
+```yaml
+extras:
+  middle_element: logo
+  logo: ./source/What We Do in the Shadows (2019)/logo_season{season_number}.png
+```
+
+</details>
+
+## Logo Size
+Size to scale the logo by. This can be less than 1.0 to _shrink_ the logo, and greater than 1.0 to _enlarge_ the logo. This applies if the logo is the the top, middle, or bottom element.
+
+For example, this scales the logo to 115% of the original size:
+
+```yaml
+extras:
+  top_element: logo
+  logo: ./source/What We Do in the Shadows (2019)/logo_season{season_number}.png
+  logo_size: 1.15
+```
+
+## Edge Blurring
+By default the outside of the frame is blurred. This can be disabled via the series extra `blur_edges`. The difference between blurred and not blurred is shown below:
+
+<details><summary>Difference Example</summary>
+
+Although the effect is hard to spot in this particular image, compare the left/right half of the image:
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/bb2130e5-b8b0-4688-88b9-c5bc4f59a3a8" width="600"/>
+
+</details>
