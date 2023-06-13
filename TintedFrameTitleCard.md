@@ -111,7 +111,7 @@ By default the outside of the frame is blurred. This can be disabled via the ser
 
 <details><summary>Difference Example</summary>
 
-Although the effect is hard to spot in this particular image, compare the left/right half of the image:
+Although the effect is hard to spot in this particular image, compare the left/right half of the image.
 
 <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/bb2130e5-b8b0-4688-88b9-c5bc4f59a3a8" width="600"/>
 
