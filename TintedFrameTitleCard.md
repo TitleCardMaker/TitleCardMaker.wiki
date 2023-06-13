@@ -19,7 +19,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `middle_element` | `omit` | Whether to show the logo or nothing in the middle of the frame |
 | `bottom_element` | `index` | Whether to show at the bottom of the frame |
 | `episode_text_color` | _Matches font color_ | Color to utilize for the episode text |
-| `frame_color` | `white` | Color of the frame |
+| `frame_color` | _Matches font color_ | Color of the frame |
 | `separator` | `-` | Character to separate the season and episode text (if enabled) |
 | `logo` | - | Logo file to show on the bottom of the frame (if enabled) |
 | `logo_size` | 1.0 | Scalar of the size of the logo (if enabled) |
@@ -46,7 +46,7 @@ The element in the middle of the frame can be adjusted to display an enlarged lo
 <img src="https://user-images.githubusercontent.com/17693271/243234027-6f1045d0-6b15-49cc-aceb-ace5e8d69db4.jpg" width="400"/>
 
 ## Episode Text Color
-The color of the episode text defaults to always match the title font color, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+The color of the episode text defaults to match the title font color, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
 
 ```yaml
 extras:
@@ -64,7 +64,7 @@ extras:
 ```
 
 ## Frame Color
-The color of the frame defaults to `white`, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+The color of the episode text defaults to match the title font color, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
 
 ```yaml
 extras:
@@ -107,7 +107,7 @@ extras:
 ```
 
 ## Edge Blurring
-By default the outside of the frame is blurred. This can be disabled via the series extra `blur_edges`. The difference between blurred and not blurred is shown below:
+By default the outside of the frame is blurred. This can be disabled via the series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) `blur_edges`. The difference between blurred and not blurred is shown below:
 
 <details><summary>Difference Example</summary>
 
