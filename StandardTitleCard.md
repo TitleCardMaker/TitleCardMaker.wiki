@@ -16,6 +16,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
 | `stroke_color` | `black` | Custom color to use for the stroke on the title text |
+| `episode_text_color` | `#CFCFCF` | Custom color to use for the episode text |
 | `omit_gradient` | `false` | Whether to omit the gradient overlay from the card |
 | `separator` | `•` | Character to separate season and episode text | 
 
@@ -44,6 +45,9 @@ Will use a custom blue stroke color, producing cards like this:
 <img src="https://user-images.githubusercontent.com/17693271/212496897-96e4e4c3-7f13-4163-90c1-f1eac3e61858.jpg" width="600"/>
 
 </details>
+
+## Custom Episode Text Color
+The color of the episode text (the text that indicates the season and episode number). This defaults to `#CFCFCF` (a light gray/white), but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras).
 
 ## Removing the Gradient Overlay
 By default, this title card overlays a gradient on top of the source image so that the text is more legible on the card. This can be disabled via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
