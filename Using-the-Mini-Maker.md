@@ -19,21 +19,20 @@ This file's `-h` or `--help` (help) menu is shown below:
 ```console
 # pipenv run python3 mini_maker.py --help
 usage: mini_maker.py [-h] [-p FILE] [--borderless] [--no-gradient] [--title-card SOURCE DESTINATION]
-                     [--card-type TYPE] [--blur] [--grayscale] [--episode EPISODE_TEXT] [--season SEASON_TEXT]  
-                     [--title TITLE_LINE [TITLE_LINE ...]] [--font FONT_FILE] [--font-size SCALE%]
-                     [--font-color #HEX] [--vertical-shift PIXELS] [--interline-spacing PIXELS]
-                     [--kerning SCALE%] [--stroke-width SCALE%] [--ratio SOURCE DESTINATION]
-                     [--ratio-batch DIRECTORY] [--ratio-style {copy,stretch}]
-                     [--collection-poster SOURCE DESTINATION] [--collection-title TITLE_LINE [TITLE_LINE ...]]
-                     [--collection-font FONT] [--collection-font-color COLOR] [--collection-font-size SCALE%]
-                     [--omit-collection] [--movie-poster SOURCE DESTINATION]
-                     [--movie-title TITLE_LINE [TITLE_LINE ...]] [--movie-top-subtitle TOP_SUBTITLE]            
-                     [--movie-subtitle SUBTITLE] [--movie-index INDEX] [--movie-logo LOGO_FILE]
-                     [--movie-font FONT] [--movie-font-color COLOR] [--movie-font-size SCALE%]
-                     [--genre-card SOURCE GENRE DESTINATION] [--genre-card-batch SOURCE_DIRECTORY]              
-                     [--show-summary IMAGE_DIRECTORY LOGO] [--background COLOR_OR_IMAGE]                        
-                     [--created-by CREATOR] [--summary-type SUMMARY_TYPE]  
-                     [--season-poster SOURCE LOGO DESTINATION] [--season-text SEASON_TEXT]
+                     [--card-type TYPE] [--blur] [--grayscale] [--episode EPISODE_TEXT] [--season SEASON_TEXT]
+                     [--title TITLE_LINE [TITLE_LINE ...]] [--font-file FONT_FILE] [--font-size SCALE%]               
+                     [--font-color #HEX] [--font-vertical-shift PIXELS] [--font-interline-spacing PIXELS]
+                     [--font-kerning SCALE%] [--font-stroke-width SCALE%] [--ratio SOURCE DESTINATION]                
+                     [--ratio-batch DIRECTORY] [--ratio-style {copy,stretch}]                                         
+                     [--collection-poster SOURCE DESTINATION] [--collection-title TITLE_LINE [TITLE_LINE ...]]        
+                     [--collection-font FONT] [--collection-font-color COLOR] [--collection-font-size SCALE%]         
+                     [--omit-collection] [--movie-poster SOURCE DESTINATION]                                          
+                     [--movie-title TITLE_LINE [TITLE_LINE ...]] [--movie-top-subtitle TOP_SUBTITLE]
+                     [--movie-subtitle SUBTITLE] [--movie-index INDEX] [--movie-logo LOGO_FILE] [--movie-font FONT]   
+                     [--movie-font-color COLOR] [--movie-font-size SCALE%] [--genre-card SOURCE GENRE DESTINATION]
+                     [--genre-card-batch SOURCE_DIRECTORY] [--show-summary IMAGE_DIRECTORY LOGO]
+                     [--background COLOR_OR_IMAGE] [--created-by CREATOR] [--summary-type SUMMARY_TYPE]
+                     [--season-poster SOURCE DESTINATION] [--season-poster-logo LOGO] [--season-text SEASON_TEXT]
                      [--season-font FONT_FILE] [--season-font-color COLOR] [--season-font-size SCALE%]
                      [--season-font-kerning SCALE%] [--top-placement]
 
@@ -144,8 +143,10 @@ Show Summaries:
 Season Poster:
   Manual Season Poster creation
 
-  --season-poster SOURCE LOGO DESTINATION
-                        Create a season poster with the given assets
+  --season-poster SOURCE DESTINATION                                                                                  
+                        Create a season poster with the given assets                                                  
+  --season-poster-logo LOGO                                                                                           
+                        Add the given logo to the created season poster
   --season-text SEASON_TEXT
                         Season text for the created season poster
   --season-font FONT_FILE
@@ -472,7 +473,10 @@ Type of summary to create. This must be either `standard` or `stylized`. The dif
 All season poster options follow the customization options present [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters#attributes).
 
 ### `--season-poster`
-Create a [season poster](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters) for the given source image and logo. The first argument is the input poster image, the second the logo to use, and the third is the file to write the season poster to.
+Create a [season poster](https://github.com/CollinHeist/TitleCardMaker/wiki/Season-Posters). The first argument is the input poster image, and the second is the file to write the season poster to.
+
+### `--season-poster-logo`
+Logo file to add to the created season poster. The placement of this can be adjusted with `--top-placement`.
 
 ### `--season-text`
 Season text to add to the created season poster.
