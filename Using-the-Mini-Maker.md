@@ -7,7 +7,7 @@ The Mini Maker (a.k.a. the file `mini_maker.py`) is a command-line tool for "man
 | [Aspect Ratio Correction](#aspect-ratio-correction) | <img alt="Example Aspect Ratio Correction" src="https://user-images.githubusercontent.com/17693271/194601029-fb811e14-215b-4b8b-985e-ab527c946f6b.jpg" height="250"/>
 | [Collection Poster](#collection-posters) | <img alt="Example Collection Poster" src="https://user-images.githubusercontent.com/17693271/180630284-57e6d14a-025b-439f-9a84-696749b92c8d.jpg" height="250"/> |
 | [Genre Card](#genre-cards) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/166091004-c8cf6afe-7cdf-4ba2-b16d-8a1c13236df8.jpg" height="250"/> |
-| [Movie Poster](#move-poster) | <img alt="Example Movie Poster" src="https://user-images.githubusercontent.com/17693271/188292228-c57b7415-63ee-4907-9886-dd94e7d94a6b.jpg" height="250"/> |
+| [Movie Poster](#movie-poster) | <img alt="Example Movie Poster" src="https://user-images.githubusercontent.com/17693271/188292228-c57b7415-63ee-4907-9886-dd94e7d94a6b.jpg" height="250"/> |
 | [Show Summary](#show-summaries) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/188784303-a80f0e1c-e1c3-43b0-8591-fa0eb3aafabc.jpg" height="250"/> |
 | [Season Poster](#season-posters) | <img alt="Example Genre Card" src="https://user-images.githubusercontent.com/17693271/172294392-ecababbe-eeef-4e28-b08c-814b7e02f4c7.png" height="250"/> |
 
