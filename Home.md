@@ -239,7 +239,7 @@ pipenv install
 At this point, we can verify the required packages have been installed by executing the following command:
 
 ```console
-pipenv run python main.py --run
+pipenv run python3 main.py --run
 ```
 
 This should print some variation of: `[CRITICAL] Preference file "...preferences.yml" does not exist`, but indicates that the Maker has been setup correctly.
