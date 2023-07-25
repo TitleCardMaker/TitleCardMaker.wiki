@@ -137,7 +137,7 @@ See the example for more details.
 
 ```yaml
 sync:
-- sync_mode: append
+- mode: append
   volumes:
     /docker/tv/: /tcm/tv/
 
@@ -147,10 +147,10 @@ sync:
 - file: ./yaml/sync_file_2.yaml
   exclusions:
   - series: Breaking Bad (2008)
-  sync_mode: sync
+  mode: sync
 ```
 
-The first item in the list defines `sync_mode` and `volumes`, but will not result in any sync because there is no `file` specification. However, because it is the first element, these will be carried over into the two following syncs. The third element in the list showcases how these "carried-over" attributes can be overwritten with the `sync_mode` being set to `sync`.
+The first item in the list defines `mode` and `volumes`, but will not result in any sync because there is no `file` specification. However, because it is the first element, these will be carried over into the two following syncs. The third element in the list showcases how these "carried-over" attributes can be overwritten with the `mode` being set to `sync`.
 
 </details>
 
