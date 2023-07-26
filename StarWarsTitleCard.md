@@ -26,10 +26,12 @@ The color of the episode text above the title text. By default, this is the "Sta
 
 The following example changes the episode text color to `crimson`.
 
+```yaml
 series:
   The Mandalorian (2018):
     card_type: star wars
     extras:
       episode_text_color: crimson
+```
 
 </details>
