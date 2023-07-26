@@ -13,7 +13,7 @@ usage: fixer.py [-h] [-p FILE] [-ms SERVER] [--delete-cards DIRECTORY [DIRECTORY
                 [--import-series NAME [YEAR ...]] [--import-extension .EXT] [--forget-cards LIBRARY NAME YEAR]
                 [--revert-series LIBRARY NAME YEAR] [--id ID_TYPE ID] [--sonarr-list-ids]
                 [--tmdb-download-images TITLE YEAR SEASON EPISODE_RANGE DIRECTORY] [--unblacklist TITLE YEAR]
-                [--delete-blacklist] [--add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL]
+                [--delete-blacklist]
 
 Manual fixes for the TitleCardMaker
 
@@ -57,8 +57,6 @@ TheMovieDatabase:
   --unblacklist TITLE YEAR
                         Unblacklist all requests for the given series
   --delete-blacklist    Delete the existing TMDb blacklist file
-  --add-translation TITLE YEAR DATAFILE LANGUAGE_CODE LABEL 
-                        Add title translations from TMDb to the given datafile
 ```
 
 </details>
@@ -208,6 +206,3 @@ This removes all blacklisted queries for Breaking Bad.
 Delete the current blacklist used by the Maker. This can be useful if a set of requests was blacklisted a while ago, but you'd like to check if those requests would still fail - i.e. if there was no source image for some title cards, but perhaps they've since been uploaded.
 
 This is _rarely_ necessary for 99% of users. The specifics of blacklisting are detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#retry-count).
-
-### `--add-translation`
-Manually add the TMDb translations to the given datafile. This is identical to adding the given translation code/key to the series' YAML entry, as detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#title-translation-language).
