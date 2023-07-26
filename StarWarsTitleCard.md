@@ -10,49 +10,26 @@ This card is used whenever `card_type` is specified as `star wars`.
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/174455335-e9e8fa1f-1f51-433f-8f18-8483b062c113.jpg" width="600"/>
 
----
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
 
-<details><summary><h1>Title Characteristics</h1></summary>
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `episode_text_color` | `#AB8630` | Custom color to use for the episode text |
 
-## Maximum Line Width
-This card begins splitting titles at `16` characters. This was selected using the default font, and leaves a small side margin.
+# Customization
+## Episode Text Color
 
-## Maximum Line Count
-This card will split titles into *at most* `5` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)).
+The color of the episode text above the title text. By default, this is the "Star Wars" gold to match the title text, but can be changed by specifying this.
 
-## Title Style
-This card will split titles `top heavy`, meaning titles will be split such that they're longer at the bottom than the top. For example:
+<details><summary>Example</summary>
 
-```
-The One Where Rachel's
-Sister Babysits
-```
+The following example changes the episode text color to `crimson`.
 
----
-
-</details>
-<details><summary><h1>Default Font</h1></summary>
-
-## Font
-The default font used for titles is `Montice Base`, shown below:
-
-<img src="https://user-images.githubusercontent.com/17693271/170836002-c46fef79-d268-4e41-a8a3-43d862b7e100.jpg" width="400"/>
-
-## Case
-All titles are converted to uppercase.
-
-## Color
-All title text is written in the "star wars" color `#DAC960`.
-
-## Replacements
-The following font replacement is used:
-
-```yaml
-replacements:
-  "Ō": O
-  "ō": o
-```
-
----
+series:
+  The Mandalorian (2018):
+    card_type: star wars
+    extras:
+      episode_text_color: crimson
 
 </details>
