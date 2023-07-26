@@ -10,6 +10,7 @@ sonarr:
   url: http://192.168.0.1:8989/
   api_key: abcdef01234567890
   verify_ssl: true
+  downloaded_only: true
   sync:
     file: ./yaml/sonarr_sync.yml
     mode: append
@@ -60,6 +61,7 @@ If a series is present on more than one instance of Sonarr, the first server (as
 | [Sonarr URL](#sonarr-url) | `url` | A valid Sonarr API URL | - | :heavy_check_mark: |
 | [Sonarr API Key](#sonarr-api-key) | `api_key` | A valid [Sonarr API key](https://wiki.servarr.com/en/sonarr/settings#security) | - | :heavy_check_mark: |
 | [Verify SSL](#verify-ssl) | `verify_ssl` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Downloaded Only](#downloaded-only) | `downloaded_only` | Boolean (`true` or `false`) | `false` | ❌ |
 | [YAML Syncing](#yaml-sync) | `sync` | A [sync configuration](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync/) | - | ❌ |
 
 ## Sonarr URL
@@ -74,6 +76,15 @@ Sonarr requires an API key to validate external requests. This can be accessed v
 By default, TCM will attempt to verify the security of the API requests made to Sonarr. However, for some users running TCM or Sonarr on machines _without_ valid SSL certificates, this can result in Sonarr communication failures. Disabling this setting can prevent those errors.
 
 Disabling SSL verification does have marginal security risks, but given that TCM will likely be communicating with Sonarr internally (local to your network), the real risk is quite low.
+
+## Downloaded Only
+By default, TCM will grab Episode data for _all_ Episodes available on Sonarr/TVDb. However, many users often only want to create Title cards for Episodes they have physically downloaded - this setting can enable that.
+
+Setting this to `true` means TCM will ignore any Episode that is not downloaded when looking for new Episodes. `false` means all Episodes will be pulled.
+
+> NOTE: TCM will _not_ remove Episodes that you had downloaded and then later removed.
+
+This setting functions differently from the _sync_ option (also called `downloaded_only`), in that this controls which _Episodes_ are added to TCM, while the sync option controls which _Series_ are added.
 
 ## YAML Sync
 TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Sonarr _automatically_, without the need to add all series manually. This behavior is disabled by default.
