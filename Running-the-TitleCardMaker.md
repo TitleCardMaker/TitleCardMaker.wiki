@@ -13,17 +13,18 @@ The first command (`pipenv install`) installs all the required Python packages. 
 # Docker Options
 All the runtime options (except `--no-color`) can be specified/changed within the Docker container by specifying environment variables. The following table details which environment variables are used to specify each option:
 
-| Environment Variable | Runtime Option |
-| :---: | :---: |
-| `TCM_PREFERENCES` | [--preferences](#-p---preferences---preference-file) |
-| `TCM_RUNTIME` | [--runtime](#-t---time---runtime) |
-| `TCM_FREQUENCY` | [--frequency](#-f---frequency) |
-| `TCM_MISSING` | [--missing](#-m---missing---missing-file) |
-| `TCM_LOG` | [--log](#-l---log) |
-| `TCM_TAUTULLI_UPDATE_LIST` | [--tautulli-update-list](#-tl---tautulli-list---tautulli-update-list) | 
-| `TCM_TAUTULLI_UPDATE_FREQUENCY` | [--tautulli-update-frequency](#-tf---tautulli-frequency---tautulli-update-frequency) |
-| `PGID` | Group ID to use for all Maker-made files |
-| `PUID` | User ID to use for all Maker-made files |
+| Environment Variable | Runtime Option | Default Value |
+| :---: | :---: | :--- |
+| `TCM_PREFERENCES` | [--preferences](#-p---preferences---preference-file) | `/config/preferences.yml` |
+| `TCM_RUNTIME` | [--runtime](#-t---time---runtime) | - |
+| `TCM_FREQUENCY` | [--frequency](#-f---frequency) | `12h` |
+| `TCM_MISSING` | [--missing](#-m---missing---missing-file) | `/config/missing.yml` |
+| `TCM_LOG` | [--log](#-l---log) | `INFO` |
+| `TCM_TAUTULLI_UPDATE_LIST` | [--tautulli-update-list](#-tl---tautulli-list---tautulli-update-list) | - |
+| `TCM_TAUTULLI_UPDATE_FREQUENCY` | [--tautulli-update-frequency](#-tf---tautulli-frequency---tautulli-update-frequency) | - |
+| `PGID` | Group ID to use for all Maker-made files | 100 |
+| `PUID` | User ID to use for all Maker-made files | 99 |
+| `UMASK` | File mask to apply to all Maker-made files | `002` |
 
 All of these can be specified like `-e {variable}={value}` (with `{}` omitted) in the `docker run` command. For example, to specify the preference file to something _other_ than `/config/preferences.yml`, I'd add the following to my docker command:
 
