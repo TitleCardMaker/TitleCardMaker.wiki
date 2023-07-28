@@ -32,6 +32,7 @@ Below is the table of the `card_type` identifiers and their corresponding types/
 | [Textless](https://github.com/CollinHeist/TitleCardMaker/wiki/TextlessTitleCard) | `textless` or `import` | <img src="https://user-images.githubusercontent.com/17693271/170836149-423f9a95-1269-4738-9f41-8cf296cd2ab7.jpg" height="175"/> |
 | [Tinted Frame](https://github.com/CollinHeist/TitleCardMaker/wiki/TintedFrameTitleCard) | `tinted frame` or `blurred border` | <img  height="175" src="https://user-images.githubusercontent.com/17693271/233257029-8b17ce2e-01ea-4ae3-bc73-54e152be4d31.jpg"> |
 | [Tinted Glass](https://github.com/CollinHeist/TitleCardMaker/wiki/TintedGlassTitleCard) | `tinted glass` or `sherlock` | <img src="https://user-images.githubusercontent.com/17693271/215373586-c47a9c4f-c0fb-4324-9ba3-38eba64c3b8a.jpg" height="175"/> | 
+| [White Border](https://github.com/CollinHeist/TitleCardMaker/wiki/WhiteBorderTitleCard) | `white border` or `musikmann` | <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/03c263b7-362d-4693-91d7-58250c99441b" height="175"/> | 
 
 ## User-Submitted Custom Card Types
 There is a companion repository for user-submitted custom `CardType`s, located [here](https://github.com/CollinHeist/TitleCardMaker-CardTypes). The Maker allows for these types to be specified anywhere, and then downloaded and used at runtime.
