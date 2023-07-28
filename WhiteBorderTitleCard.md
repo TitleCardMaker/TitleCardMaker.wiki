@@ -60,8 +60,6 @@ extras:
 The color of the stroke to use for the title text. This defaults to black, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), for example:
 
 ```yaml
-Pokémon (1997):
-  card_type: white border
-  extras:
-    stroke_color: crimson
+extras:
+  stroke_color: crimson
 ```
