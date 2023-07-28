@@ -38,5 +38,6 @@
   * [Textless](https://github.com/CollinHeist/TitleCardMaker/wiki/TextlessTitleCard)
   * [Tinted Frame](https://github.com/CollinHeist/TitleCardMaker/wiki/TintedFrameTitleCard)
   * [Tinted Glass](https://github.com/CollinHeist/TitleCardMaker/wiki/TintedGlassTitleCard)
+  * [White Border](https://github.com/CollinHeist/TitleCardMaker/wiki/WhiteBorderTitleCard)
 * [Multi Episode Cards](https://github.com/CollinHeist/TitleCardMaker/wiki/Multi-Episode-Cards)
 * [FAQ and Terminology](https://github.com/CollinHeist/TitleCardMaker/wiki/FAQ-and-Terminology)
