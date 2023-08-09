@@ -7,6 +7,31 @@ The following steps will walk you through a fresh installation using the [docker
 <img src="https://user-images.githubusercontent.com/17693271/162633951-c6e7b6fd-1115-45ce-b16c-7282f7eb2198.jpg" width="400">
 <img src="https://user-images.githubusercontent.com/17693271/162633910-dec80bdb-37e3-488f-8012-6e6dc885c9cd.jpg" width="400"> 
 
+# Sample Docker Compose
+<details><summary>Expand</summary>
+
+```yaml
+---
+version: "2.1"
+services:
+  titlecardmaker:
+    image: collinheist/titlecardmaker:TAG_HERE    # master or develop
+    container_name: TitleCardMaker
+    environment:
+      - PUID=1000                                 # Your GID/UID
+      - PGID=1000
+      - TZ=America/Detroit                        # your time zone
+      - TCM_MISSING=/config/missing.yml
+      - TCM_RUNTIME=22:00
+      - TCM_FREQUENCY=12h
+    volumes:
+      - FULL_INSTALL_DIRECTORY\config:/config    # Change these
+      - FULL_INSTALL_DIRECTORY\config:/maker/logs
+    restart: unless-stopped
+```
+
+</details>
+
 # Steps
 0. [Prerequisites](#step-0-prerequisites)
 1. [Installing Docker](#step-1-installing-docker)
