@@ -28,3 +28,23 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `hide_index_banner` | `false` | Whether to hide the (top) index banner |
 
 # Customization
+## Episode Text Color
+Color of the episode text (the text that appears at the _top_ of the Card).
+
+## Index Text Position
+The position of the index / episode text (at the top of the card). This defaults to `left`, but can be set to either `left`, `middle`, or `right`. See below for an example of each.
+
+> NOTE: It is important to note that the angle of the index text banner does __not__ change when this is adjusted to something other than the default - it is recommended to change the rotation via the `index_text_rotation_angle` extra.
+
+<details><summary>Examples</summary>
+
+| `index_text_position` | `left` | `middle` | `right` | 
+| --- | --- | --- | --- |
+| Example | <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/c5f34e46-ec3b-44a9-a563-b9a24db8cd1a"/> | <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/0b87a122-44ae-43fa-8e4d-0b5da118d1d1"/> | <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/b3ef2a2f-dc52-4ff4-8c11-db50b98c9d40"/> |
+
+The effects of not changing the banner rotation angle are clearly evident in the middle/right images.
+
+</details>
+
+## Text Box Fill Color
+...
