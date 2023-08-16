@@ -130,7 +130,7 @@ Will use a custom blue stroke color, producing cards like this:
 </details>
 
 
-<details><summary><h2>Custom Stroke Color</h2></summary>
+<details><summary><h2>Custom Episode Text Color</h2></summary>
 
 The color of the episode text. This defaults to `#CFCFCF`, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). See the example below.
 
