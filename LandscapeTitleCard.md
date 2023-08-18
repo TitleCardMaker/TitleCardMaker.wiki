@@ -19,6 +19,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `add_bounding_box` | `false` | Whether to add a bounding box around the title |
 | `darken` | `false` | Whether and how to darken the image for increased legibility |
 | `box_adjustments` | `0 0 0 0` | Pixel spacing adjustments to apply to the bounds of the bounding box |
+| `box_color` | _Font color_ | Color of the bounding box |
 
 # Customization
 ## Adding a Bounding Box
@@ -38,7 +39,7 @@ The color of this box will always match the color of the title text, like so:
 
 ---
 
-### Adjusting the Bounding Box
+### Adjusting the Bounding Box Size
 If you'd like to adjust the dimensions of the bounding box to either appear further/closer to your title text (especially when using a [custom font](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Fonts)), then the `box_adjustments` series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) can be used to individually adjust the boundaries of each of the box's faces.
 
 This is specified in clockwise order, like so `{top} {right} {bottom} {left}`, with positive values meaning a larger face, and negative ones being smaller - for example:
@@ -70,39 +71,14 @@ By default, this is _disabled_ (i.e. `darken: false`), but this can be enabled b
 
 <img src="https://user-images.githubusercontent.com/17693271/197930933-6dae05a7-c32f-4ef2-ada3-09d06e91fc20.jpg" height="200"/> <img src="https://user-images.githubusercontent.com/17693271/197930831-da084e41-0f1e-44ea-8566-684c5bcfe1b1.jpg" height="200"/>
 
-<details><summary><h1>Title Characteristics</h1></summary>
+### Recoloring the Bounding Box
+By default, the color of the bounding box is set to match the color of the font. If you'd like to separate the two, you can specify the `box_color` extra. For example:
 
-## Maximum Line Width
-This card begins splitting titles at `15` characters. This was selected using the default font, and leaves a small side margin.
-
-## Maximum Line Count
-This card will split titles into *at most* `5` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)). With the standard font, this takes up over half the image and looks quite messy, but is enough space for pretty long titles.
-
-## Title Style
-This card will split titles `top heavy`, meaning titles will be split such that they're longer at the bottom than the top. For example:
-
+```yaml
+series:
+  Planet Earth (2006):
+    card_type: landscape
+    extras:
+      add_bounding_box: true
+      box_color: crimson
 ```
-The One Where Rachel's
-Sister Babysits
-```
-
-</details>
-<details><summary><h1>Font Characteristics</h1></summary>
-
-## Font
-The default font used for titles is `Geometos`, seen below:
-
-<img src="https://user-images.githubusercontent.com/17693271/186984658-58864cf9-ca93-4215-9cd5-a3a184b45f4b.jpg" width="400"/>
-
-> NOTE: This font's upper and lowercase characters are identical.
-
-## Case
-The default font case is `upper`.
-
-## Color
-The default font color is `white`.
-
-## Replacements
-The default font does not use any font replacements.
-
-</details>
