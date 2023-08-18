@@ -17,6 +17,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | :---: | :---: | :--- |
 | `overlay_color` | `black` | Color to use for the overlay which the episode text it cutout of |
 | `blur_edges` | `false` | Whether to blur the edges of the episode text for a softer cutout (see example) |
+| `blur_profile` | `0x10` | _How_ to blur the edges of the episode text |
 
 # Customization
 ## Changing the Overlay Color
@@ -38,6 +39,7 @@ The above YAML will produce cards that look like the following:
 </details>
 
 ## Cutout Edge Blurring
+### Enabling
 The edges of the episode text (that cut out of the overlay) can be blurred to give a softer cutout. This is done via the series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) `blur_edges`.
 
 <details><summary>Example</summary>
@@ -55,43 +57,23 @@ The above YAML will produce cards with blurred edges - a side-by-side comparison
 
 </details>
 
----
+### Customizing the Blur Profile
+_How_ blurred the edges of the text appears can be controlled by the `blur_profile` series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). This should be a valid ImageMagick [blur command](https://legacy.imagemagick.org/Usage/blur/#blur_args) - i.e. `{radius}x{sigma}`, such as `0x10`, `1x12`, etc. This _must_ be used with `blur_edges` as `true`.
 
-<details><summary><h1>Title Characteristics</h1></summary>
+Softer edges can be set by _increasing_ the Blur sigma. A side by side is shown in the following example.
 
-## Maximum Line Width
-This card begins splitting titles at `34` characters. This was selected using the default font, and leaves a small side margin.
+<details><summary>Example</summary>
 
-## Maximum Line Count
-This card will split titles into *at most* `3` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)). With the standard font this fills up the bottom portion of the solid color foreground below the cutout episode text.
-
-## Title Style
-This card will split titles `bottom heavy`, meaning titles will be split such that they're longer at the bottom than the top. For example:
-
-```
-The One Where
-Rachel's Sister Babysits
+```yaml
+Breaking Bad (2008):
+  card_type: cutout
+  extras:
+    blur_edges: true
+    blur_profile: 0x20
 ```
 
----
+The above YAML will produce cards with blurred edges - a side-by-side comparison with and without blurring is shown below:
 
-</details>
-<details><summary><h1>Default Font</h1></summary>
-
-## Font
-The default font used for titles is `Montserrat (Bold)`, seen below:
-
-<img src="https://user-images.githubusercontent.com/17693271/212565925-341ebeec-8f5c-49ab-8aa3-f3ce218fec99.jpg" width="400"/>
-
-## Case
-The default font case is `upper`.
-
-## Color
-The default font color is `white` (but this is unused).
-
-## Replacements
-The default font does not use any font replacements.
-
----
+<img src="https://user-images.githubusercontent.com/17693271/212566675-b9efa217-51c8-48b3-83f7-499da359c268.jpg" width="45%"> <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/9a1fd6ca-48fc-44b1-84aa-0ea89c176811" width="45%">
 
 </details>
