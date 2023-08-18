@@ -19,11 +19,15 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `middle_element` | `omit` | Whether to show the logo or nothing in the middle of the frame |
 | `bottom_element` | `index` | Whether to show at the bottom of the frame |
 | `episode_text_color` | _Matches font color_ | Color to utilize for the episode text |
+| `episode_text_font` | _Default_ | Font file to use for the episode text |
+| `episode_text_font_size` | `1.0` | Scalar of the size of the episode text |
+| `episode_text_vertical_shift` | `0` | How many pixels to vertically shift the episode text |
 | `frame_color` | _Matches font color_ | Color of the frame |
+| `frame_width` | `3` | How many pixels thick the frame is |
 | `separator` | `-` | Character to separate the season and episode text (if enabled) |
 | `logo` | - | Logo file to show on the bottom of the frame (if enabled) |
-| `logo_size` | 1.0 | Scalar of the size of the logo (if enabled) |
-| `blur_edges` | true | Whether to blue the edges beyond the Frame |
+| `logo_size` | `1.0` | Scalar of the size of the logo (if enabled) |
+| `blur_edges` | `true` | Whether to blue the edges beyond the Frame |
 
 # Customization
 ## Top and Bottom Element
