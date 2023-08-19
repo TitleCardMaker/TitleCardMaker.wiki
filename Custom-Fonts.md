@@ -22,6 +22,7 @@ series:
         "(1)": Part 1
       vertical_shift: -10
       interline_spacing: 25
+      interword_spacing: 10
       kerning: 90%
       stroke_width: 70%
 ```
@@ -38,8 +39,9 @@ Below is a table of all the current options/attributes that can be set for a spe
 | [Title Case](#case) | `case` | Either `source`, `upper`, `lower`, or `title` | This series' card type's `DEFAULT_FONT_CASE` | ❌ |
 | [Replacements](#character-replacements) | `replacements` | Any strings to replace and substitute | This series' card type's `FONT_REPLACEMENTS` | ❌ |
 | [Delete Missing](#delete-missing) | `replacements`, `delete_missing` | Boolean (`true` or `false`) | `true` | ❌ |
-| [Vertical Shift](#vertical-shift) | `vertical_shift` | Title text vertical offset | 0 | ❌ |
-| [Interline Spacing](#interline-spacing) | `interline_spacing` | Title text interline spacing offset | 0 | ❌ |
+| [Vertical Shift](#vertical-shift) | `vertical_shift` | Text vertical offset | 0 | ❌ |
+| [Interline Spacing](#interline-spacing) | `interline_spacing` | Text interline spacing offset | 0 | ❌ |
+| [Interword Spacing](#interword-spacing) | `interword_spacing` | Spacing between words | 0 | ❌ |
 | [Kerning](#kerning) | `kerning` | Any number, formatted as `value%` | `100%` | ❌ |
 | [Stroke Width](#stroke-width) | `stroke_width` | Any number, formatted as `value%` | `100%` | ❌ |
 
@@ -104,6 +106,9 @@ This shouldn't be necessary if using a card's default font. However, some fonts 
 <img src="https://user-images.githubusercontent.com/17693271/159151608-45934f12-fb17-4984-8ce3-7864f360299f.jpg" width="350"/>
 
 Because this font has text that extends beyond it's bounding box, multi-line title text can overlap both itself and the card itself.
+
+## Interword Spacing
+How many pixels to offset the spacing between words of title text. A positive value (typically) adds spacing between words, negative decreases spacing.
 
 ## Kerning
 How much to scale the kerning (see example of kerning below) for letters of title text. A value greater than `100%` will _decrease_ the spacing between letters, while a value less than `100%` will increase it. If the font you're specifying has very wonky spacing (or you just want to have some fun), a negative value can be specified to further adjust the kerning.
