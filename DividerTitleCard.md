@@ -18,6 +18,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `stroke_color` | `black` | Stroke color behind the text |
 | `title_text_position` | `left` | Which side the title text should be positioned |
 | `text_position` | `lower right` | Where on the image all the text should be positioned |
+| `divider_color` | _Matches Font color_ | Color of the divider bar |
 
 # Customization
 ## Custom Stroke Color
@@ -31,6 +32,20 @@ extras:
 ```
 
 <img src="https://user-images.githubusercontent.com/17693271/233875598-3b57d1af-fcbb-4026-859d-4158a537bdd9.jpg" width="50%">
+
+</details>
+
+## Divider Color
+By default, the divider will be colored to match the color of the text. You can override this with the `divider_color` series extra. See the example below.
+
+<details><summary>Example</summary>
+
+```yaml
+extras:
+  divider_color: crimson
+```
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/8d6497e5-f3f4-4d76-9028-a926ff667431" width="50%">
 
 </details>
 
