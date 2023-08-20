@@ -28,10 +28,12 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `hide_index_banner` | `false` | Whether to hide the (top) index banner |
 
 # Customization
-## Episode Text Color
+<details><summary><h2>Episode Text Color</h2></summary>
 Color of the episode text (the text that appears at the _top_ of the Card).
 
-## Index Text Position
+</details>
+
+<details><summary><h2>Index Text Position</h2></summary>
 The position of the index / episode text (at the top of the card). This defaults to `left`, but can be set to either `left`, `middle`, or `right`. See below for an example of each.
 
 > NOTE: It is important to note that the angle of the index text banner does __not__ change when this is adjusted to something other than the default - it is recommended to change the rotation via the `index_text_rotation_angle` extra.
@@ -45,6 +47,52 @@ The position of the index / episode text (at the top of the card). This defaults
 The effects of not changing the banner rotation angle are clearly evident in the middle/right images.
 
 </details>
+</details>
 
-## Text Box Fill Color
-...
+<details><summary><h2>Text Box Colors</h2></summary>
+There are two colors for the text boxes - the fill color (controlled by `text_box_fill_color`) and the edge color (controlled by `text_box_edge_color`).
+
+The edge color also changes the color that appears at the edges of the banners - for example:
+
+<img src="https://github.com/CollinHeist/TitleCardMaker-Blueprints/blob/master/blueprints/F/The%20Flash%20(2014)/0/preview.jpg?raw=true" width="600"/>
+
+</details>
+
+<details><summary><h2>Text Rotation Angles</h2></summary>
+
+The angles of the title and index text are controlled separately by the `title_text_rotation_angle` and the `index_text_rotation_angle` extras. These values are the angle of the rotation in degrees. The default value is `-4.0` (4 degrees).
+
+If you'd like to add variety to the banners (so not all title cards appear the same), these values can be specified like `random[lower, upper]` - e.g. `random[-4, 4]` - and TCM will randomly select an angle between `lower` and `upper` (inclusively). See the example below.
+
+<details><summary>Example</summary>
+
+```yaml
+series:
+  Marvel's Daredevil (2015):
+    card_type: comic book
+    extras:
+      banner_fill_color: rgba(250, 59, 19, 0.6)
+      title_text_rotation_angle: random[-4, 4]
+      index_text_rotation_angle: random[-4, -3]
+```
+The above YAML can generate the following Title Cards:
+
+<img width="1252" alt="image" src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/9562b946-73bc-4f8d-b3d3-c4ac846928d9">
+
+</details>
+</details>
+
+<details><summary><h2>Banner Fill Color</h2></summary>
+The color of the banners is adjustable with the `banner_fill_color` extra. It is recommended to specify a semi-transparent color as `rgba(r, g, b, alpha)` - e.g. `rgba(250, 59, 16, 0.6)` - so that the banner is partially transparent.
+
+</details>
+
+<details><summary><h2>Banner Shifting</h2></summary>
+The vertical positioning of the banner can be adjusted up/down with the `title_banner_shift` and `index_banner_shift` extras. These values are in pixels.
+
+</details>
+
+<details><summary><h2>Banner Toggling</h2></summary>
+Each banner can be individually hidden with the `hide_title_banner` and `hide_index_banner` extras. This _only_ affects the banners themselves, _not_ the text or text boxes.
+
+</details>
