@@ -129,7 +129,7 @@ sonarr:
 </details>
 
 # Syncing Multiple Files
-Multiple series YAML files can be synced at once. To enable this, the sync must be specified as a _list_. If done, the item specified will apply to all subsequent syncs. This is implemented to avoid having to repeatedly specify anything.
+Multiple series YAML files can be synced at once. To enable this, the sync must be specified as a _list_. If done, the item specified first will apply to all subsequent syncs. This is implemented to avoid having to repeatedly specify anything.
 
 See the example for more details.
 
