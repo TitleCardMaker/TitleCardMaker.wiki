@@ -229,13 +229,11 @@ Directory to put all title cards inside. This overrides any paths returned by th
 TCM can still load the cards into your server as long as you have set up your library detection/assignment set up correctly. Storing the cards alongside the media is not required.
 
 ## Template
-Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced files. This does not define or pass any arguments to the template, just specifies its name for the series. See the example for more details.
-
-Should likely be used in `append` mode, so you can edit the synced file to add the template definition.
+Optional [template](https://github.com/CollinHeist/TitleCardMaker/wiki/Templates) _name_ to add to all synced series. This does not define or pass any arguments to the template, just specifies its name for the series. See the example for more details.
 
 <details><summary>Example</summary>
 
-The following example specifies `my_template` for each synced, series:
+The following example specifies `my_template` for each synced series:
 
 ```yaml
 sonarr: 
