@@ -31,6 +31,7 @@
   * [Frame](https://github.com/CollinHeist/TitleCardMaker/wiki/FrameTitleCard)
   * [Landscape](https://github.com/CollinHeist/TitleCardMaker/wiki/LandscapeTitleCard)
   * [Logo](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard)
+  * [Marvel](https://github.com/CollinHeist/TitleCardMaker/wiki/MarvelTitleCard)
   * [Olivier](https://github.com/CollinHeist/TitleCardMaker/wiki/OlivierTitleCard)
   * [Poster](https://github.com/CollinHeist/TitleCardMaker/wiki/PosterTitleCard)
   * [Roman Numeral](https://github.com/CollinHeist/TitleCardMaker/wiki/RomanNumeralTitleCard)
