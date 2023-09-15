@@ -33,6 +33,7 @@
   * [Logo](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard)
   * [Marvel](https://github.com/CollinHeist/TitleCardMaker/wiki/MarvelTitleCard)
   * [Olivier](https://github.com/CollinHeist/TitleCardMaker/wiki/OlivierTitleCard)
+  * [Overline](https://github.com/CollinHeist/TitleCardMaker/wiki/OverlineTitleCard)
   * [Poster](https://github.com/CollinHeist/TitleCardMaker/wiki/PosterTitleCard)
   * [Roman Numeral](https://github.com/CollinHeist/TitleCardMaker/wiki/RomanNumeralTitleCard)
   * [Standard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard)
