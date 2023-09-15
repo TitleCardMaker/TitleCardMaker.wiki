@@ -25,7 +25,9 @@ Below is the table of the `card_type` identifiers and their corresponding types/
 | [Frame](https://github.com/CollinHeist/TitleCardMaker/wiki/FrameTitleCard) | `frame` or `photo` | <img src="https://user-images.githubusercontent.com/17693271/202352614-155a176a-fdb0-4476-9f11-6a3a20533a54.jpg" height="175"> |
 | [Landscape](https://github.com/CollinHeist/TitleCardMaker/wiki/LandscapeTitleCard) | `landscape` | <img src="https://user-images.githubusercontent.com/17693271/192155942-1eadbe22-9a99-4a5b-bd85-9a290cd34ffe.jpg" height="175"> | 
 | [Logo](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard) | `logo` or `reality tv` | <img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" height="175"/> |
-| [Olivier](https://github.com/CollinHeist/TitleCardMaker/wiki/OlivierTitleCard) | `olivier` or `ishalioh` | <img src="https://user-images.githubusercontent.com/17693271/212500009-067f14ff-4f48-4f75-bacd-7311a9aba716.jpg" height="175"/> | 
+| [Marvel](https://github.com/CollinHeist/TitleCardMaker/wiki/MarvelTitleCard) | `marvel` | <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/8cd0c2b5-bd48-4c58-9e5b-bf1e0ebf322d" height="175"> |
+| [Olivier](https://github.com/CollinHeist/TitleCardMaker/wiki/OlivierTitleCard) | `olivier` or `ishalioh` | <img src="https://user-images.githubusercontent.com/17693271/212500009-067f14ff-4f48-4f75-bacd-7311a9aba716.jpg" height="175"/> |
+| [Overline](https://github.com/CollinHeist/TitleCardMaker/wiki/OverlineTitleCard) | `overline` | <img src="https://github.com/TitleCardMaker/TitleCardMaker-WebUI/assets/17693271/64d88162-08e2-4745-aed7-06e136c21b2e" height="175"> |
 | [Poster](https://github.com/CollinHeist/TitleCardMaker/wiki/PosterTitleCard) | `poster` or `gundam` | <img src="https://user-images.githubusercontent.com/17693271/180627387-f72bb58e-e001-4608-b4be-82a26263c628.jpg" height="175"/> |
 | [Roman Numeral](https://github.com/CollinHeist/TitleCardMaker/wiki/RomanNumeralTitleCard) | `roman` or `roman numeral` | <img src="https://user-images.githubusercontent.com/17693271/203910966-4dde1466-6c7e-4422-923b-1f9222ad49e9.jpg" height="175"> |
 | [Standard](https://github.com/CollinHeist/TitleCardMaker/wiki/StandardTitleCard) | `standard`, `generic`, or `polymath` | <img src="https://user-images.githubusercontent.com/17693271/212500240-ae946f2c-a5c8-4881-85f2-83ccb45bf46e.jpg" height="175"> |
@@ -49,7 +51,6 @@ Below is a showcase of all the user-submitted types available:
 | Wdvh | `Wdvh/WhiteTextStandard` | <img src="https://user-images.githubusercontent.com/17693271/169709359-ffc9e109-b327-44e9-b78a-7276f77fe917.jpg" height="175"/> |
 | Wdvh | `Wdvh/WhiteTextAbsolute` | <img src="https://user-images.githubusercontent.com/17693271/169709482-6bb023ab-4986-464e-88d6-0e05ad75d0d3.jpg" height="175"/> |
 | Wdvh | `Wdvh/WhiteTextTitleOnly` | <img src="https://github.com/CollinHeist/TitleCardMaker-CardTypes/blob/110c2ec729dbb20d8ed461e7cc5a07c54540f842/Wdvh/S01E07.jpg" height="175"/> |
-| Yozora | `Yozora/BarebonesTitleCard` | <img src="https://i.ibb.co/tBPsxpc/Westworld-2016-S04-E01.jpg" height="175"/> |
 | Yozora | `Yozora/RetroTitleCard` | <img src="https://i.ibb.co/0tnJJ6P/Stranger-Things-2016-S03-E02.jpg" height="175"/> |
 | Yozora | `Yozora/SlimTitleCard` | <img src="https://cdn.discordapp.com/attachments/975108033531219979/977614937457303602/S01E04.jpg" height="175"/> |
 
