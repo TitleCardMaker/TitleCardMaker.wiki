@@ -16,6 +16,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
 | `episode_text_color` | `white` | Color to utilize for the episode text |
+| `episode_text_vertical_shift` | `0` | Additional vertical shift to apply to the episode text |
 | `stroke_color` | `black` | Custom color to use for the stroke on the title text |
 
 # Customization
@@ -40,6 +41,9 @@ This example will produce cards like this:
 <img src="https://user-images.githubusercontent.com/17693271/212500148-9b1c9b41-bec4-4365-acbb-191768a5c7e4.jpg" width="600"/>
 
 </details>
+
+## Episode Text Vertical Shift
+The `episode_text_vertical_shift` extra can be used to shift the episode text vertically up or down.
 
 ## Custom Stroke Color
 The color of the stroke to use for the title text. This defaults to black, but can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras). See the example below:
