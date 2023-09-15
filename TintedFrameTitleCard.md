@@ -5,10 +5,25 @@ This card type is used whenever `card_type` is specified as `tinted frame`, or `
 
 # Example
 ## Spoiler
-<img src="https://user-images.githubusercontent.com/17693271/233257029-8b17ce2e-01ea-4ae3-bc73-54e152be4d31.jpg" width="50%"/>
+<img src="https://user-images.githubusercontent.com/17693271/233257029-8b17ce2e-01ea-4ae3-bc73-54e152be4d31.jpg" width="50%">
 
 ## Blurred
 <img src="https://user-images.githubusercontent.com/17693271/233810456-f368fcbf-3ecc-4e90-9d1f-5761a979982e.jpg" width="50%">
+
+# Mask Images
+This card will also automatically search for "mask" images when creating cards. These mask images are be applied _after_ the text, frame, and logo are drawn on the card. This can be used to give the appearance of a part of the image extending _beyond_ the frame itself. For example:
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/a388d9fe-284e-4116-9617-9fc2d4968896" width="50%">
+
+The applied mask image is search for under the name of `{filename}-mask.png` - e.g. `s1e1-mask.png` - in the source directory. 
+
+<details><summary>Example Mask Image</summary>
+
+The above example image uses the following mask:
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/ae5be2b2-20df-4c10-a5f9-dc9d43655ca6" width="50%">
+
+</details>
 
 # Valid `extras`
 Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
@@ -120,3 +135,4 @@ Although the effect is hard to spot in this particular image, compare the left/r
 <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/bb2130e5-b8b0-4688-88b9-c5bc4f59a3a8" width="600"/>
 
 </details>
+
