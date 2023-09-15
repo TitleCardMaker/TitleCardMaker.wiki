@@ -18,6 +18,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `episode_text_color` | `SlateGray1` | Color to utilize for the episode text |
 | `episode_text_position` | `center` | Alignment for the episode text |
 | `box_adjustments` | `0 0 0 0` | Pixel spacing adjustments to apply to the bounds of the bounding box |
+| `glass_color` | `rgba(25, 25, 25, 0.7)` | Color of the "glass" box |
 
 # Customization
 ## Episode Text Color
@@ -52,41 +53,5 @@ series:
 
 This will move the top of the box 20 pixels in (towards the title), the right side 10 pixels out (away from the title), the bottom side in 5 pixels (towards the title), and does not adjust the left side.
 
----
-
-<details><summary><h1>Title Characteristics</h1></summary>
-
-## Maximum Line Width
-This card begins splitting titles at `24` characters. This was selected using the default font, and leaves a small side margin.
-
-## Maximum Line Count
-This card will split titles into *at most* `3` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)). With the standard font, this takes up over half the image and looks quite messy, but is enough space for pretty long titles.
-
-## Title Style
-This card will split titles `bottom heavy`, meaning titles will be split such that they're longer at the bottom than the top. For example:
-
-```
-The One Where
-Rachel's Sister Babysits
-```
-
-</details>
-<details><summary><h1>Default Font</h1></summary>
-
-## Font
-The default font used for titles is `HelveticaNeue-Bold`, seen below:
-
-<img src="https://user-images.githubusercontent.com/17693271/214732429-211534a8-f0bb-4145-b96c-f399c1d0b8a6.jpg" width="400"/>
-
-> NOTE: This font's upper and lowercase characters are identical.
-
-## Case
-The default font case is `upper`.
-
-## Color
-The default font color is `white`.
-
-## Replacements
-The default font does not use any font replacements.
-
-</details>
+## Glass Color
+The color of the glass which appears behind the title and episode text can be adjusted via the `glass_color` extra. It is recommended to specify a value with some transparency (the `0.7` in the default value of `rgba(25, 25, 25, 0.7)` meaning 70% opaque, 30% transparent) so the "glass" effect is preserved.
