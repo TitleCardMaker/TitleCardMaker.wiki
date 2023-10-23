@@ -61,7 +61,7 @@ sonarr:
   - file: /config/sonarr_sync_anime.yml
     series_type: anime
   - file: /config/sonarr_sync_tv.yml
-    series_type: tv
+    series_type: standard
 ```
 
 </details>
@@ -122,7 +122,7 @@ sonarr:
   - file: ./config/sonarr_sync_anime.yml
     series_type: anime
   - file: ./config/sonarr_sync_tv.yml
-    series_type: tv
+    series_type: standard
 ```
 
 </details>
