@@ -5,7 +5,7 @@ This card type is used whenever `card_type` is specified as `overline`.
 
 # Example
 ## Spoiler
-<img src="https://github.com/TitleCardMaker/TitleCardMaker-WebUI/assets/17693271/64d88162-08e2-4745-aed7-06e136c21b2e" width="50%">
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/a8de2b70-5d62-4a14-97cd-3ed365054795" width="50%">
 
 ## Blurred
 <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/d6a24454-9421-4754-9f4a-042de084746d" width="50%">
