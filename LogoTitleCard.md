@@ -10,12 +10,7 @@ This card type is used whenever `card_type` is specified as `logo`, or `reality 
 
 # Example
 ## Spoiler
-<img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" width="600"/>
-
-## Blurred
-This card is inherently "spoiler-free" (beyond title spoilers), but still supports blurring the logo/background (if desired).
-
-<img src="https://user-images.githubusercontent.com/17693271/174454935-25ac2ec5-b20a-4b84-91fc-75153ae91afe.jpg" width="600"/>
+<img src="https://user-images.githubusercontent.com/17693271/172227163-0ee4990a-b0a8-4dbd-91b3-3f57dfe6e732.jpg" width="50%"/>
 
 # Valid `extras`
 Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
@@ -82,6 +77,10 @@ series:
       use_background_image: true
       blur_only_image: true
 ```
+
+These images will look like so:
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/91c98c1e-bcdf-4a8a-bc39-3031b25bd50f" width="50%">
 
 This can be simplified with a Template - see below.
 
