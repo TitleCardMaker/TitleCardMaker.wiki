@@ -16,6 +16,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
 | `episode_text_color` | `white` | Color to utilize for the episode text |
+| `episode_text_font_size` | `1.0` | Scalar to apply to the size of the episode text |
 | `episode_text_vertical_shift` | `0` | Additional vertical shift to apply to the episode text |
 | `stroke_color` | `black` | Custom color to use for the stroke on the title text |
 
@@ -41,6 +42,9 @@ This example will produce cards like this:
 <img src="https://user-images.githubusercontent.com/17693271/212500148-9b1c9b41-bec4-4365-acbb-191768a5c7e4.jpg" width="600"/>
 
 </details>
+
+## Episode Text Font Size
+The size of the episode text can be adjusted via the `episode_text_font_size` extra. Values larger than `1.0` will increase the size of the text, and values smaller than `1.0` will decrease it.
 
 ## Episode Text Vertical Shift
 The `episode_text_vertical_shift` extra can be used to shift the episode text vertically up or down.
