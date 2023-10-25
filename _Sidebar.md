@@ -24,6 +24,7 @@
 * [Data Files](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files)
 * [Custom Card Types](https://github.com/CollinHeist/TitleCardMaker/wiki/Custom-Card-Types)
   * [Anime](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard)
+  * [Calligraphy](https://github.com/CollinHeist/TitleCardMaker/wiki/CalligraphyTitleCard/)
   * [Comic Book](https://github.com/CollinHeist/TitleCardMaker/wiki/ComicBookTitleCard)
   * [Cutout](https://github.com/CollinHeist/TitleCardMaker/wiki/CutoutTitleCard)
   * [Divider](https://github.com/CollinHeist/TitleCardMaker/wiki/DividerTitleCard)
