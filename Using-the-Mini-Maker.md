@@ -60,7 +60,8 @@ Title Cards:
                         The episode text for this card  
   --season SEASON_TEXT  The season text for this card                                                           
   --title TITLE_LINE [TITLE_LINE ...]                                                                           
-                        The title text for this card                                                            
+                        The title text for this card  
+  --logo LOGO_FILE      Logo file to add to the card (if supported)                                                           
   --font FONT_FILE, --font-file FONT_FILE                                                                       
                         A custom font file for this card                                       
   --font-size SCALE%, --size SCALE%                                                                             
@@ -115,11 +116,12 @@ Movie Posters:
                         Index number/text to place behind the title text on the movie poster                    
   --movie-logo LOGO_FILE                                                                                        
                         Logo file to overlay on top of movie poster                                             
-  --movie-font FONT     Custom font for the title text of the movie poster
-  --movie-font-color COLOR
+  --movie-font FONT     Custom font for the title text of the movie poster               
+  --movie-font-color COLOR                 
                         A custom font color for the movie poster
-  --movie-font-size SCALE%
+  --movie-font-size SCALE% 
                         A font scale (as percentage) for the movie poster
+  --movie-drop-shadow   Whether to add a drop shadow to the text for the movie poster
 
 Genre Cards:
   Manual genre card creation 
@@ -222,6 +224,9 @@ The title text to use for manual title card creation. Titles with spaces need to
 ```console
 --title "Top Line:" "Bottom Line"
 ```
+
+### `--logo`
+Custom logo file to use for the Title Card, if necessary. Paths with spaces must be surrounded in quotes `" "`). Required for some cards (e.g. Logo), optional for others (Tinted Frame).
 
 ### `--font`, `--font-file`
 The custom font file to use for manual title card creation. Paths with spaces need to be surrounded in quotes (`" "`). If unspecified, the generic font for the specified [card type](#--card-type) is used.
@@ -427,6 +432,9 @@ Custom font color to use for the title (and subtitle) text on the created movie 
 
 ### `--movie-font-size`
 The font size scalar to use for the title text. This must be specified as `SCALE%` (i.e. `105%`). If unspecified, no scaling (`100%`) is used.
+
+### `--movie-drop-shadow`
+Add a drop shadow to the title text on the created movie poster.
 
 ### `--borderless`
 Remove the white border and gradient from the created movie poster.
