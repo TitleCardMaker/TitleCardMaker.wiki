@@ -82,6 +82,8 @@ series:
       offset_titles: false
 ```
 
+Below is a comparison of the same Card made with title offsets enabled (the default); and with offsets disabled:
+
 <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/27c1f56e-6d17-4af6-93fc-24a3af7ffc6b" width="45%"> <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/45e17805-2703-4ca5-9e7b-9f178a71f88d" width="45%">
 
 ## Separator Character
