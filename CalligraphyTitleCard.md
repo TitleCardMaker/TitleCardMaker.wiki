@@ -1,7 +1,7 @@
 # Background
 These cards feature a rectangular frame with blurred content on the outside, and unblurred content within. The frame itself is intersected by the title text, index (season/episode) text, and/or a logo at the top and bottoms.
 
-This card type is used whenever `card_type` is specified as `tinted frame`, or `blurred border`.
+This card type is used whenever `card_type` is specified as `calligraphy`.
 
 # Example
 ## Spoiler
@@ -57,6 +57,17 @@ series:
     card_type: calligraphy
     extras:
       episode_text_color: skyblue
+```
+
+## Episode Text Font Size
+Size to scale the episode text by. This can be less than `1.0` to shrink the text, and greater than `1.0` to enlarge the text. For example:
+
+```yaml
+series:
+  Breaking Bad (2008):
+    card_type: calligraphy
+    extras:
+      episode_text_font_size: 1.08 # Increase by 8%
 ```
 
 ## Separator Character
