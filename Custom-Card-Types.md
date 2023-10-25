@@ -18,6 +18,7 @@ Below is the table of the `card_type` identifiers and their corresponding types/
 | Card Type | `card_type` Identifier | Example |
 | :---: | :---: | :---: |
 | [Anime](https://github.com/CollinHeist/TitleCardMaker/wiki/AnimeTitleCard) | `anime` | <img src="https://user-images.githubusercontent.com/17693271/185820454-4e3dca1c-c0df-4fa0-a7a7-81e070aa9e69.jpg" height="175"/> |
+| [Calligraphy](https://github.com/CollinHeist/TitleCardMaker/wiki/CalligraphyTitleCard/) | `calligraphy` | <img src="https://user-images.githubusercontent.com/17693271/275364823-473521f4-e2e3-4236-a514-49eb186f2872.jpg" height="175"/> |
 | [Comic Book](https://github.com/CollinHeist/TitleCardMaker/wiki/ComicBookTitleCard) | `comic book` | <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/c5f34e46-ec3b-44a9-a563-b9a24db8cd1a" height="175"/>  |
 | [Cutout](https://github.com/CollinHeist/TitleCardMaker/wiki/CutoutTitleCard) | `cutout` or `phendrena` | <img src="https://user-images.githubusercontent.com/17693271/212500535-e88daff6-ecc0-4cc8-8627-82069114c7e0.jpg" height="175"> |
 | [Divider](https://github.com/CollinHeist/TitleCardMaker/wiki/DividerTitleCard) | `divider` | <img src="https://user-images.githubusercontent.com/17693271/232378485-a9a737dc-9faf-47c2-b639-7df3d3ffb194.jpg" height="175"> |
