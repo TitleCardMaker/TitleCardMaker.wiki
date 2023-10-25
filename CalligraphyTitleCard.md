@@ -1,0 +1,97 @@
+# Background
+These cards feature a rectangular frame with blurred content on the outside, and unblurred content within. The frame itself is intersected by the title text, index (season/episode) text, and/or a logo at the top and bottoms.
+
+This card type is used whenever `card_type` is specified as `tinted frame`, or `blurred border`.
+
+# Example
+## Spoiler
+<img src="https://user-images.githubusercontent.com/17693271/275364823-473521f4-e2e3-4236-a514-49eb186f2872.jpg" width="50%">
+
+## Blurred
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/b2648ff2-8cf7-4dfc-b5db-15496e2af794" width="50%">
+
+# Valid `extras`
+Below is a table of all valid series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) parsed by this card. These are described in greater detail [below](#customization).
+
+| Label | Default Value | Description |
+| :---: | :---: | :--- |
+| `add_texture` | `true` | Whether to add a the "grain" texture overlay |
+| `randomize_texture` | `true` | Whether to randomly reposition the texture overlay (for each Card) |
+| `episode_text_color` | _Matches font color_ | Color to utilize for the episode text |
+| `episode_text_font_size` | `1.0` | Scalar of the size of the episode text |
+| `offset_titles` | `true` | Whether to apply a hanging offset to multi-line titles |
+| `separator` | `-` | Character to separate the season and episode text (if enabled) |
+| `logo` | - | Logo | Path to a logo file to utilize for the card |
+| `logo_size` | `1.0` | Scalar of the size of the logo (if enabled) |
+| `deep_blur_if_unwatched` | `true` | Whether to apply a "deep" blur for blurred, unwatched Episodes |
+
+# Customization
+## Texture Toggle
+By default a grain/paper texture is composited atop of all images. This can be disabled via the `add_texture` extra, for example:
+
+```yaml
+series:
+  Breaking Bad (2008):
+    card_type: calligraphy
+    extras:
+      add_texture: false
+```
+
+## Texture Randomization
+By default, the texture overlay is "randomized" (by scaling the image size by a random value) so that each image appears marginally different from each other. This can be disabled via the `randomize_texture` extra, for example:
+
+```yaml
+series:
+  Breaking Bad (2008):
+    card_type: calligraphy
+    extras:
+      randomize_texture: false
+```
+
+## Episode Text Color
+The color of the episode text defaults to match the title font color, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), for example:
+
+```yaml
+series:
+  Breaking Bad (2008):
+    card_type: calligraphy
+    extras:
+      episode_text_color: skyblue
+```
+
+## Separator Character
+The character between the season and episode text (a.k.a. the separator) can also be customized. By default, a `-` character is used. This can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
+
+```yaml
+series:
+  Breaking Bad (2008):
+    card_type: calligraphy
+    extras:
+      separator: "•"
+```
+
+## Logo File
+The path to the logo file to place in the center of the Card. This can be specified as a variable logo that depends on the season and episode number.
+
+```yaml
+series:
+  Breaking Bad (2008):
+    card_type: calligraphy
+    extras:
+      logo: ./source/Breaking Bad (2008)/logo.png # Explicit logo
+      logo: ./source/Breaking Bad (2008)/logo{season_number}.png # Per-season logo file
+```
+
+## Logo Size
+Size to scale the logo by. This can be less than `1.0` to _shrink_ the logo, and greater than `1.0` to _enlarge_ the logo.
+
+For example, this scales the logo to 115% of the original size:
+
+```yaml
+series:
+  Breaking Bad (2008):
+    card_type: calligraphy
+    extras:
+      logo: ./source/Breaking Bad (2008)/logo.png
+      logo_size: 1.15
+```
