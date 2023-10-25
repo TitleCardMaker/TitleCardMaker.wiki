@@ -48,7 +48,8 @@ series:
       randomize_texture: false
 ```
 
-## Episode Text Color
+## Customizing the Episode Text
+### Color
 The color of the episode text defaults to match the title font color, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), for example:
 
 ```yaml
@@ -59,7 +60,7 @@ series:
       episode_text_color: skyblue
 ```
 
-## Episode Text Font Size
+### Font Size
 Size to scale the episode text by. This can be less than `1.0` to shrink the text, and greater than `1.0` to enlarge the text. For example:
 
 ```yaml
@@ -69,6 +70,19 @@ series:
     extras:
       episode_text_font_size: 1.08 # Increase by 8%
 ```
+
+## Title Offseting
+By default, TCM will apply a "hanging" indent to all multi-line title text (if possible given the exact title lengths). This can be disabled with the `offset_titles` extra, for example:
+
+```yaml
+series:
+  Breaking Bad (2008):
+    card_type: calligraphy
+    extras:
+      offset_titles: false
+```
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/27c1f56e-6d17-4af6-93fc-24a3af7ffc6b" width="45%"> <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/45e17805-2703-4ca5-9e7b-9f178a71f88d" width="45%">
 
 ## Separator Character
 The character between the season and episode text (a.k.a. the separator) can also be customized. By default, a `-` character is used. This can be changed as a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), like so:
