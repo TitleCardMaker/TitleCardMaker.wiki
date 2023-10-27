@@ -135,7 +135,7 @@ Get the __complete__ filepath of this installation directory (such as `/Document
 
 <details><Summary><h1>Step 3. Identifying Your Media Directories</h1></Summary>
 
-If you want the Maker to create title cards and store them alongside their associated media (i.e. video and card files in the same folders), then you will also need to mount your media directories into the Maker. This isn't required (or necessarily recommended), and putting all your cards in a local `card` folder can be easier.
+If you want the Maker to create title cards and store them alongside their associated media (i.e. video and card files in the same folders), then you will also need to mount your media directories into the Maker. This is __not required or recommended__, and putting all your cards in a local `card` folder WILL be easier.
 
 For this example, I'll assume my media is at `/Documents/Media/`. Get the __complete__ filepath of this directory. This is another volume we'll mount into the docker container, so take note of it for [Step 5](#step-5-creating-the-global-preferences-file). This will be mounted to `/Media` in the container.
 
@@ -151,10 +151,11 @@ There are two choices/tags of docker container to use, both are outlined below:
 
 | Docker Tag | Description | Note |
 | :---: | :---: | :--- |
+| `latest` | The most up-to-date (stable) release of the Maker | Recommended for most users |
 | `master` | The most up-to-date (stable) release of the Maker | Recommended for most users |
 | `develop` | The work-in-progress (unstable) release of the Maker | Not recommended _unless_ you want to work with or test new features |
 
-These tags are identical to the branches you see here on GitHub.
+These tags are identical to the branches you see here on GitHub (`latest` being the same as `master`).
 
 ---
 
@@ -185,7 +186,7 @@ tmdb:
 ```
 </details>
 
-> NOTE: Although not explicitly covered in this tutorial, Emby can be used instead of (or alongside) Plex. The setup is practically the same, but an example of the Emby settings can be found [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Emby).
+> NOTE: Although not explicitly covered in this tutorial, Emby and Jellyfin can be used instead of (or alongside) Plex. The setup is practically the same, but an example of the Emby settings can be found [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Emby).
 
 <details><summary>Plex</summary>
 
@@ -209,9 +210,9 @@ If you _are_ using Sonarr, replace `YOUR_SONARR_URL` with the URL of your Sonarr
 
 <details><summary>TMDb</summary>
 
-Adding an API key for TMDb allows the Maker to automatically download source images for title cards, logos for [summaries](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options), and [translated episode titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation).
+Adding an API key for TMDb allows the Maker to automatically download source images for title cards, logos for [summaries](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes#summary-options) and cards, and [translated episode titles](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation).
 
-If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images, which is covered in [Step 10](#step-10-adding-source-images).
+If you are _not_ using TMDb, delete the entire `tmdb` section. In this case, you'll need to find and download your own source images (or set TCM to grab them from Plex), which is covered in [Step 10](#step-10-adding-source-images).
 
 If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key from TMDb. To get the API key, follow [TMDb's instructions](https://developers.themoviedb.org/3/getting-started/introduction).
 
@@ -222,6 +223,8 @@ If you _are_ using TMDb, replace `YOUR_TMDB_API_KEY` with your personal API key 
 </details>
 
 <details><Summary><h1>Step 6. Creating the Series YAML File</h1></Summary>
+
+The following YAML is an __example__ which showcases many of the commonly used features of TCM. After the tutorial can (and probably should be) removed or modified.
 
 <details><summary>Starting Point</summary>
 
@@ -270,7 +273,7 @@ Create a folder called `fonts` in your TitleCardMaker installation directory, an
 
 <details><summary>Explanation</summary>
 
-For the example, we'll assume you have two Plex libraries called "TV" and "Anime", and that they live under the `Media` directory. This directory comes from step 3.
+For the example, we'll assume you have two Plex libraries called "TV" and "Anime", and that they live under the `Media` directory. This directory comes from step 3 (rename these to fit your server).
 
 There is a lot of detail here. All aspects are explained in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files).
 
