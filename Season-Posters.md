@@ -30,7 +30,7 @@ series:
         file: ./fonts/Mr. Robot.ttf
         color: red
         kerning: 105%
-        fize: 95%
+        size: 95%
 ```
 
 # Attributes
