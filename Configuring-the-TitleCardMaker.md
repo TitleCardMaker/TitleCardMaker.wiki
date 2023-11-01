@@ -6,6 +6,7 @@ Controlling *how* the TitleCardMaker interfaces with your system is done via a s
 | [Options](https://github.com/CollinHeist/TitleCardMaker/wiki/Options-Attributes) | `options` | ✅  | 
 | [Archive](https://github.com/CollinHeist/TitleCardMaker/wiki/Archive-Attributes) | `archive` | ❌ | 
 | [Plex](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes) | `plex` | ❌ | 
+| [Jellyfin](https://github.com/CollinHeist/TitleCardMaker/wiki/Jellyfin) | `jellyfin` | ❌ |
 | [Emby](https://github.com/CollinHeist/TitleCardMaker/wiki/Emby) | `emby` | ❌ | 
 | [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) | `sonarr` | ❌ | 
 | [TMDb](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes) | `tmdb` | ❌ | 
