@@ -22,7 +22,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 # Customization
 ## Changing the Overlay Color
-By default, the episode text it cut out from a solid black overlay. This can be modified via the series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) `overlay_color`.
+By default, the episode text it cut out from a solid black overlay. This can be modified via the series [extras](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) `overlay_color`. This color __cannot__ contain any transparency - use the `overlay_transparency` extra for that.
 
 <details><summary>Example</summary>
 
@@ -36,6 +36,27 @@ Breaking Bad (2008):
 The above YAML will produce cards that look like the following:
 
 <img src="https://user-images.githubusercontent.com/17693271/212566411-30f0aaf8-efdf-4179-86e8-036a0acb20f0.jpg" width="600"/>
+
+</details>
+
+## Overlay Transparency
+How transparent the solid overlay should appear, as a float (percentage). The default value - `0.0` ` - means fully opaque (no transparency); while `1.0` would be fully transparent.
+
+<details><summary>Example</summary>
+
+For example, the following specification produces a 35% transparent overlay.
+
+```yaml
+series:
+  Primal (2019):
+    card_type: cutout
+    extras:
+      overlay_transparency: 0.35
+```
+
+Producing cards like:
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/3d10cefe-bb25-4ad6-b70f-a4fcd666a56e" width="50%"/>
 
 </details>
 
@@ -76,26 +97,5 @@ Breaking Bad (2008):
 The above YAML will produce cards with blurred edges - a side-by-side comparison with and without blurring is shown below:
 
 <img src="https://user-images.githubusercontent.com/17693271/212566675-b9efa217-51c8-48b3-83f7-499da359c268.jpg" width="45%"> <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/9a1fd6ca-48fc-44b1-84aa-0ea89c176811" width="45%">
-
-</details>
-
-### Overlay Transparency
-How transparent the solid overlay should appear, as a float (percentage). The default value - `0.0` ` - means fully opaque (no transparency); while `1.0` would be fully transparent.
-
-<details><summary>Example</summary>
-
-For example, the following specification produces a 35% transparent overlay.
-
-```yaml
-series:
-  Primal (2019):
-    card_type: cutout
-    extras:
-      overlay_transparency: 0.35
-```
-
-Producing cards like:
-
-<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/3d10cefe-bb25-4ad6-b70f-a4fcd666a56e" width="50%"/>
 
 </details>
