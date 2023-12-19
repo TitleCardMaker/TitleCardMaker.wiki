@@ -139,6 +139,6 @@ series:
       shadow_color: "#dec175"
 ```
 
-<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/7c663627-e29a-4eed-8df7-2dfa5d4f47ff" width="75%"/>
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/7c663627-e29a-4eed-8df7-2dfa5d4f47ff" width="50%"/>
 
 
