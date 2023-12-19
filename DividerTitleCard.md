@@ -19,6 +19,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `title_text_position` | `left` | Which side the title text should be positioned |
 | `text_position` | `lower right` | Where on the image all the text should be positioned |
 | `divider_color` | _Matches Font color_ | Color of the divider bar |
+| `text_gravity` | _Depends_ | Text alignment of the non-title text |
 
 # Customization
 ## Custom Stroke Color
@@ -73,3 +74,10 @@ The following images show `text_position` of `upper left`, `upper right`, `right
 <img alt="upper left" width="33%" src="https://user-images.githubusercontent.com/17693271/233875996-c22c5836-bfae-4599-ba65-1ef5222dd857.jpg"> <img alt="upper right" width="33%" src="https://user-images.githubusercontent.com/17693271/233876011-9af310e1-73ef-46c0-beb7-ac803d09ed7b.jpg"> <img alt="right" width="33%" src="https://user-images.githubusercontent.com/17693271/233876031-4faf4772-3d10-4131-a2c6-7f1333976c7b.jpg"> <img alt="lower right" width="33%" src="https://user-images.githubusercontent.com/17693271/233876063-f17e0835-d166-4440-9396-3544ca483ec1.jpg"> <img alt="lower left" width="33%" src="https://user-images.githubusercontent.com/17693271/233876079-9a082854-3fb7-4beb-962d-e3ca78eb9128.jpg"> <img alt="left" width="33%" src="https://user-images.githubusercontent.com/17693271/233876102-fbe6ef8e-a869-48fb-b24f-58c782e8f196.jpg">
 
 </details>
+
+## Text Gravity
+By default, the index text will be aligned towards the divider - meaning west if on the right-side of the divider, and east if on the left. If you'd like to modify this, the `text_gravity` extra can be set.
+
+This can be either `east` or `west`. A comparison of `west` and `east` is shown below:
+
+<img src="https://user-images.githubusercontent.com/17693271/232378485-a9a737dc-9faf-47c2-b639-7df3d3ffb194.jpg" width="48%"/> <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/48ef5c83-a8e3-4205-be94-979eb6444563" width="48%"/>
