@@ -42,6 +42,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `separator` | `-` | Character to separate the season and episode text (if enabled) |
 | `logo` | - | Logo file to show on the bottom of the frame (if enabled) |
 | `logo_size` | `1.0` | Scalar of the size of the logo (if enabled) |
+| `logo_vertical_shift| `0` | How many pixels to vertically shift the logo (if provided) |
 | `blur_edges` | `true` | Whether to blue the edges beyond the Frame |
 
 # Customization
@@ -124,6 +125,9 @@ extras:
   logo: ./source/What We Do in the Shadows (2019)/logo_season{season_number}.png
   logo_size: 1.15
 ```
+
+## Logo Vertical Shift
+Additional vertical offset to apply to the logo. This applies whether the logo is the top, middle, or bottom element.
 
 ## Edge Blurring
 By default the outside of the frame is blurred. This can be disabled via the series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) `blur_edges`. The difference between blurred and not blurred is shown below:
