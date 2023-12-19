@@ -40,7 +40,7 @@ The above YAML will produce cards that look like the following:
 </details>
 
 ## Overlay Transparency
-How transparent the solid overlay should appear, as a float (percentage). The default value - `0.0` ` - means fully opaque (no transparency); while `1.0` would be fully transparent.
+How transparent the solid overlay should appear, as a float (percentage). The default value - `0.0` - means fully opaque (no transparency); while `1.0` would be fully transparent.
 
 <details><summary>Example</summary>
 
