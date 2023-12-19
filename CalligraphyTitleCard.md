@@ -1,5 +1,5 @@
 # Background
-These cards feature a rectangular frame with blurred content on the outside, and unblurred content within. The frame itself is intersected by the title text, index (season/episode) text, and/or a logo at the top and bottoms.
+These cards feature a prominent logo, with the index and title text above and below. A calligraphy font is utilized for all text, and a grain / paper texture is added (by default) to the image. It is recommended to use this with some blurred or grayscale styling.
 
 This card type is used whenever `card_type` is specified as `calligraphy`.
 
@@ -24,6 +24,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `logo` | - | Logo | Path to a logo file to utilize for the card |
 | `logo_size` | `1.0` | Scalar of the size of the logo (if enabled) |
 | `deep_blur_if_unwatched` | `true` | Whether to apply a "deep" blur for blurred, unwatched Episodes |
+| `shadow_color` | `black` | Color of the drop shadow for all text |
 
 # Customization
 ## Texture Toggle
@@ -122,3 +123,22 @@ series:
       logo: ./source/Breaking Bad (2008)/logo.png
       logo_size: 1.15
 ```
+
+## Shadow Color
+A drop shadow is added to the logo and all text on this card. By default, this shadow is `black`, but can be recolored. The color of the logo shadow is __not__ affected.
+
+For example, this sets the shadow color to `#dec175` (a gold to match the Jujutsu Kaisen logo).
+
+```yaml
+series:
+  Jujutsu Kaisen (2020):
+    card_type: calligraphy
+    font:
+      file: ./fonts/Jujutsu Kaisen.ttf
+    extras:
+      shadow_color: "#dec175"
+```
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/7c663627-e29a-4eed-8df7-2dfa5d4f47ff" width="75%"/>
+
+
