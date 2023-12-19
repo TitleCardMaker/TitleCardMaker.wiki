@@ -18,6 +18,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `overlay_color` | `black` | Color to use for the overlay which the episode text it cutout of |
 | `blur_edges` | `false` | Whether to blur the edges of the episode text for a softer cutout (see example) |
 | `blur_profile` | `0x10` | _How_ to blur the edges of the episode text |
+| `overlay_transparency` | `0.0` | How transparent to make the solid color overlay |
 
 # Customization
 ## Changing the Overlay Color
@@ -75,5 +76,26 @@ Breaking Bad (2008):
 The above YAML will produce cards with blurred edges - a side-by-side comparison with and without blurring is shown below:
 
 <img src="https://user-images.githubusercontent.com/17693271/212566675-b9efa217-51c8-48b3-83f7-499da359c268.jpg" width="45%"> <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/9a1fd6ca-48fc-44b1-84aa-0ea89c176811" width="45%">
+
+</details>
+
+### Overlay Transparency
+How transparent the solid overlay should appear, as a float (percentage). The default value - `0.0` ` - means fully opaque (no transparency); while `1.0` would be fully transparent.
+
+<details><summary>Example</summary>
+
+For example, the following specification produces a 35% transparent overlay.
+
+```yaml
+series:
+  Primal (2019):
+    card_type: cutout
+    extras:
+      overlay_transparency: 0.35
+```
+
+Producing cards like:
+
+<img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/3d10cefe-bb25-4ad6-b70f-a4fcd666a56e" width="50%"/>
 
 </details>
