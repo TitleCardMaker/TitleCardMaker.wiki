@@ -15,6 +15,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
+| `border_color| `white` | Color of the border |
 | `episode_text_color` | _Matches font color_ | Color to utilize for the episode text |
 | `interword_spacing` | `0` | Adjustment to the spacing between words of the title text |
 | `omit_gradient` | `false` | Whether to omit the gradient overlay from the card |
@@ -22,6 +23,9 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `stroke_color` | `black` | Custom color to use for the stroke on the title text |
 
 # Customization
+## Border Color
+Despite the name, the border color _can_ be modified to something other than white. This can be any color (although it is not recommended to use transparency).
+
 ## Episode Text Color
 The color of the episode text defaults to white, but can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), for example:
 
