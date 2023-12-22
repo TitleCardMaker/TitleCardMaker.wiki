@@ -42,7 +42,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `separator` | `-` | Character to separate the season and episode text (if enabled) |
 | `logo` | - | Logo file to show on the bottom of the frame (if enabled) |
 | `logo_size` | `1.0` | Scalar of the size of the logo (if enabled) |
-| `logo_vertical_shift| `0` | How many pixels to vertically shift the logo (if provided) |
+| `logo_vertical_shift` | `0` | How many pixels to vertically shift the logo (if provided) |
 | `blur_edges` | `true` | Whether to blue the edges beyond the Frame |
 
 # Customization
