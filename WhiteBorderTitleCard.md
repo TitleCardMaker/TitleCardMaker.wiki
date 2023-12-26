@@ -17,6 +17,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | :---: | :---: | :--- |
 | `border_color| `white` | Color of the border |
 | `episode_text_color` | _Matches font color_ | Color to utilize for the episode text |
+| `episode_text_font_size` | `1.0` | Scalar to apply to the size of the episode text |
 | `interword_spacing` | `0` | Adjustment to the spacing between words of the title text |
 | `omit_gradient` | `false` | Whether to omit the gradient overlay from the card |
 | `separator` | `-` | Character to separate the season and episode text |
@@ -33,6 +34,9 @@ The color of the episode text defaults to white, but can be adjusted via a serie
 extras:
   episode_text_color: skyblue
 ```
+
+## Episode Text Font Size
+The size of the episode text can be adjusted via the episode_text_font_size extra. Values larger than 1.0 will increase the size of the text, and values smaller than 1.0 will decrease it.
 
 ## Interword Spacing
 If you'd like to increase/reduce the interword spacing (especially when using a custom Font), this can be adjusted via a series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras), for example:
