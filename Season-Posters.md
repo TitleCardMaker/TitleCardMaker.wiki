@@ -17,9 +17,11 @@ The following example showcases all possible options for customizing season post
 ```yaml
 series:
   Mr. Robot (2015):
+    # THIS IS AN EXAMPLE - DO NOT COPY/PASTE
     season_posters:
       create: true
-      placement: bottom
+      text_placement: bottom
+      logo_placement: bottom
       omit_gradient: true
       omit_logo: false
       titles:
@@ -39,7 +41,8 @@ Below is a table of all the current options/attributes for controlling whether/h
 | Name | YAML Attribute | Allowed Values | Default Value | Required |
 | :---: | :---: | :---: | :---: | :---: |
 | [Creation](#creation) | `create` | Boolean (`true` or `false`) | `true` | ❌ |
-| [Placement](#placement) | `placement` | `top` or `bottom` | `bottom` | ❌ |
+| [Text Placement](#text-placement) | `text_placement` | `top` or `bottom` | `bottom` | ❌ |
+| [Logo Placement](#logo-placement) | `logo_placement` | `top` or `bottom` | `bottom` | ❌ |
 | [Omit Gradient](#omit-gradient) | `omit_gradient` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Omit Logo](#omit-logo) | `omit_logo` | Boolean (`true` or `false`) | `false` | ❌ |
 | [Season Titles](#season-titles) | `titles` | A mapping of season numbers to titles | Any customized season titles, then generic ones | ❌ |
@@ -53,13 +56,19 @@ Whether to create season posters or not. Defaults to `true`.
 
 Technically, you can disable season poster creation this way, but realistically just wouldn't put any season images in this series' source folder.
 
-## Placement
-Orientation for all created season posters. This determines where the logo and season text should be placed. The default behavior is `bottom` placement. Examples of both are shown below:
+## Text Placement
+Where the text should be placed. Can be `top`, or `bottom`. The default is `bottom` placement. Examples of both are shown below.
 
-| `placement` Value | Example Poster |
-| :---: | :---: |
-| `top` | <img src="https://user-images.githubusercontent.com/17693271/183002922-1baf17d3-84a3-40da-ba6b-c6ed98b33386.jpg" height="300"/> |
-| `bottom` | <img src="https://user-images.githubusercontent.com/17693271/183002929-d02f6149-8e16-4d9c-8b62-b70bc4c50341.jpg" height="300"/> |
+| `text_placement` Value | `top` | `bottom` |
+| :---: | :---: | :---: |
+| Example | <img src="https://user-images.githubusercontent.com/17693271/183002922-1baf17d3-84a3-40da-ba6b-c6ed98b33386.jpg" height="300"/> | <img src="https://user-images.githubusercontent.com/17693271/183002929-d02f6149-8e16-4d9c-8b62-b70bc4c50341.jpg" height="300"/> |
+
+## Logo Placement
+Where the logo should be placed. Can be `top`, `middle`, or `bottom`. The default is `bottom`. placement. An example of each is shown below.
+
+| `logo_placement` Value | `top` | `middle` | `bottom` |
+| :---: | :---: | :---: | :---: |
+| Example | <img src="https://user-images.githubusercontent.com/17693271/183002922-1baf17d3-84a3-40da-ba6b-c6ed98b33386.jpg" height="300"> | <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/5b5622dd-b24c-4f3d-9d6b-556bb69a04ff" height="300"> | <img src="https://user-images.githubusercontent.com/17693271/183002929-d02f6149-8e16-4d9c-8b62-b70bc4c50341.jpg" height="300"> |
 
 ## Omit Gradient
 By default, the Maker adds a gradient overlay to all created season posters - this is done to improve readability of the standard white font. However, this is not always desirable, and the gradient overlay can be disabled by setting this option to `true`.
