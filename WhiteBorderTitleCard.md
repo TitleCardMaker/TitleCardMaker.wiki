@@ -15,7 +15,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
-| `border_color| `white` | Color of the border |
+| `border_color` | `white` | Color of the border |
 | `episode_text_color` | _Matches font color_ | Color to utilize for the episode text |
 | `episode_text_font_size` | `1.0` | Scalar to apply to the size of the episode text |
 | `interword_spacing` | `0` | Adjustment to the spacing between words of the title text |
