@@ -143,11 +143,11 @@ Show Summaries:
                         Summary type to create - must be "standard" or "sylized"
 
 Season Poster:
-  Manual Season Poster creation
+  Manual SeasonPoster creation
 
-  --season-poster SOURCE DESTINATION                                                                                  
-                        Create a season poster with the given assets                                                  
-  --season-poster-logo LOGO                                                                                           
+  --season-poster SOURCE DESTINATION
+                        Create a season poster with the given assets
+  --season-poster-logo LOGO
                         Add the given logo to the created season poster
   --season-text SEASON_TEXT
                         Season text for the created season poster
@@ -158,8 +158,11 @@ Season Poster:
   --season-font-size SCALE%
                         A font scale (as percentage) for this season poster
   --season-font-kerning SCALE%
-                        Specify the font kerning scale (as percentage) for this season poster
-  --top-placement       Create the season poster with the logo and season text at the top
+                        Specify the font kerning scale (as percentage) in the season poster
+  --logo-placement {top,middle,bottom}
+                        Where to place the logo in the created season poster
+  --text-placement {top,bottom}
+                        Where to place the text in the created season poster
 ```
 
 </details>
@@ -501,8 +504,11 @@ Font size to use for the created season poster.
 ### `--season-font-kerning`
 Font kerning to use for the created season poster.
 
-### `--top-placement`
-Create this poster with top-placement. If omitted, the poster will be created with bottom-placement.
+### `--logo-placement`
+Where to place the logo on the created season poster. This can be `top`, `middle`, or `bottom`.
+
+### `--text-placement`
+Where to place the text on the created season poster. This can be `top` or `bottom`.
 
 ### `--no-gradient`, `--omit-gradient`
 Do not apply the gradient overlay to the created season poster.
