@@ -44,6 +44,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `logo_size` | `1.0` | Scalar of the size of the logo (if enabled) |
 | `logo_vertical_shift` | `0` | How many pixels to vertically shift the logo (if provided) |
 | `blur_edges` | `true` | Whether to blue the edges beyond the Frame |
+| `shadow_color` | `black` | Color of the drop shadows |
 
 # Customization
 ## Top and Bottom Element
@@ -140,3 +141,5 @@ Although the effect is hard to spot in this particular image, compare the left/r
 
 </details>
 
+## Shadow Color
+A drop shadow is added to all text, as well as the frame itself. By default this shadow is colored `black`, but can be recolored.
