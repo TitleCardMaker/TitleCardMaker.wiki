@@ -20,8 +20,12 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `darken` | `false` | Whether and how to darken the image for increased legibility |
 | `box_adjustments` | `0 0 0 0` | Pixel spacing adjustments to apply to the bounds of the bounding box |
 | `box_color` | _Font color_ | Color of the bounding box |
+| `shadow_color` | `black` | Color of the drop shadow |
 
 # Customization
+## Shadow Color
+A drop shadow is added to the title text and bounding box. By default, this shadow is colored `black`, but can be recolored.
+
 ## Adding a Bounding Box
 By default, title cards of this style will not have the box around their titles. This can be enabled by using the `add_bounding_box` series [extra](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#extras) like so:
 
