@@ -5,6 +5,8 @@ Because the default title card aspect ratio is 16:9 (the ratio used within Plex)
 
 <img src="https://user-images.githubusercontent.com/17693271/214700707-734ee126-506c-4a23-aa3f-557b09ffd2a2.jpg" width="400"/>
 
+This card will display 4:3 source images in their full resolution, without cropping.
+
 This card type is used whenever `card_type` is specified as `fade`, or `4x3`.
 
 # Example
@@ -54,53 +56,3 @@ The character between the season and episode text (a.k.a. the separator) can als
 extras:
   separator: "-"
 ```
-
----
-
-<details><summary><h1>Title Characteristics</h1></summary>
-
-## Maximum Line Width
-This card begins splitting titles at `13` characters. This was selected using the default font, and leaves a small side margin.
-
-## Maximum Line Count
-This card will split titles into *at most* `5` lines (unless [manually specified](https://github.com/CollinHeist/TitleCardMaker/wiki/Data-Files#title)). With the standard font, this takes up over half the image and looks quite messy, but is enough space for pretty long titles.
-
-## Title Style
-This card will split titles `bottom heavy`, meaning titles will be split such that they're longer at the bottom than the top. For example:
-
-```
-The One Where
-Rachel's Sister Babysits
-```
-
-</details>
-<details><summary><h1>Default Font</h1></summary>
-
-## Font
-The default font used for titles is `Sequel-Neue`, seen below:
-
-<img src="https://user-images.githubusercontent.com/17693271/159142116-b15e1c95-f787-4519-bb2f-2c1c25b0fe2c.jpg" width="400"/>
-
-> NOTE: This font's upper and lowercase characters are identical.
-
-## Case
-The default font case is `upper`.
-
-## Color
-The default font color is `white`.
-
-## Replacements
-The default font swaps the `[]` and `()` characters, and doesn't contain some commonly used title characters, so the following font replacements are used:
-
-```yaml
-replacements:
-  "[": (
-  "]": )
-  "(": [
-  ")": ]
-  "―": "-" # Weird Unicode dash
-  "…": "..."
-  "“": '"'
-```
-
-</details>
