@@ -88,7 +88,7 @@ Whether to run the TitleCardMaker right away. This is required to actually have 
 [Sync](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync) to any specified series YAML files _without_ running the main TCM loop. This can be useful while you're setting up or debugging your sync setup.
 
 ## `-t`, `--time`, `--runtime`
-Schedule the Maker to run on a set interval, starting on this time. Should be specified in military/24-hour time - i.e. `17:30` would be `5:30 PM`, `9:00` is `9:00 AM`. If specified, the Maker will _never_ exit on it's own (unless an error occurs). 
+Schedule the Maker to run on a set interval, starting on this time. Should be specified in military/24-hour time - i.e. `17:30` would be `5:30 PM`, `09:00` is `9:00 AM`. If specified, the Maker will _never_ exit on it's own (unless an error occurs). 
 
 ## `-f`, `--frequency`
 On what interval to run the Maker. This should be specified as `INTERVAL[unit]`, with the acceptable units being `s`, `m`, `h`, `d`, and `w` for seconds, minutes, hours, days, and weeks respectively. For example, providing `--frequency 12h` would run the Maker every 12 hours, `--frequency 1d` is once a day.
