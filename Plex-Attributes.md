@@ -149,7 +149,7 @@ Every time the Maker is run, it checks the "spoil status" of the last-loaded car
 
 The Maker will also check the _type_ of spoiler-free card that's been loaded, so using `blur` and then switching to `art` will initiate a recreation of all the previously blurred cards.
 
-> ![NOTE]
+> [!NOTE]
 > This process can be done immediately after an episode has been watched by integrating the Maker with Tautulli. This process is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Tautulli-Integration)
 
 ---
@@ -160,7 +160,7 @@ The Maker will also check the _type_ of spoiler-free card that's been loaded, so
 
 If Kometa (formerly Plex Meta Manager / PMM) is being used to apply episode overlays, it's important that TCM and Kometa do not "compete" for who uploads a card. Enabling this setting ensures the Maker resets Kometa's tracker after a new title card has been uploaded, making Kometa re-apply the overlay _on top of_ the title card, instead of _in place of_ it.
 
-> ![NOTE]
+> [!NOTE]
 > There's no downside to enabling this setting even if you aren't using Kometa overlays for every series, all the Maker does is remove Kometa's `Overlay` label from an episode after a card has been uploaded.
 
 ---
@@ -183,7 +183,7 @@ When specified, the card will be created and stored in the original quality - ev
 
 TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Plex _automatically_, without the need to add all series manually. This behavior is disabled by default.
 
-> ![NOTE]
+> [!NOTE]
 > Plex syncing is _very_ slow - taking 10+ minutes (depending on your library size) - this is due to the speed of the Plex API, and is outside of TCM's control. Keep this in mind as it might appear as though the startup sequence is frozen/stalled.
 
 This functionality is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync).
