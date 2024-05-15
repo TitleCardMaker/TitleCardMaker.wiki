@@ -179,7 +179,7 @@ When specified, the card will be created and stored in the original quality - ev
 
 </details>
 
-<details><summary><h2>YAML Sync</h2></summary>
+## YAML Sync<
 
 TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Plex _automatically_, without the need to add all series manually. This behavior is disabled by default.
 
@@ -187,5 +187,3 @@ TitleCardMaker can automatically create/update [series YAML files](https://githu
 > Plex syncing is _very_ slow - taking 10+ minutes (depending on your library size) - this is due to the speed of the Plex API, and is outside of TCM's control. Keep this in mind as it might appear as though the startup sequence is frozen/stalled.
 
 This functionality is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync).
-
-</details>
