@@ -156,7 +156,7 @@ The Maker will also check the _type_ of spoiler-free card that's been loaded, so
 
 </details>
 
-<details><summary><h2>Kometa Integration</h2></summary>
+## Kometa Integration
 
 If Kometa (formerly Plex Meta Manager / PMM) is being used to apply episode overlays, it's important that TCM and Kometa do not "compete" for who uploads a card. Enabling this setting ensures the Maker resets Kometa's tracker after a new title card has been uploaded, making Kometa re-apply the overlay _on top of_ the title card, instead of _in place of_ it.
 
@@ -165,9 +165,7 @@ If Kometa (formerly Plex Meta Manager / PMM) is being used to apply episode over
 
 ---
 
-</details>
-
-<details><summary><h2>Filesize Limit</h2></summary>
+## Filesize Limit
 
 Limit on the filesize of assets uploaded to Plex. This applies to both title cards and season posters - and will presumably to reduce the size of your Plex metadata database. This should be specified as `{digit} {unit}` - e.g. `10 MB`, `5000 KiB`, etc. The acceptable units are: `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, and `TiB`.
 
@@ -177,9 +175,7 @@ When specified, the card will be created and stored in the original quality - ev
 
 ---
 
-</details>
-
-## YAML Sync<
+## YAML Sync
 
 TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Plex _automatically_, without the need to add all series manually. This behavior is disabled by default.
 
