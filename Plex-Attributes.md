@@ -3,9 +3,14 @@ This is an optional YAML section of your [global preferences file](https://githu
 
 Plex can also be used to determine an episode's watched status and modify a title card based on it.
 
-> NOTE: The watch status of an episode is determine by the __server owner__, and cannot be tied to a specific user. This means if __you__ (as the server owner) haven't watched an episode, and have enabled a specific style of card based on this, then __all__ users will see the unwatched style - even if they personally have marked the episode as seen. This is a limitation within Plex, not TCM.
+> [!NOTE] 
+> The watch status of an episode is determine by the __server owner__, and cannot be tied to a specific user. This means if __you__ (as the server owner) haven't watched an episode, and have enabled a specific style of card based on this, then __all__ users will see the unwatched style - even if they personally have marked the episode as seen. This is a limitation within Plex, not TCM.
 
 # Complete Example
+
+> [!WARNING]
+> The following YAML is only meant to showcase all available options. A vast majority of options are not required (or recommended).
+
 ```yaml
 # preferences.yml
 plex:
@@ -16,6 +21,7 @@ plex:
   unwatched_style: blur
   integrate_with_pmm_overlays: true
   filesize_limit: 4 MB
+  timeout: 30
   sync:
     file: ./yaml/plex_sync.yml
     mode: append
@@ -46,6 +52,7 @@ imagemagick: # Imagemagick options ...
 | [Plex URL](#plex-url) | `url` | A valid Plex URL | - | :heavy_check_mark: |
 | [Plex Token](#plex-token) | `token` | An X-Plex-Token | `N/A` | ❌<sup>1</sup> |
 | [Verify SSL](#verify-ssl) | `verify_ssl` | Boolean (`true` or `false`) | `true` | ❌ |
+| [Timeout](#timeout) | `timeout` | Any number ≥1 | `30` | ❌ |
 | [Watched Style](#watched-style) | `watched_style` | A valid style | `unique` | ❌ |
 | [Unwatched Style](#unwatched-style) | `unwatched_style` | A valid style | `unique` | ❌ |
 | [PMM Overlay Integration](#pmm-overlay-integration) | `integrate_with_pmm_overlays` | Boolean (`true` or `false`) | `false` | ❌ |
@@ -82,6 +89,14 @@ If you would like to authenticate the Maker's device so your internal requests d
 By default, TCM will attempt to verify the security of the API requests made to Plex. However, for some users running TCM or Plex on machines without valid SSL certificates, this can result in Plex communication failures. Disabling this setting can prevent those errors.
 
 Disabling SSL verification does have marginal security risks, but given that TCM will likely be communicating with Plex internally (local to your network), the real risk is quite low.
+
+</details>
+
+<details><summary><h2>Timeout</h2></summary>
+
+In the event of some network interruption, TCM will time out any Plex requests which take longer than a specific amount of time (in seconds).
+
+The default value is `30`.
 
 </details>
 
