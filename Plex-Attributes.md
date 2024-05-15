@@ -63,52 +63,48 @@ imagemagick: # Imagemagick options ...
 
 > <sup>2</sup>Any valid size is _technically_ allowed, but Plex will reject images larger than `10 MB`.
 
-<details><summary><h2>Plex URL</h2></summary>
+---
+
+## Plex URL
 
 URL of Plex to send API requests to, should include the port number (`32400`).
 
----
-
-</details>
-
-<details><summary><h2>Plex Token</h2></summary>
+## Plex Token
 
 Plex uses a "api key" of sorts for all API requests coming from _untrusted_ devices. If the device running the Maker is trusted, this option is not required, as Plex will ignore the value in all requests.
 
 ### Finding the X-Plex-Token
+
 If the IP of the device running the Maker is untrusted and you do not already know your token, then follow the procedure listed [here](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/).
 
 ### Adding the Maker as a Trusted Device
+
 If you would like to authenticate the Maker's device so your internal requests do not need a token, then follow the procedure listed [here](https://support.plex.tv/articles/200890058-authentication-for-local-network-access/).
 
----
-
-</details>
-<details><summary><h2>Verify SSL</h2></summary>
+## Verify SSL
 
 By default, TCM will attempt to verify the security of the API requests made to Plex. However, for some users running TCM or Plex on machines without valid SSL certificates, this can result in Plex communication failures. Disabling this setting can prevent those errors.
 
 Disabling SSL verification does have marginal security risks, but given that TCM will likely be communicating with Plex internally (local to your network), the real risk is quite low.
 
-</details>
-
-<details><summary><h2>Timeout</h2></summary>
+## Timeout
 
 In the event of some network interruption, TCM will time out any Plex requests which take longer than a specific amount of time (in seconds).
 
 The default value is `30`.
 
-</details>
-
-<details><summary><h2>Styles</h2></summary>
+## Styles
 
 ### Watched Style
+
 Style of cards to create for all _watched_ episodes. Defaults to `unique`.
 
 ### Unwatched Style
+
 Style of cards to create for all _unwatched_ episodes. If an episode's watch status cannot be determined, then the episode is assumed to be unwatched, and this style is used. Defaults to `unique`.
 
 ### Background
+
 The Maker can use the watched status of an episode within Plex to determine whether to modify the source image of the card (by applying a "style" to it) or not. The default style of `unique` is to use a unique, unmodified, image for each episode. These settings can each be changed globally (here), or [per-series](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#styles).
 
 The style can be any combination of the _modifiers_ `unique`, `art`, `blur`, and `grayscale` - except `unique` and `art` cannot be combined. The order of the style does not matter (i.e. `art blur` is identical to `blur art`). A brief description of each possible modifier is listed below:
@@ -142,9 +138,8 @@ These styles can be combined to compound their effects. For example, specifying 
 
 </details>
 
----
-
 ### Changing the Watched Status
+
 Every time the Maker is run, it checks the "spoil status" of the last-loaded card to see if it needs to be updated. This means that if a spoiler-free card was loaded and then the episode was watched within Plex, the next time the Maker runs it will delete and remake the title card in a spoiler variant (unless the two styles are the same).
 
 The Maker will also check the _type_ of spoiler-free card that's been loaded, so using `blur` and then switching to `art` will initiate a recreation of all the previously blurred cards.
@@ -152,18 +147,12 @@ The Maker will also check the _type_ of spoiler-free card that's been loaded, so
 > [!NOTE]
 > This process can be done immediately after an episode has been watched by integrating the Maker with Tautulli. This process is detailed [here](https://github.com/CollinHeist/TitleCardMaker/wiki/Tautulli-Integration)
 
----
-
-</details>
-
 ## Kometa Integration
 
 If Kometa (formerly Plex Meta Manager / PMM) is being used to apply episode overlays, it's important that TCM and Kometa do not "compete" for who uploads a card. Enabling this setting ensures the Maker resets Kometa's tracker after a new title card has been uploaded, making Kometa re-apply the overlay _on top of_ the title card, instead of _in place of_ it.
 
 > [!NOTE]
 > There's no downside to enabling this setting even if you aren't using Kometa overlays for every series, all the Maker does is remove Kometa's `Overlay` label from an episode after a card has been uploaded.
-
----
 
 ## Filesize Limit
 
