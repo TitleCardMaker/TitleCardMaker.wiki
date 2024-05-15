@@ -162,8 +162,6 @@ Plex enforces a hard limit of `10 MB` on all files, and attempting to upload an 
 
 When specified, the card will be created and stored in the original quality - even if it exceeds this filesize limit. However, when the file is being uploaded to Plex, it will be incrementally compressed until below this limit. If a file cannot be compressed below the limit, it will be logged and skipped.
 
----
-
 ## YAML Sync
 
 TitleCardMaker can automatically create/update [series YAML files](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files) so that cards can be created for series within Plex _automatically_, without the need to add all series manually. This behavior is disabled by default.
