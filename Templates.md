@@ -1,5 +1,5 @@
 # Background
-The idea of templates is borrowed (stolen?) from Plex Meta Manager, and is designed to define a common structure of YAML that can be easily repeated across multiple series. Any number of templates can be specified within a series YAML file, and templates are *not* shared across files.
+The idea of templates is borrowed from Kometa, and is designed to define a common structure of YAML that can be easily repeated across multiple series. Any number of templates can be specified within a series YAML file, and templates are *not* shared across files.
 
 Templates go inside their own `templates` section of a series YAML file, like so:
 ```yaml
