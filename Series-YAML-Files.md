@@ -3,12 +3,14 @@ These YAML files are used to indicate to the Maker which series (interchangeably
 
 Creating and populating these files is the only way to 'tell' TitleCardMaker what series to automatically create title cards for. These can be automatically generated/synced to your instance of [Plex](https://github.com/CollinHeist/TitleCardMaker/wiki/Plex-Attributes) or [Sonarr](https://github.com/CollinHeist/TitleCardMaker/wiki/Sonarr-Attributes) so that the Maker can automatically create all cards for all series within your libraries; or they can be manually created and edited. This is described in greater detail [here](https://github.com/CollinHeist/TitleCardMaker/wiki/YAML-Sync).
 
-> NOTE: The TitleCardMaker keeps records of the exact card config used to create a series' title cards. Changing some aspect of this config that affects the card style/look will result in TCM deleting, remaking, and potentially reloading these cards. This process is done automatically. These attributes are labelled as `monitored` in the [main series table](#series).
+> [!NOTE]
+> The TitleCardMaker keeps records of the exact card config used to create a series' title cards. Changing some aspect of this config that affects the card style/look will result in TCM deleting, remaking, and potentially reloading these cards. This process is done automatically. These attributes are labelled as `monitored` in the [main series table](#series).
 
 # Complete Example
 In this example, there is an instance of Plex with (at least) one library called `TV` located under the `/Media/TV Shows/` directory. The Maker will automatically create cards for the "Mr. Robot" series.
 
-> NOTE: This example lists _every_ possible customization of a series, and because of that is very messy and not indicative of a realistic use-case of the Maker. It is intended to showcase the possibilities/format of each option.
+> [!NOTE]
+> This example lists _every_ possible customization of a series, and because of that is very messy and not indicative of a realistic use-case of the Maker. It is intended to showcase the possibilities/format of each option.
 
 <details><summary>Click to Expand</summary>
 
@@ -51,6 +53,7 @@ series:
       key: preferred_title
     - language: es
       key: spanish_title
+    ignore_preferred_titles: false
     seasons:
       hide: false
       0: 
@@ -243,6 +246,7 @@ Every series has the following possible configurable attributes listed below. If
 | [Episode Ranges](#season-titles) | `episode_ranges`, `{start}-{end}` | Absolute episode number to text (and/or source) | - | ✅ | ❌ |
 | [Title Translation Language](#title-translation-language) | `translation`, `language` | An [ISO-639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) | - | ✅ | ❌ |
 | [Title Translation Key](#title-translation-key) | `translation`, `key` | Any string | - | ✅ | ❌ |
+| [Ignore Preferred Titles](#ignore-preferred-titles) | `ignore_preferred_titles` | Boolean (`true` or `false`) | `false` | ✅ | ❌ |
 | [Extras](#extras) | `extras`, `{anything}` | Anything | - | ✅ | ❌ |
 | [Database ID's](#database-ids) | `emby_id`, `imdb_id`, `sonarr_id`, `tmdb_id`, `tvdb_id`, or `tvrage_id` | Any valid ID | - | ❌ | ❌ |
 | [Archive Enable](#archive) | `archive` | Boolean (`true` or `false`) | `true` | ❌ | ❌ |
@@ -670,6 +674,11 @@ series:
 
 </details>
 
+### Ignore Preferred Titles
+If you have previously specified a preferred title translation and would like to _disable_ those titles, instead using the original titles as they appear in your episode data source, specify `ignore_preferred_titles: false`.
+
+This is useful for archive variations, or maintaining cards in multiple languages.
+
 ---
 </details>
 
@@ -696,7 +705,7 @@ series:
 ---
 </details>
 
-<details><summary><h3>Database ID's</h3></summary>
+<details><summary><h3>Database IDs</h3></summary>
 
 In order to better find episodes for title translation or source image gathering, the Maker can use the the ID of that series to make matching more accurate/faster. These are not required, as typically the Maker is able to determine them at runtime and/or find the series by the name and year, but specifying them is permitted.
 
