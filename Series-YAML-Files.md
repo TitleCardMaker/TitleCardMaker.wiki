@@ -674,7 +674,7 @@ series:
 
 </details>
 
-### Ignore Preferred Titles
+#### Ignore Preferred Titles
 If you have previously specified a preferred title translation and would like to _disable_ those titles, instead using the original titles as they appear in your episode data source, specify `ignore_preferred_titles: false`.
 
 This is useful for archive variations, or maintaining cards in multiple languages.
