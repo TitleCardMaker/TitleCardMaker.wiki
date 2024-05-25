@@ -18,6 +18,7 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `episode_text_color` | `white` | Color to utilize for the episode text |
 | `episode_text_font_size` | `1.0` | Scalar to apply to the size of the episode text |
 | `episode_text_vertical_shift` | `0` | Additional vertical shift to apply to the episode text |
+| `omit_gradient` | `True` | Whether to omit the gradient overlay |
 | `stroke_color` | `black` | Custom color to use for the stroke on the title text |
 
 # Customization
