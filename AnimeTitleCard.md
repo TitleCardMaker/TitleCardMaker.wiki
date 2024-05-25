@@ -17,9 +17,14 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | :---: | :---: | :--- |
 | `kanji` | - | Optional kanji (Japanese) text to place above the title - should be a [translation](https://github.com/CollinHeist/TitleCardMaker/wiki/TMDb-Attributes#title-translation) |
 | `require_kanji` | `false` | Whether to require `kanji` to be provided before a card is created |
+| `kanji_color` | `white` | Color of the kanji text |
+| `kanji_font_size` | `1.0` | Scalar for the size of the kanji text |
+| `kanji_stroke_color` | `black` | Color of the stroke for the kanji text |
+| `kanji_stroke_width` | `1.0` | Stroke width of the kanji text |
 | `kanji_vertical_shift` | `0` | Additional vertical offset to apply to the kanji text |
 | `stroke_color` | `black` | Custom color to use for the stroke on the title and kanji text |
 | `episode_text_color` | `#CFCFCF` | Color to utilize for the episode text |
+| `episode_stroke_color` | `black` | Color of the stroke for the episode text |
 | `omit_gradient` | `false` | Whether to omit the gradient overlay from the card |
 | `separator` | `·` | Character to separate season and episode text | 
 
@@ -148,6 +153,12 @@ Will use a crimson episode text color, producing cards like this:
 <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/d072e48c-22c1-4c80-a825-44f0a0a07826" width="600"/>
 
 </details>
+</details>
+
+<details><summary><h2></h2></summary>
+
+The stroke color of the episode text can be changed with the `episode_stroke_color` extra. 
+
 </details>
 
 <details><summary><h2>Removing the Gradient Overlay</h2></summary>
