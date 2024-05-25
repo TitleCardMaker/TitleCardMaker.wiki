@@ -19,6 +19,8 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 | `episode_text_position` | `center` | Alignment for the episode text |
 | `box_adjustments` | `0 0 0 0` | Pixel spacing adjustments to apply to the bounds of the bounding box |
 | `glass_color` | `rgba(25, 25, 25, 0.7)` | Color of the "glass" box |
+| `rounding_radius` | `40` | How round to make the title text glass rectangle |
+| `vertical_adjustment` | `0` | Vertical adjustment for the glass and text |
 
 # Customization
 ## Episode Text Color
