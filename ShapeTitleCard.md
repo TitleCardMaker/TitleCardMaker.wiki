@@ -24,6 +24,7 @@ parsed by this card. These are described in greater detail [below](#customizatio
 | `season_text_color` | _Matches the shape color_ | Color of the season text |
 | `season_text_font_size` | `1.0` | Scalar to use for the font size |
 | `season_text_position` | `below` | Where to position the season text relative to the title text |
+| `shape` | `diamond` | The type of shape to add to the Card |
 | `shape_color` | `skyblue` | Color of the shape | 
 | `shape_inset` | `75` | How far to inset the shape from the edge of the Card |
 | `shape_side_length` | `200` | How long each side of the shape is |
