@@ -1,9 +1,10 @@
 # Background
 In addition to title cards, the Maker can also automatically create season posters. This behavior can be customized by adding info to a specified series (or template) in a series YAML file.
 
-The Maker looks for all files named like `season{number}.jpg` within the source directory - i.e. files like `season0.jpg`, `season1.jpg`, and `season2.jpg`. Any files present will have season posters made (unless posters are [disabled](#creation)). In addition to using these season files, the series' logo file (`logo.png`) is also used.
+The Maker looks for all files named like `season{number}.jpg` within the source directory - i.e. files like `season0.jpg`, `season1.jpg`, and `season2.jpg`. Any files present will have season posters made (unless posters are [disabled](#creation)). In addition to using these season files, the series' logo file (`logo.png`) is also used by default, but a per-season logo can be utilized if named _like_ `logo_season1.png` in the source directory.
 
-> NOTE: These can also be created manually with the [mini maker](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Mini-Maker#season-posters).
+> [!NOTE]
+> Season posters can also be created manually with the [mini maker](https://github.com/CollinHeist/TitleCardMaker/wiki/Using-the-Mini-Maker#season-posters).
 
 # Example
 ## Example Season Posters
