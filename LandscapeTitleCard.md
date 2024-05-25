@@ -16,10 +16,11 @@ Below is a table of all valid series [extras](https://github.com/CollinHeist/Tit
 
 | Label | Default Value | Description |
 | :---: | :---: | :--- |
-| `add_bounding_box` | `false` | Whether to add a bounding box around the title |
-| `darken` | `false` | Whether and how to darken the image for increased legibility |
+| `add_bounding_box` | `true` | Whether to add a bounding box around the title |
 | `box_adjustments` | `0 0 0 0` | Pixel spacing adjustments to apply to the bounds of the bounding box |
 | `box_color` | _Font color_ | Color of the bounding box |
+| `box_width` | `10` | Pixel thickness of the bounding box |
+| `darken` | `false` | Whether and how to darken the image for increased legibility |
 | `shadow_color` | `black` | Color of the drop shadow |
 
 # Customization
