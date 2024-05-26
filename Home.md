@@ -23,7 +23,8 @@ The following steps will walk you through a fresh installation, and creation of 
 14. [Syncing with Sonarr, Plex, or Emby](#step-14-syncing-with-sonarr-plex-or-emby)
 15. [Patting Yourself on the Back](#step-15-patting-yourself-on-the-back)
 
-> NOTE: Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
+> [!NOTE]
+> Sonarr is not required by the Maker, however if unused you will have to manually enter all episode titles for each show (which is __very__ tedious). I strongly recommend you install this - but installation will not be covered here. See [here](https://sonarr.tv/), even if you're not using it to gather your media itself.
 
 <details><Summary><h1>Step 0. Prerequisites</h1></Summary>
 <details><Summary>Referring to Files</summary>
