@@ -1,5 +1,7 @@
 # Background
-> NOTE: Most users do NOT need this section. Carefully read the background information below.
+
+> [!NOTE]
+> Most users do not need this section. Carefully read the background information below.
 
 This is an optional YAML section of your [global preferences file](https://github.com/CollinHeist/TitleCardMaker/wiki/Configuring-the-TitleCardMaker) (`preferences.yml`) for creating and maintaining an archive of title cards, separate from the title cards directly linked to your Plex/media library. This was designed with the intention of making it easier to share completed sets of title cards to places like [/r/PlexTitleCards](https://www.reddit.com/r/PlexTitleCards/). 
 
