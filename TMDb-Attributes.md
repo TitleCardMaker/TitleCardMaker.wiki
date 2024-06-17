@@ -135,4 +135,4 @@ tmdb:
   logo_language_priority: en, ja
 ```
 
-Any of the following language codes are supported: `ar`, `cs`, `de`, `en`, `es`, `fr`, `he`, `hu`, `id`, `it`, `ja`, `ko`, `pl`, `pt`, `ro`, `ru`, `sk`, `th`, `tr`, `uk`, `vi`, or `zh`.
+Any of the following language codes are supported: `ar`, `ar-AE`, `ar-SA`, `bg`, `ca`, `cn-CN`, `cs`, `da`, `de-AT`, `de-CH`, `de-DE`, `el`, `en`, `es-ES`, `es-MX`, `fa`, `fi`, `fr-CA`, `fr-FR`, `he`, `hi`, `hu`, `id`, `it-IT`, `it-CH`, `ja`, `ka`, `ko`, `lb`, `lt`, `lv`, `my`, `nb-NO`, `nl-BE`, `nl-NL`, `nn-NO`, `ms-BN`, `ms-MY`, `ms-SG`, `no`, `pl`, `pt-BR`, `pt-PT`, `ro`, `ru`, `sk`, `sr-RS`, `sv-FI`, `sv-SE`, `th`, `tr`, `uk`, `uz-UZ`, `vi`, `zh`, `zh-CN`, `zh-HK`, or `zh-SG`.
