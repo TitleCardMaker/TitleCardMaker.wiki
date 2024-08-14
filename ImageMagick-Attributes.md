@@ -3,7 +3,8 @@ This is an optional YAML section of your [global preferences file](https://githu
 
 If ImageMagick is running in a Docker container, then this section should be utilized to specify the Docker ID of the container. If ImageMagick is installed on the host machine (not in a container), then this section is not necessary unless you want to override the command timeout.
 
-> NOTE: If using a Docker container, it is all-but-required to map your system volumes 1:1 (i.e. `-v /mnt/user/:/mnt/user/`), as the Maker does not perform any filepath mapping for you.
+> [!NOTE]
+> If using a Docker container, it is all-but-required to map your system volumes 1:1 (i.e. `-v /mnt/user/:/mnt/user/`), as the Maker does not perform any filepath mapping for you.
 
 # Complete Example
 ```yaml
