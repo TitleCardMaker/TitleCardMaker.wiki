@@ -303,7 +303,7 @@ options:
 
 <details><summary><h2>Special Syncing</h2></summary>
 
-Whether to sync specials (episodes from season 0) when getting new episodes from the specified [episode data source](#episode-data-source). This is enabled by default (meaning specials will be skipped).
+Whether to sync specials (episodes from season 0) when getting new episodes from the specified [episode data source](#episode-data-source). This is enabled by default (meaning specials will be added).
 
 It is often difficult to find high quality images for special episodes, so these can be skipped altogether by enabling this setting. This can be [overwritten](https://github.com/CollinHeist/TitleCardMaker/wiki/Series-YAML-Files#special-syncing) for each series.
 
