@@ -1,4 +1,8 @@
 # Introduction
+
+> [!WARNING]
+> This documentation is for v1 - the command line - of TitleCardMaker. If you are a Sponsor and would like to set up the v2 - the UI - see [here](https://titlecardmaker.com/).
+
 The TitleCardMaker can also be installed with Docker. The benefit of using a Docker container is that all the required packages and software are already installed for you (skipping steps 1-7 of to the regular setup process). 
 
 The following steps will walk you through a fresh installation using the [docker container](https://hub.docker.com/repository/docker/collinheist/titlecardmaker), and creation of the following Title Cards (for demonstrative purposes):
