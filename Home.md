@@ -1,7 +1,7 @@
 # Introduction
 
 > [!WARNING]
-> This documentation is for v1 - the command line - of TitleCardMaker. If you are a Sponsor and would like to set up the v2 - the UI - see [here](https://titlecardmaker.com/)
+> This documentation is for v1 - the command line - of TitleCardMaker. If you are a Sponsor and would like to set up the v2 - the UI - see [here](https://titlecardmaker.com/).
 
 The following steps will walk you through a fresh installation, and creation of the following Title Cards (for demonstrative purposes):
 
