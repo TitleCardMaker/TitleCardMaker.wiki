@@ -156,7 +156,6 @@ There are two choices/tags of docker container to use, both are outlined below:
 | Docker Tag | Description | Note |
 | :---: | :---: | :--- |
 | `latest` | The most up-to-date (stable) release of the Maker | Recommended for most users |
-| `master` | The most up-to-date (stable) release of the Maker | Recommended for most users |
 | `develop` | The work-in-progress (unstable) release of the Maker | Not recommended _unless_ you want to work with or test new features |
 
 These tags are identical to the branches you see here on GitHub (`latest` being the same as `master`).
