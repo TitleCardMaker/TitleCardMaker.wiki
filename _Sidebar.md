@@ -31,7 +31,7 @@
   * [Divider](https://github.com/CollinHeist/TitleCardMaker/wiki/DividerTitleCard)
   * [Fade](https://github.com/CollinHeist/TitleCardMaker/wiki/FadeTitleCard)
   * [Frame](https://github.com/CollinHeist/TitleCardMaker/wiki/FrameTitleCard)
-  * [Formula 1](https://titlecardmaker.com/v1/card_types/formula1/)
+  * [Formula 1](https://titlecardmaker.com/v1/card_types/formula_1/)
   * [Inset](https://github.com/CollinHeist/TitleCardMaker/wiki/InsetTitleCard)
   * [Landscape](https://github.com/CollinHeist/TitleCardMaker/wiki/LandscapeTitleCard)
   * [Logo](https://github.com/CollinHeist/TitleCardMaker/wiki/LogoTitleCard)
