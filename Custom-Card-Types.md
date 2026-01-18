@@ -24,7 +24,7 @@ Below is the table of the `card_type` identifiers and their corresponding types/
 | [Cutout](https://github.com/CollinHeist/TitleCardMaker/wiki/CutoutTitleCard) | `cutout` or `phendrena` | <img src="https://user-images.githubusercontent.com/17693271/212500535-e88daff6-ecc0-4cc8-8627-82069114c7e0.jpg" height="175"> |
 | [Divider](https://github.com/CollinHeist/TitleCardMaker/wiki/DividerTitleCard) | `divider` | <img src="https://user-images.githubusercontent.com/17693271/232378485-a9a737dc-9faf-47c2-b639-7df3d3ffb194.jpg" height="175"> |
 | [Fade](https://github.com/CollinHeist/TitleCardMaker/wiki/FadeTitleCard) | `fade` or `4x3` | <img src="https://user-images.githubusercontent.com/17693271/214648223-b4f68553-e982-4efa-a16b-9662018b5d40.jpg" height="175"> |
-| [Formula 1](https://titlecardmaker.com/v1/card_types/formula/) | `f1` or `formula 1` | <img src="https://titlecardmaker.com/card_types/assets/formula.webp" height="175"> |
+| [Formula 1](https://titlecardmaker.com/v1/card_types/formula_1/) | `f1` or `formula 1` | <img src="https://titlecardmaker.com/card_types/assets/f1.webp" height="175"> |
 | [Frame](https://github.com/CollinHeist/TitleCardMaker/wiki/FrameTitleCard) | `frame` or `photo` | <img src="https://user-images.githubusercontent.com/17693271/202352614-155a176a-fdb0-4476-9f11-6a3a20533a54.jpg" height="175"> |
 | [Graph](https://titlecardmaker.com/v1/card_types/graph/) | `graph`  | <img src="https://titlecardmaker.com/card_types/assets/graph.webp" height="175"> |
 | [Inset](https://github.com/CollinHeist/TitleCardMaker/wiki/InsetTitleCard) | `inset` | <img src="https://github.com/CollinHeist/TitleCardMaker/assets/17693271/65d2fac6-c29e-47f2-bdd4-725672c0ace2" height="175"> |
